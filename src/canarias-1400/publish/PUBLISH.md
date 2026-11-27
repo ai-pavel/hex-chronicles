@@ -8,7 +8,6 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/canarias-1400/art/build_art.py          # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/canarias-1400/text/build_text.py        # only if the text or rules changed
 python3 src/canarias-1400/gen_canarias1400.py       # only if the map changed (needs data/, see the root README)
-python3 -m unittest discover tests
 python3 tools/pack_civ5mod.py src/canarias-1400     # copies the textures into mod/, checks every MD5, writes dist/Canarias 1400 (v 1).civ5mod
 python3 src/canarias-1400/publish/make_screens.py   # the nine 1920x1080 page images in publish/screens/ (map, one per people, uniques)
 ```

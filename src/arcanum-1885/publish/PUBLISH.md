@@ -10,7 +10,6 @@ python3 src/arcanum-1885/gen_arcanum1885.py         # only if the map changed (p
 python3 src/arcanum-1885/text/build_text.py         # only if the text or rules changed
 python3 src/arcanum-1885/ui/build_policy_screen.py  # only with the game installed (reads its Brave New World UI files)
 python3 src/arcanum-1885/build_mod.py               # assembles mod/, patches the three Firaxis files, writes the modinfo, installs into MODS (--no-install: build only)
-python3 -m unittest discover tests
 python3 tools/pack_civ5mod.py src/arcanum-1885      # checks every MD5, writes dist/Arcanum 1885 (v 2).civ5mod (24 files, 0.6 MB unpacked)
 python3 src/arcanum-1885/publish/make_screens.py    # the three 1920x1080 page images in publish/screens/ (map, nations, rules)
 ```

@@ -9,14 +9,14 @@ NOAA ETOPO relief, Koppen-Geiger climate), hand-tuned orders of battle, dated ev
 
 Each mod's README covers its sides, map, events and build details.
 
-| Mod | Start | One turn | Status |
-|---|---|---|---|
-| 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week | released |
-| 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week | released |
-| [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year | released |
-| [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year | released |
-| 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | released |
-| 🇨🇳 [China 1928](src/china-1928/) | 10 October 1928 | 1 week | coming soon |
+| Mod | Start | One turn |
+|---|---|---|
+| 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year |
+| [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year |
+| [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year |
+| 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week |
+| 🇨🇳 [China 1928](src/china-1928/) | 10 October 1928 | 1 week |
+| 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week |
 
 ## Pipeline
 
@@ -27,6 +27,8 @@ flowchart TD
         GAME[Installed Civ V] -->|tools/extract_game_xml.py| XML[(data/xml/)]
     end
 
+    LIB[tools/hexgrid.py, civ5map.py<br/>scenario_map.py: projection, rivers,<br/>railways, map records, rules XML]
+
     subgraph permod["Per mod: src/MOD/"]
         ART[art/src/<br/>Wikimedia or AI-generated] -->|art/build_art.py| ARTOUT[art/out/ DDS atlases]
         TXT[text/*.py] -->|text/build_text.py| UI[ui/ text, rules, uniques SQL]
@@ -34,11 +36,12 @@ flowchart TD
         XML --> GEN
         ARTOUT --> GEN
         UI --> GEN
+        LIB --> GEN
         GEN[gen_MOD.py] --> MOD[mod/<br/>.Civ5Map, .modinfo, art, UI]
     end
 
-    MOD --> TEST[tests/ + tools/city_spacing.py]
-    TEST -->|tools/pack_civ5mod.py| DIST[dist/*.civ5mod]
+    MOD --> CHECK[tools/city_spacing.py]
+    CHECK -->|tools/pack_civ5mod.py| DIST[dist/*.civ5mod]
     DIST -->|"site/build_site.py --deploy"| SITE[hex-chronicles.gitlab.io]
     MOD -->|ModBuddy, Windows| STEAM[Steam Workshop]
     MOD -->|copy| INSTALL[Civ V MODS folder]
@@ -52,7 +55,7 @@ byte for byte.
 ### Requirements
 
 - Civilization V with Gods & Kings and Brave New World
-- Python 3 with numpy and Pillow (SciPy for Arcanum)
+- Python 3 with numpy and Pillow (SciPy for Arcanum and the Spain, Russia and China maps)
 - ImageMagick 7 and `sqlite3`
 
 The scripts look for the game in the default macOS Steam location. Otherwise set `CIV5_ASSETS` to the game's `Assets` folder and
@@ -63,7 +66,6 @@ reset with `RU_NOCACHE`, `ES_NOCACHE` or `CN_NOCACHE`.
 
 ```
 python3 tools/fetch_data.py && python3 tools/extract_game_xml.py   # inputs
-python3 -m unittest discover tests                                 # map headers, modinfo MD5s, type lists
 python3 tools/city_spacing.py --check                              # cities at least 3 hexes apart
 python3 tools/pack_civ5mod.py src/<mod>                            # -> dist/<Mod> (v N).civ5mod
 python3 site/build_site.py [--deploy]                              # -> site/out/public, GitLab Pages
