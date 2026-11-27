@@ -12,7 +12,8 @@ import os, subprocess
 
 
 def M(*args):
-    r = subprocess.run(['magick'] + [str(a) for a in args], capture_output=True, text=True)
+    # no creation and modification dates in the PNG files, so that a rebuild leaves them byte for byte the same
+    r = subprocess.run(['magick', '-define', 'png:exclude-chunks=date,time'] + [str(a) for a in args], capture_output=True, text=True)
     if r.returncode: raise SystemExit('magick failed: ' + ' '.join(map(str, args)) + '\n' + r.stderr)
 
 
