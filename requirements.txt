@@ -1,0 +1,5 @@
+# The versions that rebuild the committed mod/ folders, previews and page images byte for byte (with Python 3.14 and
+# ImageMagick 7.1.2). Other versions work but can change pixels of the PNG and JPEG images.
+numpy==2.5.1
+Pillow==12.2.0
+scipy==1.18.1

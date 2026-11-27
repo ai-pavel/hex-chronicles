@@ -27,10 +27,10 @@ flowchart TD
         GAME[Installed Civ V] -->|tools/extract_game_xml.py| XML[(data/xml/)]
     end
 
-    LIB[tools/hexgrid.py, civ5map.py<br/>scenario_map.py: projection, rivers,<br/>railways, map records, rules XML]
+    LIB[tools/hexgrid.py, civ5map.py,<br/>scenario_map.py: historical maps,<br/>island_map.py: island maps]
 
     subgraph permod["Per mod: src/MOD/"]
-        ART[art/src/<br/>Wikimedia or AI-generated] -->|art/build_art.py| ARTOUT[art/out/ DDS atlases]
+        ART[art/src/<br/>Wikimedia or AI-generated] -->|art/build_art.py<br/>tools/leader_portraits.py| ARTOUT[art/out/ DDS atlases]
         TXT[text/*.py] -->|text/build_text.py| UI[ui/ text, rules, uniques SQL]
         DATA --> GEN
         XML --> GEN
@@ -49,14 +49,14 @@ flowchart TD
 
 Order per mod: art, then text, then the generator. Arcanum goes generator, text, `ui/build_policy_screen.py`, `build_mod.py`. Canarias and
 Hawaii can first run `art/generate_art.py` (Together AI) and `art/build_art.py pick`.
-Everything in `src/*/mod/` is generated and committed complete, so a fresh clone installs without a build. A full rebuild reproduces it
-byte for byte.
+Everything in `src/*/mod/` is generated and committed complete, so a fresh clone installs without a build. With the versions below a full
+rebuild reproduces it byte for byte, as long as NOAA serves the same ETOPO export (a fresh download moved one Russia 1918 city by a hex).
 
 ### Requirements
 
 - Civilization V with Gods & Kings and Brave New World
-- Python 3 with numpy and Pillow (SciPy for Arcanum and the Spain, Russia and China maps)
-- ImageMagick 7 and `sqlite3`
+- Python 3.14 with the pinned numpy, Pillow and SciPy of `requirements.txt` (`pip install -r requirements.txt`)
+- ImageMagick 7.1.2 and `sqlite3`
 
 The scripts look for the game in the default macOS Steam location. Otherwise set `CIV5_ASSETS` to the game's `Assets` folder and
 `CIV5_MODS` to its `MODS` folder. `HEX_DATA` and `HEX_XML` move `data/` and `data/xml/`. The hex-sampling caches in `data/cache/` are
