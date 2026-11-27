@@ -34,7 +34,7 @@
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3822487018",
       "period": "1400 · one turn = one year",
       "teaser": "The Canary Islands before the conquest: seven islands, seven native peoples, one natural wonder per island, real relief.",
-      "map": {"countries": ["ESP"], "box": [-18.5, 27.4, -13.2, 29.5], "islands": true}
+      "map": {"countries": ["ESP"], "box": [-18.5, 27.4, -13.2, 29.5], "islands": true, "shift": -1}
     },
     {
       "slug": "arcanum-1885",
@@ -60,7 +60,9 @@
       "slug": "indonesia-1500",
       "title": "Indonesia 1500",
       "period": "1500, before the Portuguese reach Malacca",
-      "map": {"countries": ["IDN", "TLS"], "box": [94.5, -11.5, 141.5, 6.5], "islands": true}
+      "map": {"countries": ["IDN", "TLS", "BRN"],
+              "regions": [["PNG", "Western"], ["PNG", "Gulf"], ["PNG", "Central"], ["PNG", "National Capital District"], ["PNG", "Northern"], ["PNG", "Milne Bay"], ["PNG", "Morobe"], ["PNG", "Madang"], ["PNG", "East Sepik"], ["PNG", "Sandaun"], ["PNG", "Enga"], ["PNG", "Southern Highlands"], ["PNG", "Western Highlands"], ["PNG", "Chimbu"], ["PNG", "Eastern Highlands"], ["MYS", "Sabah"], ["MYS", "Sarawak"], ["MYS", "Labuan"]],
+              "box": [94.5, -11.5, 151, 7.5], "islands": true, "apart": true}
     },
     {
       "slug": "yugoslavia-1991",
