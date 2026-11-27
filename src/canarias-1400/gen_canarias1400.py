@@ -9,13 +9,15 @@ normal barbarians, Standard speed with one turn = one year from 1400.
 Factions (donor civ in brackets): Tenerife / Guanches (Shoshone), Gran Canaria / Canarii (Egypt), La Palma / Benahoaritas (Ethiopia),
 La Gomera / Gomeros (Inca), El Hierro / Bimbaches (Celts), Fuerteventura / Majos of Erbania (Morocco), Lanzarote / Majos of Titerogaka (Carthage).
 """
-import math, struct, os, sys, json, shutil
+import os, sys, json
 import numpy as np
-from PIL import Image
-from collections import defaultdict, deque
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from hexgrid import HexGrid, HexPreview, hexdist, rnd  # noqa: E402
-from civ5map import cfix, bitset, pow2, relbits, md5, team_records, tile_bytes, write_map  # noqa: E402
+from hexgrid import hexdist, rnd  # noqa: E402
+from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
+from scenario_map import etopo_sampler  # noqa: E402
+from island_map import (IslandMap, Resources, pick, place_huts, unit_records, city_records, player_records, plot_records, copy_files,  # noqa: E402
+                        leader_art, modinfo_files, draw_preview, NONE, TERRAINS, FEATURES, WONDERS, GRASS, PLAINS, DESERT, COAST, OCEAN,
+                        OASIS, FOREST)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
@@ -27,38 +29,14 @@ OUT_MAP = os.path.join(OUT_DIR, 'Canarias1400.Civ5Map'); OUT_PNG = os.path.join(
 
 # ============================================================== grid: equirectangular, ~3 km hexes
 # 160 hexes wide: a 196x101 version of this map (2.5 km hexes, 19,796 plots) crashed the game engine at game start; 160x83 runs.
-LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = -18.30, -13.30, 27.55, 29.52
-LAT0 = 28.5; KX = 111.32 * math.cos(math.radians(LAT0)); KY = 110.9     # km per degree
-def proj(lon, lat): return (lon - LON_MIN) * KX, (lat - LAT_MIN) * KY
-XMAX, YMAX = proj(LON_MAX, LAT_MAX)
-HW = float(os.environ.get('CA_HEX_KM', '3.06')); W = int(round(XMAX / HW)); HR = HW / math.sqrt(3); ROWH = 1.5 * HR   # 3.06 km -> 160 hexes wide
-H = int(math.ceil((YMAX - 2 * HR) / ROWH)) + 1
-print(f'grid {W}x{H} = {W*H} tiles, hex {HW:.1f} km, extent {XMAX:.0f} x {YMAX:.0f} km')
-grid = HexGrid(W, H, HW)
-center, neighbors, hex_at = grid.center, grid.neighbors, grid.hex_at
-def lonlat(px, py): return LON_MIN + px / KX, LAT_MIN + py / KY
-def hex_ll(lon, lat): return hex_at(*proj(lon, lat))
-def ring(t, r):
-    return [(x, y) for y in range(max(0, t[1] - r), min(H, t[1] + r + 1)) for x in range(max(0, t[0] - r), min(W, t[0] + r + 1)) if hexdist((x, y), t) <= r]
+geo = IslandMap((-18.30, -13.30, 27.55, 29.52), lat0=28.5, ky=110.9, hex_km=float(os.environ.get('CA_HEX_KM', '3.06')))   # 3.06 km -> 160 hexes wide
+W, H, HW = geo.W, geo.H, geo.HW
+center, neighbors = geo.grid.center, geo.grid.neighbors
+hex_ll, find_tile = geo.hex_ll, geo.find_tile
 
 # ============================================================== relief raster (land, elevation, depth all from ETOPO 2022)
-E_LON0, E_LAT1, E_RES = -18.45, 29.50, 0.005
-ETOPO = np.array(Image.open(f'{DATA}/etopo_ca.tif'))   # 1040x390, 0.005 deg (~0.5 km)
-EH, EW = ETOPO.shape
-def etopo_at(lon, lat):
-    c = np.clip(((lon - E_LON0) / E_RES).astype(int), 0, EW - 1); r = np.clip(((E_LAT1 - lat) / E_RES).astype(int), 0, EH - 1)
-    return ETOPO[r, c]
-SAMP = np.array([(i, j) for i in np.linspace(-0.45, 0.45, 7) for j in np.linspace(-0.5, 0.5, 7) if abs(i) * 2 + abs(j) <= 1.15])
-landfrac = np.zeros((H, W)); emean = np.zeros((H, W)); emax = np.zeros((H, W)); emin = np.zeros((H, W)); depth = np.zeros((H, W))
-print('sampling hexes...')
-for y in range(H):
-    for x in range(W):
-        cx, cy = center(x, y)
-        lo, la = lonlat(cx + SAMP[:, 0] * HW, cy + SAMP[:, 1] * 2 * HR)
-        e = etopo_at(lo, la); land = e > 0
-        landfrac[y, x] = land.mean()
-        if land.any(): emean[y, x] = e[land].mean(); emax[y, x] = e[land].max(); emin[y, x] = e[land].min()
-        if (~land).any(): depth[y, x] = e[~land].mean()
+etopo_at = etopo_sampler(f'{DATA}/etopo_ca.tif', -18.45, 29.50, 0.005, 1040, 390)   # 0.005 deg (~0.5 km)
+landfrac, emean, emax, emin, depth = geo.sample(etopo_at)
 is_land = landfrac >= 0.5
 # keep the two inhabited islets (La Graciosa, Lobos) even where the hex is mostly water
 for lon, lat in ((-13.51, 29.25), (-13.41, 28.75)):
@@ -73,45 +51,16 @@ ISLANDS = [  # key, name, centre lon/lat, climate class: 'arid' (eastern), 'dry'
 ]
 IKEY = {k: i for i, (k, _, _) in enumerate(ISLANDS)}
 ARID = {'FUERTEVENTURA', 'LANZAROTE'}
-island = np.full((H, W), -1, int)
-seen = set()
-for y in range(H):
-    for x in range(W):
-        if not is_land[y, x] or (x, y) in seen: continue
-        comp = []; q = deque([(x, y)]); seen.add((x, y))
-        while q:
-            t = q.popleft(); comp.append(t)
-            for nb in neighbors(*t):
-                if is_land[nb[1], nb[0]] and nb not in seen: seen.add(nb); q.append(nb)
-        cx = sum(center(*t)[0] for t in comp) / len(comp); cy = sum(center(*t)[1] for t in comp) / len(comp)
-        k = min(range(len(ISLANDS)), key=lambda i: (proj(*ISLANDS[i][2])[0] - cx) ** 2 + (proj(*ISLANDS[i][2])[1] - cy) ** 2)
-        for t in comp: island[t[1], t[0]] = k
-isl_lat = {}
-for i, (k, name, _) in enumerate(ISLANDS):
-    ys, xs = np.where(island == i); isl_lat[i] = float(np.mean([center(x, y)[1] for x, y in zip(xs, ys)]))
-    print(f'  {name}: {len(xs)} hexes ({len(xs) * HW * HW * math.sqrt(3) / 2:.0f} km2), highest {emax[island == i].max():.0f} m')
+island, centres = geo.label_islands(is_land, ISLANDS, emax)
+isl_lat = {i: c[1] for i, c in centres.items()}
 
 # ============================================================== terrain
-TERRAINS = ['TERRAIN_GRASS', 'TERRAIN_PLAINS', 'TERRAIN_DESERT', 'TERRAIN_TUNDRA', 'TERRAIN_SNOW', 'TERRAIN_COAST', 'TERRAIN_OCEAN']
-GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN = range(7)
-FEATURES = ['FEATURE_ICE', 'FEATURE_JUNGLE', 'FEATURE_MARSH', 'FEATURE_OASIS', 'FEATURE_FLOOD_PLAINS', 'FEATURE_FOREST', 'FEATURE_FALLOUT']
-ICE, JUNGLE, MARSH, OASIS, FLOOD, FOREST, FALLOUT = range(7)
-WONDERS = ['FEATURE_CRATER', 'FEATURE_FUJI', 'FEATURE_MESA', 'FEATURE_REEF', 'FEATURE_VOLCANO', 'FEATURE_GIBRALTAR', 'FEATURE_GEYSER', 'FEATURE_FOUNTAIN_YOUTH',
-           'FEATURE_POTOSI', 'FEATURE_EL_DORADO', 'FEATURE_SRI_PADA', 'FEATURE_MT_SINAI', 'FEATURE_MT_KAILASH', 'FEATURE_ULURU', 'FEATURE_LAKE_VICTORIA', 'FEATURE_KILIMANJARO', 'FEATURE_SOLOMONS_MINES']
-WID = {w.split('_', 1)[1]: i for i, w in enumerate(WONDERS)}
 RESOURCES = ['RESOURCE_IRON', 'RESOURCE_HORSE', 'RESOURCE_COAL', 'RESOURCE_OIL', 'RESOURCE_ALUMINUM', 'RESOURCE_URANIUM',
              'RESOURCE_WHEAT', 'RESOURCE_COW', 'RESOURCE_SHEEP', 'RESOURCE_DEER', 'RESOURCE_FISH', 'RESOURCE_STONE', 'RESOURCE_BANANA',
              'RESOURCE_WHALE', 'RESOURCE_PEARLS', 'RESOURCE_DYE', 'RESOURCE_SALT', 'RESOURCE_WINE', 'RESOURCE_SPICES', 'RESOURCE_INCENSE', 'RESOURCE_MARBLE', 'RESOURCE_CRAB', 'RESOURCE_COPPER']
 RID = {r.split('_', 1)[1]: i for i, r in enumerate(RESOURCES)}
-NONE = 0xFF
 terrain = np.full((H, W), OCEAN, np.uint8); elev = np.zeros((H, W), np.uint8); feature = np.full((H, W), NONE, np.uint8)
 wonder = np.full((H, W), NONE, np.uint8); resource = np.full((H, W), NONE, np.uint8); resamt = np.zeros((H, W), np.uint8); river = np.zeros((H, W), np.uint8)
-def pick(x, y, salt, wts):
-    r = rnd(x, y, salt); s = sum(wts.values()) or 1; acc = 0; last = None
-    for k, v in wts.items():
-        acc += v / s; last = k
-        if r < acc: return k
-    return last
 for y in range(H):
     for x in range(W):
         if not is_land[y, x]:
@@ -145,33 +94,9 @@ for y in range(H):
 # shallow sills between neighbouring islands: coast tiles along the shortest crossing, so that embarked units can cross after Optics
 # (the real channels are deep ocean, which would delay all contact until Astronomy)
 CROSSINGS = [('ELHIERRO', 'LAGOMERA'), ('LAPALMA', 'LAGOMERA'), ('LAGOMERA', 'TENERIFE'), ('TENERIFE', 'GRANCANARIA'), ('GRANCANARIA', 'FUERTEVENTURA'), ('FUERTEVENTURA', 'LANZAROTE')]
-def shore(i): return [(x, y) for y in range(H) for x in range(W) if island[y, x] == i and any(not is_land[b, a] for a, b in neighbors(x, y))]
-for a, b in CROSSINGS:
-    sa, sb = shore(IKEY[a]), shore(IKEY[b])
-    ta, tb = min(((p, q) for p in sa for q in sb), key=lambda pq: hexdist(*pq))
-    # walk from ta to tb through the sea, greedily by hex distance, widening to two tiles
-    cur = ta; path = []
-    while cur != tb:
-        cur = min(neighbors(*cur), key=lambda n: (hexdist(n, tb), rnd(n[0], n[1], 'sill'))); path.append(cur)
-    for t in path:
-        for u in [t] + neighbors(*t):
-            if not is_land[u[1], u[0]] and rnd(u[0], u[1], 'sillw') < 0.7: terrain[u[1], u[0]] = COAST
-    for t in path:
-        if not is_land[t[1], t[0]]: terrain[t[1], t[0]] = COAST
+geo.cut_sills(island, IKEY, CROSSINGS, is_land, terrain)
 
 # ============================================================== natural wonders, one per island
-def find_tile(lon, lat, pred, radius=3):
-    h0 = hex_ll(lon, lat)
-    if h0 is None: return None
-    seen = {h0}; q = deque([(h0, 0)])
-    while q:
-        t, d = q.popleft()
-        if pred(*t): return t
-        if d >= radius: continue
-        for nb in neighbors(*t):
-            if nb not in seen: seen.add(nb); q.append((nb, d + 1))
-    return None
-MOUNTAIN_WONDERS = {'FUJI', 'VOLCANO', 'SRI_PADA', 'MT_KAILASH', 'KILIMANJARO', 'MT_SINAI', 'GIBRALTAR'}
 NATURAL_WONDERS = [  # island, English name, donor wonder, real site, needs coast
     ('TENERIFE', 'Teide', 'FUJI', (-16.642, 28.272), False),
     ('GRANCANARIA', 'Roque Nublo', 'MT_KAILASH', (-15.613, 27.970), False),
@@ -181,18 +106,7 @@ NATURAL_WONDERS = [  # island, English name, donor wonder, real site, needs coas
     ('FUERTEVENTURA', 'Tindaya', 'ULURU', (-14.058, 28.593), False),
     ('LANZAROTE', 'La Corona', 'VOLCANO', (-13.470, 29.167), True),
 ]
-wonder_tiles = {}
-for key, name, w, (lon, lat), coast in NATURAL_WONDERS:
-    def ok(x, y, coast=coast, key=key):
-        if not is_land[y, x] or island[y, x] != IKEY[key] or wonder[y, x] != NONE: return False
-        if coast and not any(not is_land[b, a] for a, b in neighbors(x, y)): return False
-        return True
-    t = find_tile(lon, lat, ok, 4)
-    if t is None: raise SystemExit('no tile for wonder ' + name)
-    wonder[t[1], t[0]] = WID[w]; feature[t[1], t[0]] = NONE; elev[t[1], t[0]] = 2 if w in MOUNTAIN_WONDERS else 0
-    if terrain[t[1], t[0]] == DESERT and w in ('MESA', 'FOUNTAIN_YOUTH', 'SRI_PADA'): terrain[t[1], t[0]] = PLAINS
-    wonder_tiles[name] = t
-print(f'  {len(wonder_tiles)} natural wonders placed')
+wonder_tiles = geo.place_wonders(NATURAL_WONDERS, island, IKEY, is_land, wonder, feature, elev, terrain, ((DESERT,), ('MESA', 'FOUNTAIN_YOUTH', 'SRI_PADA')))
 
 # ============================================================== players and starts
 PLAYERS = [  # slot order = ISLANDS order
@@ -218,22 +132,7 @@ for p in PLAYERS:
 print('  starts:', {p['key']: s for p, s in zip(PLAYERS, starts)})
 
 # ============================================================== resources: balanced per island
-def place(res, t, amt=1):
-    resource[t[1], t[0]] = RID[res]; resamt[t[1], t[0]] = amt
-def candidates(i, pred): return [(x, y) for y in range(H) for x in range(W) if island[y, x] == i and resource[y, x] == NONE and wonder[y, x] == NONE and pred(x, y)]
-def spread(i, res, n, pred, amt=1, salt='', mind=3):
-    cs = sorted(candidates(i, pred), key=lambda t: rnd(t[0], t[1], res + salt)); placed = []
-    for t in cs:
-        if len(placed) >= n: break
-        if all(hexdist(t, u) >= mind for u in placed) and all(hexdist(t, s) >= 2 for s in starts): placed.append(t); place(res, t, amt)
-    return len(placed)
-def sea_near(i, pred):   # sea tiles within two hexes of island i
-    out = []
-    for y in range(H):
-        for x in range(W):
-            if is_land[y, x] or terrain[y, x] != COAST or resource[y, x] != NONE: continue
-            if any(0 <= a < W and 0 <= b < H and island[b, a] == i for a, b in ring((x, y), 2)) and pred(x, y): out.append((x, y))
-    return out
+res = Resources(geo, RID, island, is_land, terrain, wonder, resource, resamt, starts); spread = res.spread
 flat = lambda x, y: elev[y, x] == 0 and feature[y, x] == NONE
 hill = lambda x, y: elev[y, x] == 1 and feature[y, x] == NONE
 forest = lambda x, y: feature[y, x] == FOREST and elev[y, x] < 2
@@ -256,13 +155,7 @@ for i, (key, name, _) in enumerate(ISLANDS):
     for k, r in enumerate(lux):
         spread(i, r, 2 if (big and k == 0) else 1, lambda x, y, r=r: nomtn(x, y) and (feature[y, x] == NONE or r in ('DYE', 'SPICES')) and terrain[y, x] != (GRASS if r == 'INCENSE' else 99), mind=4, salt=str(k))
     # the sea: fish, whales, pearls, crabs
-    sea = sorted(sea_near(i, lambda x, y: True), key=lambda t: rnd(t[0], t[1], 'sea'))
-    quota = {'FISH': 4 if big else 3 if mid else 2, 'WHALE': 1 if mid else 0, 'CRAB': 1 if big else 0, 'PEARLS': 1 if key in ('LANZAROTE', 'LAGOMERA', 'ELHIERRO') else 0}
-    placed = []
-    for res, q in quota.items():
-        for t in sea:
-            if q <= 0: break
-            if resource[t[1], t[0]] == NONE and all(hexdist(t, u) >= 3 for u in placed): place(res, t); placed.append(t); q -= 1
+    res.sea(i, {'FISH': 4 if big else 3 if mid else 2, 'WHALE': 1 if mid else 0, 'CRAB': 1 if big else 0, 'PEARLS': 1 if key in ('LANZAROTE', 'LAGOMERA', 'ELHIERRO') else 0})
 print('  resources:', {r.split('_', 1)[1]: int((resource == i).sum()) for i, r in enumerate(RESOURCES) if (resource == i).any()})
 
 # ============================================================== units and scenario data
@@ -280,44 +173,17 @@ POLICIES = ['POLICY_TRADITION']
 IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
 VICTORIES = ['VICTORY_DOMINATION']    # no science (tech stops after the Classical era), no diplomacy (no World Congress without Printing Press), no culture (no tourism to speak of before the Renaissance); VICTORY_TIME is not listed either, so the game does not end at the turn limit
 GAMEOPTIONS = ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES']
+CITY_STATES = []; city_tiles = []; city_at = {}; owner = np.full((H, W), NONE, np.uint8)   # no city-states
 P = NP; CS = 0; T = P
-tile_units = defaultdict(list)
-for i, u in enumerate(units): tile_units[(u['x'], u['y'])].append(i)
-next_of = {}
-for lst in tile_units.values():
-    for a, b in zip(lst, lst[1:]): next_of[a] = b
-ucap = pow2(len(units) + 1); urec = bytearray()
-for i in range(ucap):
-    if i < len(units):
-        u = units[i]
-        urec += struct.pack('<HHIIIBBBB', next_of.get(i, 0xFFFF), 0xFFFF, 0, 100000, UID[u['type']], u['owner'], 0, 0x01 if u['type'] != 'SETTLER' else 0, 0)
-        urec += bytes(64)
-    else:
-        urec += struct.pack('<HHIIIBBBB', i + 1 if i + 1 < ucap else 0xFFFF, 0xFFFF, 0, 0, 0xFFFFFFFF, 0, 0, 0, 0) + bytes(64)
-unit_data = struct.pack('<I', len(units)) + bytes(urec)
-city_data = struct.pack('<I', 0) + bytes(136 * 64)
+unit_data, tile_units = unit_records(units, UID, city_at)
+city_data = city_records(CITY_STATES, BUILDINGS)
 rel = relbits([], T) * 5           # nobody has met anybody
 influence = bytes(P * 64 * 4)
 visibility = bytes((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
-player_data = b''
-for i, p in enumerate(PLAYERS):
-    player_data += bitset([], {n: k for k, n in enumerate(POLICIES)}, 32)
-    player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(f"PLAYERCOLOR_CAN1400_{p['key']}", 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_PRINCE', 64)
-    player_data += struct.pack('<IIIIBB2s', 0, 0, starts[i][0], starts[i][1], i, 1, b'\0\0')
-# ancient ruins: placed here rather than by the game's randomiser, about one per 25 land tiles, away from the starts and wonders
-improvement = np.full((H, W), NONE, np.uint8); huts = []
-for y in range(H):
-    for x in range(W):
-        if is_land[y, x] and elev[y, x] < 2 and wonder[y, x] == NONE and resource[y, x] == NONE and rnd(x, y, 'hut') < 0.08 \
-           and all(hexdist((x, y), s) >= 3 for s in starts) and all(hexdist((x, y), h) >= 4 for h in huts):
-            improvement[y, x] = IMPROVEMENTS.index('IMPROVEMENT_GOODY_HUT'); huts.append((x, y))
-print(f'  {len(huts)} ancient ruins')
-plot_data = bytearray()
-for y in range(H):
-    for x in range(W):
-        uid = tile_units[(x, y)][0] if (x, y) in tile_units else 0xFFFF
-        plot_data += struct.pack('<HHBBBB', 0xFFFF, uid, NONE, improvement[y, x], NONE, NONE)
+player_data = player_records(PLAYERS, 'CAN1400', starts, POLICIES, CITY_STATES, city_tiles)
+improvement = place_huts(geo, is_land, elev, wonder, resource, owner, starts, IMPROVEMENTS)
+plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
 # no randomisation flags: resources and ruins are placed above
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_STANDARD', speed=SPEED, year=1400,
           description=('The Canary Islands in the year 1400, before the Castilian conquest: Tenerife, Gran Canaria, La Palma, La Gomera, El Hierro, Fuerteventura and Lanzarote '
@@ -327,82 +193,22 @@ write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, 
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
           improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
           unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
-          scenario=rel + influence + visibility + team_data + player_data + bytes(plot_data))
+          scenario=rel + influence + visibility + team_data + player_data + plot_data)
 land_n = int(is_land.sum())
 print(f'wrote {OUT_MAP} {os.path.getsize(OUT_MAP)} bytes; land {land_n} ({land_n/(W*H):.1%}) mountains {int((elev==2).sum())} hills {int((elev==1).sum())} forest {int((feature==FOREST).sum())} coast {int((terrain==COAST).sum())}')
 json.dump(dict(starts=starts, wonders={k: list(v) for k, v in wonder_tiles.items()}, W=W, H=H), open(os.path.join(HERE, 'map_layout.json'), 'w'), indent=1)
 
 # ============================================================== preview
-S = 7
-preview = HexPreview(W, H, S, (24, 60, 120)); img, d = preview.img, preview.draw
-TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (170, 170, 150), SNOW: (240, 240, 240), COAST: (70, 140, 210), OCEAN: (24, 60, 120)}
-pcenter, pcorners = preview.pcenter, preview.pcorners
-for y in range(H):
-    for x in range(W):
-        col = TCOL[terrain[y, x]]
-        if feature[y, x] == FOREST: col = tuple(int(c * 0.6) for c in col)
-        if feature[y, x] == OASIS: col = (60, 190, 120)
-        d.polygon(pcorners(x, y), fill=col); cx, cy = pcenter(x, y)
-        if elev[y, x] == 2: d.polygon([(cx - 3, cy + 2), (cx, cy - 3), (cx + 3, cy + 2)], fill=(70, 60, 60))
-        elif elev[y, x] == 1: d.ellipse([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], outline=(100, 70, 40))
-        if wonder[y, x] != NONE: d.rectangle([cx - 3, cy - 3, cx + 3, cy + 3], fill=(255, 0, 255))
-        elif resource[y, x] != NONE: d.ellipse([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], fill=(255, 255, 255))
-for p, s in zip(PLAYERS, starts):
-    cx, cy = pcenter(*s); d.rectangle([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 215, 0), outline=(0, 0, 0)); d.text((cx + 6, cy - 6), p['name'], fill=(255, 230, 120))
-for name, t in wonder_tiles.items():
-    cx, cy = pcenter(*t); d.text((cx + 5, cy + 2), name, fill=(255, 150, 255))
-img.save(OUT_PNG); print('preview', OUT_PNG)
+draw_preview(OUT_PNG, geo, terrain, feature, elev, wonder, resource, PLAYERS, starts, wonder_tiles, CITY_STATES, city_tiles)
 
 # ============================================================== mod wrapper
-import glob
 UI_FILES = ['Canarias1400LoadScreen.lua', 'Canarias1400LoadScreen.xml', 'Canarias1400_Rules.xml', 'Canarias1400_Uniques.sql', 'Canarias1400_Policies.sql', 'Canarias1400_Text.xml']
 VFS_FILES = ['SocialPolicyPopup.lua', 'SocialPolicyPopup.xml']   # the policy screen with the scenario branches (imported into the game's VFS)
-for fn in UI_FILES: shutil.copy(os.path.join(HERE, 'ui', fn), os.path.join(OUT_DIR, fn))
-for fn in VFS_FILES: shutil.copy(os.path.join(HERE, 'ui', fn), os.path.join(OUT_DIR, fn))
-shutil.copy(os.path.join(HERE, 'CREDITS.txt'), os.path.join(OUT_DIR, 'CREDITS.txt'))
-# --- leader art (art/build_art.py output): static diplomacy scenes, portrait atlas, civ symbol atlases, Dawn of Man images
-ART = os.path.join(HERE, 'art', 'out'); art_files = []
-for f in sorted(glob.glob(os.path.join(ART, '*.dds'))):
-    shutil.copy(f, os.path.join(OUT_DIR, os.path.basename(f))); art_files.append(os.path.basename(f))
+art_files = copy_files(HERE, OUT_DIR, UI_FILES, VFS_FILES)
 DONOR_LEADER = {'TENERIFE': 'LEADER_POCATELLO', 'GRANCANARIA': 'LEADER_RAMESSES', 'LAPALMA': 'LEADER_SELASSIE', 'LAGOMERA': 'LEADER_PACHACUTI',
                        'ELHIERRO': 'LEADER_BOUDICCA', 'FUERTEVENTURA': 'LEADER_AHMAD_ALMANSUR', 'LANZAROTE': 'LEADER_DIDO'}
-scene_files = []
-if art_files:
-    for p in PLAYERS:
-        fn = f"CAN1400_{p['key']}_Scene.xml"; scene_files.append(fn)
-        open(os.path.join(OUT_DIR, fn), 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<LeaderScene FallbackImage="CAN1400_Scene_{p["key"]}.dds">\n</LeaderScene>\n')
-    lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Canarias 1400: generated leader art wired in (Firaxis Civil War technique): static scenes, portrait atlas, civ symbols, Dawn of Man images. -->', '<GameData>', '  <IconTextureAtlases>']
-    for size in (256, 128, 64): lx.append(f'    <Row><Atlas>CAN1400_LEADER_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_Leaders{size}.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>CAN1400_CIV_COLOR_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_CivColor{size}.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    for size in (128, 64, 48, 32, 24, 16): lx.append(f'    <Row><Atlas>CAN1400_CIV_ALPHA_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_CivWhite{size}.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    lx += ['  </IconTextureAtlases>', '  <Leaders>']
-    for i, p in enumerate(PLAYERS): lx.append(f'    <Update><Where Type="{DONOR_LEADER[p["key"]]}" /><Set ArtDefineTag="CAN1400_{p["key"]}_Scene.xml" PortraitIndex="{i}" IconAtlas="CAN1400_LEADER_ATLAS" /></Update>')
-    lx += ['  </Leaders>', '  <Civilizations>']
-    for i, p in enumerate(PLAYERS): lx.append(f'    <Update><Where Type="{p["civ"]}" /><Set PortraitIndex="{i}" IconAtlas="CAN1400_CIV_COLOR_ATLAS" AlphaIconAtlas="CAN1400_CIV_ALPHA_ATLAS" DawnOfManImage="CAN1400_DOM_{p["key"]}.dds" /></Update>')
-    lx += ['  </Civilizations>']
-    if 'CAN1400_Units256.dds' in art_files:   # unique unit and building icons (art/build_art.py)
-        sys.path.insert(0, os.path.join(HERE, 'text')); import uniques
-        lx += ['  <IconTextureAtlases>']
-        for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>CAN1400_UNIT_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_Units{size}.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        lx.append(f'    <Row><Atlas>CAN1400_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>CAN1400_UnitFlags32.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        nb = len([b for b in uniques.BUILDINGS if b['base']])
-        for size in (256, 128, 64, 45): lx.append(f'    <Row><Atlas>CAN1400_BUILDING_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_Buildings{size}.dds</Filename><IconsPerRow>{nb}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        lx += ['  </IconTextureAtlases>', '  <Units>']
-        for i, u in enumerate(uniques.UNITS): lx.append(f'    <Update><Where Type="UNIT_CAN1400_{u["key"]}" /><Set PortraitIndex="{i}" IconAtlas="CAN1400_UNIT_ATLAS" UnitFlagAtlas="CAN1400_UNIT_FLAG_ATLAS" UnitFlagIconOffset="{i}" /></Update>')
-        lx += ['  </Units>', '  <Buildings>']
-        for i, b in enumerate([b for b in uniques.BUILDINGS if b['base']]): lx.append(f'    <Update><Where Type="BUILDING_CAN1400_{b["key"]}" /><Set PortraitIndex="{i}" IconAtlas="CAN1400_BUILDING_ATLAS" /></Update>')
-        lx += ['  </Buildings>']
-    if 'CAN1400_Religions128.dds' in art_files:   # the stock religions become the cults of the islands' gods (names in the text file, symbols here)
-        RELIGIONS = ['BUDDHISM', 'CHRISTIANITY', 'CONFUCIANISM', 'HINDUISM', 'ISLAM', 'JUDAISM', 'SHINTO', 'SIKHISM', 'TAOISM', 'TENGRIISM', 'ZOROASTRIANISM', 'ORTHODOXY', 'PROTESTANTISM']
-        lx += ['  <IconTextureAtlases>'] + [f'    <Row><Atlas>CAN1400_RELIGION_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>CAN1400_Religions{size}.dds</Filename><IconsPerRow>{len(RELIGIONS)}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>' for size in (128, 80, 64, 48, 32, 24, 16)]
-        lx += ['  </IconTextureAtlases>', '  <Religions>'] + [f'    <Update><Where Type="RELIGION_{r}" /><Set PortraitIndex="{i}" IconAtlas="CAN1400_RELIGION_ATLAS" /></Update>' for i, r in enumerate(RELIGIONS)] + ['  </Religions>']
-    lx += ['</GameData>', '']
-    open(os.path.join(OUT_DIR, 'Canarias1400_Leaders.xml'), 'w').write('\n'.join(lx))
-    print(f'  art: {len(art_files)} textures, {len(scene_files)} scenes')
-FILES = [('Canarias1400.Civ5Map', 1)] + [(fn, 0) for fn in UI_FILES] + [(fn, 1) for fn in VFS_FILES] + [('CREDITS.txt', 0)]
-if art_files: FILES += [('Canarias1400_Leaders.xml', 0)] + [(f, 1) for f in scene_files] + [(f, 1) for f in art_files]
-files_xml = '\n'.join(f'    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="{imp}">{fn}</File>' for fn, imp in FILES)
-leaders_db = '      <UpdateDatabase>Canarias1400_Leaders.xml</UpdateDatabase>\n' if art_files else ''
+scene_files = leader_art(HERE, OUT_DIR, 'CAN1400', 'Canarias 1400', 'Canarias1400_Leaders.xml', PLAYERS, DONOR_LEADER, art_files)
+files_xml, leaders_db = modinfo_files(OUT_DIR, 'Canarias1400', UI_FILES, VFS_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
 <Mod id="{MOD_ID}" version="1">
   <Properties>
