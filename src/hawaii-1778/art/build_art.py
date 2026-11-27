@@ -13,7 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); GEN = os.path.join(HERE, 'gen
 for d in (SRC, OUT, TMP, CUT): os.makedirs(d, exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, '..', 'text')); import uniques
 def M(*args):
-    r = subprocess.run(['magick'] + [str(a) for a in args], capture_output=True, text=True)
+    # no creation and modification dates in the PNG files, so that a rebuild leaves them byte for byte the same
+    r = subprocess.run(['magick', '-define', 'png:exclude-chunks=date,time'] + [str(a) for a in args], capture_output=True, text=True)
     if r.returncode: raise SystemExit('magick failed: ' + ' '.join(map(str, args)) + '\n' + r.stderr)
 
 # slot order = the generator's PLAYERS order; (icon colour, disc colour) as in text/build_text.py
