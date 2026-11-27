@@ -168,7 +168,10 @@ def load_mod(entry):
 # ---------------------------------------------------------------------------------------------------------- the world map
 # A hex map of the world on the index page: every mod with a "map" entry in mods.json (released mods and the "soon" list)
 # lights its region. A region is Natural Earth countries (ADM0_A3) and/or first-level regions ([ADM0_A3, name]), cut to a
-# lon/lat box; "islands" lights the hex nearest to every island even if it covers too little of a hex to count.
+# lon/lat box; "islands" lights the hex nearest to every island even if it covers too little of a hex to count, and with
+# "apart" only where that hex does not touch land (and the region's unlit islets next to it go under water), so that an
+# archipelago reads as separate big islands. "shift" moves the
+# lit hexes that many columns (negative: west) and turns the hexes left behind to sea, to pull islands off a coast.
 # The map is meant to read like a game's world map, not an atlas plate: Miller cylindrical projection (the classic wall
 # map, roomy in the northern mid-latitudes), pointy-top hexes in odd-row offset like the game's, 14 x 16 SVG units each so
 # that every corner is an integer; drawn as one <path> per set of mods covering the same hexes. Seas and islands win over
@@ -198,6 +201,15 @@ MAP_SEA = {
     "the Red Sea and Bab-el-Mandeb": [(34.0, 28.0), (35.5, 26.5), (37.5, 23.5), (39.5, 20.0), (41.5, 16.0), (43.4, 12.6)],
     "the Persian Gulf and Hormuz": [(48.5, 29.7), (50.5, 27.5), (52.5, 26.3), (55.0, 26.2), (56.4, 26.4), (57.5, 25.3)],
     "the Gulf of California": [(-114.6, 31.2), (-112.5, 28.5), (-110.0, 25.0), (-108.5, 23.0)],
+    "the Aegean": [(25.6, 39.6), (25.8, 38.9), (26.4, 37.5)],     # the islets off Asia Minor would join Greece to Turkey
+}
+# Land hexes moved by hand, (row, col) -> (row, col), where the shapes matter more than the exact coast: the map is a game
+# board, not an atlas. Applied after MAP_SEA; a moved hex keeps its land mass and leaves sea behind.
+MAP_MOVE = {
+    # the Gargano touched Dalmatia across an Adriatic one hex wide: it becomes the toe of Calabria, so Italy reads as a boot
+    "Italy": [((34, 103), (36, 103))],
+    # Sicily half a hex south-east: a row clear of the new toe, and Cape Bon (Tunisia) stays a hex away
+    "Sicily": [((37, 102), (38, 103)), ((37, 101), (38, 102))],
 }
 
 
@@ -332,7 +344,15 @@ def world_map(entries):
         for (lon0, lat0), (lon1, lat1) in zip(points, points[1:] or points):
             for t in np.linspace(0, 1, 40):
                 mass[nearest(lon0 + (lon1 - lon0) * t, lat0 + (lat1 - lat0) * t)] = 0
+    for name, moves in MAP_MOVE.items():
+        for (r0, c0), (r1, c1) in moves:
+            a, b = r0 * MAP_W + c0, r1 * MAP_W + c1
+            assert mass[a] and not mass[b], f"MAP_MOVE {name}: {(r0, c0)} must be land and {(r1, c1)} sea"
+            mass[b], mass[a] = mass[a], 0
     shown = mass > 0
+    around = [[] for _ in range(len(cx))]                # the neighbours of every hex
+    for a, b in pairs:
+        around[a].append(b); around[b].append(a)
     zones = {}                                           # slug -> set of hex indices
     for entry in entries:
         spec = entry["map"]
@@ -357,11 +377,26 @@ def world_map(entries):
             if lon0 <= lon <= lon1 and lat0 <= lat <= lat1:
                 inside.append((len(ring), lon, lat))
         if spec.get("islands"):
-            hexes |= {nearest(lon, lat) for n, lon, lat in inside if n >= 20}
+            for n, lon, lat in sorted(inside, reverse=True):          # the most detailed (biggest) islands first
+                i = nearest(lon, lat)
+                if n < 20 or i in hexes:
+                    continue
+                if spec.get("apart") and (shown[i] or any(shown[j] or j in hexes for j in around[i])):
+                    continue
+                hexes.add(i)
         # "points": lon/lat spots whose nearest hex belongs to the region whatever the share (a thin coastal strip)
         hexes |= {nearest(lon, lat) for lon, lat in spec.get("points", [])}
         if not hexes:
             hexes.add(nearest(*max(inside)[1:]))
+        if spec.get("apart"):
+            # islets of the region too small to light (joined to a big island's coast) would bridge the islands in grey
+            for j in {j for i in hexes for j in around[i] if shown[j] and j not in hexes and part[j] >= 0.5 * land[j]}:
+                shown[j] = False
+        if spec.get("shift"):
+            moved = {i + spec["shift"] for i in hexes}
+            assert all((i + spec["shift"]) // MAP_W == i // MAP_W for i in hexes), f'{entry["slug"]}: shift leaves the row'
+            shown[list(hexes - moved)] = False
+            hexes = moved
         zones[entry["slug"]] = hexes
 
     # each lit hex goes to the set of mods covering it, most specific (smallest region) first
