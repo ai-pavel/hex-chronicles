@@ -55,6 +55,18 @@
       "title": "Paraguay 1864",
       "period": "The War of the Triple Alliance, 1864-1870",
       "map": {"countries": ["PRY", "URY"], "regions": [["ARG", "Corrientes"], ["ARG", "Misiones"], ["ARG", "Entre Ríos"], ["ARG", "Formosa"], ["BRA", "Mato Grosso do Sul"], ["BRA", "Rio Grande do Sul"]]}
+    },
+    {
+      "slug": "indonesia-1500",
+      "title": "Indonesia 1500",
+      "period": "1500, before the Portuguese reach Malacca",
+      "map": {"countries": ["IDN", "TLS"], "box": [94.5, -11.5, 141.5, 6.5], "islands": true}
+    },
+    {
+      "slug": "yugoslavia-1991",
+      "title": "Yugoslavia 1991",
+      "period": "The Yugoslav Wars, from 1991",
+      "map": {"countries": ["SVN", "HRV", "BIH", "SRB", "MNE", "MKD", "KOS"]}
     }
   ]
 }
