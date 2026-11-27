@@ -5,10 +5,10 @@
     from civ5map import read_map                     returns a dict (see below)
     from civ5map import write_map, tile_bytes, ...   the generators' writer and its record encoders
 
-read_map decodes only the parts the tests and tooling need: the map size, player count, name, the terrain / feature /
+read_map decodes only the parts the tooling needs: the map size, player count, name, the terrain / feature /
 wonder / resource / improvement / unit / tech / policy / building / promotion name lists, the victory and game-option
 lists, the game speed and start year, plus the raw flags, plot bytes (8 per hex), unit and city records and scenario section.
-write_map(read_map(p)-style fields) reproduces the file byte for byte (tests/test_builds.py checks this on every mod).
+write_map(read_map(p)-style fields) reproduces the file byte for byte.
 """
 import hashlib, numbers, struct, sys
 

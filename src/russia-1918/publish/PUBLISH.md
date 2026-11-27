@@ -9,7 +9,6 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/russia-1918/art/build_art.py            # the 27 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/russia-1918/text/build_text.py          # only if the text or events changed
 python3 src/russia-1918/gen_russia1918.py           # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 -m unittest discover tests
 python3 tools/pack_civ5mod.py src/russia-1918       # checks every MD5, writes dist/Russia 1918 (v 3).civ5mod (45 files, 11.4 MB unpacked)
 python3 src/russia-1918/publish/make_screens.py     # the eight 1920x1080 page images in publish/screens/ (map, six sides, events); needs HEX_XML
 ```

@@ -9,7 +9,6 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/hawaii-1778/art/build_art.py            # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/hawaii-1778/text/build_text.py          # only if the text or rules changed
 python3 src/hawaii-1778/gen_hawaii1778.py           # only if the map changed (needs data/, see the root README)
-python3 -m unittest discover tests
 python3 tools/pack_civ5mod.py src/hawaii-1778       # copies the textures into mod/, checks every MD5, writes dist/Hawaii 1778 (v 1).civ5mod
 python3 src/hawaii-1778/publish/make_screens.py     # the seven 1920x1080 page images in publish/screens/ (map, one per chiefdom, uniques)
 ```

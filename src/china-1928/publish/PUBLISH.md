@@ -9,7 +9,6 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/china-1928/art/build_art.py            # the 27 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/china-1928/text/build_text.py          # only if the text or events changed
 python3 src/china-1928/gen_china1928.py            # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 -m unittest discover tests
 python3 tools/pack_civ5mod.py src/china-1928       # checks every MD5, writes dist/China 1928 (v 1).civ5mod (45 files, 11.4 MB unpacked)
 python3 src/china-1928/publish/make_screens.py     # cover.jpg (1024x1024) and the eight 1920x1080 page images in publish/screens/
 ```

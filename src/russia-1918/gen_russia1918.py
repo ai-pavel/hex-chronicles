@@ -7,14 +7,16 @@ Factions (June 1918): RSFSR (Russia), the White South (Germany donor), Siberia /
 later Yudenich (England), the Ukrainian State (Ethiopia), Poland (Poland); border states as city-states; Makhno, the Greens
 and the Basmachi as raging barbarians. One turn = one week; Quick speed; domination only, no timed victories.
 """
-import json, math, os, struct, heapq, shutil, glob, sys
-from collections import defaultdict, Counter, deque
+import json, os, shutil, sys
+from collections import Counter
 import numpy as np
-from PIL import Image, ImageDraw
-from scipy import ndimage
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from hexgrid import HexGrid, HexPreview, hexdist, across, rnd  # noqa: E402
-from civ5map import cfix, bitset, pow2, relbits, md5, team_records, tile_bytes, write_map  # noqa: E402
+from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
+from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
+from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
+                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files,
+                          draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
+                          GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, ICE, MARSH, OASIS, FLOOD, FOREST)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
@@ -26,42 +28,12 @@ OUT_MAP = os.path.join(OUT_DIR, 'Russia1918.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Russia1918_preview.png')
 
 # ============================================================== projection / grid (Albers equal-area conic)
-R = 6371.0; LON0 = 62.0
-PHI1, PHI2 = math.radians(47.0), math.radians(65.0)
-N = (math.sin(PHI1) + math.sin(PHI2)) / 2.0
-C = math.cos(PHI1) ** 2 + 2 * N * math.sin(PHI1)
-RHO0 = R * math.sqrt(C - 2 * N * math.sin(math.radians(56.0))) / N
-def proj(lon, lat):
-    phi = math.radians(lat); lam = math.radians(lon - LON0)
-    rho = R * math.sqrt(C - 2 * N * math.sin(phi)) / N; th = N * lam
-    return rho * math.sin(th), RHO0 - rho * math.cos(th)
-def inv_np(x, y):
-    dy = RHO0 - y; rho = np.sign(N) * np.sqrt(x * x + dy * dy)
-    th = np.arctan2(np.sign(N) * x, np.sign(N) * dy)
-    phi = np.arcsin((C - (rho * N / R) ** 2) / (2 * N))
-    return np.degrees(th / N) + LON0, np.degrees(phi)
-
-LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = 18.0, 106.0, 37.5, 70.5
-W = 160
-pts = [proj(LON_MIN + (LON_MAX - LON_MIN) * i / 200, la) for i in range(201) for la in (LAT_MIN, LAT_MAX)] + \
-      [proj(lo, LAT_MIN + (LAT_MAX - LAT_MIN) * i / 200) for i in range(201) for lo in (LON_MIN, LON_MAX)]
-XMIN = min(p[0] for p in pts); XMAX = max(p[0] for p in pts); YMIN = min(p[1] for p in pts); YMAX = max(p[1] for p in pts)
-HW = (XMAX - XMIN) / W; HR = HW / math.sqrt(3); ROWH = 1.5 * HR
-H = int(math.ceil((YMAX - YMIN - 2 * HR) / ROWH)) + 1
-print(f'grid {W}x{H}, hex {HW:.1f} km, extent {XMAX-XMIN:.0f} x {YMAX-YMIN:.0f} km')
-
-grid = HexGrid(W, H, HW, XMIN, YMIN)
-center, corners, neighbors, hex_at, ckey = grid.center, grid.corners, grid.neighbors, grid.hex_at, grid.ckey
-def hex_ll(lon, lat): return hex_at(*proj(lon, lat))
-def lonlat(x, y):
-    cx, cy = center(x, y); lo, la = inv_np(np.array([cx]), np.array([cy])); return float(lo[0]), float(la[0])
-
-SAMP = []
-for i in range(9):
-    for j in range(9):
-        sx = (i + 0.5) / 9 * HW - HW / 2; sy = (j + 0.5) / 9 * 2 * HR - HR
-        if abs(sx) <= HW / 2 and abs(sy) <= HR - abs(sx) / math.sqrt(3) + 1e-9: SAMP.append((sx, sy))
-SAMP = np.array(SAMP)
+geo = AlbersMap(lon0=62.0, lats=(47.0, 65.0), lat_origin=56.0, box=(18.0, 106.0, 37.5, 70.5), width=160, margin=(12, 6))
+LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = geo.box
+W, H, HW = geo.W, geo.H, geo.HW
+proj, hex_ll, lonlat = geo.proj, geo.hex_ll, geo.lonlat
+center, neighbors = geo.grid.center, geo.grid.neighbors
+def find_tile(lon, lat, pred, radius=2): return geo.find_tile(lon, lat, pred, radius, exact_ties=False)
 
 # ============================================================== factions and regions
 # Major players (map slot order). Donor civs are chosen for their traits; names and leaders are replaced by the text file.
@@ -77,7 +49,6 @@ PIDX = {p['key']: i for i, p in enumerate(PLAYERS)}
 RED, SOUTH, SIB, NORTH, UKR, POL = range(6)
 NP = len(PLAYERS)
 BARB = 96
-NONE = 0xFF
 # City-states: (key, EN name of the city, type, trait, lon, lat, population in thousands)
 CITY_STATES = [
     ('FINLAND', 'Helsinki', 'MINOR_CIV_RUS1918_FINLAND', 'MINOR_TRAIT_MILITARISTIC', 24.94, 60.17, 180),
@@ -132,96 +103,24 @@ def faction_code(f):
     return None
 
 # ============================================================== rasters
-PX = 12
-IW, IH = W * PX, int(math.ceil((YMAX - YMIN) / HW * PX))
-def to_px(p): return ((p[0] - XMIN) / HW * PX, IH - (p[1] - YMIN) / HW * PX)
-def rings_of(f):
-    g = f['geometry']
-    if g is None: return
-    geoms = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
-    for poly in geoms:
-        ring = poly[0]; lons = [p[0] for p in ring]; lats = [p[1] for p in ring]
-        if max(lons) < LON_MIN - 12 or min(lons) > LON_MAX + 12 or max(lats) < LAT_MIN - 6 or min(lats) > LAT_MAX + 6: continue
-        if max(lons) - min(lons) > 300: continue   # antimeridian-wrapping polygons (Russia's whole outline in some files)
-        yield poly
-def rasterize(feats, value_of):
-    img = Image.new('L', (IW, IH), 0); d = ImageDraw.Draw(img)
-    for f in feats:
-        v = value_of(f)
-        if v is None: continue
-        for poly in rings_of(f):
-            d.polygon([to_px(proj(lo, la)) for lo, la in poly[0]], fill=v)
-            for hole in poly[1:]: d.polygon([to_px(proj(lo, la)) for lo, la in hole], fill=0)
-    return np.array(img)
-
 print('rasterizing land / lakes / regions...')
-LAND = rasterize(json.load(open(f'{DATA}/ne_10m_land.geojson'))['features'], lambda f: 255) > 127
+LAND = geo.rasterize(json.load(open(f'{DATA}/ne_10m_land.geojson'))['features'], lambda f: 255) > 127
 lakes = json.load(open(f'{DATA}/ne_10m_lakes.geojson'))['features'] + json.load(open(f'{DATA}/ne_10m_lakes_europe.geojson'))['features']
-LAKES = rasterize(lakes, lambda f: 255) > 127
+LAKES = geo.rasterize(lakes, lambda f: 255) > 127
 LAND = LAND & ~LAKES
 admin1 = json.load(open(f'{DATA}/ne_10m_admin_1_states_provinces.geojson'))['features']
-FACT = rasterize(admin1, faction_code)
+FACT = geo.rasterize(admin1, faction_code)
 seen_regions = {(f['properties'].get('name_en') or f['properties'].get('name')) for f in admin1 if faction_code(f) is not None}
 missing = [n for n in REGION_OF if n not in seen_regions]
 if missing: print('  !! regions not found in Natural Earth:', missing)
 
 print('loading ETOPO / Koppen...')
-ETOPO = np.array(Image.open(f'{DATA}/etopo_ru.tif'))   # bbox 17..108 E, 37..72 N, 1820x700 -> 0.05 deg
-def etopo_at(lon, lat):
-    c = np.clip(((lon - 17.0) / 0.05).astype(int), 0, 1819); r = np.clip(((72.0 - lat) / 0.05).astype(int), 0, 699)
-    return ETOPO[r, c]
-# Koppen 0.5 deg grid as a nearest-filled raster over the region (the ASCII file lists land cells only)
-KLAT0, KLON0, KN, KM = LAT_MIN - 2, LON_MIN - 2, int((LAT_MAX - LAT_MIN + 4) * 2) + 1, int((LON_MAX - LON_MIN + 4) * 2) + 1
-kgrid = np.full((KN, KM), -1, int); kclasses = []
-for line in open(f'{DATA}/koppen/Koeppen-Geiger-ASCII.txt'):
-    p = line.split()
-    if len(p) != 3 or p[0] == 'Lat': continue
-    la, lo = float(p[0]), float(p[1])
-    if KLAT0 <= la < LAT_MAX + 2 and KLON0 <= lo < LON_MAX + 2:
-        if p[2] not in kclasses: kclasses.append(p[2])
-        kgrid[int((la - KLAT0) * 2), int((lo - KLON0) * 2)] = kclasses.index(p[2])
-idx = ndimage.distance_transform_edt(kgrid < 0, return_distances=False, return_indices=True)
-kgrid = kgrid[idx[0], idx[1]]
-def kop_at(lon, lat):
-    return kclasses[kgrid[int(np.clip((lat - KLAT0) * 2, 0, KN - 1)), int(np.clip((lon - KLON0) * 2, 0, KM - 1))]]
-
-import pickle
-CACHE = os.path.join(DATA, 'cache', f'russia1918_sample_{W}x{H}.pkl'); os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-landfrac = np.zeros((H, W)); lakefrac = np.zeros((H, W)); emean = np.zeros((H, W)); emax = np.zeros((H, W))
-relief = np.zeros((H, W)); depth = np.zeros((H, W)); fact = np.zeros((H, W), int); clim = [[None] * W for _ in range(H)]
-if os.path.exists(CACHE) and not os.environ.get('RU_NOCACHE'):
-    print('loading cached hex samples...'); landfrac, lakefrac, emean, emax, relief, depth, fact, clim = pickle.load(open(CACHE, 'rb'))
-else:
-  print('sampling hexes...')
-  for y in range(H):
-      for x in range(W):
-          cx, cy = center(x, y); sx = SAMP[:, 0] + cx; sy = SAMP[:, 1] + cy
-          pc = np.clip(((sx - XMIN) / HW * PX).astype(int), 0, IW - 1); pr = np.clip((IH - (sy - YMIN) / HW * PX).astype(int), 0, IH - 1)
-          landfrac[y, x] = LAND[pr, pc].mean(); lakefrac[y, x] = LAKES[pr, pc].mean()
-          cc = FACT[pr, pc][LAND[pr, pc]]
-          fact[y, x] = Counter(cc.tolist()).most_common(1)[0][0] if len(cc) else 0
-          lon, lat = inv_np(sx, sy); e = etopo_at(lon, lat); el = e[e > 0] if (e > 0).any() else e
-          emean[y, x] = el.mean(); emax[y, x] = el.max()
-          relief[y, x] = np.percentile(el, 95) - np.percentile(el, 5) if len(el) > 3 else 0
-          depth[y, x] = e[e <= 0].mean() if (e <= 0).any() else 0
-          comp = defaultdict(float)
-          for lo, la in zip(lon[::3], lat[::3]): comp[kop_at(lo, la)] += 1
-          clim[y][x] = comp
-  pickle.dump((landfrac, lakefrac, emean, emax, relief, depth, fact, clim), open(CACHE, 'wb'))
+etopo_at = etopo_sampler(f'{DATA}/etopo_ru.tif', 17.0, 72.0, 0.05, 1820, 700)   # bbox 17..108 E, 37..72 N -> 0.05 deg
+kop_at = koppen_sampler(f'{DATA}/koppen/Koeppen-Geiger-ASCII.txt', geo.box)
+landfrac, lakefrac, emean, emax, relief, depth, fact, clim = hex_samples(geo, os.path.join(DATA, 'cache', f'russia1918_sample_{W}x{H}.pkl'), 'RU_NOCACHE',
+                                                                         LAND, FACT, etopo_at, kop_at, LAKES)
 
 # ============================================================== type lists
-TERRAINS = ['TERRAIN_GRASS', 'TERRAIN_PLAINS', 'TERRAIN_DESERT', 'TERRAIN_TUNDRA', 'TERRAIN_SNOW', 'TERRAIN_COAST', 'TERRAIN_OCEAN']
-GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN = range(7)
-FEATURES = ['FEATURE_ICE', 'FEATURE_JUNGLE', 'FEATURE_MARSH', 'FEATURE_OASIS', 'FEATURE_FLOOD_PLAINS', 'FEATURE_FOREST', 'FEATURE_FALLOUT']
-ICE, JUNGLE, MARSH, OASIS, FLOOD, FOREST, FALLOUT = range(7)
-WONDERS = ['FEATURE_CRATER', 'FEATURE_FUJI', 'FEATURE_MESA', 'FEATURE_REEF', 'FEATURE_VOLCANO', 'FEATURE_GIBRALTAR', 'FEATURE_GEYSER',
-           'FEATURE_FOUNTAIN_YOUTH', 'FEATURE_POTOSI', 'FEATURE_EL_DORADO', 'FEATURE_SRI_PADA', 'FEATURE_MT_SINAI', 'FEATURE_MT_KAILASH', 'FEATURE_ULURU']
-RESOURCES = ['RESOURCE_IRON', 'RESOURCE_HORSE', 'RESOURCE_COAL', 'RESOURCE_OIL', 'RESOURCE_ALUMINUM', 'RESOURCE_URANIUM', 'RESOURCE_WHEAT',
-             'RESOURCE_COW', 'RESOURCE_SHEEP', 'RESOURCE_DEER', 'RESOURCE_BANANA', 'RESOURCE_FISH', 'RESOURCE_STONE', 'RESOURCE_WHALE',
-             'RESOURCE_PEARLS', 'RESOURCE_GOLD', 'RESOURCE_SILVER', 'RESOURCE_GEMS', 'RESOURCE_MARBLE', 'RESOURCE_IVORY', 'RESOURCE_FUR',
-             'RESOURCE_DYE', 'RESOURCE_SPICES', 'RESOURCE_SILK', 'RESOURCE_SUGAR', 'RESOURCE_COTTON', 'RESOURCE_WINE', 'RESOURCE_INCENSE',
-             'RESOURCE_COPPER', 'RESOURCE_SALT', 'RESOURCE_CRAB', 'RESOURCE_TRUFFLES', 'RESOURCE_CITRUS']
-RID = {n.split('_', 1)[1]: i for i, n in enumerate(RESOURCES)}
 terrain = np.full((H, W), OCEAN, np.uint8); elev = np.zeros((H, W), np.uint8); feature = np.full((H, W), NONE, np.uint8)
 wonder = np.full((H, W), NONE, np.uint8); resource = np.full((H, W), NONE, np.uint8); resamt = np.zeros((H, W), np.uint8); river = np.zeros((H, W), np.uint8)
 
@@ -272,31 +171,6 @@ for y in range(H):
 
 # ============================================================== rivers
 print('tracing rivers...')
-EDGES = {}; ADJ = defaultdict(set)
-for y in range(H):
-    for x in range(W):
-        c = [ckey(p) for p in corners(x, y)]
-        for a, b, side, ff in ((c[0], c[5], 'E', c[0]), (c[4], c[5], 'SE', c[4]), (c[4], c[3], 'SW', c[4])):
-            EDGES[frozenset((a, b))] = (x, y, side, ff); ADJ[a].add(b); ADJ[b].add(a)
-def nearest_corner(px, py):
-    hx = hex_at(px, py)
-    if hx is None: return None
-    return ckey(min(corners(*hx), key=lambda p: (p[0] - px) ** 2 + (p[1] - py) ** 2))
-def bfs(a, b, limit=8):
-    if b in ADJ[a]: return [a, b]
-    prev = {a: None}; q = deque([(a, 0)])
-    while q:
-        u, d = q.popleft()
-        if d >= limit: continue
-        for v in ADJ[u]:
-            if v in prev: continue
-            prev[v] = u
-            if v == b:
-                path = [b]
-                while prev[path[-1]] is not None: path.append(prev[path[-1]])
-                return path[::-1]
-            q.append((v, d + 1))
-    return None
 river_feats = []
 for f in json.load(open(f'{DATA}/ne_10m_rivers_lake_centerlines.geojson'))['features']:
     p = f['properties']; nm = p.get('name') or ''
@@ -305,66 +179,13 @@ for f in json.load(open(f'{DATA}/ne_10m_rivers_lake_centerlines.geojson'))['feat
     g = f['geometry']; lines = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
     for line in lines:
         if any(LON_MIN < lo < LON_MAX and LAT_MIN < la < LAT_MAX for lo, la in line): river_feats.append((nm or f'r{len(river_feats)}', line))
-river_edges = defaultdict(list)
-for nm, line in river_feats:
-    P = [proj(lo, la) for lo, la in line]
-    e0 = float(etopo_at(np.array([line[0][0]]), np.array([line[0][1]]))[0]); e1 = float(etopo_at(np.array([line[-1][0]]), np.array([line[-1][1]]))[0])
-    if e1 > e0: P = P[::-1]
-    dense = []
-    for (x0, y0), (x1, y1) in zip(P, P[1:]):
-        d = math.hypot(x1 - x0, y1 - y0); n = max(1, int(d / (0.1 * HW)))
-        for i in range(n): dense.append((x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n))
-    dense.append(P[-1]); path = []
-    for px, py in dense:
-        c = nearest_corner(px, py)
-        if c is None or (path and c == path[-1]): continue
-        if path and c not in ADJ[path[-1]]:
-            seg = bfs(path[-1], c)
-            if seg is None: path.append(c); continue
-            path.extend(seg[1:])
-        else: path.append(c)
-    clean = []
-    for c in path:
-        if len(clean) >= 2 and clean[-2] == c: clean.pop()
-        else: clean.append(c)
-    river_edges[nm].extend(zip(clean, clean[1:]))
-def land_tile(t): return 0 <= t[0] < W and 0 <= t[1] < H and is_land[t[1], t[0]]
-n_edges = 0
-for nm, edges in river_edges.items():
-    good = []
-    for a, b in edges:
-        e = EDGES.get(frozenset((a, b)))
-        if not e: continue
-        x, y, side, ff = e
-        if land_tile((x, y)) and land_tile(across(x, y, side)): good.append((x, y, side, a == ff))
-    if len(good) < 3: continue
-    for x, y, side, fwd in good:
-        bit, flow = {'E': (1, 8), 'SE': (2, 16), 'SW': (4, 32)}[side]
-        if river[y, x] & bit: continue
-        river[y, x] |= bit | (flow if fwd else 0); n_edges += 1
-print(f'  {n_edges} river edges from {len(river_edges)} rivers')
-def has_river(x, y):
-    if river[y, x] & 7: return True
-    for a, b in neighbors(x, y):
-        for side, bit in (('E', 1), ('SE', 2), ('SW', 4)):
-            if across(a, b, side) == (x, y) and river[b, a] & bit: return True
-    return False
+trace_rivers(geo, river_feats, etopo_at, is_land, river, sorted_corners=False, sorted_names=False)
+has_river = river_test(geo, river)
 for y in range(H):   # flood plains on desert river banks (Amu Darya, Syr Darya, lower Volga)
     for x in range(W):
         if is_land[y, x] and terrain[y, x] == DESERT and elev[y, x] == 0 and has_river(x, y) and rnd(x, y, 'flood') < 0.6: feature[y, x] = FLOOD
 
 # ============================================================== resources
-def find_tile(lon, lat, pred, radius=2):
-    h0 = hex_ll(lon, lat)
-    if h0 is None: return None
-    px, py = proj(lon, lat); seen = {h0}; q = deque([(h0, 0)])
-    while q:
-        t, d = q.popleft()
-        if pred(*t): return t
-        if d >= radius: continue
-        for nb in sorted(neighbors(*t), key=lambda n: (center(*n)[0] - px) ** 2 + (center(*n)[1] - py) ** 2):
-            if nb not in seen: seen.add(nb); q.append((nb, d + 1))
-    return None
 def place_res(res, lon, lat, amt=1, water=False):
     def ok(x, y):
         if resource[y, x] != NONE: return False
@@ -602,20 +423,7 @@ for y in range(H):
         lim = 4 if o >= 32 else 8
         if min((hexdist((x, y), t) for t in near.get(int(o), [])), default=99) > lim: owner[y, x] = NONE
 # coastal / lake water: nearest land owner within 2 hexes
-for y in range(H):
-    for x in range(W):
-        if is_land[y, x] or terrain[y, x] == OCEAN: continue
-        cnt = Counter(); seen = {(x, y)}; q = deque([((x, y), 0)])
-        while q:
-            t, d = q.popleft()
-            if d >= 2: continue
-            for nb in neighbors(*t):
-                if nb in seen: continue
-                seen.add(nb)
-                if is_land[nb[1], nb[0]] and owner[nb[1], nb[0]] != NONE: cnt[int(owner[nb[1], nb[0]])] += 3 - d
-                else: q.append((nb, d + 1))
-        if cnt: owner[y, x] = cnt.most_common(1)[0][0]
-def civ_pop(popk): return int(max(3, min(24, round(4.2 * math.log(popk * 1000) - 40))))
+own_coastal_water(geo, is_land, terrain, owner, exact_ties=False)
 
 BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_GRANARY', 'BUILDING_LIBRARY', 'BUILDING_MARKET', 'BUILDING_BARRACKS', 'BUILDING_WALLS',
              'BUILDING_AQUEDUCT', 'BUILDING_WORKSHOP', 'BUILDING_AMPHITHEATER', 'BUILDING_UNIVERSITY', 'BUILDING_BANK', 'BUILDING_PUBLIC_SCHOOL',
@@ -679,36 +487,9 @@ for ci, (name, lo, la, pl, popk, tags) in enumerate(CITIES):
                 elif r < dense * 0.8: improvement[y, x] = IID['TRADING_POST']
             elif terrain[y, x] == TUNDRA and r < 0.15 * dense: improvement[y, x] = IID['TRADING_POST']
 
-def dijkstra(src, dst, pass_mountains=False):
-    def cost(x, y):
-        if not is_land[y, x] or (elev[y, x] == 2 and not pass_mountains): return None
-        c = 1.0 + (0.8 if elev[y, x] == 1 else 0) + (0.4 if feature[y, x] in (FOREST, MARSH) else 0) + (6.0 if elev[y, x] == 2 else 0)
-        if route[y, x] != NONE: c *= 0.4
-        return c
-    dist = {src: 0}; prev = {}; pq = [(0, src)]
-    while pq:
-        d, u = heapq.heappop(pq)
-        if u == dst: break
-        if d > dist.get(u, 1e9): continue
-        for v in neighbors(*u):
-            c = cost(*v)
-            if c is None: continue
-            nd = d + c
-            if nd < dist.get(v, 1e9): dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
-    if dst not in prev: return None
-    path = [dst]
-    while path[-1] != src: path.append(prev[path[-1]])
-    return path[::-1]
 CNAME = {c[0]: i for i, c in enumerate(CITIES)}
-def rail(a, b):
-    p = dijkstra(city_tiles[CNAME[a]], city_tiles[CNAME[b]])
-    if p is None:
-        p = dijkstra(city_tiles[CNAME[a]], city_tiles[CNAME[b]], pass_mountains=True)
-        if p is None: print('  !! no rail path', a, b); return
-        for x, y in p:
-            if elev[y, x] == 2: elev[y, x] = 1; feature[y, x] = NONE
-    for x, y in p:
-        if (x, y) not in city_at: route[y, x] = 1
+railways = Railways(geo, is_land, elev, feature, route, city_at)
+def rail(a, b): railways.lay(city_tiles[CNAME[a]], city_tiles[CNAME[b]], (a, b))
 # The railway network of 1918, line by line (both ends must be cities above).
 RAIL = [
     # Nikolaev line and the north
@@ -762,7 +543,6 @@ for a, b in RAIL:
     if a not in CNAME or b not in CNAME: print('  !! rail endpoint missing', a, b); continue
     rail_pairs.add((a, b) if a < b else (b, a))
 for a, b in sorted(rail_pairs): rail(a, b)
-route_owner = np.where(route != NONE, owner, NONE).astype(np.uint8)
 print(f'  {int((route != NONE).sum())} railroad tiles, {int((improvement != NONE).sum())} improvements')
 
 # ============================================================== units
@@ -946,53 +726,17 @@ GAMEOPTIONS = ['GAMEOPTION_RAGING_BARBARIANS', 'GAMEOPTION_NO_GOODY_HUTS', 'GAME
                'GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_DISABLE_START_BIAS', 'GAMEOPTION_NO_SCIENCE', 'GAMEOPTION_POLICY_SAVING']
 
 P = NP; CS = NCS; T = P + CS
-tile_units = defaultdict(list)
-for i, u in enumerate(units): tile_units[(u['x'], u['y'])].append(i)
-for t in tile_units: tile_units[t].sort(key=lambda i: (units[i]['type'] in CIVIL, units[i]['type'] in AIR, i))
-ucap = pow2(len(units) + 1); urec = bytearray(); next_of = {}
-for t, lst in tile_units.items():
-    for a, b in zip(lst, lst[1:]): next_of[a] = b
-for i in range(ucap):
-    if i < len(units):
-        u = units[i]; tp = u['type']; t = (u['x'], u['y']); status = 0
-        if tp not in CIVIL: status |= 0x01
-        if t in city_at and tp not in AIR and tp not in CIVIL and tile_units[t][0] == i: status |= 0x04
-        # experience is written as 0: pre-placed promotions stay, but nobody starts with a promotion pending
-        urec += struct.pack('<HHIIIBBBB', next_of.get(i, 0xFFFF), 0xFFFF, 0, 100000, UID[tp], u['owner'], 0, status, 0)
-        urec += bitset(['PROMOTION_' + p for p in u['promos']], {p: i2 for i2, p in enumerate(PROMOS)}, 64)
-    else:
-        urec += struct.pack('<HHIIIBBBB', i + 1 if i + 1 < ucap else 0xFFFF, 0xFFFF, 0, 0, 0xFFFFFFFF, 0, 0, 0, 0) + bytes(64)
-unit_data = struct.pack('<I', len(units)) + bytes(urec)
-ccap = pow2(len(CITIES) + 1); crec = bytearray()
-for i in range(ccap):
-    if i < len(CITIES):
-        name, lo, la, pl, popk, tags = CITIES[i]
-        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, civ_pop(popk), 100000) + bitset(city_buildings(i), BID, 64)
-    else: crec += bytes(136)
-city_data = struct.pack('<I', len(CITIES)) + bytes(crec)
-majors = [(i, j) for i in range(P) for j in range(i)]
-contact = majors + [(i, P + k) for i in range(P) for k in range(CS)]
+unit_data, tile_units = unit_records(units, UID, PROMOS, CIVIL, AIR, city_at)
+city_data = city_records(CITIES, city_buildings, BID)
+contact = contact_pairs(P, CS)
 war = [(RED, SOUTH), (RED, SIB), (RED, NORTH)]
 white_peace = [(SOUTH, SIB), (SOUTH, NORTH), (SIB, NORTH)]
 rel = relbits(contact, T) + relbits(war, T) + relbits(war + white_peace, T) + relbits(white_peace, T) + relbits([], T)
 influence = bytes(P * 64 * 4)
 visibility = b'\xff' * ((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
-player_data = b''
-for i, p in enumerate(PLAYERS):
-    cap = city_tiles[next(ci for ci, c in enumerate(CITIES) if c[3] == i and 'cap' in c[5])]
-    player_data += bitset(PLAYER_POLICIES[i], {n: k for k, n in enumerate(POLICIES)}, 32)
-    player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(p['color'], 64) + cfix('ERA_MODERN', 64) + cfix('HANDICAP_PRINCE', 64)
-    player_data += struct.pack('<IIIIBB2s', 0, p['gold'], cap[0], cap[1], i, 1, b'\0\0')
-for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES):
-    t = city_tiles[CNAME[name]]
-    player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_MODERN', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
-    player_data += struct.pack('<IIIIBB2s', 0, 200, t[0], t[1], P + i, 0, b'\0\0')
-plot_data = bytearray()
-for y in range(H):
-    for x in range(W):
-        cid = city_at.get((x, y), 0xFFFF); uid = tile_units[(x, y)][0] if (x, y) in tile_units else 0xFFFF
-        plot_data += struct.pack('<HHBBBB', cid, uid, owner[y, x], improvement[y, x], route[y, x], route_owner[y, x] if route[y, x] != NONE else NONE)
+player_data = player_records(PLAYERS, PLAYER_POLICIES, POLICIES, CITIES, city_tiles, CITY_STATES, [city_tiles[CNAME[c[1]]] for c in CITY_STATES])
+plot_data = plot_records(W, H, city_at, tile_units, owner, improvement, route)
 
 # ============================================================== write map
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_QUICK', year=1918,
@@ -1002,7 +746,7 @@ write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, 
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
           improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
           unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
-          scenario=rel + influence + visibility + team_data + player_data + bytes(plot_data))
+          scenario=rel + influence + visibility + team_data + player_data + plot_data)
 print('wrote', OUT_MAP, os.path.getsize(OUT_MAP), 'bytes;', len(CITIES), 'cities,', len(units), 'units')
 land_n = int(is_land.sum()); print(f'land {land_n} ({land_n/(W*H):.1%}) mountains {int((elev==2).sum())} hills {int((elev==1).sum())} forest {int((feature==FOREST).sum())} marsh {int((feature==MARSH).sum())} tundra {int((terrain==TUNDRA).sum())} snow {int((terrain==SNOW).sum())} desert {int((terrain==DESERT).sum())} lakes {int(is_lake.sum())}')
 print('  owned tiles:', {PLAYERS[k]['key']: int((owner == k).sum()) for k in range(NP)}, 'city-states', int(((owner >= 32) & (owner < 96)).sum()))
@@ -1015,65 +759,15 @@ for fn in UI_FILES:
     if os.path.exists(src): shutil.copy(src, os.path.join(OUT_DIR, fn))
     else: print('  !! missing ui file', fn)
 WONDERS_OFF = [l.strip() for l in open(f'{XMLDIR}/WORLD_WONDERS.txt') if l.strip()]
-rules = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Russia 1918: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; border states as city-states; faction colours. -->', '<GameData>', '  <Buildings>']
-for w in WONDERS_OFF: rules.append(f'    <Update><Where Type="{w}" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>')
-rules += ['  </Buildings>', '  <Projects>', '    <Update><Where Type="PROJECT_MANHATTAN_PROJECT" /><Set TechPrereq="TECH_FUTURE_TECH" /></Update>',
-          '    <Update><Where Type="PROJECT_APOLLO_PROGRAM" /><Set TechPrereq="TECH_FUTURE_TECH" /></Update>', '  </Projects>',
-          '  <GameSpeed_Turns>', '    <Delete GameSpeedType="GAMESPEED_STANDARD" />',
-          '    <Row><GameSpeedType>GAMESPEED_STANDARD</GameSpeedType><MonthIncrement>1</MonthIncrement><TurnsPerIncrement>100000</TurnsPerIncrement></Row>',
-          '    <Delete GameSpeedType="GAMESPEED_QUICK" />',
-          '    <Row><GameSpeedType>GAMESPEED_QUICK</GameSpeedType><MonthIncrement>1</MonthIncrement><TurnsPerIncrement>100000</TurnsPerIncrement></Row>',
-          '  </GameSpeed_Turns>', '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1918" /></Update>', '  </Defines>', '  <Colors>']
-def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 PCOL = {'RED': ('#FFD700', '#B00000'), 'SOUTH': ('#1F4E9A', '#F2F2F2'), 'SIB': ('#FFFFFF', '#2E7D32'), 'NORTH': ('#FFFFFF', '#0B3D91'), 'UKR': ('#FFD500', '#005BBB'), 'POL': ('#FFFFFF', '#DC143C')}
-for k, (icon, bg) in PCOL.items():
-    for suf, h in (('ICON', icon), ('BG', bg)):
-        r, g, b = rgb(h); rules.append(f'    <Row><Type>COLOR_PLAYER_RUS1918_{k}_{suf}</Type><Red>{r:.3f}</Red><Green>{g:.3f}</Green><Blue>{b:.3f}</Blue><Alpha>1</Alpha></Row>')
-rules += ['  </Colors>', '  <PlayerColors>']
-for k in PCOL: rules.append(f'    <Row><Type>PLAYERCOLOR_RUS1918_{k}</Type><PrimaryColor>COLOR_PLAYER_RUS1918_{k}_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_RUS1918_{k}_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>')
-rules += ['  </PlayerColors>', '  <Civilizations>']
-for p in PLAYERS: rules.append(f'    <Update><Where Type="{p["civ"]}" /><Set DefaultPlayerColor="{p["color"]}" /></Update>')
-rules += ['  </Civilizations>', '  <MinorCivilizations>']
 MCOL = ['PLAYERCOLOR_MINOR_LIGHT_BLUE', 'PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE', 'PLAYERCOLOR_MINOR_GRAY', 'PLAYERCOLOR_MINOR_DARK_LEMON',
         'PLAYERCOLOR_MINOR_PEACH', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN', 'PLAYERCOLOR_MINOR_PURPLE', 'PLAYERCOLOR_MINOR_WHITE', 'PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_PEACH']
-for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES):
-    tk = f'TXT_KEY_CITYSTATE_RUS1918_{key}'
-    rules.append(f'    <Row><Type>{mtype}</Type><Description>{tk}</Description><Civilopedia>{tk}</Civilopedia><ShortDescription>{tk}</ShortDescription><Adjective>{tk}</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>{MCOL[i]}</DefaultPlayerColor><ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType><ArtStyleSuffix>_EURO</ArtStyleSuffix><ArtStylePrefix>EUROPEAN </ArtStylePrefix><MinorCivTrait>{trait}</MinorCivTrait></Row>')
-rules += ['  </MinorCivilizations>', '  <MinorCivilization_CityNames>']
-for key, name, mtype, trait, lo, la, popk in CITY_STATES: rules.append(f'    <Row><MinorCivType>{mtype}</MinorCivType><CityName>TXT_KEY_CITY_RUS1918_{key}</CityName></Row>')
-rules += ['  </MinorCivilization_CityNames>', '  <MinorCivilization_Flavors>']
-for key, name, mtype, trait, lo, la, popk in CITY_STATES:
-    for fl, v in (('FLAVOR_CITY_DEFENSE', 9), ('FLAVOR_DEFENSE', 9), ('FLAVOR_GROWTH', 4), ('FLAVOR_GOLD', 5), ('FLAVOR_PRODUCTION', 5)):
-        rules.append(f'    <Row><MinorCivType>{mtype}</MinorCivType><FlavorType>{fl}</FlavorType><Flavor>{v}</Flavor></Row>')
-rules += ['  </MinorCivilization_Flavors>', '</GameData>', '']
-open(os.path.join(OUT_DIR, 'Russia1918_Rules.xml'), 'w').write('\n'.join(rules))
+open(os.path.join(OUT_DIR, 'Russia1918_Rules.xml'), 'w').write(rules_xml('Russia 1918: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; border states as city-states; faction colours.', 1918, 'RUS1918', PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF))
 # --- leader art: static diplomacy scenes, portrait atlas, faction emblem atlases, Dawn of Man images (built by art/build_art.py)
-ART = os.path.join(HERE, 'art', 'out'); art_files = []
-if os.path.isdir(ART):
-    for f in sorted(glob.glob(os.path.join(ART, '*.dds'))):
-        shutil.copy(f, os.path.join(OUT_DIR, os.path.basename(f))); art_files.append(os.path.basename(f))
-    shutil.copy(os.path.join(HERE, 'art', 'src', 'CREDITS.txt'), os.path.join(OUT_DIR, 'CREDITS.txt'))
 LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Lenin'), ('LEADER_BISMARCK', 'CIVILIZATION_GERMANY', 'Denikin'), ('LEADER_POCATELLO', 'CIVILIZATION_SHOSHONE', 'Kolchak'),
               ('LEADER_ELIZABETH', 'CIVILIZATION_ENGLAND', 'Yudenich'), ('LEADER_SELASSIE', 'CIVILIZATION_ETHIOPIA', 'Skoropadsky'), ('LEADER_CASIMIR', 'CIVILIZATION_POLAND', 'Pilsudski')]
-scene_files = []
-if art_files:
-    for i, (ld, cv, key) in enumerate(LEADER_ART):
-        fn = f'RUS1918_{key}_Scene.xml'; scene_files.append(fn)
-        open(os.path.join(OUT_DIR, fn), 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<LeaderScene FallbackImage="RUS1918_Scene_{key}.dds">\n</LeaderScene>\n')
-    lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Russia 1918: static leader scenes, portrait atlas, faction emblems and Dawn of Man images (Firaxis Civil War technique). -->', '<GameData>', '  <IconTextureAtlases>']
-    for size in (256, 128, 64): lx.append(f'    <Row><Atlas>RUS1918_LEADER_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>RUS1918_Leaders{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>RUS1918_CIV_COLOR_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>RUS1918_CivColor{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    for size in (128, 64, 48, 32, 24, 16): lx.append(f'    <Row><Atlas>RUS1918_CIV_ALPHA_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>RUS1918_CivWhite{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-    lx += ['  </IconTextureAtlases>', '  <Leaders>']
-    for i, (ld, cv, key) in enumerate(LEADER_ART): lx.append(f'    <Update><Where Type="{ld}" /><Set ArtDefineTag="RUS1918_{key}_Scene.xml" PortraitIndex="{i}" IconAtlas="RUS1918_LEADER_ATLAS" /></Update>')
-    lx += ['  </Leaders>', '  <Civilizations>']
-    for i, (ld, cv, key) in enumerate(LEADER_ART): lx.append(f'    <Update><Where Type="{cv}" /><Set PortraitIndex="{i}" IconAtlas="RUS1918_CIV_COLOR_ATLAS" AlphaIconAtlas="RUS1918_CIV_ALPHA_ATLAS" DawnOfManImage="RUS1918_DOM_{key}.dds" /></Update>')
-    lx += ['  </Civilizations>', '</GameData>', '']
-    open(os.path.join(OUT_DIR, 'Russia1918_Leaders.xml'), 'w').write('\n'.join(lx))
-def filerow(fn, imp): return f'    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="{imp}">{fn}</File>'
-FILES_XML = '\n'.join([filerow('Russia1918.Civ5Map', 1), filerow('Russia1918_Rules.xml', 0)] + [filerow(fn, 0) for fn in UI_FILES if os.path.exists(os.path.join(OUT_DIR, fn))]
-                      + ([filerow('Russia1918_Leaders.xml', 0), filerow('CREDITS.txt', 0)] if art_files else []) + [filerow(f, 1) for f in scene_files] + [filerow(f, 1) for f in art_files])
-LEADERS_DB = '      <UpdateDatabase>Russia1918_Leaders.xml</UpdateDatabase>\n' if art_files else ''
+art_files, scene_files = leader_art(HERE, OUT_DIR, 'RUS1918', 'Russia 1918', 'Russia1918_Leaders.xml', LEADER_ART)
+FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Russia1918', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
 <Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="3">
   <Properties>
@@ -1149,21 +843,7 @@ for y in range(H):
         if elev[y, x] == 2: d.polygon([(cx - 3, cy + 2), (cx, cy - 3), (cx + 3, cy + 2)], fill=(70, 60, 60))
         elif elev[y, x] == 1: d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], outline=(100, 70, 40))
         if route[y, x] != NONE: d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(40, 40, 40))
-for y in range(H):
-    for x in range(W):
-        rv = river[y, x]
-        if not rv & 7: continue
-        pc = pcorners(x, y)
-        if rv & 1: d.line([pc[0], pc[5]], fill=(40, 90, 255), width=1)
-        if rv & 2: d.line([pc[4], pc[5]], fill=(40, 90, 255), width=1)
-        if rv & 4: d.line([pc[3], pc[4]], fill=(40, 90, 255), width=1)
-for u in units:
-    cx, cy = pcenter(u['x'], u['y']); oc = OCOL.get(u['owner'], (160, 160, 160))
-    if u['owner'] == BARB: d.polygon([(cx - 3, cy + 3), (cx + 3, cy + 3), (cx, cy - 3)], fill=(0, 0, 0), outline=(255, 255, 255))
-    elif u['type'] in NAVAL: d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], outline=oc)
-    elif u['type'] not in CIVIL and u['type'] not in AIR: d.rectangle([cx - 2, cy - 2, cx + 2, cy + 2], fill=oc, outline=(0, 0, 0))
-for ci, (name, lo, la, pl, popk, tags) in enumerate(CITIES):
-    cx, cy = pcenter(*city_tiles[ci])
-    d.ellipse([cx - 3, cy - 3, cx + 3, cy + 3], fill=(255, 255, 255) if 'cap' not in tags or pl >= 32 else (255, 0, 255), outline=(0, 0, 0))
-    if popk >= 60 or 'cap' in tags: d.text((cx + 4, cy - 5), name, fill=(255, 255, 255))
+draw_rivers(preview, river)
+draw_units(preview, units, OCOL, BARB, NAVAL, CIVIL, AIR)
+draw_cities(preview, CITIES, city_tiles, 60)
 img.save(OUT_PNG); print('wrote', OUT_PNG, img.size)
