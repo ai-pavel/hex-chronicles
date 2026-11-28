@@ -7,11 +7,11 @@
 site/build_site.py uses stats() for the Stats section of the index page. The API gives current and lifetime subscribers,
 current and lifetime favourites and unique page views; votes need a Web API key and are left out.
 """
-import json, os, re, urllib.parse, urllib.request
+import json, os, re, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/'
-FIELDS = ('subscriptions', 'lifetime_subscriptions', 'favorited', 'lifetime_favorited', 'views')
+FIELDS = ('subscriptions', 'lifetime_subscriptions', 'favorited', 'lifetime_favorited', 'views', 'time_created')
 
 
 def workshop_id(url):
@@ -26,6 +26,17 @@ def fetch(ids, timeout=20):
     req = urllib.request.Request(URL, data=urllib.parse.urlencode(data).encode(), headers={'User-Agent': 'hex-chronicles-site'})
     details = json.load(urllib.request.urlopen(req, timeout=timeout))['response']['publishedfiledetails']
     return {d['publishedfileid']: d for d in details if d.get('result') == 1}
+
+
+def ago(ts, now=None):
+    """A Unix time as 'today', '3 days ago', '2 weeks ago', '5 months ago' or '2 years ago'."""
+    days = int(((now or time.time()) - ts) // 86400)
+    def n(k, unit): return f'{k} {unit}{"" if k == 1 else "s"} ago'
+    if days < 1: return 'today'
+    if days < 14: return n(days, 'day')
+    if days < 60: return n(days // 7, 'week')
+    if days < 730: return n(days // 30, 'month')
+    return n(days // 365, 'year')
 
 
 def stats(mods):
@@ -45,13 +56,13 @@ def stats(mods):
 def main():
     mods = json.load(open(os.path.join(ROOT, 'site', 'mods.json'), encoding='utf-8'))['mods']
     rows = stats(mods)
-    head = ('Mod', 'Subscribers', 'All-time', 'Favourites', 'Views')
-    print(f'{head[0]:<20}' + ''.join(f'{h:>13}' for h in head[1:]))
+    head = ('Mod', 'Released', 'Subscribers', 'All-time', 'Favourites', 'Views')
+    print(f'{head[0]:<20}{head[1]:<16}' + ''.join(f'{h:>13}' for h in head[2:]))
     total = {f: 0 for f in FIELDS}
     for title, slug, v in rows:
         for f in FIELDS: total[f] += v[f]
-        print(f'{(title or slug):<20}{v["subscriptions"]:>13}{v["lifetime_subscriptions"]:>13}{v["favorited"]:>13}{v["views"]:>13}')
-    print(f'{"Total":<20}{total["subscriptions"]:>13}{total["lifetime_subscriptions"]:>13}{total["favorited"]:>13}{total["views"]:>13}')
+        print(f'{(title or slug):<20}{ago(v["time_created"]):<16}{v["subscriptions"]:>13}{v["lifetime_subscriptions"]:>13}{v["favorited"]:>13}{v["views"]:>13}')
+    print(f'{"Total":<20}{"":<16}{total["subscriptions"]:>13}{total["lifetime_subscriptions"]:>13}{total["favorited"]:>13}{total["views"]:>13}')
 
 
 if __name__ == '__main__':
