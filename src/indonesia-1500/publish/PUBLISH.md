@@ -9,7 +9,7 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/indonesia-1500/art/build_art.py            # the DDS textures into art/out (not committed)
 python3 src/indonesia-1500/text/build_text.py          # only if the text or rules changed
 python3 src/indonesia-1500/gen_indonesia1500.py        # only if the map changed (needs data/, see the root README)
-python3 tools/pack_civ5mod.py src/indonesia-1500       # checks every MD5, writes dist/Indonesia 1500 (v 1).civ5mod
+python3 tools/pack_civ5mod.py src/indonesia-1500       # checks every MD5, writes dist/Indonesia 1500 (v 2).civ5mod
 python3 src/indonesia-1500/publish/make_screens.py     # cover.jpg and the ten 1920x1080 page images in publish/screens/
 ```
 
@@ -27,7 +27,7 @@ modinfo still has a placeholder author.
 
 Uploads go only through ModBuddy (the free *Sid Meier's Civilization V SDK*, Windows only; a Parallels VM on the Mac works).
 
-1. Copy `dist/Indonesia 1500 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Indonesia 1500 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Indonesia 1500`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*,
    *Leaders*, visibility *Public*.
@@ -86,6 +86,8 @@ Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; 
 are imagined. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v2 (2026-11-28): the sides start without contact: nobody has met anybody, so the archipelago is explored as on the other island maps.
 
 v1 (2026-11-28): first release. Eight sides with founded cities, eighteen city-states, generated leader art, renamed religions, Medieval cap.
 ```

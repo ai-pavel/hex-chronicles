@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53" version="2">
+  <Properties>
+    <Name>Indonesia 1500</Name>
+    <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade.</Teaser>
+    <Description>The archipelago and the Malay Peninsula in 1500, on a 160x80 hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, with eighteen city-states from Pasai to Banda. Medieval start with founded cities, ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Start it from Mods, Single Player, Scenarios.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>1</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="4DAB237C94278D47227B95D79EA36943" import="1">Indonesia1500.Civ5Map</File>
+    <File md5="92D303B1D86EC9CD8ABA4B66A1785405" import="0">Indonesia1500LoadScreen.lua</File>
+    <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Indonesia1500LoadScreen.xml</File>
+    <File md5="0029D587BD8A03F5ACA29D7CF9F0265F" import="0">Indonesia1500_Rules.xml</File>
+    <File md5="FE019FB69CA3FB3CA803A24A95167F61" import="0">Indonesia1500_Uniques.sql</File>
+    <File md5="70193CDDA65535AF803E268AA2C32974" import="0">Indonesia1500_Text.xml</File>
+    <File md5="061D38D5CDC0C4F5C5C6AAF27EE161C7" import="0">CREDITS.txt</File>
+    <File md5="B8552709439A919A029F19AD6C491FB8" import="0">Indonesia1500_Leaders.xml</File>
+    <File md5="A236F29779665B9D1C690ADB2CF08F92" import="1">IDN1500_MAJAPAHIT_Scene.xml</File>
+    <File md5="BE9CC389C7262EB1BE762D13B1141ACD" import="1">IDN1500_DEMAK_Scene.xml</File>
+    <File md5="C50379422CAC72CCEA7E86638D74AA1A" import="1">IDN1500_SUNDA_Scene.xml</File>
+    <File md5="B9F3A9DBF098ABFA5E28E905B1A6085D" import="1">IDN1500_MALACCA_Scene.xml</File>
+    <File md5="634E4FA9B60B9A8A33518B8A1A01F688" import="1">IDN1500_ACEH_Scene.xml</File>
+    <File md5="AAEEFF5FEB5FE367F04DC8DEAF9E5582" import="1">IDN1500_BRUNEI_Scene.xml</File>
+    <File md5="322393CDE9EF743284D44892624FD909" import="1">IDN1500_LUWU_Scene.xml</File>
+    <File md5="4E5588FF7B957AE68062B2B1AC377076" import="1">IDN1500_TERNATE_Scene.xml</File>
+    <File md5="F961A9515859D78885E8A1326F5858FF" import="1">IDN1500_Buildings128.dds</File>
+    <File md5="AF180FEF9028104012966ADF135E7285" import="1">IDN1500_Buildings256.dds</File>
+    <File md5="EF2B201170177BFE151003229D66AD25" import="1">IDN1500_Buildings45.dds</File>
+    <File md5="D4A1400B5D305F66BFBEDB94BE77F22D" import="1">IDN1500_Buildings64.dds</File>
+    <File md5="7A11A7BD7101951BE160F60CDBCEA6FF" import="1">IDN1500_CivColor128.dds</File>
+    <File md5="7D202F4D168465ADB36774A3540975E0" import="1">IDN1500_CivColor256.dds</File>
+    <File md5="19426D06B9457A302216C8D2F0A87324" import="1">IDN1500_CivColor32.dds</File>
+    <File md5="2E7107D5578F6C4DF8E1369E47A467B1" import="1">IDN1500_CivColor45.dds</File>
+    <File md5="493923DC93AF5F94656940A7266541E9" import="1">IDN1500_CivColor64.dds</File>
+    <File md5="564648DD167511DD72BC80A638C879DF" import="1">IDN1500_CivColor80.dds</File>
+    <File md5="F5B5CA26A17343D7BA6EB12D0B12ABD9" import="1">IDN1500_CivWhite128.dds</File>
+    <File md5="4B88948475935E05DB3AF763F11FCACF" import="1">IDN1500_CivWhite16.dds</File>
+    <File md5="37CD4530ECFF3F85B753E2AE19AC3A03" import="1">IDN1500_CivWhite24.dds</File>
+    <File md5="771DEF5D704C70EA5DA7ACC5E75D96FC" import="1">IDN1500_CivWhite32.dds</File>
+    <File md5="26A436871A72E12EFE018DC3DD5EBADB" import="1">IDN1500_CivWhite48.dds</File>
+    <File md5="12BE29EE679BDC5C589E1E1EE0741AD8" import="1">IDN1500_CivWhite64.dds</File>
+    <File md5="FA97D2E444B0DFD4C94CBF0476174220" import="1">IDN1500_DOM_ACEH.dds</File>
+    <File md5="DA45F69B4A03FE9884663F6993A76C16" import="1">IDN1500_DOM_BRUNEI.dds</File>
+    <File md5="035EBFD90769BC497B9A4613D6B5B35F" import="1">IDN1500_DOM_DEMAK.dds</File>
+    <File md5="A8F78AB8FF743E04E2C0E1D6FB331B44" import="1">IDN1500_DOM_LUWU.dds</File>
+    <File md5="B7936E85D30E5CE089B7E759541175D9" import="1">IDN1500_DOM_MAJAPAHIT.dds</File>
+    <File md5="8695D81087C99A2EC9656D866B52D8C8" import="1">IDN1500_DOM_MALACCA.dds</File>
+    <File md5="51C92A62EC2274503F7288EC682A859F" import="1">IDN1500_DOM_SUNDA.dds</File>
+    <File md5="288309D98E459FBD6F256B368300E07B" import="1">IDN1500_DOM_TERNATE.dds</File>
+    <File md5="B98525E8FB356A0E0E35E668D409E2AB" import="1">IDN1500_Leaders128.dds</File>
+    <File md5="18C8374BACCD2F31F57002865E427711" import="1">IDN1500_Leaders256.dds</File>
+    <File md5="4658C995D35DA91F3D808880D888979F" import="1">IDN1500_Leaders64.dds</File>
+    <File md5="19E9488DCF54FE326F4BBEC24B0F5138" import="1">IDN1500_Religions128.dds</File>
+    <File md5="10F7846FB3A566742C8EC038342BD19D" import="1">IDN1500_Religions16.dds</File>
+    <File md5="2FF9E1C0C95FD9D50E20F20EEED1406E" import="1">IDN1500_Religions24.dds</File>
+    <File md5="8DCECBBD57B968F42827F7FA721BA582" import="1">IDN1500_Religions32.dds</File>
+    <File md5="BA43FFC5B0EEE47F1FC69193E5A430D0" import="1">IDN1500_Religions48.dds</File>
+    <File md5="8A214E7E57076DE42EDA4F5E0758720B" import="1">IDN1500_Religions64.dds</File>
+    <File md5="4D269EB507E9DBBFE9C5F9A57A4F74F8" import="1">IDN1500_Religions80.dds</File>
+    <File md5="8BB6869F1727B5E2786CAE02DA98622A" import="1">IDN1500_Scene_ACEH.dds</File>
+    <File md5="86138D2439BD89CD54DF01F2DAFDC0A6" import="1">IDN1500_Scene_BRUNEI.dds</File>
+    <File md5="22B8262208FA704E6AFC167C91654694" import="1">IDN1500_Scene_DEMAK.dds</File>
+    <File md5="E6E5886B4184C4DBA89C8383431BE995" import="1">IDN1500_Scene_LUWU.dds</File>
+    <File md5="A01E18879A130F8EAA85791E6E9D9918" import="1">IDN1500_Scene_MAJAPAHIT.dds</File>
+    <File md5="2538C227D83F1C79633DF8604973E891" import="1">IDN1500_Scene_MALACCA.dds</File>
+    <File md5="50843739B52857DA3A47C987DC6ACAA2" import="1">IDN1500_Scene_SUNDA.dds</File>
+    <File md5="2E0F26718405F5BD42508EAF3C7E41F2" import="1">IDN1500_Scene_TERNATE.dds</File>
+    <File md5="A1B7827853D98B24178CC5A70FC540B9" import="1">IDN1500_UnitFlags32.dds</File>
+    <File md5="9545C304BA4E86DE0DC0782E93CD194C" import="1">IDN1500_Units128.dds</File>
+    <File md5="B0DC371EDC5E1C0CF718317767FD81E3" import="1">IDN1500_Units256.dds</File>
+    <File md5="AD5C343F89C9BDF6C9C056B455A01343" import="1">IDN1500_Units32.dds</File>
+    <File md5="15E066949F86F4C9F0CD4C680476D3E4" import="1">IDN1500_Units45.dds</File>
+    <File md5="65F31F8CB6B431A94F7A1BB1B0888138" import="1">IDN1500_Units64.dds</File>
+    <File md5="2B90DB5E3CC80AA8DBFECC6C9F369AB6" import="1">IDN1500_Units80.dds</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>Indonesia1500_Rules.xml</UpdateDatabase>
+      <UpdateDatabase>Indonesia1500_Uniques.sql</UpdateDatabase>
+      <UpdateDatabase>Indonesia1500_Leaders.xml</UpdateDatabase>
+      <UpdateDatabase>Indonesia1500_Text.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="Indonesia1500LoadScreen.xml">
+      <Name>Indonesia 1500</Name>
+      <Description>The archipelago before the Europeans. Choose your kingdom and difficulty.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

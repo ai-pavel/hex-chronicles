@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="1">
+  <Properties>
+    <Name>China 200</Name>
+    <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a 116x114 map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>
+    <Description>China from Dunhuang to Lelang and from Liaodong to Jiaozhi in Jian'an 5 (200 AD). Cao Cao holds Emperor Xian at Xu as the Han Court (China donor) and faces Yuan Shao's Hebei (Greece) across the Yellow River at Guandu; Sun Quan's Jiangdong (England) holds the lower Yangtze, Liu Biao's Jing (Siam) the middle Yangtze and the Han, Liu Zhang's Yi (Inca) the Sichuan basin, Ma Teng's Xiliang (Mongolia) the north-west and Zhang Lu's Five Pecks of Rice church (Ethiopia) Hanzhong. Liaodong, the Wuhuan, the Southern Xiongnu, Han Sui, Song Jian, the Qiang, the Hexi commanderies, Nanzhong and Shi Xie's Jiaozhou are city-states. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are navigable water. One turn is one year; dated events follow the Sanguozhi from Guandu to the fall of Wu in 280: Red Cliffs, Tong Pass, Hanzhong, Fan, Yiling, the Northern Expeditions, the founding of Wei, Shu-Han, Wu and Jin. The Imperial Court at Xu rewards whoever holds it. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Wikimedia Commons</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>1</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="1A644A89DC98B7B3130607D5715A2823" import="1">China200.Civ5Map</File>
+    <File md5="C7535F02502FA17077933650E88EE225" import="0">China200_Rules.xml</File>
+    <File md5="C4FB5D93EECE46287609AD72C194B5A3" import="0">China200LoadScreen.lua</File>
+    <File md5="411B88D84703C5F157D4D0333518BD37" import="0">China200LoadScreen.xml</File>
+    <File md5="BBCCBB7CCBD0FE2E1BFB2FA025325D22" import="0">China200_Production.lua</File>
+    <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">China200_Production.xml</File>
+    <File md5="97587E533881161623CC481998BCDDE9" import="0">China200_Events.lua</File>
+    <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">China200_Events.xml</File>
+    <File md5="C055ED2CF364F1146C5356522926C530" import="0">China200_Uniques.sql</File>
+    <File md5="9C00952CF863E3103FF7E058356B23EB" import="0">China200_Text.xml</File>
+    <File md5="47B6CB9702F21623F42767A4DBC1419E" import="0">China200_Leaders.xml</File>
+    <File md5="5C906968B856867B8960382FBF5141DC" import="0">CREDITS.txt</File>
+    <File md5="F7AF0DD72B11D63034066B4E19280307" import="1">C200_CAO_Scene.xml</File>
+    <File md5="39B0505E33236DD553517CB4321A6384" import="1">C200_YUAN_Scene.xml</File>
+    <File md5="06E8FC4A5DB09DCDD9F21F97F2E5C59E" import="1">C200_SUN_Scene.xml</File>
+    <File md5="BA2BF24C76CC5828F280DB94B250CB01" import="1">C200_LIUBIAO_Scene.xml</File>
+    <File md5="8725416F24C3EA768B83EEE68507980C" import="1">C200_LIUZHANG_Scene.xml</File>
+    <File md5="C07E5F4FD72F7A1B3D2518F7944F92DC" import="1">C200_MA_Scene.xml</File>
+    <File md5="3E260B2FD428C1863EACAA455433083E" import="1">C200_ZHANG_Scene.xml</File>
+    <File md5="878C69D853619FBC73BA182E64DF3E6E" import="1">C200_Buildings128.dds</File>
+    <File md5="18E3B731636F9BDAA2047AE3B6800FEF" import="1">C200_Buildings256.dds</File>
+    <File md5="B4CC3B56907A51D3347053418128ADD0" import="1">C200_Buildings45.dds</File>
+    <File md5="32F0CED7E246C98ACAC3C32980B240EF" import="1">C200_Buildings64.dds</File>
+    <File md5="2766C3810AF4A38BAFAB016828E8A13F" import="1">C200_CivColor128.dds</File>
+    <File md5="EE6100AA4D74587E29D610118D683EC3" import="1">C200_CivColor256.dds</File>
+    <File md5="F5F9D8E3E388EF024B6233987AB1BE51" import="1">C200_CivColor32.dds</File>
+    <File md5="D931F0B31F498A7E5938306B8E74E279" import="1">C200_CivColor45.dds</File>
+    <File md5="2AC62594025A8F3E216950E0B38B1B00" import="1">C200_CivColor64.dds</File>
+    <File md5="357D6EBCC167334F3BD09A738E860EA5" import="1">C200_CivColor80.dds</File>
+    <File md5="EABE3B7E03F544632EE04F10A55BBC60" import="1">C200_CivWhite128.dds</File>
+    <File md5="884F89442257EF98368C0734CED82214" import="1">C200_CivWhite16.dds</File>
+    <File md5="83911562EA446F7EB2BE1B691E5A9226" import="1">C200_CivWhite24.dds</File>
+    <File md5="6EB8CA3ECBBFE04F1B113FF1CDCB45F1" import="1">C200_CivWhite32.dds</File>
+    <File md5="B8C479E0DF2FB1C8A13A9DF4BAE906DE" import="1">C200_CivWhite48.dds</File>
+    <File md5="2CF9C305654D8F5E83942192377EEDEE" import="1">C200_CivWhite64.dds</File>
+    <File md5="296FE43A1093876ABA98907646C17CED" import="1">C200_DOM_CAO.dds</File>
+    <File md5="7E7031CBEFC56DEC190034BD0B333B56" import="1">C200_DOM_LIUBIAO.dds</File>
+    <File md5="2B68BDA57E9A317E559DBECB97B26BF9" import="1">C200_DOM_LIUZHANG.dds</File>
+    <File md5="3B46688E8E3FADD966EC04CB0212DE24" import="1">C200_DOM_MA.dds</File>
+    <File md5="5E851C567E911EEE82A0CC4776636593" import="1">C200_DOM_SUN.dds</File>
+    <File md5="DF146865D5124E2FB829EB424E4F5791" import="1">C200_DOM_YUAN.dds</File>
+    <File md5="A6F0056FDB3D375D06A53EA7E14E9B3A" import="1">C200_DOM_ZHANG.dds</File>
+    <File md5="3137F2DB164ADCFCD051FBBB82083000" import="1">C200_Leaders128.dds</File>
+    <File md5="CF62013B30DBB33BFFD716D6680CD046" import="1">C200_Leaders256.dds</File>
+    <File md5="D82BFA03D13260BD7D6C465D894F2C97" import="1">C200_Leaders64.dds</File>
+    <File md5="5B75EB79144F5E9D4D92CBA1DB66375D" import="1">C200_Scene_CAO.dds</File>
+    <File md5="B92746A829382CE6EBA54256C254A0DB" import="1">C200_Scene_LIUBIAO.dds</File>
+    <File md5="34C80117309D36865179C5F7555126B9" import="1">C200_Scene_LIUZHANG.dds</File>
+    <File md5="6180E345FAE9EA62DDF997B3BFD09621" import="1">C200_Scene_MA.dds</File>
+    <File md5="5794ACCA34248EF53B4D10477F332079" import="1">C200_Scene_SUN.dds</File>
+    <File md5="73849DFEA660E110C1DDC0BDA9167CD2" import="1">C200_Scene_YUAN.dds</File>
+    <File md5="3C1C3BF947B19512CBC74D1FFB3B9D89" import="1">C200_Scene_ZHANG.dds</File>
+    <File md5="FAE0823A76A787D6B4DDD478718D3403" import="1">C200_UnitFlags32.dds</File>
+    <File md5="A0C6DE82C729805F418672D2336D9E9A" import="1">C200_Units128.dds</File>
+    <File md5="4E4A23395D584AB7060EB1DFB08B8219" import="1">C200_Units256.dds</File>
+    <File md5="44E691A76B7F2BF767A9A25940BB433D" import="1">C200_Units32.dds</File>
+    <File md5="82808E1A94A422DF70F40CB08D86EB32" import="1">C200_Units45.dds</File>
+    <File md5="46D3FA6375B1BD071443CBF6E94BA1A6" import="1">C200_Units64.dds</File>
+    <File md5="6A892738A35CAC9245B742BFC73ED347" import="1">C200_Units80.dds</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>China200_Rules.xml</UpdateDatabase>
+      <UpdateDatabase>China200_Uniques.sql</UpdateDatabase>
+      <UpdateDatabase>China200_Leaders.xml</UpdateDatabase>
+      <UpdateDatabase>China200_Text.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="China200LoadScreen.xml">
+      <Name>China 200</Name>
+      <Description>200 AD, the eve of Guandu: seven warlords of the late Han. Choose your side and difficulty.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="China200_Production.xml">
+      <Name>China 200 setup</Name>
+      <Description>The Imperial Court, production queues, unit names, friendships, the yearly calendar.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="China200_Events.xml">
+      <Name>China 200 events</Name>
+      <Description>Dated events of the Three Kingdoms, 200 to 280.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- China 200: static leader scenes, portrait atlas, faction emblems and Dawn of Man images (Firaxis Civil War technique). -->
+<GameData>
+  <IconTextureAtlases>
+    <Row><Atlas>C200_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>C200_Leaders256.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>C200_Leaders128.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>C200_Leaders64.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>256</IconSize><Filename>C200_CivColor256.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>128</IconSize><Filename>C200_CivColor128.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>80</IconSize><Filename>C200_CivColor80.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>64</IconSize><Filename>C200_CivColor64.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>45</IconSize><Filename>C200_CivColor45.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_COLOR_ATLAS</Atlas><IconSize>32</IconSize><Filename>C200_CivColor32.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>C200_CivWhite128.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>C200_CivWhite64.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>C200_CivWhite48.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>C200_CivWhite32.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>C200_CivWhite24.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_CIV_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>C200_CivWhite16.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Leaders>
+    <Update><Where Type="LEADER_WU_ZETIAN" /><Set ArtDefineTag="C200_CAO_Scene.xml" PortraitIndex="0" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_ALEXANDER" /><Set ArtDefineTag="C200_YUAN_Scene.xml" PortraitIndex="1" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_ELIZABETH" /><Set ArtDefineTag="C200_SUN_Scene.xml" PortraitIndex="2" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_RAMKHAMHAENG" /><Set ArtDefineTag="C200_LIUBIAO_Scene.xml" PortraitIndex="3" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_PACHACUTI" /><Set ArtDefineTag="C200_LIUZHANG_Scene.xml" PortraitIndex="4" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_GENGHIS_KHAN" /><Set ArtDefineTag="C200_MA_Scene.xml" PortraitIndex="5" IconAtlas="C200_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_SELASSIE" /><Set ArtDefineTag="C200_ZHANG_Scene.xml" PortraitIndex="6" IconAtlas="C200_LEADER_ATLAS" /></Update>
+  </Leaders>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_CHINA" /><Set PortraitIndex="0" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_CAO.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_GREECE" /><Set PortraitIndex="1" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_YUAN.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_ENGLAND" /><Set PortraitIndex="2" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_SUN.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_SIAM" /><Set PortraitIndex="3" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_LIUBIAO.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_INCA" /><Set PortraitIndex="4" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_LIUZHANG.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_MONGOL" /><Set PortraitIndex="5" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_MA.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_ETHIOPIA" /><Set PortraitIndex="6" IconAtlas="C200_CIV_COLOR_ATLAS" AlphaIconAtlas="C200_CIV_ALPHA_ATLAS" DawnOfManImage="C200_DOM_ZHANG.dds" /></Update>
+  </Civilizations>
+  <IconTextureAtlases>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>256</IconSize><Filename>C200_Units256.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>128</IconSize><Filename>C200_Units128.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>80</IconSize><Filename>C200_Units80.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>64</IconSize><Filename>C200_Units64.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>45</IconSize><Filename>C200_Units45.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_ATLAS</Atlas><IconSize>32</IconSize><Filename>C200_Units32.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>C200_UnitFlags32.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_BUILDING_ATLAS</Atlas><IconSize>256</IconSize><Filename>C200_Buildings256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_BUILDING_ATLAS</Atlas><IconSize>128</IconSize><Filename>C200_Buildings128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_BUILDING_ATLAS</Atlas><IconSize>64</IconSize><Filename>C200_Buildings64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>C200_BUILDING_ATLAS</Atlas><IconSize>45</IconSize><Filename>C200_Buildings45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Units>
+    <Update><Where Type="UNIT_C200_HUBAO" /><Set PortraitIndex="0" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="0" /></Update>
+    <Update><Where Type="UNIT_C200_XIANDENG" /><Set PortraitIndex="1" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="1" /></Update>
+    <Update><Where Type="UNIT_C200_MENGCHONG" /><Set PortraitIndex="2" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="2" /></Update>
+    <Update><Where Type="UNIT_C200_LOUCHUAN" /><Set PortraitIndex="3" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="3" /></Update>
+    <Update><Where Type="UNIT_C200_DONGZHOU" /><Set PortraitIndex="4" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="4" /></Update>
+    <Update><Where Type="UNIT_C200_XILIANG" /><Set PortraitIndex="5" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="5" /></Update>
+    <Update><Where Type="UNIT_C200_GUIZU" /><Set PortraitIndex="6" IconAtlas="C200_UNIT_ATLAS" UnitFlagAtlas="C200_UNIT_FLAG_ATLAS" UnitFlagIconOffset="6" /></Update>
+  </Units>
+  <Buildings>
+    <Update><Where Type="BUILDING_C200_TUNTIAN" /><Set PortraitIndex="0" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_WUBAO" /><Set PortraitIndex="1" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_SHIPYARD" /><Set PortraitIndex="2" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_ACADEMY" /><Set PortraitIndex="3" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_DUJIANGYAN" /><Set PortraitIndex="4" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_PASTURE" /><Set PortraitIndex="5" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_YISHE" /><Set PortraitIndex="6" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_C200_COURT" /><Set PortraitIndex="7" IconAtlas="C200_BUILDING_ATLAS" /></Update>
+  </Buildings>
+</GameData>

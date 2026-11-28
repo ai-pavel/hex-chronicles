@@ -1,0 +1,456 @@
+{
+"W": 116,
+"H": 114,
+"cities": {
+"Luoyang": {
+"x": 65,
+"y": 75,
+"owner": 0
+},
+"Anyi": {
+"x": 61,
+"y": 77,
+"owner": 0
+},
+"Huayin": {
+"x": 57,
+"y": 75,
+"owner": 0
+},
+"Chang'an": {
+"x": 54,
+"y": 74,
+"owner": 0
+},
+"Xu": {
+"x": 69,
+"y": 73,
+"owner": 0
+},
+"Runan": {
+"x": 72,
+"y": 68,
+"owner": 0
+},
+"Qiao": {
+"x": 75,
+"y": 72,
+"owner": 0
+},
+"Pei": {
+"x": 78,
+"y": 73,
+"owner": 0
+},
+"Lu": {
+"x": 79,
+"y": 80,
+"owner": 0
+},
+"Chenliu": {
+"x": 71,
+"y": 75,
+"owner": 0
+},
+"Puyang": {
+"x": 73,
+"y": 80,
+"owner": 0
+},
+"Changyi": {
+"x": 76,
+"y": 78,
+"owner": 0
+},
+"Xiapi": {
+"x": 82,
+"y": 74,
+"owner": 0
+},
+"Kaiyang": {
+"x": 83,
+"y": 78,
+"owner": 0
+},
+"Huaiyin": {
+"x": 85,
+"y": 72,
+"owner": 0
+},
+"Wan": {
+"x": 65,
+"y": 68,
+"owner": 0
+},
+"Shouchun": {
+"x": 78,
+"y": 67,
+"owner": 0
+},
+"Hefei": {
+"x": 80,
+"y": 64,
+"owner": 0
+},
+"Ye": {
+"x": 70,
+"y": 83,
+"owner": 1
+},
+"Nanpi": {
+"x": 77,
+"y": 90,
+"owner": 1
+},
+"Yuanshi": {
+"x": 70,
+"y": 89,
+"owner": 1
+},
+"Yijing": {
+"x": 75,
+"y": 94,
+"owner": 1
+},
+"Ji": {
+"x": 76,
+"y": 98,
+"owner": 1
+},
+"Dai": {
+"x": 71,
+"y": 98,
+"owner": 1
+},
+"Feiru": {
+"x": 83,
+"y": 99,
+"owner": 1
+},
+"Jinyang": {
+"x": 65,
+"y": 88,
+"owner": 1
+},
+"Zhangzi": {
+"x": 66,
+"y": 82,
+"owner": 1
+},
+"Yinguan": {
+"x": 65,
+"y": 95,
+"owner": 1
+},
+"Linzi": {
+"x": 82,
+"y": 86,
+"owner": 1
+},
+"Pingyuan": {
+"x": 76,
+"y": 87,
+"owner": 1
+},
+"Huang": {
+"x": 88,
+"y": 89,
+"owner": 1
+},
+"Wu": {
+"x": 91,
+"y": 62,
+"owner": 2
+},
+"Wancheng": {
+"x": 78,
+"y": 58,
+"owner": 2
+},
+"Wanling": {
+"x": 85,
+"y": 60,
+"owner": 2
+},
+"Moling": {
+"x": 85,
+"y": 65,
+"owner": 2
+},
+"Kuaiji": {
+"x": 91,
+"y": 57,
+"owner": 2
+},
+"Zhang'an": {
+"x": 94,
+"y": 51,
+"owner": 2
+},
+"Dongye": {
+"x": 89,
+"y": 40,
+"owner": 2
+},
+"Jian'an": {
+"x": 84,
+"y": 43,
+"owner": 2
+},
+"Chaisang": {
+"x": 76,
+"y": 54,
+"owner": 2
+},
+"Nanchang": {
+"x": 76,
+"y": 50,
+"owner": 2
+},
+"Luling": {
+"x": 74,
+"y": 42,
+"owner": 2
+},
+"Gan": {
+"x": 74,
+"y": 38,
+"owner": 2
+},
+"Xiangyang": {
+"x": 65,
+"y": 64,
+"owner": 3
+},
+"Jiangling": {
+"x": 64,
+"y": 57,
+"owner": 3
+},
+"Yiling": {
+"x": 61,
+"y": 57,
+"owner": 3
+},
+"Xiakou": {
+"x": 71,
+"y": 57,
+"owner": 3
+},
+"Baqiu": {
+"x": 68,
+"y": 52,
+"owner": 3
+},
+"Changsha": {
+"x": 66,
+"y": 47,
+"owner": 3
+},
+"Lingling": {
+"x": 63,
+"y": 40,
+"owner": 3
+},
+"Guiyang": {
+"x": 67,
+"y": 37,
+"owner": 3
+},
+"Wuling": {
+"x": 62,
+"y": 51,
+"owner": 3
+},
+"Chengdu": {
+"x": 39,
+"y": 58,
+"owner": 4
+},
+"Fu": {
+"x": 41,
+"y": 62,
+"owner": 4
+},
+"Jiameng": {
+"x": 43,
+"y": 65,
+"owner": 4
+},
+"Langzhong": {
+"x": 45,
+"y": 62,
+"owner": 4
+},
+"Dangqu": {
+"x": 47,
+"y": 59,
+"owner": 4
+},
+"Jiangzhou": {
+"x": 46,
+"y": 54,
+"owner": 4
+},
+"Yufu": {
+"x": 56,
+"y": 60,
+"owner": 4
+},
+"Nan'an": {
+"x": 37,
+"y": 54,
+"owner": 4
+},
+"Bodao": {
+"x": 40,
+"y": 51,
+"owner": 4
+},
+"Qiongdu": {
+"x": 33,
+"y": 48,
+"owner": 4
+},
+"Buwei": {
+"x": 22,
+"y": 36,
+"owner": 4
+},
+"Mei": {
+"x": 50,
+"y": 73,
+"owner": 5
+},
+"Jicheng": {
+"x": 43,
+"y": 76,
+"owner": 5
+},
+"Linjing": {
+"x": 49,
+"y": 79,
+"owner": 5
+},
+"Xiabian": {
+"x": 44,
+"y": 71,
+"owner": 5
+},
+"Nanzheng": {
+"x": 48,
+"y": 68,
+"owner": 6
+},
+"Xicheng": {
+"x": 54,
+"y": 67,
+"owner": 6
+},
+"Shangyong": {
+"x": 58,
+"y": 64,
+"owner": 6
+},
+"Xiangping": {
+"x": 95,
+"y": 106,
+"owner": 32
+},
+"Chaoxian": {
+"x": 102,
+"y": 98,
+"owner": 32
+},
+"Liucheng": {
+"x": 87,
+"y": 106,
+"owner": 33
+},
+"Pingyang": {
+"x": 62,
+"y": 81,
+"owner": 34
+},
+"Jincheng": {
+"x": 35,
+"y": 83,
+"owner": 35
+},
+"Fuhan": {
+"x": 37,
+"y": 80,
+"owner": 36
+},
+"Xiping": {
+"x": 33,
+"y": 84,
+"owner": 37
+},
+"Guzang": {
+"x": 36,
+"y": 90,
+"owner": 38
+},
+"Lude": {
+"x": 29,
+"y": 95,
+"owner": 38
+},
+"Lufu": {
+"x": 24,
+"y": 99,
+"owner": 38
+},
+"Dunhuang": {
+"x": 14,
+"y": 102,
+"owner": 38
+},
+"Dianchi": {
+"x": 32,
+"y": 33,
+"owner": 39
+},
+"Qielan": {
+"x": 49,
+"y": 41,
+"owner": 39
+},
+"Luy Lau": {
+"x": 43,
+"y": 17,
+"owner": 40
+},
+"Xupu": {
+"x": 43,
+"y": 12,
+"owner": 40
+},
+"Hepu": {
+"x": 54,
+"y": 19,
+"owner": 40
+},
+"Panyu": {
+"x": 70,
+"y": 24,
+"owner": 40
+},
+"Guangxin": {
+"x": 61,
+"y": 27,
+"owner": 40
+},
+"Bushan": {
+"x": 56,
+"y": 25,
+"owner": 40
+},
+"Qujiang": {
+"x": 69,
+"y": 33,
+"owner": 40
+}
+}
+}

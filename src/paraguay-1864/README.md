@@ -91,7 +91,7 @@ original capital of Paraguay and the Blancos, the locked peace among them is lif
   the placed stock buildings for each side's own, production queues, unit names, friendships, calendar; `ui/Paraguay1864_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_paraguay1864.py`, then copy `mod/Paraguay 1864 (v 1)` into the
+Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_paraguay1864.py`, then copy `mod/Paraguay 1864 (v 2)` into the
 Civilization V `MODS` folder.
 
 ## Art

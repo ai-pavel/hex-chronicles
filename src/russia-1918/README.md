@@ -76,7 +76,7 @@ make its own wars and peace otherwise.
 - `ui/Russia1918LoadScreen.lua/.xml`: scenario entry with side and difficulty choice; `ui/Russia1918_Production.lua`: production queues (each side's own unit of the queued class), unit names,
   White friendship, calendar; `ui/Russia1918_Events.lua`: dated events.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_russia1918.py`, then copy `mod/Russia 1918 (v 4)` into the Civilization V `MODS` folder.
+Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_russia1918.py`, then copy `mod/Russia 1918 (v 5)` into the Civilization V `MODS` folder.
 
 ## Art
 

@@ -1,0 +1,41 @@
+China 200: art credits
+
+Leader scenes and portraits
+---------------------------
+Six of the seven leader scenes are repaintings of public-domain traditional portraits from Wikimedia Commons (licence
+metadata read from the Commons file pages through the Commons API, 28 November 2026). Each portrait was cut free of its
+calligraphy and given as the reference image of a wide painted scene made by FLUX.2-dev (Black Forest Labs, through
+Together AI), keeping the face, beard, headgear and dress of the source
+(art/generate_art.py). The round portraits and the Dawn of Man images are cut from these scenes (art/build_art.py).
+
+  Cao Cao      File:Cao Cao scth.jpg              Sancai Tuhui (Wang Qi, about 1607-1609), woodcut          Public domain
+  Yuan Shao    File:Yuan Shao Portrait.jpg        Qing edition of the Sanguo yanyi, print                  Public domain
+  Sun Quan     File:Sun Quan2.jpg                 Sancai Tuhui (Wang Qi or Wang Siyi, Ming), woodcut        Public domain
+  Liu Biao     File:Liu Biao Qing portait.jpg     Zengxiang quantu Sanguo yanyi (1906 printing), print     Public domain
+  Liu Zhang    File:Liu Zhang Qing portrait.jpg   Zengxiang quantu Sanguo yanyi (1906 printing), print     Public domain
+  Ma Teng      File:Ma Teng Qing illustration.jpg Zengxiang quantu Sanguo yanyi (1906 printing), print     Public domain
+
+  https://commons.wikimedia.org/wiki/File:Cao_Cao_scth.jpg
+  https://commons.wikimedia.org/wiki/File:Yuan_Shao_Portrait.jpg
+  https://commons.wikimedia.org/wiki/File:Sun_Quan2.jpg
+  https://commons.wikimedia.org/wiki/File:Liu_Biao_Qing_portait.jpg
+  https://commons.wikimedia.org/wiki/File:Liu_Zhang_Qing_portrait.jpg
+  https://commons.wikimedia.org/wiki/File:Ma_Teng_Qing_illustration.jpg
+
+Zhang Lu has no traditional portrait: his scene was generated from a text prompt alone with the same tool. The faces of all
+seven are imagined; no likeness of these men from their own time survives.
+
+Emblems
+-------
+The side's character as on a Han army banner (the commander's surname; the province for Liu Biao and Liu Zhang, who would
+otherwise share the surname Liu): 曹 袁 孫 荊 益 馬 張, set in Songti TC Bold, a font shipped with macOS, and drawn by
+art/build_art.py. Only the rendered shapes are used; no font file is distributed.
+
+Unique unit and building icons
+------------------------------
+Generated from text prompts with FLUX.2-dev (Black Forest Labs, through Together AI) by art/generate_art.py --icons; the
+prompts are in that script. Unit icons are silhouettes turned into glyphs on the side's disc.
+
+The AI-generated images are not covered by the repository's MIT licence for code. Map data: Natural Earth (public domain),
+NOAA ETOPO 2022 (public domain), Koppen-Geiger climate classes (Kottek et al. 2006). Unit and building 3D art and the
+interface: Firaxis / 2K; the mod ships no Firaxis files.

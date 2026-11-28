@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- China 200: no world wonders, no Manhattan Project, no Apollo Program; yearly calendar parked; faction colours; Asian city and unit art for every side. -->
+<GameData>
+  <Buildings>
+    <Update><Where Type="BUILDING_ALHAMBRA" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_ANGKOR_WAT" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_BIG_BEN" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_BOROBUDUR" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_BRANDENBURG_GATE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_BROADWAY" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_CHICHEN_ITZA" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_CN_TOWER" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_COLOSSUS" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_CRISTO_REDENTOR" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_EIFFEL_TOWER" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_FORBIDDEN_PALACE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_GLOBE_THEATER" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_GREAT_FIREWALL" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_GREAT_LIBRARY" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_GREAT_LIGHTHOUSE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_GREAT_WALL" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_HAGIA_SOPHIA" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_HANGING_GARDEN" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_HIMEJI_CASTLE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_HUBBLE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_INTERNATIONAL_SPACE_STATION" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_KREMLIN" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_LEANING_TOWER" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_LOUVRE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_MACHU_PICHU" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_MAUSOLEUM_HALICARNASSUS" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_MOSQUE_OF_DJENNE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_NEUSCHWANSTEIN" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_NOTRE_DAME" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_ORACLE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PARTHENON" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PENTAGON" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PETRA" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PORCELAIN_TOWER" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PRORA_RESORT" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_PYRAMID" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_RED_FORT" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_SISTINE_CHAPEL" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_STATUE_OF_LIBERTY" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_STATUE_ZEUS" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_STONEHENGE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_SYDNEY_OPERA_HOUSE" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_TAJ_MAHAL" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_TEMPLE_ARTEMIS" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_TERRACOTTA_ARMY" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_UFFIZI" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="BUILDING_UNITED_NATIONS" /><Set PrereqTech="TECH_FUTURE_TECH" /></Update>
+  </Buildings>
+  <Projects>
+    <Update><Where Type="PROJECT_MANHATTAN_PROJECT" /><Set TechPrereq="TECH_FUTURE_TECH" /></Update>
+    <Update><Where Type="PROJECT_APOLLO_PROGRAM" /><Set TechPrereq="TECH_FUTURE_TECH" /></Update>
+  </Projects>
+  <GameSpeed_Turns>
+    <Delete GameSpeedType="GAMESPEED_STANDARD" />
+    <Row><GameSpeedType>GAMESPEED_STANDARD</GameSpeedType><MonthIncrement>1</MonthIncrement><TurnsPerIncrement>100000</TurnsPerIncrement></Row>
+    <Delete GameSpeedType="GAMESPEED_QUICK" />
+    <Row><GameSpeedType>GAMESPEED_QUICK</GameSpeedType><MonthIncrement>1</MonthIncrement><TurnsPerIncrement>100000</TurnsPerIncrement></Row>
+  </GameSpeed_Turns>
+  <Defines>
+    <Update><Where Name="START_YEAR" /><Set Value="200" /></Update>
+  </Defines>
+  <Colors>
+    <Row><Type>COLOR_PLAYER_C200_CAO_ICON</Type><Red>0.910</Red><Green>0.910</Green><Blue>0.941</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_CAO_BG</Type><Red>0.122</Red><Green>0.247</Green><Blue>0.549</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_YUAN_ICON</Type><Red>0.227</Red><Green>0.165</Green><Blue>0.039</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_YUAN_BG</Type><Red>0.878</Red><Green>0.722</Green><Blue>0.196</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_SUN_ICON</Type><Red>0.961</Red><Green>0.902</Green><Blue>0.784</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_SUN_BG</Type><Red>0.631</Red><Green>0.118</Green><Blue>0.118</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_LIUBIAO_ICON</Type><Red>0.949</Red><Green>0.949</Green><Blue>0.949</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_LIUBIAO_BG</Type><Red>0.420</Red><Green>0.290</Green><Blue>0.549</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_LIUZHANG_ICON</Type><Red>0.961</Red><Green>0.941</Green><Blue>0.816</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_LIUZHANG_BG</Type><Red>0.180</Red><Green>0.490</Green><Blue>0.227</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_MA_ICON</Type><Red>0.165</Red><Green>0.165</Green><Blue>0.165</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_MA_BG</Type><Red>0.851</Red><Green>0.824</Green><Blue>0.753</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_ZHANG_ICON</Type><Red>0.969</Red><Green>0.914</Green><Blue>0.690</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_C200_ZHANG_BG</Type><Red>0.243</Red><Green>0.392</Green><Blue>0.439</Blue><Alpha>1</Alpha></Row>
+  </Colors>
+  <PlayerColors>
+    <Row><Type>PLAYERCOLOR_C200_CAO</Type><PrimaryColor>COLOR_PLAYER_C200_CAO_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_CAO_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_YUAN</Type><PrimaryColor>COLOR_PLAYER_C200_YUAN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_YUAN_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_SUN</Type><PrimaryColor>COLOR_PLAYER_C200_SUN_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_SUN_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_LIUBIAO</Type><PrimaryColor>COLOR_PLAYER_C200_LIUBIAO_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_LIUBIAO_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_LIUZHANG</Type><PrimaryColor>COLOR_PLAYER_C200_LIUZHANG_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_LIUZHANG_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_MA</Type><PrimaryColor>COLOR_PLAYER_C200_MA_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_MA_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_C200_ZHANG</Type><PrimaryColor>COLOR_PLAYER_C200_ZHANG_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_C200_ZHANG_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  </PlayerColors>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_CHINA" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_CAO" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_GREECE" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_YUAN" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_ENGLAND" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_SUN" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_SIAM" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_LIUBIAO" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_INCA" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_LIUZHANG" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_MONGOL" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_MA" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+    <Update><Where Type="CIVILIZATION_ETHIOPIA" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_ZHANG" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
+  </Civilizations>
+  <MinorCivilizations>
+    <Row><Type>MINOR_CIV_C200_LIAODONG</Type><Description>TXT_KEY_CITYSTATE_C200_LIAODONG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_LIAODONG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_LIAODONG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_LIAODONG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_BLUE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_WUHUAN</Type><Description>TXT_KEY_CITYSTATE_C200_WUHUAN</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_WUHUAN</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_WUHUAN</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_WUHUAN</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_PEACH</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_XIONGNU</Type><Description>TXT_KEY_CITYSTATE_C200_XIONGNU</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_XIONGNU</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_XIONGNU</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_XIONGNU</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_GOLDENROD</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_HANSUI</Type><Description>TXT_KEY_CITYSTATE_C200_HANSUI</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_HANSUI</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_HANSUI</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_HANSUI</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_PURPLE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_SONGJIAN</Type><Description>TXT_KEY_CITYSTATE_C200_SONGJIAN</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_SONGJIAN</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_SONGJIAN</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_SONGJIAN</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_CYAN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_QIANG</Type><Description>TXT_KEY_CITYSTATE_C200_QIANG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_QIANG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_QIANG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_QIANG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_GREEN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_HEXI</Type><Description>TXT_KEY_CITYSTATE_C200_HEXI</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_HEXI</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_HEXI</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_HEXI</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_ORANGE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MERCANTILE</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_NANZHONG</Type><Description>TXT_KEY_CITYSTATE_C200_NANZHONG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_NANZHONG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_NANZHONG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_NANZHONG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_GREEN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_C200_JIAOZHOU</Type><Description>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_JIAOZHOU</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_PURPLE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait></Row>
+  </MinorCivilizations>
+  <MinorCivilization_CityNames>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><CityName>TXT_KEY_CITY_C200_LIAODONG</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><CityName>TXT_KEY_CITY_C200_WUHUAN</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><CityName>TXT_KEY_CITY_C200_XIONGNU</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><CityName>TXT_KEY_CITY_C200_HANSUI</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><CityName>TXT_KEY_CITY_C200_SONGJIAN</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><CityName>TXT_KEY_CITY_C200_QIANG</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><CityName>TXT_KEY_CITY_C200_HEXI</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><CityName>TXT_KEY_CITY_C200_NANZHONG</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><CityName>TXT_KEY_CITY_C200_JIAOZHOU</CityName></Row>
+  </MinorCivilization_CityNames>
+  <MinorCivilization_Flavors>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+  </MinorCivilization_Flavors>
+</GameData>

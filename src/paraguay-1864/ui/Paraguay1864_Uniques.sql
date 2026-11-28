@@ -171,3 +171,5 @@ INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, Un
 UPDATE Specialists SET GreatPeopleRateChange = 0 WHERE Type = 'SPECIALIST_SCIENTIST';
 UPDATE Buildings SET GreatPeopleRateChange = 0 WHERE SpecialistType = 'SPECIALIST_SCIENTIST';
 UPDATE Buildings SET FreeTechs = 0;
+-- no religion in the scenario, so no Piety
+UPDATE PolicyBranchTypes SET EraPrereq = 'ERA_FUTURE' WHERE Type = 'POLICY_BRANCH_PIETY';

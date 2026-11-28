@@ -98,7 +98,7 @@ in `art/cut/`. No portraits of these rulers survive; the faces are imagined.
 
 ## Installing
 
-Copy `mod/Indonesia 1500 (v 1)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
+Copy `mod/Indonesia 1500 (v 2)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
 button: choose a side and a difficulty.
 
 ## Files
