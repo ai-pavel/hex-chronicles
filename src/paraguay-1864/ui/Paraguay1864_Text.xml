@@ -390,8 +390,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TEXT" Text="Colonel Francisco Isidoro Resquins horsemen cross the Apa into Mato Grosso. At the military colony of Dourados Lieutenant Antonio Joao Ribeiro and his fifteen soldiers refuse to surrender and are killed. Two regiments of Resquins column muster at Fuerte Bella Vista." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TITLE" Text="The south of Mato Grosso" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TEXT" Text="Albuquerque and Corumba are abandoned without a fight; the steamer Anhambai is taken on the river, and Miranda falls on 12 January. The guns, the stores and the cattle of the posts go to Asuncion. Paraguay, holding a town of Mato Grosso, receives 300 gold." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TITLE" Text="War with Argentina" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TEXT" Text="Mitre has refused Paraguays armies passage across Corrientes. The Paraguayan Congress declares war on the Argentine Republic; Buenos Aires will learn of it only in April. Paraguay and Argentina are at war, and no peace will end it." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TITLE" Text="The invasion of Corrientes" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TEXT" Text="Five Paraguayan steamers seize the Argentine steamers 25 de Mayo and Gualeguay in the port of Corrientes; the next day Paraguayan troops occupy the city, and General Wenceslao Robless army of some 25,000 men marches south along the Parana. Robless army and the captured 25 de Mayo muster at Humaita." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TITLE" Text="Estigarribia crosses the Uruguay" />
@@ -459,7 +457,7 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TITLE" Text="To the barracks" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TEXT" Text="News of the seizure of Corrientes reaches Buenos Aires. Mitre proclaims: in twenty-four hours to the barracks, in a fortnight in the field, in three months in Asuncion. The National Guard is called out. Four battalions muster at Buenos Aires and Rosario; Argentina receives 500 gold." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TITLE" Text="The Treaty of the Triple Alliance" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="In Buenos Aires Argentina, the Empire of Brazil and Floress government sign a secret treaty: they will make war until Lopez is overthrown, none will make a separate peace, and Mitre will command the allied armies. Brazil, Argentina and the Colorados become allies at locked peace; Argentina goes to war with the Blancos and the Colorados with Paraguay, and these wars are locked. Argentina receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="In Buenos Aires Argentina, the Empire of Brazil and Floress government sign a secret treaty: they will make war until Lopez is overthrown, none will make a separate peace, and Mitre will command the allied armies. Brazil, Argentina and the Colorados become friends. Argentina receives 500 gold." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TITLE" Text="Paunero at Corrientes" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TEXT" Text="General Wenceslao Paunero lands at Corrientes from the river, takes the city back from the Paraguayans for a day and re-embarks. Pauneros division musters on the Parana." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TITLE" Text="Basualdo" />
@@ -486,8 +484,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TEXT" Text="Aguirres term of office ends. Historically, his successor Tomas Villalba handed Montevideo to Flores five days later; in this scenario the Blanco government refuses terms and arms the city for a long siege. The Blancos receive 300 gold and two battalions of the Guardia Nacional at Montevideo." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TITLE" Text="Guardia Nacional" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TEXT" Text="A new battalion of the Guardia Nacional musters at Montevideo." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TITLE" Text="The end of the Triple Alliance" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TEXT" Text="Paraguay and the Blancos have lost every capital. The treaty that bound Brazil, Argentina and the Colorados has done its work, and the locked peace among them is lifted: from now on any of them may go to war with another." />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_PAR" Text="Paraguay" />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_BRA" Text="Empire of Brazil" />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_ARG" Text="Argentina" />
@@ -938,8 +934,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TEXT" Text="Всадники полковника Франсиско Исидоро Рескина переходят Апу и вступают в Мату-Гросу. В военной колонии Дорадус лейтенант Антониу Жуан Рибейру и его пятнадцать солдат отказываются сдаться и погибают. Два полка колонны Рескина собираются в Фуэрте-Белья-Виста." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TITLE" Text="Юг Мату-Гросу" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TEXT" Text="Албукерки и Корумба оставлены без боя, на реке захвачен пароход «Аньямбаи», 12 января падает Миранда. Пушки, склады и скот постов уходят в Асунсьон. Парагвай, удерживающий город Мату-Гросу, получает 300 золота." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TITLE" Text="Война с Аргентиной" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TEXT" Text="Митре отказал парагвайским армиям в проходе через Корриентес. Парагвайский конгресс объявляет войну Аргентинской республике; в Буэнос-Айресе узнают об этом только в апреле. Парагвай и Аргентина в войне, и никакой мир её не закончит." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TITLE" Text="Вторжение в Корриентес" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TEXT" Text="Пять парагвайских пароходов захватывают в порту Корриентеса аргентинские пароходы «25 де Майо» и «Гуалегуай»; на следующий день парагвайские войска занимают город, и армия генерала Венсеслао Роблеса, около 25 000 человек, идёт на юг вдоль Параны. Армия Роблеса и захваченный «25 де Майо» собираются в Умаите." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TITLE" Text="Эстигаррибия переходит Уругвай" />
@@ -1007,7 +1001,7 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TITLE" Text="В казармы" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TEXT" Text="Весть о захвате Корриентеса доходит до Буэнос-Айреса. Митре провозглашает: через двадцать четыре часа в казармы, через две недели в поход, через три месяца в Асунсьоне. Национальная гвардия призвана. Четыре батальона собираются в Буэнос-Айресе и Росарио; Аргентина получает 500 золота." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TITLE" Text="Договор о Тройственном союзе" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="В Буэнос-Айресе Аргентина, Бразильская империя и правительство Флореса подписывают тайный договор: воевать до свержения Лопеса, не заключать сепаратного мира, союзными армиями командует Митре. Бразилия, Аргентина и колорадос становятся союзниками с закреплённым миром; Аргентина вступает в войну с бланкос, колорадос с Парагваем, и эти войны закреплены. Аргентина получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="В Буэнос-Айресе Аргентина, Бразильская империя и правительство Флореса подписывают тайный договор: воевать до свержения Лопеса, не заключать сепаратного мира, союзными армиями командует Митре. Бразилия, Аргентина и колорадос становятся друзьями. Аргентина получает 500 золота." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TITLE" Text="Паунеро в Корриентесе" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TEXT" Text="Генерал Венсеслао Паунеро высаживается в Корриентесе с реки, на день отбивает город у парагвайцев и снова грузится на суда. Дивизия Паунеро собирается на Паране." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TITLE" Text="Басуальдо" />
@@ -1034,8 +1028,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TEXT" Text="Срок полномочий Агирре истекает. В действительности его преемник Томас Вильяльба через пять дней сдал Монтевидео Флоресу; в этом сценарии правительство бланкос отвергает условия и готовит город к долгой осаде. Бланкос получают 300 золота и два батальона национальной гвардии в Монтевидео." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TITLE" Text="Национальная гвардия" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TEXT" Text="В Монтевидео собирается новый батальон национальной гвардии." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TITLE" Text="Конец Тройственного союза" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TEXT" Text="Парагвай и бланкос потеряли все столицы. Договор, связывавший Бразилию, Аргентину и колорадос, исполнен, и закреплённый мир между ними снят: отныне любой из них может начать войну с другим." />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_PAR" Text="Парагвай" />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_BRA" Text="Бразильская империя" />
     <Replace Tag="TXT_KEY_PAR1864_SIDE_ARG" Text="Аргентина" />

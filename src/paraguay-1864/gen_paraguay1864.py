@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files, thin_cities,
+                          Railways, draw_roads, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files, thin_cities,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FLOOD, FOREST)
 
@@ -561,7 +561,63 @@ for a, b in RAIL:
     if a not in CNAME or b not in CNAME: print('  !! rail endpoint missing', a, b); continue
     rail_pairs.add((a, b) if a < b else (b, a))
 for a, b in sorted(rail_pairs): rail(a, b)
-print(f'  {int((route != NONE).sum())} railroad tiles, {int((improvement != NONE).sum())} improvements')
+n_rail = int((route == Railways.RAILROAD).sum())
+roads = Railways(geo, is_land, elev, feature, route, city_at, kind=Railways.ROAD)
+# The cart roads of the 1860s, town to town (both ends kept cities; a town merged away hands its road to the city that absorbed it). A road
+# stops at the bank of a navigable river: the Parana, the Paraguay and the Uruguay are crossed by boat (Paso de la Patria, Itati, Itapua,
+# Uruguaiana, Salto, Paysandu), so no pair spans them. No roads in the Chaco or Mato Grosso. The roads are those the maps and travel
+# accounts of the 1850s-60s show (the camino real of Paraguay, the postas of Corrientes, Entre Rios, Santa Fe and Buenos Aires, the estradas
+# of Rio Grande and the tropeiro roads to Lages, Palmas and Ponta Grossa, the post roads of the Banda Oriental) and the war's marches ran on.
+ROAD = [
+    # Paraguay: the camino real Asuncion - Paraguari - Villa Rica - Caazapa - Yuty - Itapua (Encarnacion); Paraguari - Caapucu - Villa
+    # Florida - San Ignacio to the Misiones; Asuncion - Villeta - Villa Oliva - Villa Franca - Pilar - Humaita along the river; the Cordillera
+    # road to Piribebuy and on to San Estanislao and the yerbales of Curuguaty; Asuncion - Emboscada - San Pedro - Horqueta - Concepcion and
+    # on to the fort of Bella Vista on the Apa
+    ('Asuncion', 'Paraguari'), ('Paraguari', 'Villa Rica'), ('Villa Rica', 'Caazapa'), ('Caazapa', 'Yuty'), ('Yuty', 'Encarnacion'),
+    ('Paraguari', 'San Juan Bautista'), ('San Juan Bautista', 'Encarnacion'), ('Asuncion', 'Villa Franca'), ('Villa Franca', 'Pilar'), ('Pilar', 'Humaita'),
+    ('Asuncion', 'Piribebuy'), ('Piribebuy', 'San Estanislao'), ('San Estanislao', 'Curuguaty'), ('Asuncion', 'San Pedro'), ('San Pedro', 'Concepcion'),
+    ('Concepcion', 'Fuerte Bella Vista'),
+    # Corrientes and Entre Rios: Corrientes - San Roque - Goya - Esquina - La Paz - Parana; Corrientes - Itati - Caa Cati - Ituzaingo on the
+    # upper Parana; Saladas - Mercedes (Paiubre) - Curuzu Cuatia (Monte Caseros) - Concordia - Concepcion del Uruguay - Gualeguaychu along the
+    # Uruguay; Goya - Paiubre; Parana - Nogoya - Gualeguay - Gualeguaychu; Parana - Villaguay - Concepcion del Uruguay
+    ('Corrientes', 'Saladas'), ('Saladas', 'Goya'), ('Goya', 'Esquina'), ('Esquina', 'La Paz'), ('La Paz', 'Parana'),
+    ('Corrientes', 'Caa Cati'), ('Caa Cati', 'Ituzaingo'), ('Saladas', 'Paiubre'), ('Goya', 'Paiubre'), ('Paiubre', 'Monte Caseros'),
+    ('Monte Caseros', 'Concepcion del Uruguay'), ('Parana', 'Nogoya'), ('Nogoya', 'Gualeguay'), ('Gualeguay', 'Gualeguaychu'),
+    ('Parana', 'Villaguay'), ('Villaguay', 'Concepcion del Uruguay'),
+    # Santa Fe and Buenos Aires: the river posta road Buenos Aires - San Pedro - San Nicolas - Rosario - Santa Fe; the camino real to Cordoba
+    # Buenos Aires - Lujan - Areco - Arrecifes (Pergamino); Lujan - Chivilcoy
+    ('Buenos Aires', 'San Pedro de Buenos Aires'), ('San Pedro de Buenos Aires', 'Rosario'), ('Rosario', 'Santa Fe'),
+    ('Buenos Aires', 'Lujan'), ('Lujan', 'Pergamino'), ('Lujan', 'Chivilcoy'),
+    # Rio Grande do Sul: Porto Alegre - Triunfo - Taquari - Rio Pardo - Cachoeira - Cacapava - Sao Gabriel - Alegrete - Uruguaiana - Itaqui -
+    # Sao Borja; Rio Pardo - Santa Maria - Cruz Alta - Santo Angelo - Sao Luiz Gonzaga - Sao Borja through the Missoes; the campanha roads
+    # Cacapava - Bage - Piratini - Pelotas - Rio Grande, Bage - Dom Pedrito - Sao Gabriel, Alegrete - Livramento; Pelotas - Jaguarao
+    ('Porto Alegre', 'Taquari'), ('Taquari', 'Rio Pardo'), ('Rio Pardo', 'Cachoeira'), ('Cachoeira', 'Cacapava'), ('Cacapava', 'Sao Gabriel'),
+    ('Sao Gabriel', 'Alegrete'), ('Alegrete', 'Uruguaiana'), ('Uruguaiana', 'Itaqui'), ('Itaqui', 'Sao Borja'),
+    ('Rio Pardo', 'Santa Maria'), ('Santa Maria', 'Cruz Alta'), ('Cruz Alta', 'Santo Angelo'), ('Santo Angelo', 'Sao Luiz Gonzaga'), ('Sao Luiz Gonzaga', 'Sao Borja'),
+    ('Cacapava', 'Bage'), ('Bage', 'Piratini'), ('Piratini', 'Pelotas'), ('Pelotas', 'Rio Grande'), ('Pelotas', 'Jaguarao'),
+    ('Bage', 'Dom Pedrito'), ('Dom Pedrito', 'Sao Gabriel'), ('Alegrete', 'Santana do Livramento'),
+    # the tropeiro roads north: Viamao - Santo Antonio da Patrulha - Vacaria - Lages - Ponta Grossa (the Caminho de Viamao to Sorocaba), Cruz
+    # Alta - Passo Fundo - Palmas - Guarapuava - Ponta Grossa (the road of the Missoes, opened in the 1840s), Passo Fundo - Vacaria
+    ('Porto Alegre', 'Santo Antonio da Patrulha'), ('Santo Antonio da Patrulha', 'Vacaria'), ('Vacaria', 'Lages'), ('Lages', 'Ponta Grossa'),
+    ('Cruz Alta', 'Passo Fundo'), ('Passo Fundo', 'Palmas'), ('Palmas', 'Guarapuava'), ('Guarapuava', 'Ponta Grossa'), ('Passo Fundo', 'Vacaria'),
+    # the Banda Oriental: Montevideo - Canelones - Florida - Durazno - Paysandu - Salto - Santa Rosa del Cuareim; Durazno - Tacuarembo -
+    # Livramento; Montevideo - San Jose - Colonia - Mercedes - Paysandu; Montevideo - Pando - Minas - Treinta y Tres - Melo - Jaguarao and
+    # Bage; Montevideo - Maldonado - Rocha - Santa Vitoria do Palmar along the coast
+    ('Montevideo', 'Florida'), ('Florida', 'Durazno'), ('Durazno', 'Paysandu'), ('Paysandu', 'Salto'), ('Salto', 'Santa Rosa del Cuareim'),
+    ('Durazno', 'Tacuarembo'), ('Tacuarembo', 'Santana do Livramento'), ('Montevideo', 'Colonia'), ('Colonia', 'Mercedes'), ('Mercedes', 'Paysandu'),
+    ('Montevideo', 'Minas'), ('Minas', 'Treinta y Tres'), ('Treinta y Tres', 'Melo'), ('Melo', 'Jaguarao'), ('Melo', 'Bage'),
+    ('Montevideo', 'Maldonado'), ('Maldonado', 'Rocha'), ('Rocha', 'Santa Vitoria do Palmar'),
+]
+road_pairs = set()
+for a, b in ROAD:
+    a = ABSORBED.get(a, a); b = ABSORBED.get(b, b)
+    if a == b or a is None or b is None: continue
+    if a not in CNAME or b not in CNAME: print('  !! road endpoint missing', a, b); continue
+    road_pairs.add((a, b) if a < b else (b, a))
+for a, b in sorted(road_pairs):   # a path much longer than the straight line goes round a river or a lagoon: not laid
+    ta, tb = city_tiles[CNAME[a]], city_tiles[CNAME[b]]; roads.lay(ta, tb, (a, b), max_len=int(1.5 * hexdist(ta, tb)) + 2)
+n_road = int((route == Railways.ROAD).sum())
+print(f'  {n_rail} railroad tiles, {n_road} road tiles ({len(road_pairs)} road pairs), {int((improvement != NONE).sum())} improvements')
 
 # ============================================================== units
 UNITS = ['UNIT_MUSKETMAN', 'UNIT_RIFLEMAN', 'UNIT_LANCER', 'UNIT_CAVALRY', 'UNIT_CANNON', 'UNIT_FRIGATE', 'UNIT_IRONCLAD', 'UNIT_GREAT_GENERAL', 'UNIT_WORKER', 'UNIT_CARAVAN']
@@ -711,7 +767,7 @@ PLAYER_POLICIES = {
     BLA: LIBERTY[:2] + HONOR[:3],
 }
 POLICIES = sorted({p for v in PLAYER_POLICIES.values() for p in v})
-VICTORIES = ['VICTORY_DOMINATION']
+VICTORIES = []   # the victory is checked in Lua: Asuncion, Montevideo and Buenos Aires in one team's hands
 GAMEOPTIONS = ['GAMEOPTION_NO_GOODY_HUTS', 'GAMEOPTION_NO_LEAGUES', 'GAMEOPTION_NO_RELIGION', 'GAMEOPTION_NO_HAPPINESS',
                'GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_DISABLE_START_BIAS', 'GAMEOPTION_NO_SCIENCE', 'GAMEOPTION_POLICY_SAVING']
 
@@ -725,7 +781,7 @@ contact = contact_pairs(P, CS)
 war = [(PAR, BRA), (BRA, BLA), (COL, BLA)]
 locked_peace = [(BRA, COL), (PAR, ARG), (ARG, BLA), (ARG, BRA), (ARG, COL), (PAR, COL)]
 open_borders = [(BRA, COL), (PAR, BLA)]
-rel = relbits(contact, T) + relbits(war, T) + relbits(war + locked_peace, T) + relbits(open_borders, T) + relbits([], T)
+rel = relbits(contact, T) + relbits(war, T) + relbits([], T) + relbits(open_borders, T) + relbits([], T)   # nothing locked
 influence = bytes(P * 64 * 4)
 visibility = b'\xff' * ((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
@@ -838,8 +894,9 @@ for y in range(H):
         cx, cy = pcenter(x, y)
         if elev[y, x] == 2: d.polygon([(cx - 3, cy + 2), (cx, cy - 3), (cx + 3, cy + 2)], fill=(70, 60, 60))
         elif elev[y, x] == 1: d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], outline=(100, 70, 40))
-        if route[y, x] != NONE: d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(40, 40, 40))
+        if route[y, x] == Railways.RAILROAD: d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=(40, 40, 40))
 draw_rivers(preview, river)
+draw_roads(preview, route, city_at, geo.grid.neighbors)
 draw_units(preview, units, OCOL, BARB, NAVAL, CIVIL, AIR, outline=lambda o: (0, 0, 0) if o != BLA else (90, 90, 90))
 draw_cities(preview, CITIES, city_tiles, 8)
 img.save(OUT_PNG); print('wrote', OUT_PNG, img.size)

@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import bitset, cfix, relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          unit_records, city_records, contact_pairs, plot_records, rules_xml, leader_art, modinfo_files, mountain_passes, thin_cities,
+                          Railways, draw_roads, unit_records, city_records, contact_pairs, plot_records, rules_xml, leader_art, modinfo_files, mountain_passes, thin_cities,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FLOOD, FOREST)
 
@@ -604,6 +604,68 @@ for nm, lo, la in FORTS:
     improvement[t[1], t[0]] = IID['FORT']; feature[t[1], t[0]] = NONE if feature[t[1], t[0]] in (MARSH, JUNGLE) else feature[t[1], t[0]]
 print(f'  {int((improvement != NONE).sum())} improvements, {len(FORTS)} forts')
 
+# ============================================================== roads
+# The Han road system, as it stood in 200: the imperial roads from Luoyang and Chang'an (east through Hulao and Chenliu to Xu, Pei and the
+# sea; north across the Yellow River at Baima to Ye and on along the foot of the Taihang to Ji; west through the Hangu and Tong passes to
+# Chang'an and up the Wei to Longxi; south through Nanyang and Xiangyang to Jiangling), the plank roads of Shu over the Qinling and the
+# Daba, the roads of the Central Plain between the commandery seats of Yan, Yu and Xu, and the roads of Jing and Yang along the Yangtze, the
+# Xiang and the Gan, as the histories of 190-220 have the armies march them (Guandu, Changban, the Hanzhong and Yiling campaigns) and as the
+# historical atlases draw the Eastern Han routes between the commandery seats. First the ten passes, laid hex by hex along their waypoints; then the
+# commandery seats, each tied to its natural neighbours on the same bank (the Yangtze, the Han, the Xiang and the Gan are crossed by boat:
+# no road spans a channel, and a path much longer than the straight line, round a channel or a bay, is not laid).
+roads = Railways(geo, is_land, elev, feature, route, city_at, kind=Railways.ROAD)
+def road_snap(lo, la):
+    """A pass waypoint: the city within 2 hexes, else its own hex if land (a waypoint in a channel, as along the Three Gorges, is dropped)."""
+    h = hex_ll(lo, la)
+    near = [t for t in city_at if hexdist(t, h) <= 2]
+    if near: return min(near, key=lambda t: (hexdist(t, h), t))
+    return h if is_land[h[1], h[0]] else None
+for nm, pts in PASSES.items():
+    hs = [h for h in (road_snap(lo, la) for lo, la in pts) if h is not None]
+    for a, b in zip(hs, hs[1:]):
+        if a != b: roads.lay(a, b, (nm,), max_len=2 * hexdist(a, b) + 2)
+ROAD = [
+    # Yuan Shao's north: Ye - Handan - Changshan (Yuanshi) - Zhongshan - Zhuo - Ji along the Taihang; Ji - Juyong - Dai - Yanmen (Yinguan) -
+    # Taiyuan (Jinyang); Ji - Yuyang - Liaoxi (Feiru); Ye - Anping (Xindu) - Bohai (Nanpi); Pingyuan - Qi (Linzi) - Donglai (Huang);
+    # Jinyang - Shangdang (Zhangzi) and Jinyang - Pingyang down the Fen to Hedong (Anyi)
+    ('Ye', 'Yuanshi'), ('Yuanshi', 'Yijing'), ('Yijing', 'Ji'), ('Ji', 'Dai'), ('Dai', 'Yinguan'), ('Yinguan', 'Jinyang'), ('Ji', 'Feiru'),
+    ('Ye', 'Xindu'), ('Xindu', 'Nanpi'), ('Xindu', 'Yuanshi'), ('Nanpi', 'Pingyuan'), ('Pingyuan', 'Linzi'), ('Linzi', 'Huang'), ('Ye', 'Pingyuan'),
+    ('Jinyang', 'Zhangzi'), ('Jinyang', 'Pingyang'), ('Pingyang', 'Anyi'),
+    # the Central Plain: Luoyang - Hulao - Chenliu - Pei - Xiapi - Guangling (Huaiyin); Chenliu - Dong (Puyang) - Baima to Ye; Puyang -
+    # Shanyang (Changyi) - Lu - Langya (Kaiyang) - Xiapi; Luoyang - Yingchuan (Xu) - Runan - Shouchun - Hefei; Chenliu - Xu; Xu - Qiao - Pei;
+    # Qiao - Shouchun; Lu - Linzi into Qi
+    ('Luoyang', 'Chenliu'), ('Chenliu', 'Puyang'), ('Puyang', 'Ye'), ('Puyang', 'Changyi'), ('Changyi', 'Lu'), ('Lu', 'Kaiyang'), ('Kaiyang', 'Xiapi'),
+    ('Changyi', 'Pei'), ('Pei', 'Xiapi'), ('Xiapi', 'Huaiyin'), ('Luoyang', 'Xu'), ('Chenliu', 'Xu'), ('Xu', 'Qiao'), ('Qiao', 'Pei'), ('Xu', 'Runan'),
+    ('Runan', 'Shouchun'), ('Qiao', 'Shouchun'), ('Shouchun', 'Hefei'), ('Lu', 'Linzi'),
+    # the west: Luoyang - Hangu - Hongnong (Huayin) - Tong Pass - Chang'an; Hedong (Anyi) - the Puban ford - Huayin; Chang'an - Mei - Chencang
+    # - Long road - Tianshui (Jicheng) - Longxi (Fuhan) - Jincheng; Chang'an - Beidi (Linjing); Jicheng - Wudu (Xiabian)
+    ('Luoyang', 'Huayin'), ('Huayin', "Chang'an"), ('Anyi', 'Huayin'), ("Chang'an", 'Mei'), ('Mei', 'Jicheng'), ('Jicheng', 'Fuhan'), ('Fuhan', 'Jincheng'),
+    ("Chang'an", 'Linjing'), ('Jicheng', 'Xiabian'),
+    # Nanyang and the Han: Luoyang - Lushan - Wan; Wan - Xu; Wan - Xiangyang - Dangyang - Jiangling; Hanzhong (Nanzheng) - Xicheng - Shangyong
+    # down the Han valley to Xiangyang
+    ('Luoyang', 'Wan'), ('Wan', 'Xu'), ('Wan', 'Runan'), ('Wan', 'Xiangyang'), ('Xiangyang', 'Jiangling'), ('Nanzheng', 'Xicheng'), ('Xicheng', 'Shangyong'),
+    ('Shangyong', 'Xiangyang'),
+    # Shu: Jiameng (the Jinniu road) - Fu - Chengdu; Chengdu - Nan'an - Bodao down the Min; Chengdu - Jiangzhou; Langzhong - Dangqu -
+    # Jiangzhou down the Jialing and the Qu; Jiangzhou - Yufu (the Three Gorges road) - Yiling - Jiangling
+    ('Jiameng', 'Fu'), ('Fu', 'Chengdu'), ('Chengdu', "Nan'an"), ("Nan'an", 'Bodao'), ('Chengdu', 'Jiangzhou'), ('Langzhong', 'Dangqu'),
+    ('Dangqu', 'Jiangzhou'), ('Langzhong', 'Fu'), ('Jiangzhou', 'Yufu'), ('Yufu', 'Yiling'), ('Yiling', 'Jiangling'),
+    # Jing south of the Yangtze: Xiakou - Baqiu - Changsha - Lingling - Guiyang along the Xiang; Changsha - Guiyang; Wuling west of Dongting
+    ('Xiakou', 'Baqiu'), ('Baqiu', 'Changsha'), ('Changsha', 'Lingling'), ('Changsha', 'Guiyang'), ('Lingling', 'Guiyang'), ('Wuling', 'Lingling'),
+    # Yang: Wu - Qu'e - Moling (Jianye) - Wanling; Wu - Qiantang - Kuaiji - Zhang'an; Chaisang - Yuzhang (Nanchang) - Luling - Gan up the Gan;
+    # Jian'an - Dongye (Hou Guan); Lujiang (Wancheng) - Hefei north of the river; the crossings Chaisang - Xiakou along the south bank and
+    # Changsha - Liling - Yichun - Luling into Yuzhang
+    ('Wu', 'Moling'), ('Moling', 'Wanling'), ('Wu', 'Wanling'), ('Wu', 'Kuaiji'), ('Kuaiji', "Zhang'an"), ('Chaisang', 'Nanchang'), ('Nanchang', 'Luling'),
+    ('Luling', 'Gan'), ("Jian'an", 'Dongye'), ('Kuaiji', "Jian'an"), ('Wancheng', 'Hefei'), ('Chaisang', 'Xiakou'), ('Changsha', 'Luling'),
+]
+road_pairs = set()
+for a, b in ROAD:
+    if a not in CNAME or b not in CNAME: print('  !! road endpoint missing', a, b); continue
+    road_pairs.add((a, b) if a < b else (b, a))
+for a, b in sorted(road_pairs):
+    ta, tb = city_tiles[CNAME[a]], city_tiles[CNAME[b]]; roads.lay(ta, tb, (a, b), max_len=int(1.5 * hexdist(ta, tb)) + 2)
+wild = int(((route == Railways.ROAD) & ((owner == NONE) | (owner == BARB))).sum())
+print(f'  {int((route == Railways.ROAD).sum())} road tiles ({len(road_pairs)} road pairs, {len(PASSES)} passes), {wild} of them on unowned land')
+
 # ============================================================== units
 UNITS = ['UNIT_SPEARMAN', 'UNIT_SWORDSMAN', 'UNIT_COMPOSITE_BOWMAN', 'UNIT_ARCHER', 'UNIT_HORSEMAN', 'UNIT_CATAPULT', 'UNIT_TRIREME', 'UNIT_GREAT_GENERAL', 'UNIT_WORKER']
 UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}
@@ -939,6 +1001,7 @@ for y in range(H):
         elif elev[y, x] == 1: d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], outline=(100, 70, 40))
         if improvement[y, x] == IID['FORT']: d.rectangle([cx - 2, cy - 2, cx + 2, cy + 2], outline=(20, 20, 20))
 draw_rivers(preview, river)
+draw_roads(preview, route, city_at, neighbors)
 draw_units(preview, units, OCOL, BARB, NAVAL, CIVIL, AIR, outline=lambda o: (0, 0, 0) if o != MA else (90, 90, 90))
 draw_cities(preview, CITIES, city_tiles, 1e9)
 img.save(OUT_PNG); print('wrote', OUT_PNG, img.size)

@@ -85,7 +85,7 @@ About 30 km per hex, built from Natural Earth and NOAA ETOPO relief with the Kop
 the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are water one hex wide, joined to the sea: war boats
 reach Jiangling, Xiakou and Chaisang, and an army crosses the Yangtze by embarking. The Yellow River runs in its Eastern Han bed.
 The Qinling and the Taihang are walls of mountains with the old roads open through them: the Baoxie and Chencang roads, Jiange,
-the Wu Pass. 72 cities with populations from the 140 AD census, scaled for the wars of the 190s.
+the Wu Pass, and the Han roads join the commandery seats. 72 cities with populations from the 140 AD census, scaled for the wars of the 190s.
 
 [b]The rules[/b]
 All Ancient and Classical techs, research off: spearmen, swordsmen, crossbowmen, cavalry, trebuchets and river war boats. No
