@@ -1,0 +1,1100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paraguay 1864: leader, civilization, event and unique text (EN + RU). -->
+<GameData>
+  <Language_en_US>
+    <Replace Tag="TXT_KEY_LEADER_ODA_NOBUNAGA" Text="Francisco Solano Lopez" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_NOBUNAGA_PEDIA" Text="Francisco Solano Lopez (1827-1870), eldest son of President Carlos Antonio Lopez, was made a brigadier general at eighteen and sent to Europe in 1853-1854 to buy arms and ships and to hire engineers; he came back with Elisa Lynch. He succeeded his father as President of Paraguay in October 1862.[NEWLINE][NEWLINE]His war against Brazil, Argentina and Uruguay lasted more than five years and cost Paraguay most of its men. Driven from Humaita, Asuncion and the Cordillera, he fought on in the north-east until he was killed by Brazilian soldiers at Cerro Cora on 1 March 1870." />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_DESC" Text="Republic of Paraguay" />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_SHORT_DESC" Text="Paraguay" />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Paraguayan" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Marshal Lopez, today, 13 December 1864, Paraguay declares war on the Empire of Brazil. The Brazilian army has entered the Banda Oriental to overthrow the Blanco government, Paraguay&#x27;s only friend on the Plata, and you warned Rio in August that you would not stand by. Your army is the largest in South America: thirty thousand men trained at Cerro Leon since March, the fortress of Humaita closing the river, a railway, an arsenal and a shipyard at Asuncion, steamers on the Paraguay.[NEWLINE][NEWLINE]Strike first. Colonel Barrios sails tomorrow for Mato Grosso, and Resquin&#x27;s horse rides for Dourados and Miranda. Then march south to the aid of Montevideo, across Corrientes if Mitre allows it and if he does not. Brazil has ten times your people and a fleet you cannot match; your soldiers will never surrender." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="The Nation in Arms" />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_6" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_7" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_1" Text="You attack Paraguay? Ask the Brazilians what that costs." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_2" Text="Another enemy. We have room for one more." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_3" Text="Humaita has guns enough for you too." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_1" Text="Then Paraguay will fight you as it fights Brazil: to the end." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_2" Text="So be it. You will find our rivers and our swamps unkind." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_3" Text="War. Every Paraguayan will answer." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_1" Text="I die with my country." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_2" Text="Take Asuncion. You will have to take every hill and every swamp after it." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_3" Text="Paraguay is beaten. It never surrendered." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_4" Text="I die with my country." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_ANGRY" Text="A contribution, if you please." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_HAPPY" Text="Pay, and stay out of this." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_NEUTRAL" Text="The war must be paid for. You will contribute." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_2" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_5" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_1" Text="Francisco Solano Lopez, President of the Republic of Paraguay and Marshal of its armies." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_2" Text="Welcome to Asuncion. You find a small nation that does not ask permission of its neighbours." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_3" Text="Paraguay receives you. Speak plainly; we are at war." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_2" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_3" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_5" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_6" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_7" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_2" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_5" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_7" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_7" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_8" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LOSEWAR_1" Text="A pause. Not a peace." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_NEUTRAL" Text="A proposal." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_ANGRY" Text="Impossible." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_HAPPY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_HAPPY" Text="We pay nobody." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_1" Text="Paraguay does not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_4" Text="Paraguay does not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_5" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WINWAR_1" Text="The river is ours. Now the Plata will listen to Asuncion." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Pedro II" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_PEDIA" Text="Pedro II (1825-1891), Emperor of Brazil from 1831 and crowned in 1841, ruled for almost half a century as a constitutional monarch: patron of science and the arts, correspondent of Pasteur and Victor Hugo, a traveller who learned a dozen languages.[NEWLINE][NEWLINE]He went in person to the siege of Uruguaiana in September 1865 and refused every compromise with Lopez until the war ended with the Paraguayan leader&#x27;s death. The abolition of slavery in 1888 cost him the support of the planters, and a military coup proclaimed the republic in November 1889. He died in exile in Paris." />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_DESC" Text="Empire of Brazil" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Brazil" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Brazilian" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Your Majesty, the Empire has sent its army into the Banda Oriental to protect the Brazilians of the Uruguayan frontier, and Admiral Tamandare&#x27;s squadron holds the Uruguay river and the Plata. Flores&#x27;s Colorados are our allies; Paysandu is under siege. And now the dictator of Paraguay has seized one of our steamers with the new governor of Mato Grosso aboard and declared war on the Empire.[NEWLINE][NEWLINE]Mato Grosso is all but undefended, and a month&#x27;s journey from Rio. Win the war in Uruguay quickly, raise the volunteers of the nation, bring the navy up the rivers to Humaita and Asuncion, and make allies of the Argentines. Brazil is large and slow to move; once it moves, it does not stop." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="Imperial Navy" />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra Spy." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_6" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_7" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_ATTACKED_1" Text="You attack the Empire? Brazil has more men than you have bullets." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_ATTACKED_3" Text="The fleet will be on your rivers within the month." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_1" Text="Then the Empire will defend itself, however long it takes." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_2" Text="So be it. Brazil does not start wars; it finishes them." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_3" Text="War. I regret it, and I will not waver." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_1" Text="The Empire falls. Brazil remains." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_2" Text="Take the south. You will not take Brazil." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_3" Text="I have lost. Let history judge." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_ANGRY" Text="A contribution, if you please." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_HAPPY" Text="Pay, and stay out of this." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_NEUTRAL" Text="The war must be paid for. You will contribute." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_2" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_5" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_1" Text="Pedro II, Constitutional Emperor and Perpetual Defender of Brazil." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_2" Text="Welcome. The Empire receives you; please, sit." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_3" Text="Brazil greets you. I hope you bring news of peace, though I fear you do not." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_4" Text="Pedro II, Constitutional Emperor and Perpetual Defender of Brazil." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_2" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_3" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_5" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_6" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_7" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_2" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_5" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_7" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_7" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_8" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LOSEWAR_1" Text="A truce. The Empire is patient." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_NEUTRAL" Text="A proposal." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_ANGRY" Text="Impossible." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_HAPPY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_HAPPY" Text="We pay nobody." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_1" Text="The Empire does not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_4" Text="The Empire does not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_5" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_6" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WINWAR_1" Text="The war is over. Now we must heal." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR" Text="Bartolome Mitre" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_PEDIA" Text="Bartolome Mitre (1821-1906), soldier, poet, translator of Dante and historian of San Martin and Belgrano, led Buenos Aires against the Confederation of Urquiza, won at Pavon in 1861 and was elected the first president of the reunited Argentine Republic in 1862.[NEWLINE][NEWLINE]Commander-in-chief of the Allied armies from May 1865, he directed the campaign in Corrientes and the advance into Paraguay until the failure at Curupayty, and left the front for good in January 1868. He founded the newspaper La Nacion in 1870." />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_DESC" Text="Argentine Republic" />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_SHORT_DESC" Text="Argentina" />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_ADJECTIVE" Text="Argentine" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_MOROCCO_TEXT" Text="President Mitre, two years after Pavon the Republic is one again, with Buenos Aires at its head, and you mean to keep it that way. The Banda Oriental is at war, Brazil&#x27;s army is in it, and Lopez of Paraguay is arming and talking of the balance of the Plata. Argentina is neutral, and should stay so as long as it can.[NEWLINE][NEWLINE]Watch Corrientes, which Lopez&#x27;s armies must cross to reach Brazil or Uruguay, and Entre Rios, where Urquiza still commands the loyalty of his horsemen. If Paraguay forces your hand, you will need Brazil&#x27;s money and fleet; Brazil will need your army and your ports." />
+    <Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA_SHORT" Text="The Port of Buenos Aires" />
+    <Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA" Text="Receives +3 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture for each Trade Route with a different civ. The Trade Route owners receive +2 [ICON_GOLD] Gold for each Trade Route sent to Argentina." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_1" Text="You attack the Argentine Republic? The whole Republic will rise." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_2" Text="Another enemy. We have had worse at home." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_3" Text="Very well. The line battalions will answer." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_1" Text="In twenty-four hours to the barracks, in a fortnight in the field, in three months in Asuncion." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_2" Text="So be it. The Republic will answer." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_3" Text="War, then. You chose it." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_1" Text="The Republic is beaten. The Argentines are not." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_2" Text="Take Buenos Aires. You will not hold the pampa." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_3" Text="So it ends." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_ANGRY" Text="A contribution, if you please." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_HAPPY" Text="Pay, and stay out of this." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_NEUTRAL" Text="The war must be paid for. You will contribute." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_2" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_5" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_1" Text="Bartolome Mitre, President of the Argentine Republic." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_2" Text="Welcome to Buenos Aires. The Republic is at peace, and means to stay so." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_3" Text="Argentina receives you. Shall we talk of trade, or of war?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_2" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_3" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_5" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_6" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_2" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_5" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LOSEWAR_1" Text="A truce. The Republic needs it." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LOSEWAR_2" Text="Agreed, for now." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_NEUTRAL" Text="A proposal." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_ANGRY" Text="Impossible." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_HAPPY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_HAPPY" Text="We pay nobody." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_1" Text="The Republic does not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_1" Text="The war is over. Let the Republic return to its work." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_2" Text="Victory." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_KHAN" Text="Venancio Flores" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA" Text="Venancio Flores (1808-1868), a Colorado caudillo who had fought in the Guerra Grande, was President of Uruguay in 1854-1855. Exiled to Buenos Aires, he served Mitre at Pavon, and in April 1863 he invaded Uruguay with Mitre&#x27;s tacit support: the Cruzada Libertadora.[NEWLINE][NEWLINE]With Brazilian help he took Paysandu and, in February 1865, Montevideo, where he ruled as provisional governor. He signed the Treaty of the Triple Alliance, led the Uruguayan division at Yatay and Tuyuti, and went home in 1866. He was assassinated in a street of Montevideo on 19 February 1868, the same day his rival Bernardo Berro was killed." />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_DESC" Text="Colorado Party (Flores)" />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_SHORT_DESC" Text="Colorados" />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_ADJECTIVE" Text="Colorado" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT" Text="General Flores, twenty months after you landed at Rincon de las Gallinas with a handful of men, the Cruzada Libertadora holds the north and the interior of the Banda Oriental. Salto has surrendered, Melo is yours, and with the Brazilian army and squadron at your side you are besieging Paysandu, where Leandro Gomez&#x27;s garrison refuses to yield.[NEWLINE][NEWLINE]Take Paysandu, then march on Montevideo and drive the Blanco government out. Brazil is your ally, Argentina your friend; Paraguay has declared itself the Blancos&#x27; protector. Win the Banda Oriental, and you may have to repay your allies in Paraguay." />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT" Text="The Cruzada Libertadora" />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="Combat bonus (+30%) when fighting City-State units or attacking a City-State itself. All mounted units have +1 [ICON_MOVES] Movement." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_1" Text="You attack the Colorados? We have been at war for two years; one more enemy changes little." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_2" Text="Another enemy. Mount up." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_3" Text="Very well. You will see us before you hear us." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_1" Text="Then the lances will answer." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_2" Text="So be it. The country belongs to whoever rides it." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_3" Text="War, then." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_1" Text="The Cruzada is beaten. The Colorados are not." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_2" Text="Take the towns. The country stays ours." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_3" Text="So it ends, for now." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_ANGRY" Text="A contribution, if you please." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_HAPPY" Text="Pay, and stay out of this." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_NEUTRAL" Text="The war must be paid for. You will contribute." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_2" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_5" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_1" Text="Venancio Flores, general of the Cruzada Libertadora." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_2" Text="Welcome to the camp. You find us on horseback, as always." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_3" Text="The Colorados receive you. Be quick; we ride at dawn." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_2" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_3" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_5" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_6" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_2" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_5" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LOSEWAR_1" Text="A truce. The horses need rest." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_NEUTRAL" Text="A proposal." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_ANGRY" Text="Impossible." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_HAPPY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_HAPPY" Text="We pay nobody." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_1" Text="We do not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WINWAR_1" Text="The Banda Oriental is free. Now we govern it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE" Text="Atanasio Aguirre" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Atanasio Aguirre (1801-1875), a Blanco politician and president of the Senate, became President of Uruguay on 1 March 1864, as Flores&#x27;s rebellion spread and relations with Brazil broke down. He rejected the Brazilian ultimatum of August 1864 and sought Paraguay&#x27;s alliance.[NEWLINE][NEWLINE]His term ended on 15 February 1865, with Paysandu fallen and Montevideo besieged; his successor Tomas Villalba negotiated the city&#x27;s surrender to Flores on 20 February. Aguirre went into exile and later returned to Montevideo, where he died in 1875." />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="Government of Montevideo (Blancos)" />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Blancos" />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Blanco" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="President Aguirre, the lawful government of the Republic is besieged on every side. Flores and his Colorados hold the interior; the Empire of Brazil has invaded the north to help them, and its fleet blockades the Uruguay river. Salto has fallen, and Paysandu, under Leandro Gomez, holds out against the Brazilian guns. Paraguay, alone in South America, has taken up your cause.[NEWLINE][NEWLINE]Hold Montevideo and Paysandu, keep Saa&#x27;s and Munoz&#x27;s columns in the field, and wait for Lopez&#x27;s armies to arrive. The Blancos have defended Montevideo through a nine-year siege before; they can do it again." />
+    <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT" Text="Defenders of the Laws" />
+    <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH" Text="Combat bonus (+20%) when fighting units from a Civilization with more Cities than you." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_1" Text="You attack the lawful government? You join the Empire&#x27;s invasion." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_2" Text="Another enemy. We are used to being outnumbered." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_3" Text="Very well. The walls are manned." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_1" Text="Then Montevideo will be besieged once more. It has held before." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_2" Text="So be it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_3" Text="War. The Defenders of the Laws will answer." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_1" Text="Montevideo falls. The Blancos will return." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_2" Text="Take the city. You will not take the cause." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_3" Text="So it ends." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_ANGRY" Text="A contribution, if you please." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_HAPPY" Text="Pay, and stay out of this." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_NEUTRAL" Text="The war must be paid for. You will contribute." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_2" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_5" Text="Never." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_1" Text="Atanasio Aguirre, President of the Oriental Republic of Uruguay." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_2" Text="Welcome to Montevideo. The government of the Republic still sits here, whatever Rio says." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_3" Text="The lawful government receives you." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_2" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_3" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_5" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_6" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_2" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_5" Text="What is it?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LOSEWAR_1" Text="A truce. The city needs it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LOSEWAR_2" Text="Agreed, for now." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_NEUTRAL" Text="A proposal." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_ANGRY" Text="Impossible." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_HAPPY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_HAPPY" Text="We pay nobody." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_1" Text="We do not bluff." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_1" Text="The Republic is free of invaders. Now, the laws." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_2" Text="Victory." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_TITLE" Text="War with the Empire" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_TEXT" Text="On 12 November a Paraguayan gunboat stopped the Brazilian packet Marques de Olinda on the Paraguay river, with the new governor of Mato Grosso aboard. Today Paraguay declares war on Brazil, and Colonel Vicente Barrios&#x27;s flotilla sails up the river for Mato Grosso. The Marques de Olinda joins the Paraguayan fleet at Concepcion." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_COIMBRA_TITLE" Text="Forte de Coimbra" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_COIMBRA_TEXT" Text="Barrios&#x27;s column lands before Forte de Coimbra on the Paraguay. Lieutenant-Colonel Portocarrero&#x27;s garrison of about 155 men holds out for two days and slips away up the river on the night of 28 December. A battery joins Barrios&#x27;s column at Fuerte Olimpo." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TITLE" Text="Dourados" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TEXT" Text="Colonel Francisco Isidoro Resquin&#x27;s horsemen cross the Apa into Mato Grosso. At the military colony of Dourados Lieutenant Antonio Joao Ribeiro and his fifteen soldiers refuse to surrender and are killed. Two regiments of Resquin&#x27;s column muster at Fuerte Bella Vista." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TITLE" Text="The south of Mato Grosso" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TEXT" Text="Albuquerque and Corumba are abandoned without a fight; the steamer Anhambai is taken on the river, and Miranda falls on 12 January. The guns, the stores and the cattle of the posts go to Asuncion. Paraguay, holding a town of Mato Grosso, receives 300 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TITLE" Text="War with Argentina" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TEXT" Text="Mitre has refused Paraguay&#x27;s armies passage across Corrientes. The Paraguayan Congress declares war on the Argentine Republic; Buenos Aires will learn of it only in April. Paraguay and Argentina are at war, and no peace will end it." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TITLE" Text="The invasion of Corrientes" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TEXT" Text="Five Paraguayan steamers seize the Argentine steamers 25 de Mayo and Gualeguay in the port of Corrientes; the next day Paraguayan troops occupy the city, and General Wenceslao Robles&#x27;s army of some 25,000 men marches south along the Parana. Robles&#x27;s army and the captured 25 de Mayo muster at Humaita." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TITLE" Text="Estigarribia crosses the Uruguay" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TEXT" Text="Lieutenant-Colonel Antonio de la Cruz Estigarribia&#x27;s column, some 12,000 men, crosses the Uruguay at Sao Borja and enters Rio Grande do Sul; Major Pedro Duarte marches down the right bank with a detachment. The column musters at Encarnacion." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_EVACUATION_TITLE" Text="Corrientes evacuated" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_EVACUATION_TEXT" Text="After Riachuelo and the loss of Estigarribia&#x27;s column, Lopez orders his army out of Corrientes. By early November General Resquin has brought it back across the Parana at Paso de la Patria, driving the province&#x27;s cattle before it. Two veteran battalions muster at Humaita." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_TUYUTI_TITLE" Text="Tuyuti" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_TUYUTI_TEXT" Text="Lopez throws some 24,000 men at the Allied camp at Tuyuti, in the swamps north of the Parana. The attack fails; Paraguay loses about 13,000 dead and wounded in the largest battle ever fought in South America. Paraguay loses 300 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CURUPAYTY_TITLE" Text="Curupayty" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CURUPAYTY_TEXT" Text="Some 20,000 Allied soldiers under Mitre storm the trenches of Curupayty, which General Jose Eduvigis Diaz has dug in front of Humaita. The assault is cut down: the Allies lose four to five thousand men, the defenders fewer than a hundred. Paraguay, still holding Humaita, adds two batteries there; Argentina loses 300 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TITLE" Text="The nation in arms" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TEXT" Text="Paraguay&#x27;s armies are spent. Boys of fourteen and old men are called up, freedmen join the ranks, and in 1867 the women of Asuncion and the towns offer their jewels to the state. Paraguay receives 400 gold and a levy in up to six of its cities." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TITLE" Text="San Fernando" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TEXT" Text="In the camp of San Fernando on the Tebicuary, Lopez&#x27;s tribunals try hundreds of officers, officials and foreigners accused of a conspiracy, among them his own brothers. Most are shot. Paraguay loses a Great General and 200 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TITLE" Text="Cerro Cora" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TEXT" Text="On the Aquidaban, in the far north-east, Brazilian troops surround the last camp of Lopez&#x27;s army. Lopez is killed; the war is over. Paraguay has lost a large part of its people, by most estimates more than half." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TITLE" Text="Levy" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TEXT" Text="New battalions trained at Cerro Leon march to the capital. Paraguayan infantry musters at Asuncion." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TITLE" Text="Reinforcements from Rio" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TEXT" Text="A brigade of about 1,700 men from Rio de Janeiro reaches the Uruguay river by sea to join the Army of the South. Two battalions muster on the Uruguay, in a Brazilian or Colorado town." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_VOLUNTARIOS_TITLE" Text="Voluntarios da Patria" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_VOLUNTARIOS_TEXT" Text="An imperial decree creates the corps of Voluntarios da Patria: volunteers who are promised land, pay and a pension. The first battalions fill quickly. Four battalions muster at Porto Alegre and Rio Grande." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_MONTEVIDEO_TITLE" Text="The siege of Montevideo" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_MONTEVIDEO_TEXT" Text="Admiral Tamandare declares the blockade of Montevideo, and Mena Barreto&#x27;s army and Flores&#x27;s Colorados close on the city from the land side. Two battalions and a battery of the Army of the South muster in a Colorado town." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_RIACHUELO_TITLE" Text="Riachuelo" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_RIACHUELO_TEXT" Text="The Paraguayan fleet attacks Admiral Barroso&#x27;s squadron at the mouth of the Riachuelo below Corrientes. Barroso&#x27;s flagship Amazonas rams the Paraguayan steamers; Paraguay loses four steamers and most of its chatas, and the Allies hold the Parana. Brazil gains two steamers near Corrientes; Paraguay loses two river steamers." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EMPEROR_TITLE" Text="The Emperor in the field" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EMPEROR_TEXT" Text="Pedro II, with his sons-in-law the Count of Eu and the Duke of Saxe, reaches the Allied camp before Uruguaiana. Brazil receives the Imperial Headquarters, a Great General, and 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_URUGUAIANA_TITLE" Text="The surrender of Uruguaiana" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_URUGUAIANA_TEXT" Text="Before Pedro II, Mitre and Flores, Estigarribia surrenders Uruguaiana with some 5,500 starving men. The invasion of Rio Grande do Sul is over. Brazil, holding Uruguaiana, begins a Golden Age." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EXPEDITION_TITLE" Text="The Mato Grosso expedition" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EXPEDITION_TEXT" Text="A column raised in Sao Paulo and Minas Gerais reaches Coxim after a march of months through the interior; Kadiweu horsemen, old allies of Brazil, join it. The column and the Kadiweu muster in the south of Mato Grosso." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLAD_TITLE" Text="The first ironclad" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLAD_TEXT" Text="The armoured steamer Brasil, built in France, joins the squadron on the Plata, the first of the Brazilian ironclads. The Brasil arrives at an Argentine or Brazilian port." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_PASO_PATRIA_TITLE" Text="Paso de la Patria" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_PASO_PATRIA_TEXT" Text="Under cover of the fleet the Allied army crosses the Parana at Paso de la Patria; Osorio is the first ashore on Paraguayan soil, and Lopez abandons the fort of Itapiru. Brazil&#x27;s 1st Army Corps, an Argentine corps and Colorado infantry muster on the Parana." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLADS_TITLE" Text="Ironclads from the Arsenal" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLADS_TEXT" Text="The Tamandare, the Barroso and the Rio de Janeiro, ironclads built at the naval arsenal of Rio de Janeiro, join the squadron. Three ironclads arrive at an Argentine or Brazilian port." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUZU_TITLE" Text="Curuzu" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUZU_TEXT" Text="The Viscount of Porto Alegre&#x27;s 2nd Army Corps storms the Paraguayan battery at Curuzu, on the river below Curupayty. The day before, the ironclad Rio de Janeiro struck two mines in the river and sank with most of her crew. Brazil loses the Rio de Janeiro; the 2nd Army Corps musters on the Parana." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CAXIAS_TITLE" Text="Caxias" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CAXIAS_TEXT" Text="The Marquis of Caxias, Brazil&#x27;s most experienced general, takes command of the Brazilian forces in Paraguay. He reorganises the army, its supply and its hospitals, and watches the Paraguayan lines from observation balloons. Brazil receives Caxias, a Great General, and 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CHOLERA_TITLE" Text="Cholera" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CHOLERA_TEXT" Text="Cholera breaks out in the Allied camps, spreads to Corrientes and to the Paraguayan lines, and later reaches Buenos Aires. Thousands die. The land units of Brazil, Argentina and the Colorados lose 30 hit points, those of Paraguay 20; none dies of it." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LAGUNA_TITLE" Text="The retreat from Laguna" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LAGUNA_TEXT" Text="The Mato Grosso column has crossed the Apa into Paraguay and reached the estancia of Laguna. Without supplies, harried by Paraguayan cavalry, struck by cholera and by grass fires, it falls back to the Aquidauana; its commander, Colonel Camisao, dies on the way. Brazil loses two units of the Mato Grosso Column." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUPAYTY_PASSED_TITLE" Text="The passage of Curupayty" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUPAYTY_PASSED_TEXT" Text="Admiral Joaquim Jose Inacio&#x27;s ironclads run past the batteries of Curupayty and anchor below Humaita. Two more ironclads, the Lima Barros and the Silvado, join the squadron." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_TAYI_TITLE" Text="Tayi" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_TAYI_TEXT" Text="Allied troops take Tayi on the river above Humaita. The fortress is cut off by water from Asuncion. Brazil&#x27;s 3rd Army Corps musters on the river." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_PASSED_TITLE" Text="The passage of Humaita" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_PASSED_TEXT" Text="Six Brazilian ironclads run past the batteries and the chain of Humaita by night; a few days later three of them reach Asuncion and shell it, and the government leaves the capital for Luque. The river monitors Para, Alagoas and Rio Grande join the squadron." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_FALLS_TITLE" Text="The fall of Humaita" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_FALLS_TEXT" Text="The Paraguayans evacuate Humaita by night across the river into the Chaco; the Allies march into the fortress, and early in August the last of its garrison, starving in the swamps, surrenders. Brazil, its allies holding Humaita, receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_DEZEMBRADA_TITLE" Text="The Dezembrada" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_DEZEMBRADA_TEXT" Text="Caxias takes his army across the river by a road built through the Chaco and lands behind the Paraguayan line. In December he wins at Itororo, Avai and Lomas Valentinas, and Angostura surrenders on 30 December. Caxias&#x27;s army musters near Asuncion." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_ASUNCION_TITLE" Text="Asuncion occupied" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_ASUNCION_TEXT" Text="Allied troops enter Asuncion, emptied of its people, and the Brazilians occupy the capital. Brazil, its allies holding Asuncion, receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_COUNT_EU_TITLE" Text="The Count of Eu" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_COUNT_EU_TEXT" Text="Gaston d&#x27;Orleans, Count of Eu, the Emperor&#x27;s son-in-law, takes command of the Brazilian army in Paraguay for the campaign of the Cordillera. Brazil receives the Count of Eu, a Great General." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CORDILLERA_TITLE" Text="The Cordillera" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CORDILLERA_TEXT" Text="The Count of Eu&#x27;s army storms Piribebuy, Lopez&#x27;s last capital, and four days later at Acosta Nu destroys a Paraguayan rearguard made up largely of boys. Three battalions and a cavalry regiment muster near Paraguari." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LEVY_TITLE" Text="Voluntarios da Patria" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LEVY_TEXT" Text="A new battalion of Voluntarios da Patria musters at Porto Alegre." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TITLE" Text="To the barracks" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TEXT" Text="News of the seizure of Corrientes reaches Buenos Aires. Mitre proclaims: in twenty-four hours to the barracks, in a fortnight in the field, in three months in Asuncion. The National Guard is called out. Four battalions muster at Buenos Aires and Rosario; Argentina receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TITLE" Text="The Treaty of the Triple Alliance" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="In Buenos Aires Argentina, the Empire of Brazil and Flores&#x27;s government sign a secret treaty: they will make war until Lopez is overthrown, none will make a separate peace, and Mitre will command the allied armies. Brazil, Argentina and the Colorados become allies at locked peace; Argentina goes to war with the Blancos and the Colorados with Paraguay, and these wars are locked. Argentina receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TITLE" Text="Paunero at Corrientes" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TEXT" Text="General Wenceslao Paunero lands at Corrientes from the river, takes the city back from the Paraguayans for a day and re-embarks. Paunero&#x27;s division musters on the Parana." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TITLE" Text="Basualdo" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TEXT" Text="At the camp of Basualdo the horsemen Urquiza has raised in Entre Rios, unwilling to fight Paraguay on Buenos Aires&#x27;s behalf, ride home in their thousands. Argentina loses two cavalry units." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_TOLEDO_TITLE" Text="Toledo" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_TOLEDO_TEXT" Text="A second gathering of the Entre Rios horse breaks up at Toledo. Argentina loses a cavalry unit and 200 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MONTONERAS_TITLE" Text="The montoneras" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MONTONERAS_TEXT" Text="The Revolution of the Colorados in Mendoza and Felipe Varela&#x27;s federalist rising set the west of the Republic ablaze; Mitre has to send troops from the front, and in February he goes himself. Argentina loses two infantry units and 300 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MITRE_LEAVES_TITLE" Text="Mitre leaves the war" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MITRE_LEAVES_TEXT" Text="Vice-President Marcos Paz dies of cholera, and Mitre returns to Buenos Aires to take up the government; he does not come back to the front. Caxias becomes commander-in-chief of the Allied armies. Argentina loses two infantry units; Brazil receives 500 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_LEVY_TITLE" Text="National Guard" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_LEVY_TEXT" Text="A new battalion of the National Guard musters at Buenos Aires." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_PAYSANDU_TITLE" Text="Paysandu" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_PAYSANDU_TEXT" Text="After a month of siege and bombardment by the Brazilian squadron, Paysandu falls. Its commander, Leandro Gomez, is shot after his surrender. The Colorados, they or the Brazilians holding Paysandu, receive 200 gold; the Blancos lose 200." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_YATAY_TITLE" Text="Yatay" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_YATAY_TEXT" Text="Flores&#x27;s vanguard of Uruguayan, Argentine and Brazilian troops catches Major Duarte&#x27;s column of some 3,000 Paraguayans at the Yatay stream on the right bank of the Uruguay and destroys it. The Division Oriental musters at Salto; an Argentine battalion joins it on the Uruguay." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_FLORES_TITLE" Text="The murder of Flores" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_FLORES_TEXT" Text="Venancio Flores, who left the front in 1866 to govern Uruguay, is stabbed to death in a street of Montevideo; the same day his old rival Bernardo Berro is killed. The Colorados lose a Great General and 300 gold." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_LEVY_TITLE" Text="Lanceros" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_LEVY_TEXT" Text="New horsemen join the Colorados in the north." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_JAGUARAO_TITLE" Text="The raid on Jaguarao" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_JAGUARAO_TEXT" Text="General Basilio Munoz&#x27;s Blanco vanguard crosses into Rio Grande do Sul and attacks Jaguarao; the town&#x27;s National Guard drives it off, and Munoz rides back into the Banda Oriental. Two regiments of Munoz&#x27;s vanguard muster in the east." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TITLE" Text="Montevideo fights on" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TEXT" Text="Aguirre&#x27;s term of office ends. Historically, his successor Tomas Villalba handed Montevideo to Flores five days later; in this scenario the Blanco government refuses terms and arms the city for a long siege. The Blancos receive 300 gold and two battalions of the Guardia Nacional at Montevideo." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TITLE" Text="Guardia Nacional" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TEXT" Text="A new battalion of the Guardia Nacional musters at Montevideo." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TITLE" Text="The end of the Triple Alliance" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TEXT" Text="Paraguay and the Blancos have lost every capital. The treaty that bound Brazil, Argentina and the Colorados has done its work, and the locked peace among them is lifted: from now on any of them may go to war with another." />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_PAR" Text="Paraguay" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BRA" Text="Empire of Brazil" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_ARG" Text="Argentina" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_COL" Text="Colorados" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BLA" Text="Blancos" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BARB" Text="Peoples of the Chaco" />
+    <Replace Tag="TXT_KEY_PAR1864_TURN" Text="Turn {1_Num}" />
+    <Replace Tag="TXT_KEY_PAR1864_TURN_TT" Text="Turn {1_Num} of the war: two weeks a turn, counted from 13 December 1864" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_1" Text="January" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_2" Text="February" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_3" Text="March" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_4" Text="April" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_5" Text="May" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_6" Text="June" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_7" Text="July" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_8" Text="August" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_9" Text="September" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_10" Text="October" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_11" Text="November" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_12" Text="December" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA" Text="Chata" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA_HELP" Text="Paraguayan replacement for the Frigate. A towed gun barge: 110 [ICON_PRODUCTION] instead of 185, the same 28 [ICON_RANGED_STRENGTH] Ranged Strength, but 16 [ICON_STRENGTH] Combat Strength instead of 25 and 3 [ICON_MOVES] Movement instead of 5." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA_STRATEGY" Text="The Chata is a flat-bottomed barge with one heavy gun, sitting almost awash. Build it cheaply in numbers, keep it under the guns of Humaita or in the side channels, and let it shell whatever comes up the river. It cannot stand up to a frigate or an ironclad at close quarters." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CHATA_TEXT" Text="The chatas were the Paraguayan navy&#x27;s answer to Brazilian steam: flat-bottomed wooden barges, towed into position by a steamer, each carrying a single 8-inch gun, with the crew sitting almost at the waterline. Hard to hit, they fought at Riachuelo in June 1865 and harried the Allied fleet on the Parana and the Paraguay for the rest of the war; in March 1868 canoes and chatas even tried to board the Brazilian ironclads at Tayi." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS" Text="Voluntarios da Patria" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS_HELP" Text="Brazilian replacement for the Rifleman. 190 [ICON_PRODUCTION] instead of 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS_STRATEGY" Text="The Voluntarios da Patria are the mass infantry of the Empire: the same rifle battalions as the line, raised more cheaply. Build them everywhere and send them south." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_VOLUNTARIOS_TEXT" Text="On 7 January 1865 a decree of Pedro II created the corps of Voluntarios da Patria, volunteers who were promised land, pay and a pension. Patriotic enthusiasm filled the first battalions; later ones were made up with conscripts, National Guardsmen and freed slaves. About 55,000 Voluntarios served in the war, the backbone of the Brazilian army at Tuyuti, Curupayty and Lomas Valentinas." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA" Text="Line Battalion" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA_HELP" Text="Argentine replacement for the Rifleman. The Drill I promotion (+15% in rough terrain); 240 [ICON_PRODUCTION] instead of 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA_STRATEGY" Text="The Line Battalions are the veteran regulars of the Argentine Republic, hardened in the civil wars and on the Indian frontier. Use them where the ground is broken: in the woods and swamps of the Paraguayan south." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_LINEA_TEXT" Text="The battalions of the line, the regular infantry of the Argentine army, had fought at Cepeda and Pavon and on the frontier against the Ranqueles and the Pampas. In 1865 Mitre led them, with the National Guard battalions of Buenos Aires and the provinces, to Corrientes and Paraguay; they stormed Curupayty with the Brazilians on 22 September 1866 and lost some 4,000 men there." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS" Text="Lanceros Orientales" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS_HELP" Text="Colorado replacement for the Lancer. 28 [ICON_STRENGTH] Combat Strength instead of 25; 175 [ICON_PRODUCTION] instead of 185." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS_STRATEGY" Text="The Lanceros Orientales are the horsemen of the Cruzada Libertadora. With the extra movement of the Colorados they reach any town of the Banda Oriental before its defenders do. Keep them out of cities and away from rifles in cover." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_LANCEROS_TEXT" Text="Venancio Flores&#x27;s Cruzada Libertadora of 1863 was a war of horsemen: gauchos of the interior with lance, knife and a few carbines, who lived on the country&#x27;s cattle and could ride a hundred kilometres in a day. Brazilian rifles and guns did the siege work at Paysandu; Flores&#x27;s lancers held the open country. In 1865 the best of them formed the Division Oriental that marched to Corrientes." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA" Text="Guardia Nacional" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA_HELP" Text="Blanco replacement for the Rifleman. The Cover I promotion (+33% defence against ranged attacks); 200 [ICON_PRODUCTION] instead of 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA_STRATEGY" Text="The Guardia Nacional of Montevideo is raised to hold walls, not to march. Put it behind the defences of Montevideo and Paysandu and let the Brazilian guns waste their shot." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_GUARDIA_TEXT" Text="Behind the walls and the forty guns of Montevideo, the Blanco government of Atanasio Aguirre armed the city&#x27;s National Guard, merchants&#x27; sons and artisans, some 3,500 to 4,000 men by the end of 1864. At Paysandu Leandro Gomez&#x27;s 1,274 men held out from 3 December 1864 to 2 January 1865 against Flores&#x27;s army and the Brazilian squadron." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA" Text="Casemate Battery" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA_HELP" Text="Paraguayan replacement for the Castle. +10 [ICON_STRENGTH] City Defense Strength instead of +7 and +50 Hit Points instead of +25; 200 [ICON_PRODUCTION] instead of 160." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA_STRATEGY" Text="The Casemate Battery makes a Paraguayan river town a fortress. Build it in Humaita first, then wherever the enemy fleet can come up the river." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CASAMATA_TEXT" Text="Humaita, on a bend of the Paraguay above its mouth, was the strongest fortress of South America: a line of brick casemates and open batteries with some hundred guns, the London Battery the strongest of them, and a chain boom stretched across the river on pontoons. With the trench lines of Curupayty and Tuyuti in front of it, it held the Allied armies and fleet in check from 1866 until it was abandoned in July 1868." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA" Text="Naval Arsenal" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA_HELP" Text="Brazilian replacement for the Harbor. Naval units built here start with +15 XP, and 1 [ICON_GOLD] maintenance instead of 2." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA_STRATEGY" Text="The Naval Arsenal trains the crews of the imperial fleet. Build it in Rio Grande and Porto Alegre, and every frigate and ironclad leaves it with a head start." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ARSENAL_MARINHA_TEXT" Text="The Arsenal de Marinha of Rio de Janeiro built and repaired the steamers of the Imperial Navy; from 1865 it built ironclads as well, the Tamandare, the Barroso and the Para-class monitors among them. With its training schools it gave Brazil the only modern navy of South America, the force that won at Riachuelo and forced the passage of Humaita." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA" Text="Customs House" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA_HELP" Text="Argentine replacement for the Market. +3 [ICON_GOLD] Gold instead of +1, and the Market&#x27;s +25% [ICON_GOLD] Gold." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA_STRATEGY" Text="The Customs House turns trade into money for the war. Build it in Buenos Aires and the river ports first." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ADUANA_TEXT" Text="The customs house of Buenos Aires, through which passed almost all the trade of the Plata, was the treasury of the Argentine Republic: import and export duties paid for most of the national budget. Mitre financed his share of the war with them and with loans raised in London and from the Banco de la Provincia." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA" Text="Estancia" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA_HELP" Text="Colorado replacement for the Stable. 80 [ICON_PRODUCTION] instead of 100, and no maintenance." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA_STRATEGY" Text="The Estancia raises horses and riders for the Colorado army at no cost. Build it in every town of the interior." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ESTANCIA_TEXT" Text="The estancias, the great cattle ranches of the Banda Oriental, were the base of every Uruguayan army of the nineteenth century: the caudillos raised their followings among the gauchos and peons of the estancias, and the herds fed and mounted them on campaign." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA" Text="Ciudadela" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA_HELP" Text="Blanco replacement for the Walls. +8 [ICON_STRENGTH] City Defense Strength instead of +5, and +75 Hit Points instead of +50." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA_STRATEGY" Text="The Ciudadela makes every Blanco town a place to be besieged, not stormed. Build it first in Montevideo and Paysandu." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CIUDADELA_TEXT" Text="The Ciudadela, the citadel of the Spanish walls of Montevideo, stood at the gate of the old city. The walls themselves had been pulled down from 1829, but the Blanco government ringed the city with new trenches and batteries in 1864, and Montevideo had already held out against a nine-year siege, the Guerra Grande of 1843-1851." />
+  </Language_en_US>
+  <Language_RU_RU>
+    <Replace Tag="TXT_KEY_LEADER_ODA_NOBUNAGA" Text="Франсиско Солано Лопес" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_NOBUNAGA_PEDIA" Text="Франсиско Солано Лопес (1827-1870), старший сын президента Карлоса Антонио Лопеса, в восемнадцать лет стал бригадным генералом, а в 1853-1854 годах был послан в Европу покупать оружие и корабли и нанимать инженеров; вернулся он с Элизой Линч. В октябре 1862 года он сменил отца на посту президента Парагвая.[NEWLINE][NEWLINE]Его война с Бразилией, Аргентиной и Уругваем длилась больше пяти лет и стоила Парагваю большей части мужчин. Выбитый из Умаиты, Асунсьона и Кордильеры, он сражался на северо-востоке, пока 1 марта 1870 года не был убит бразильскими солдатами у Серро-Кора." />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_DESC" Text="Республика Парагвай" />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_SHORT_DESC" Text="Парагвай" />
+    <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Парагвайский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Маршал Лопес, сегодня, 13 декабря 1864 года, Парагвай объявляет войну Бразильской империи. Бразильская армия вошла в Восточную полосу, чтобы свергнуть правительство бланкос, единственного друга Парагвая на Ла-Плате, а вы ещё в августе предупредили Рио, что не останетесь в стороне. Ваша армия крупнейшая в Южной Америке: тридцать тысяч человек, обученных в Серро-Леоне с марта, крепость Умаита, запирающая реку, железная дорога, арсенал и верфь в Асунсьоне, пароходы на Парагвае.[NEWLINE][NEWLINE]Бейте первым. Завтра полковник Барриос отплывает в Мату-Гросу, а конница Рескина идёт на Дорадус и Миранду. Затем двигайтесь на юг на помощь Монтевидео, через Корриентес, разрешит это Митре или нет. У Бразилии в десять раз больше людей и флот, с которым вам не сравниться; ваши солдаты никогда не сдадутся." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="Нация под ружьём" />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Раненые отряды сражаются так, будто полностью здоровы. +1 [ICON_CULTURE] культуры от каждой рыболовецкой лодки и +2 [ICON_CULTURE] от каждого атолла." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_6" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_7" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_1" Text="Вы нападаете на Парагвай? Спросите бразильцев, во что это обходится." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_2" Text="Ещё один враг. Найдётся место и для него." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_3" Text="У Умаиты хватит пушек и на вас." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_1" Text="Тогда Парагвай будет драться с вами, как дерётся с Бразилией: до конца." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_2" Text="Да будет так. Наши реки и болота встретят вас недружелюбно." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_3" Text="Война. Ответит каждый парагваец." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_1" Text="Я умираю вместе с моей родиной." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_2" Text="Берите Асунсьон. После него придётся брать каждый холм и каждое болото." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_3" Text="Парагвай побеждён. Он не сдался." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_4" Text="Я умираю вместе с моей родиной." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_ANGRY" Text="Взнос, будьте любезны." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_HAPPY" Text="Платите и держитесь в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_NEUTRAL" Text="За войну надо платить. Вы внесёте свою долю." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_2" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_3" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DISAGREE_SHORT_5" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_1" Text="Франсиско Солано Лопес, президент Республики Парагвай и маршал её армий." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_2" Text="Добро пожаловать в Асунсьон. Перед вами маленький народ, который не спрашивает разрешения у соседей." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_FIRSTGREETING_3" Text="Парагвай принимает вас. Говорите прямо; мы воюем." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_2" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_3" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_5" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_6" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GOODBYE_7" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_2" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_5" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_GREETING_7" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_7" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LETSHEARIT_8" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_LOSEWAR_1" Text="Передышка. Не мир." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_ANGRY" Text="Есть предложение." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_HAPPY" Text="Подумайте об этом." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADEREQUEST_NEUTRAL" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_ANGRY" Text="Невозможно." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_HAPPY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_ANGRY" Text="Решено." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_HAPPY" Text="Мы никому не платим." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_1" Text="Парагвай не блефует." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_3" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_4" Text="Парагвай не блефует." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_5" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_WINWAR_1" Text="Река наша. Теперь Ла-Плата будет слушать Асунсьон." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Педру II" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_PEDIA" Text="Педру II (1825-1891), император Бразилии с 1831 года, коронованный в 1841-м, почти полвека правил как конституционный монарх: покровитель наук и искусств, корреспондент Пастера и Виктора Гюго, путешественник, читавший на десятке языков.[NEWLINE][NEWLINE]В сентябре 1865 года он лично приехал к осаждённой Уругваяне и отвергал любой компромисс с Лопесом, пока война не кончилась гибелью парагвайского вождя. Отмена рабства в 1888 году лишила его поддержки плантаторов, и в ноябре 1889 года военный переворот провозгласил республику. Он умер в изгнании в Париже." />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_DESC" Text="Бразильская империя" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Бразилия" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Бразильский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Ваше величество, Империя ввела армию в Восточную полосу, чтобы защитить бразильцев уругвайского пограничья, а эскадра адмирала Тамандаре держит реку Уругвай и Ла-Плату. Колорадос Флореса наши союзники; Пайсанду в осаде. И вот диктатор Парагвая захватил наш пароход с новым губернатором Мату-Гросу на борту и объявил Империи войну.[NEWLINE][NEWLINE]Мату-Гросу почти беззащитна и лежит в месяце пути от Рио. Быстро закончите войну в Уругвае, поднимите добровольцев нации, проведите флот вверх по рекам к Умаите и Асунсьону и сделайте аргентинцев союзниками. Бразилия велика и медленно поднимается; поднявшись, она не останавливается." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="Императорский флот" />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] к передвижению всех морских отрядов. Один дополнительный шпион." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_6" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_7" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_ATTACKED_1" Text="Вы нападаете на Империю? У Бразилии больше людей, чем у вас пуль." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_ATTACKED_3" Text="Через месяц флот будет на ваших реках." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_1" Text="Тогда Империя будет защищаться, сколько бы это ни длилось." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_2" Text="Да будет так. Бразилия не начинает войн; она их заканчивает." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DECLAREWAR_3" Text="Война. Мне жаль, и я не отступлю." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_1" Text="Империя пала. Бразилия остаётся." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_2" Text="Берите юг. Бразилию вам не взять." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEFEATED_3" Text="Я проиграл. Пусть рассудит история." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_ANGRY" Text="Взнос, будьте любезны." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_HAPPY" Text="Платите и держитесь в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DEMANDTRIBUTE_NEUTRAL" Text="За войну надо платить. Вы внесёте свою долю." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_2" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_3" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_5" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_6" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_1" Text="Педру II, конституционный император и вечный защитник Бразилии." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_2" Text="Добро пожаловать. Империя принимает вас; прошу, садитесь." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_3" Text="Бразилия приветствует вас. Надеюсь, вы с вестями о мире, хотя боюсь, что нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_FIRSTGREETING_4" Text="Педру II, конституционный император и вечный защитник Бразилии." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_2" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_3" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_5" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_6" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GOODBYE_7" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_2" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_5" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_GREETING_7" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_7" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LETSHEARIT_8" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_LOSEWAR_1" Text="Перемирие. Империя терпелива." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_ANGRY" Text="Есть предложение." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_HAPPY" Text="Подумайте об этом." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADEREQUEST_NEUTRAL" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_ANGRY" Text="Невозможно." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_HAPPY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_ANGRY" Text="Решено." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_HAPPY" Text="Мы никому не платим." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_1" Text="Империя не блефует." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_3" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_4" Text="Империя не блефует." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_5" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_6" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WINWAR_1" Text="Война окончена. Теперь надо залечить раны." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR" Text="Бартоломе Митре" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_PEDIA" Text="Бартоломе Митре (1821-1906), солдат, поэт, переводчик Данте и историк Сан-Мартина и Бельграно, возглавил Буэнос-Айрес в борьбе с Конфедерацией Уркисы, победил при Павоне в 1861 году и в 1862-м был избран первым президентом воссоединённой Аргентинской республики.[NEWLINE][NEWLINE]С мая 1865 года главнокомандующий союзными армиями, он руководил кампанией в Корриентесе и наступлением в Парагвай до неудачи у Курупайти и окончательно покинул фронт в январе 1868 года. В 1870 году он основал газету «Ла Насьон»." />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_DESC" Text="Аргентинская Республика" />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_SHORT_DESC" Text="Аргентина" />
+    <Replace Tag="TXT_KEY_CIV_MOROCCO_ADJECTIVE" Text="Аргентинский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_MOROCCO_TEXT" Text="Президент Митре, через два года после Павона республика снова едина, во главе с Буэнос-Айресом, и вы намерены это сохранить. Восточная полоса воюет, в ней стоит бразильская армия, а Лопес в Парагвае вооружается и рассуждает о равновесии на Ла-Плате. Аргентина нейтральна и должна оставаться такой, сколько сможет.[NEWLINE][NEWLINE]Следите за Корриентесом, через который армиям Лопеса придётся идти к Бразилии или Уругваю, и за Энтре-Риосом, где всадники всё ещё верны Уркисе. Если Парагвай вынудит вас, вам понадобятся деньги и флот Бразилии; Бразилии понадобятся ваша армия и ваши порты." />
+    <Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA_SHORT" Text="Порт Буэнос-Айреса" />
+    <Replace Tag="TXT_KEY_TRAIT_GATEWAY_AFRICA" Text="+3 [ICON_GOLD] золота и +1 [ICON_CULTURE] культуры за каждый торговый путь с другой цивилизацией. Владельцы торговых путей получают +2 [ICON_GOLD] золота за каждый путь в Аргентину." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_1" Text="Вы нападаете на Аргентинскую Республику? Поднимется вся республика." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_2" Text="Ещё один враг. Дома у нас бывало и хуже." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_ATTACKED_3" Text="Хорошо. Ответят линейные батальоны." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_1" Text="Через двадцать четыре часа в казармы, через две недели в поход, через три месяца в Асунсьоне." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_2" Text="Да будет так. Республика ответит." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DECLAREWAR_3" Text="Война. Вы её выбрали." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_1" Text="Республика побеждена. Аргентинцы нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_2" Text="Берите Буэнос-Айрес. Пампу вам не удержать." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEFEATED_3" Text="Вот и конец." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_ANGRY" Text="Взнос, будьте любезны." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_HAPPY" Text="Платите и держитесь в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DEMANDTRIBUTE_NEUTRAL" Text="За войну надо платить. Вы внесёте свою долю." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_2" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_3" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_5" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_6" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_1" Text="Бартоломе Митре, президент Аргентинской Республики." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_2" Text="Добро пожаловать в Буэнос-Айрес. Республика живёт в мире и хочет в нём остаться." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_FIRSTGREETING_3" Text="Аргентина принимает вас. Поговорим о торговле или о войне?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_2" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_3" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_5" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GOODBYE_6" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_2" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_5" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_GREETING_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LOSEWAR_1" Text="Перемирие. Республике оно нужно." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_LOSEWAR_2" Text="Согласен, пока." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_ANGRY" Text="Есть предложение." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_HAPPY" Text="Подумайте об этом." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADEREQUEST_NEUTRAL" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_ANGRY" Text="Невозможно." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_HAPPY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_ANGRY" Text="Решено." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_HAPPY" Text="Мы никому не платим." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_1" Text="Республика не блефует." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WARBLUFF_3" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_1" Text="Война окончена. Пусть республика вернётся к работе." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_2" Text="Победа." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_KHAN" Text="Венансио Флорес" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_KHAN_PEDIA" Text="Венансио Флорес (1808-1868), каудильо колорадос и участник Великой войны, был президентом Уругвая в 1854-1855 годах. В изгнании в Буэнос-Айресе он служил Митре при Павоне, а в апреле 1863 года при молчаливой поддержке Митре вторгся в Уругвай: это был Освободительный крестовый поход.[NEWLINE][NEWLINE]С помощью Бразилии он взял Пайсанду, а в феврале 1865 года Монтевидео, где правил как временный губернатор. Он подписал договор о Тройственном союзе, командовал уругвайской дивизией при Ятае и Туюти и в 1866 году вернулся домой. 19 февраля 1868 года он был убит на улице Монтевидео, в тот же день, что и его соперник Бернардо Берро." />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_DESC" Text="Партия Колорадо (Флорес)" />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_SHORT_DESC" Text="Колорадос" />
+    <Replace Tag="TXT_KEY_CIV_MONGOL_ADJECTIVE" Text="Колорадский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT" Text="Генерал Флорес, через двадцать месяцев после того, как вы с горсткой людей высадились у Ринкон-де-лас-Гальинас, Освободительный крестовый поход держит север и центр Восточной полосы. Сальто сдался, Мело ваш, и вместе с бразильской армией и эскадрой вы осаждаете Пайсанду, где гарнизон Леандро Гомеса отказывается сдаться.[NEWLINE][NEWLINE]Возьмите Пайсанду, затем идите на Монтевидео и выгоните правительство бланкос. Бразилия ваш союзник, Аргентина ваш друг; Парагвай объявил себя защитником бланкос. Выиграйте Восточную полосу, и, возможно, долг союзникам придётся платить в Парагвае." />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT" Text="Освободительный крестовый поход" />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="Бонус к боевой силе (+30%) в бою с отрядами городов-государств и при атаке города-государства. Все конные отряды получают +1 [ICON_MOVES] к передвижению." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_1" Text="Вы нападаете на колорадос? Мы воюем два года; ещё один враг мало что меняет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_2" Text="Ещё один враг. По коням." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_ATTACKED_3" Text="Хорошо. Вы увидите нас раньше, чем услышите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_1" Text="Тогда ответят пики." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_2" Text="Да будет так. Страна принадлежит тому, кто по ней скачет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DECLAREWAR_3" Text="Война." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_1" Text="Крестовый поход разбит. Колорадос нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_2" Text="Берите города. Страна остаётся нашей." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEFEATED_3" Text="Вот и конец, пока." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_ANGRY" Text="Взнос, будьте любезны." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_HAPPY" Text="Платите и держитесь в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DEMANDTRIBUTE_NEUTRAL" Text="За войну надо платить. Вы внесёте свою долю." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_2" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_3" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_5" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_6" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_1" Text="Венансио Флорес, генерал Освободительного крестового похода." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_2" Text="Добро пожаловать в лагерь. Вы застали нас в седле, как всегда." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_FIRSTGREETING_3" Text="Колорадос принимают вас. Покороче; на рассвете выступаем." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_2" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_3" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_5" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GOODBYE_6" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_2" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_5" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_GREETING_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_LOSEWAR_1" Text="Перемирие. Коням нужен отдых." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_ANGRY" Text="Есть предложение." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_HAPPY" Text="Подумайте об этом." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADEREQUEST_NEUTRAL" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_ANGRY" Text="Невозможно." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_HAPPY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_ANGRY" Text="Решено." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_HAPPY" Text="Мы никому не платим." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_1" Text="Мы не блефуем." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WARBLUFF_3" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_GENGHIS_WINWAR_1" Text="Восточная полоса свободна. Теперь будем ею править." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE" Text="Атанасио Агирре" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Атанасио Агирре (1801-1875), политик партии бланкос и председатель сената, стал президентом Уругвая 1 марта 1864 года, когда мятеж Флореса разрастался, а отношения с Бразилией рушились. Он отверг бразильский ультиматум в августе 1864 года и искал союза с Парагваем.[NEWLINE][NEWLINE]Его полномочия истекли 15 февраля 1865 года, когда Пайсанду уже пал, а Монтевидео был в осаде; его преемник Томас Вильяльба 20 февраля договорился о сдаче города Флоресу. Агирре уехал в изгнание, позже вернулся в Монтевидео и умер там в 1875 году." />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="Правительство Монтевидео (бланкос)" />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Бланкос" />
+    <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Бланко" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="Президент Агирре, законное правительство республики осаждено со всех сторон. Флорес и его колорадос держат внутренние земли; Бразильская империя вторглась на север, чтобы им помочь, а её флот блокирует реку Уругвай. Сальто пал, а Пайсанду под командованием Леандро Гомеса держится под бразильскими пушками. Один лишь Парагвай во всей Южной Америке встал на вашу сторону.[NEWLINE][NEWLINE]Удержите Монтевидео и Пайсанду, сохраните в поле колонны Саа и Муньоса и ждите армий Лопеса. Бланкос уже выдержали в Монтевидео девятилетнюю осаду; выдержат и теперь." />
+    <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT" Text="Защитники законов" />
+    <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH" Text="Бонус к боевой силе (+20%) в бою с отрядами цивилизации, у которой больше городов, чем у вас." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_1" Text="Вы нападаете на законное правительство? Вы присоединяетесь к имперскому вторжению." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_2" Text="Ещё один враг. Нам не привыкать быть в меньшинстве." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_ATTACKED_3" Text="Хорошо. Стены заняты." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_1" Text="Тогда Монтевидео снова будет в осаде. Он уже выстоял однажды." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_2" Text="Да будет так." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DECLAREWAR_3" Text="Война. Ответят защитники законов." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_1" Text="Монтевидео пал. Бланкос вернутся." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_2" Text="Берите город. Дело вам не взять." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEFEATED_3" Text="Вот и конец." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_ANGRY" Text="Взнос, будьте любезны." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_HAPPY" Text="Платите и держитесь в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DEMANDTRIBUTE_NEUTRAL" Text="За войну надо платить. Вы внесёте свою долю." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_2" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_3" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_5" Text="Никогда." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_6" Text="Отказано." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_1" Text="Атанасио Агирре, президент Восточной Республики Уругвай." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_2" Text="Добро пожаловать в Монтевидео. Правительство республики всё ещё здесь, что бы ни говорили в Рио." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_FIRSTGREETING_3" Text="Законное правительство принимает вас." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_2" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_3" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_5" Text="До следующей встречи." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GOODBYE_6" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_2" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_5" Text="В чём дело?" />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_GREETING_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LOSEWAR_1" Text="Перемирие. Городу оно нужно." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_LOSEWAR_2" Text="Согласен, пока." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_ANGRY" Text="Есть предложение." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_HAPPY" Text="Подумайте об этом." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADEREQUEST_NEUTRAL" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_ANGRY" Text="Невозможно." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_HAPPY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_ANGRY" Text="Решено." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_HAPPY" Text="Мы никому не платим." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_1" Text="Мы не блефуем." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WARBLUFF_3" Text="Вы пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_1" Text="Республика свободна от захватчиков. Теперь законы." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_2" Text="Победа." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_TITLE" Text="Война с Империей" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_TEXT" Text="12 ноября парагвайская канонерка задержала на реке Парагвай бразильский пакетбот «Маркиз де Олинда» с новым губернатором Мату-Гросу на борту. Сегодня Парагвай объявляет войну Бразилии, и флотилия полковника Висенте Барриоса уходит вверх по реке в Мату-Гросу. «Маркиз де Олинда» вливается в парагвайский флот в Консепсьоне." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_COIMBRA_TITLE" Text="Форт Коимбра" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_COIMBRA_TEXT" Text="Колонна Барриоса высаживается у форта Коимбра на Парагвае. Гарнизон подполковника Портокарреру, около 155 человек, держится два дня и в ночь на 28 декабря уходит вверх по реке. Батарея присоединяется к колонне Барриоса в Фуэрте-Олимпо." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TITLE" Text="Дорадус" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_DOURADOS_TEXT" Text="Всадники полковника Франсиско Исидоро Рескина переходят Апу и вступают в Мату-Гросу. В военной колонии Дорадус лейтенант Антониу Жуан Рибейру и его пятнадцать солдат отказываются сдаться и погибают. Два полка колонны Рескина собираются в Фуэрте-Белья-Виста." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TITLE" Text="Юг Мату-Гросу" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORUMBA_TEXT" Text="Албукерки и Корумба оставлены без боя, на реке захвачен пароход «Аньямбаи», 12 января падает Миранда. Пушки, склады и скот постов уходят в Асунсьон. Парагвай, удерживающий город Мату-Гросу, получает 300 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TITLE" Text="Война с Аргентиной" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_WAR_ARG_TEXT" Text="Митре отказал парагвайским армиям в проходе через Корриентес. Парагвайский конгресс объявляет войну Аргентинской республике; в Буэнос-Айресе узнают об этом только в апреле. Парагвай и Аргентина в войне, и никакой мир её не закончит." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TITLE" Text="Вторжение в Корриентес" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CORRIENTES_TEXT" Text="Пять парагвайских пароходов захватывают в порту Корриентеса аргентинские пароходы «25 де Майо» и «Гуалегуай»; на следующий день парагвайские войска занимают город, и армия генерала Венсеслао Роблеса, около 25 000 человек, идёт на юг вдоль Параны. Армия Роблеса и захваченный «25 де Майо» собираются в Умаите." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TITLE" Text="Эстигаррибия переходит Уругвай" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_ESTIGARRIBIA_TEXT" Text="Колонна подполковника Антонио де ла Крус Эстигаррибии, около 12 000 человек, переходит Уругвай у Сан-Боржи и вступает в Риу-Гранди-ду-Сул; майор Педро Дуарте с отрядом идёт вниз по правому берегу. Колонна собирается в Энкарнасьоне." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_EVACUATION_TITLE" Text="Эвакуация Корриентеса" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_EVACUATION_TEXT" Text="После Риачуэло и гибели колонны Эстигаррибии Лопес приказывает армии оставить Корриентес. К началу ноября генерал Рескин переводит её обратно за Парану у Пасо-де-ла-Патрия, угоняя скот провинции. Два ветеранских батальона собираются в Умаите." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_TUYUTI_TITLE" Text="Туюти" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_TUYUTI_TEXT" Text="Лопес бросает около 24 000 человек на лагерь союзников у Туюти, в болотах к северу от Параны. Атака проваливается; Парагвай теряет около 13 000 убитыми и ранеными в крупнейшем сражении в истории Южной Америки. Парагвай теряет 300 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CURUPAYTY_TITLE" Text="Курупайти" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CURUPAYTY_TEXT" Text="Около 20 000 союзных солдат под командованием Митре штурмуют окопы Курупайти, вырытые генералом Хосе Эдувихисом Диасом перед Умаитой. Штурм отбит: союзники теряют от четырёх до пяти тысяч человек, защитники меньше сотни. Парагвай, удерживающий Умаиту, ставит там две батареи; Аргентина теряет 300 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TITLE" Text="Нация под ружьём" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TEXT" Text="Армии Парагвая истощены. Под ружьё ставят четырнадцатилетних мальчиков и стариков, в строй встают вольноотпущенники, а в 1867 году женщины Асунсьона и других городов отдают государству свои драгоценности. Парагвай получает 400 золота и ополчение в шести своих городах." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TITLE" Text="Сан-Фернандо" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TEXT" Text="В лагере Сан-Фернандо на Тебикуари трибуналы Лопеса судят сотни офицеров, чиновников и иностранцев, обвинённых в заговоре, среди них его собственных братьев. Большинство расстреляны. Парагвай теряет великого полководца и 200 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TITLE" Text="Серро-Кора" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TEXT" Text="На реке Акидабан, на дальнем северо-востоке, бразильские войска окружают последний лагерь армии Лопеса. Лопес убит; война окончена. Парагвай потерял значительную часть населения, по большинству оценок больше половины." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TITLE" Text="Набор" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TEXT" Text="Новые батальоны, обученные в Серро-Леоне, идут в столицу. В Асунсьоне собирается парагвайская пехота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TITLE" Text="Подкрепления из Рио" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TEXT" Text="Бригада примерно в 1700 человек из Рио-де-Жанейро морем прибывает на реку Уругвай, чтобы присоединиться к Южной армии. Два батальона собираются на Уругвае, в бразильском или колорадском городе." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_VOLUNTARIOS_TITLE" Text="Добровольцы родины" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_VOLUNTARIOS_TEXT" Text="Императорский указ создаёт корпус «Добровольцев родины»: им обещаны земля, жалованье и пенсия. Первые батальоны заполняются быстро. Четыре батальона собираются в Порту-Алегри и Риу-Гранди." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_MONTEVIDEO_TITLE" Text="Осада Монтевидео" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_MONTEVIDEO_TEXT" Text="Адмирал Тамандаре объявляет блокаду Монтевидео, а армия Мены Баррету и колорадос Флореса подходят к городу с суши. Два батальона и батарея Южной армии собираются в городе колорадос." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_RIACHUELO_TITLE" Text="Риачуэло" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_RIACHUELO_TEXT" Text="Парагвайский флот атакует эскадру адмирала Баррозу в устье Риачуэло ниже Корриентеса. Флагман Баррозу «Амазонас» таранит парагвайские пароходы; Парагвай теряет четыре парохода и большую часть шат, и Парана остаётся за союзниками. Бразилия получает два парохода у Корриентеса; Парагвай теряет два речных парохода." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EMPEROR_TITLE" Text="Император в поле" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EMPEROR_TEXT" Text="Педру II со своими зятьями графом д&#x27;Э и герцогом Саксонским прибывает в лагерь союзников под Уругуаяной. Бразилия получает императорскую ставку, великого полководца, и 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_URUGUAIANA_TITLE" Text="Капитуляция Уругуаяны" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_URUGUAIANA_TEXT" Text="Перед Педру II, Митре и Флоресом Эстигаррибия сдаёт Уругуаяну с примерно 5500 голодных солдат. Вторжение в Риу-Гранди-ду-Сул окончено. Бразилия, удерживающая Уругуаяну, вступает в золотой век." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EXPEDITION_TITLE" Text="Экспедиция в Мату-Гросу" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_EXPEDITION_TEXT" Text="Колонна, собранная в Сан-Паулу и Минас-Жерайсе, после многомесячного марша через внутренние земли выходит к Кошину; к ней присоединяются всадники кадиуэу, давние союзники Бразилии. Колонна и кадиуэу собираются на юге Мату-Гросу." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLAD_TITLE" Text="Первый броненосец" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLAD_TEXT" Text="Броненосный пароход «Бразил», построенный во Франции, присоединяется к эскадре на Ла-Плате, первый из бразильских броненосцев. «Бразил» приходит в аргентинский или бразильский порт." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_PASO_PATRIA_TITLE" Text="Пасо-де-ла-Патрия" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_PASO_PATRIA_TEXT" Text="Под прикрытием флота союзная армия переправляется через Парану у Пасо-де-ла-Патрия; Озориу первым ступает на парагвайский берег, и Лопес оставляет форт Итапиру. 1-й армейский корпус Бразилии, аргентинский корпус и пехота колорадос собираются на Паране." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLADS_TITLE" Text="Броненосцы из Арсенала" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_IRONCLADS_TEXT" Text="«Тамандаре», «Баррозу» и «Риу-ди-Жанейру», броненосцы, построенные в морском арсенале Рио-де-Жанейро, присоединяются к эскадре. Три броненосца приходят в аргентинский или бразильский порт." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUZU_TITLE" Text="Курусу" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUZU_TEXT" Text="2-й армейский корпус виконта Порту-Алегри штурмует парагвайскую батарею у Курусу, на реке ниже Курупайти. Накануне броненосец «Риу-ди-Жанейру» подорвался на двух минах и затонул с большей частью экипажа. Бразилия теряет «Риу-ди-Жанейру»; 2-й армейский корпус собирается на Паране." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CAXIAS_TITLE" Text="Кашиас" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CAXIAS_TEXT" Text="Маркиз Кашиас, самый опытный генерал Бразилии, принимает командование бразильскими войсками в Парагвае. Он реорганизует армию, снабжение и госпитали и наблюдает за парагвайскими линиями с привязных аэростатов. Бразилия получает Кашиаса, великого полководца, и 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CHOLERA_TITLE" Text="Холера" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CHOLERA_TEXT" Text="В лагерях союзников вспыхивает холера, переходит в Корриентес и на парагвайские позиции, а позже доходит до Буэнос-Айреса. Умирают тысячи. Сухопутные войска Бразилии, Аргентины и колорадос теряют 30 единиц здоровья, войска Парагвая 20; никто от этого не гибнет." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LAGUNA_TITLE" Text="Отступление из Лагуны" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LAGUNA_TEXT" Text="Колонна Мату-Гросу перешла Апу и дошла до эстансии Лагуна. Без припасов, преследуемая парагвайской конницей, поражённая холерой и степными пожарами, она отходит к Акидауане; её командир полковник Камизан умирает в пути. Бразилия теряет два отряда колонны Мату-Гросу." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUPAYTY_PASSED_TITLE" Text="Прорыв у Курупайти" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CURUPAYTY_PASSED_TEXT" Text="Броненосцы адмирала Жоакина Жозе Инасиу проходят мимо батарей Курупайти и становятся на якорь ниже Умаиты. К эскадре присоединяются ещё два броненосца, «Лима Баррус» и «Силваду»." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_TAYI_TITLE" Text="Таи" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_TAYI_TEXT" Text="Союзные войска берут Таи на реке выше Умаиты. Крепость отрезана по воде от Асунсьона. 3-й армейский корпус Бразилии собирается на реке." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_PASSED_TITLE" Text="Прорыв у Умаиты" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_PASSED_TEXT" Text="Шесть бразильских броненосцев ночью проходят мимо батарей и цепи Умаиты; через несколько дней три из них подходят к Асунсьону и обстреливают его, и правительство покидает столицу ради Луке. К эскадре присоединяются речные мониторы «Пара», «Алагоас» и «Риу-Гранди»." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_FALLS_TITLE" Text="Падение Умаиты" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_HUMAITA_FALLS_TEXT" Text="Парагвайцы ночью уходят из Умаиты через реку в Чако; союзники вступают в крепость, а в начале августа сдаются последние из её гарнизона, голодавшие в болотах. Бразилия, чьи союзники держат Умаиту, получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_DEZEMBRADA_TITLE" Text="Дезембрада" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_DEZEMBRADA_TEXT" Text="Кашиас переводит армию через реку по дороге, проложенной через Чако, и высаживается в тылу парагвайской линии. В декабре он побеждает при Итороро, Аваи и Ломас-Валентинас, а 30 декабря сдаётся Ангостура. Армия Кашиаса собирается у Асунсьона." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_ASUNCION_TITLE" Text="Занятие Асунсьона" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_ASUNCION_TEXT" Text="Союзные войска входят в опустевший Асунсьон, и бразильцы занимают столицу. Бразилия, чьи союзники держат Асунсьон, получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_COUNT_EU_TITLE" Text="Граф д&#x27;Э" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_COUNT_EU_TEXT" Text="Гастон Орлеанский, граф д&#x27;Э, зять императора, принимает командование бразильской армией в Парагвае для кампании в Кордильере. Бразилия получает графа д&#x27;Э, великого полководца." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CORDILLERA_TITLE" Text="Кордильера" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_CORDILLERA_TEXT" Text="Армия графа д&#x27;Э штурмует Пирибебуй, последнюю столицу Лопеса, и через четыре дня у Акоста-Нью уничтожает парагвайский арьергард, состоявший в основном из мальчиков. Три батальона и кавалерийский полк собираются у Парагуари." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LEVY_TITLE" Text="Добровольцы родины" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_LEVY_TEXT" Text="В Порту-Алегри собирается новый батальон «Добровольцев родины»." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TITLE" Text="В казармы" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MOBILIZATION_TEXT" Text="Весть о захвате Корриентеса доходит до Буэнос-Айреса. Митре провозглашает: через двадцать четыре часа в казармы, через две недели в поход, через три месяца в Асунсьоне. Национальная гвардия призвана. Четыре батальона собираются в Буэнос-Айресе и Росарио; Аргентина получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TITLE" Text="Договор о Тройственном союзе" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_ALLIANCE_TEXT" Text="В Буэнос-Айресе Аргентина, Бразильская империя и правительство Флореса подписывают тайный договор: воевать до свержения Лопеса, не заключать сепаратного мира, союзными армиями командует Митре. Бразилия, Аргентина и колорадос становятся союзниками с закреплённым миром; Аргентина вступает в войну с бланкос, колорадос с Парагваем, и эти войны закреплены. Аргентина получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TITLE" Text="Паунеро в Корриентесе" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_PAUNERO_TEXT" Text="Генерал Венсеслао Паунеро высаживается в Корриентесе с реки, на день отбивает город у парагвайцев и снова грузится на суда. Дивизия Паунеро собирается на Паране." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TITLE" Text="Басуальдо" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_BASUALDO_TEXT" Text="В лагере Басуальдо всадники, которых Уркиса собрал в Энтре-Риосе, не желая воевать с Парагваем ради Буэнос-Айреса, тысячами разъезжаются по домам. Аргентина теряет два кавалерийских отряда." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_TOLEDO_TITLE" Text="Толедо" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_TOLEDO_TEXT" Text="Второй сбор энтрерианской конницы распадается у Толедо. Аргентина теряет кавалерийский отряд и 200 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MONTONERAS_TITLE" Text="Монтонеры" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MONTONERAS_TEXT" Text="«Революция колорадос» в Мендосе и федералистское восстание Фелипе Варелы охватывают запад республики; Митре приходится снять войска с фронта, а в феврале уехать самому. Аргентина теряет два пехотных отряда и 300 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MITRE_LEAVES_TITLE" Text="Митре покидает войну" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_MITRE_LEAVES_TEXT" Text="Вице-президент Маркос Пас умирает от холеры, и Митре возвращается в Буэнос-Айрес, чтобы взять на себя правительство; на фронт он больше не вернётся. Главнокомандующим союзными армиями становится Кашиас. Аргентина теряет два пехотных отряда; Бразилия получает 500 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_LEVY_TITLE" Text="Национальная гвардия" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ARG_LEVY_TEXT" Text="В Буэнос-Айресе собирается новый батальон национальной гвардии." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_PAYSANDU_TITLE" Text="Пайсанду" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_PAYSANDU_TEXT" Text="После месяца осады и обстрела бразильской эскадрой Пайсанду падает. Его комендант Леандро Гомес расстрелян после сдачи. Колорадос, когда Пайсанду в их руках или в руках бразильцев, получают 200 золота; бланкос теряют 200." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_YATAY_TITLE" Text="Ятай" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_YATAY_TEXT" Text="Авангард Флореса из уругвайских, аргентинских и бразильских войск настигает колонну майора Дуарте, около 3000 парагвайцев, у ручья Ятай на правом берегу Уругвая и уничтожает её. Восточная дивизия собирается в Сальто; к ней на Уругвае присоединяется аргентинский батальон." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_FLORES_TITLE" Text="Убийство Флореса" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_FLORES_TEXT" Text="Венансио Флорес, уехавший с фронта в 1866 году править Уругваем, заколот на улице Монтевидео; в тот же день убит его давний соперник Бернардо Берро. Колорадос теряют великого полководца и 300 золота." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_LEVY_TITLE" Text="Лансерос" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_COL_LEVY_TEXT" Text="На севере к колорадос присоединяются новые всадники." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_JAGUARAO_TITLE" Text="Набег на Жагуаран" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_JAGUARAO_TEXT" Text="Авангард бланкос генерала Басилио Муньоса переходит в Риу-Гранди-ду-Сул и атакует Жагуаран; национальная гвардия города отбивает его, и Муньос уходит обратно в Восточную полосу. Два полка авангарда Муньоса собираются на востоке." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TITLE" Text="Монтевидео сражается" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_DEFIANCE_TEXT" Text="Срок полномочий Агирре истекает. В действительности его преемник Томас Вильяльба через пять дней сдал Монтевидео Флоресу; в этом сценарии правительство бланкос отвергает условия и готовит город к долгой осаде. Бланкос получают 300 золота и два батальона национальной гвардии в Монтевидео." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TITLE" Text="Национальная гвардия" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_BLA_LEVY_TEXT" Text="В Монтевидео собирается новый батальон национальной гвардии." />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TITLE" Text="Конец Тройственного союза" />
+    <Replace Tag="TXT_KEY_PAR1864_EVT_ALLIANCE_END_TEXT" Text="Парагвай и бланкос потеряли все столицы. Договор, связывавший Бразилию, Аргентину и колорадос, исполнен, и закреплённый мир между ними снят: отныне любой из них может начать войну с другим." />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_PAR" Text="Парагвай" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BRA" Text="Бразильская империя" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_ARG" Text="Аргентина" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_COL" Text="Колорадос" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BLA" Text="Бланкос" />
+    <Replace Tag="TXT_KEY_PAR1864_SIDE_BARB" Text="Народы Чако" />
+    <Replace Tag="TXT_KEY_PAR1864_TURN" Text="Ход {1_Num}" />
+    <Replace Tag="TXT_KEY_PAR1864_TURN_TT" Text="Ход {1_Num} войны: две недели за ход, счёт с 13 декабря 1864 года" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_1" Text="января" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_2" Text="февраля" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_3" Text="марта" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_4" Text="апреля" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_5" Text="мая" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_6" Text="июня" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_7" Text="июля" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_8" Text="августа" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_9" Text="сентября" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_10" Text="октября" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_11" Text="ноября" />
+    <Replace Tag="TXT_KEY_PAR1864_MONTH_12" Text="декабря" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA" Text="Шата" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA_HELP" Text="Замена фрегата у Парагвая. Буксируемая орудийная баржа: 110 [ICON_PRODUCTION] вместо 185, та же 28 [ICON_RANGED_STRENGTH] дальнобойная сила, но 16 [ICON_STRENGTH] боевой силы вместо 25 и 3 [ICON_MOVES] передвижения вместо 5." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_CHATA_STRATEGY" Text="Шата это плоскодонная баржа с одним тяжёлым орудием, сидящая почти вровень с водой. Стройте их дёшево и много, держите под пушками Умаиты или в боковых протоках и обстреливайте всё, что поднимается по реке. Против фрегата или броненосца вблизи она не устоит." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CHATA_TEXT" Text="Шаты были ответом парагвайского флота на бразильский пар: плоскодонные деревянные баржи, которые пароход буксировал на позицию, с одним 8-дюймовым орудием каждая; расчёт сидел почти у самой воды. В них было трудно попасть; они сражались при Риачуэло в июне 1865 года и до конца войны тревожили союзный флот на Паране и Парагвае, а в марте 1868 года каноэ и шаты даже пытались взять на абордаж бразильские броненосцы у Таи." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS" Text="Добровольцы родины" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS_HELP" Text="Замена стрелков у Бразилии. 190 [ICON_PRODUCTION] вместо 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_VOLUNTARIOS_STRATEGY" Text="«Добровольцы родины» это массовая пехота Империи: те же стрелковые батальоны, что и линейные, но дешевле. Набирайте их повсюду и отправляйте на юг." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_VOLUNTARIOS_TEXT" Text="7 января 1865 года указ Педру II создал корпус «Добровольцев родины»: добровольцам обещали землю, жалованье и пенсию. Первые батальоны заполнил патриотический подъём; позже их пополняли рекрутами, национальными гвардейцами и освобождёнными рабами. Около 55 000 «Добровольцев» служили в войне и составили костяк бразильской армии при Туюти, Курупайти и Ломас-Валентинас." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA" Text="Линейный батальон" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA_HELP" Text="Замена стрелков у Аргентины. Повышение «Муштра I» (+15% на пересечённой местности); 240 [ICON_PRODUCTION] вместо 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LINEA_STRATEGY" Text="Линейные батальоны это ветераны-регуляры Аргентинской республики, закалённые в гражданских войнах и на индейской границе. Используйте их там, где местность пересечённая: в лесах и болотах юга Парагвая." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_LINEA_TEXT" Text="Линейные батальоны, регулярная пехота аргентинской армии, сражались при Сепеде и Павоне и на границе против ранкелей и пампасов. В 1865 году Митре повёл их вместе с батальонами национальной гвардии Буэнос-Айреса и провинций в Корриентес и Парагвай; 22 сентября 1866 года они вместе с бразильцами штурмовали Курупайти и потеряли там около 4000 человек." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS" Text="Восточные пикинеры" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS_HELP" Text="Замена уланов у колорадос. 28 [ICON_STRENGTH] боевой силы вместо 25; 175 [ICON_PRODUCTION] вместо 185." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_LANCEROS_STRATEGY" Text="Восточные пикинеры это всадники Освободительного крестового похода. С дополнительным передвижением колорадос они поспевают в любой город Восточной полосы раньше его защитников. Держите их вне городов и подальше от стрелков в укрытии." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_LANCEROS_TEXT" Text="Освободительный крестовый поход Венансио Флореса 1863 года был войной всадников: гаучо внутренних земель с пикой, ножом и немногими карабинами, жившие за счёт скота страны и способные проехать сотню километров за день. Осадную работу у Пайсанду сделали бразильские винтовки и пушки; открытую страну держали пикинеры Флореса. В 1865 году лучшие из них составили Восточную дивизию, ушедшую в Корриентес." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA" Text="Национальная гвардия" />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA_HELP" Text="Замена стрелков у бланкос. Повышение «Укрытие I» (+33% к защите от дальних атак); 200 [ICON_PRODUCTION] вместо 225." />
+    <Replace Tag="TXT_KEY_UNIT_PAR1864_GUARDIA_STRATEGY" Text="Национальная гвардия Монтевидео создана, чтобы держать стены, а не ходить в походы. Поставьте её за укреплениями Монтевидео и Пайсанду, и пусть бразильские пушки тратят снаряды." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_GUARDIA_TEXT" Text="За стенами и сорока пушками Монтевидео правительство бланкос Атанасио Агирре вооружило национальную гвардию города, сыновей торговцев и ремесленников, к концу 1864 года от 3500 до 4000 человек. В Пайсанду 1274 человека Леандро Гомеса держались с 3 декабря 1864 года до 2 января 1865 года против армии Флореса и бразильской эскадры." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA" Text="Казематная батарея" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA_HELP" Text="Замена замка у Парагвая. +10 [ICON_STRENGTH] к защите города вместо +7 и +50 очков прочности вместо +25; 200 [ICON_PRODUCTION] вместо 160." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CASAMATA_STRATEGY" Text="Казематная батарея превращает парагвайский речной город в крепость. Стройте её сначала в Умаите, затем везде, куда может подняться вражеский флот." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CASAMATA_TEXT" Text="Умаита на излучине Парагвая выше его устья была сильнейшей крепостью Южной Америки: линия кирпичных казематов и открытых батарей с сотней орудий, сильнейшей из которых была Лондонская батарея, и цепь, протянутая через реку на понтонах. Вместе с окопами Курупайти и Туюти перед ней она сдерживала союзные армии и флот с 1866 года, пока её не оставили в июле 1868 года." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA" Text="Морской арсенал" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA_HELP" Text="Замена гавани у Бразилии. Морские отряды, построенные здесь, получают +15 опыта; содержание 1 [ICON_GOLD] вместо 2." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ARSENAL_MARINHA_STRATEGY" Text="Морской арсенал обучает экипажи императорского флота. Постройте его в Риу-Гранди и Порту-Алегри, и каждый фрегат и броненосец будет выходить из него с форой." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ARSENAL_MARINHA_TEXT" Text="Морской арсенал Рио-де-Жанейро строил и чинил пароходы императорского флота, а с 1865 года и броненосцы, среди них «Тамандаре», «Баррозу» и мониторы типа «Пара». Вместе со своими школами он дал Бразилии единственный современный флот Южной Америки, силу, победившую при Риачуэло и прорвавшуюся мимо Умаиты." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA" Text="Таможня" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA_HELP" Text="Замена рынка у Аргентины. +3 [ICON_GOLD] золота вместо +1 и прежние +25% [ICON_GOLD] золота рынка." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ADUANA_STRATEGY" Text="Таможня превращает торговлю в деньги на войну. Стройте её сначала в Буэнос-Айресе и речных портах." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ADUANA_TEXT" Text="Через таможню Буэнос-Айреса шла почти вся торговля Ла-Платы, и она была казной Аргентинской республики: ввозные и вывозные пошлины покрывали большую часть национального бюджета. Митре оплачивал свою долю войны из них и из займов, взятых в Лондоне и у Банка провинции." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA" Text="Эстансия" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA_HELP" Text="Замена конюшни у колорадос. 80 [ICON_PRODUCTION] вместо 100, без содержания." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_ESTANCIA_STRATEGY" Text="Эстансия бесплатно растит коней и всадников для армии колорадос. Стройте её в каждом городе внутренних земель." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_ESTANCIA_TEXT" Text="Эстансии, большие скотоводческие хозяйства Восточной полосы, были опорой каждой уругвайской армии XIX века: каудильо набирали своих людей среди гаучо и пеонов эстансий, а стада кормили их и давали им коней в походе." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA" Text="Сьюдадела" />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA_HELP" Text="Замена стен у бланкос. +8 [ICON_STRENGTH] к защите города вместо +5 и +75 очков прочности вместо +50." />
+    <Replace Tag="TXT_KEY_BUILDING_PAR1864_CIUDADELA_STRATEGY" Text="Сьюдадела делает каждый город бланкос местом, которое осаждают, а не берут штурмом. Стройте её сначала в Монтевидео и Пайсанду." />
+    <Replace Tag="TXT_KEY_CIV5_PAR1864_CIUDADELA_TEXT" Text="Сьюдадела, цитадель испанских стен Монтевидео, стояла у ворот старого города. Сами стены начали сносить в 1829 году, но в 1864 году правительство бланкос окружило город новыми окопами и батареями, а Монтевидео уже выдержал девятилетнюю осаду, Великую войну 1843-1851 годов." />
+  </Language_RU_RU>
+</GameData>

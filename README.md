@@ -15,6 +15,7 @@ Each mod's README covers its sides, map, events and build details.
 | 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | Released |
 | 🇮🇩 [Indonesia 1500](src/indonesia-1500/) | 1500 | 1 year | Released |
 | [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year | Released |
+| 🇵🇾 [Paraguay 1864](src/paraguay-1864/) | 13 December 1864 | 2 weeks | Testing |
 | [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year | Released |
 | 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week | Released |
 | 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week | Released |

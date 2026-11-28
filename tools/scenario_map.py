@@ -479,9 +479,9 @@ def leader_art(here, out_dir, prefix, title, leaders_xml, LEADER_ART):
             fn = f'{prefix}_{key}_Scene.xml'; scene_files.append(fn)
             open(os.path.join(out_dir, fn), 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<LeaderScene FallbackImage="{prefix}_Scene_{key}.dds">\n</LeaderScene>\n')
         lx = ['<?xml version="1.0" encoding="utf-8"?>', f'<!-- {title}: static leader scenes, portrait atlas, faction emblems and Dawn of Man images (Firaxis Civil War technique). -->', '<GameData>', '  <IconTextureAtlases>']
-        for size in (256, 128, 64): lx.append(f'    <Row><Atlas>{prefix}_LEADER_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_Leaders{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>{prefix}_CIV_COLOR_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_CivColor{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        for size in (128, 64, 48, 32, 24, 16): lx.append(f'    <Row><Atlas>{prefix}_CIV_ALPHA_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_CivWhite{size}.dds</Filename><IconsPerRow>6</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
+        for size in (256, 128, 64): lx.append(f'    <Row><Atlas>{prefix}_LEADER_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_Leaders{size}.dds</Filename><IconsPerRow>{len(LEADER_ART)}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
+        for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>{prefix}_CIV_COLOR_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_CivColor{size}.dds</Filename><IconsPerRow>{len(LEADER_ART)}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
+        for size in (128, 64, 48, 32, 24, 16): lx.append(f'    <Row><Atlas>{prefix}_CIV_ALPHA_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_CivWhite{size}.dds</Filename><IconsPerRow>{len(LEADER_ART)}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
         lx += ['  </IconTextureAtlases>', '  <Leaders>']
         for i, (ld, cv, key) in enumerate(LEADER_ART): lx.append(f'    <Update><Where Type="{ld}" /><Set ArtDefineTag="{prefix}_{key}_Scene.xml" PortraitIndex="{i}" IconAtlas="{prefix}_LEADER_ATLAS" /></Update>')
         lx += ['  </Leaders>', '  <Civilizations>']
