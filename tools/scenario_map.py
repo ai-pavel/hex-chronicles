@@ -1,4 +1,4 @@
-"""The machinery the historical generators (Spain 1936, Russia 1918, China 1928) share: an Albers projection with its hex grid and
+"""The machinery the historical generators (Spain 1936, Russia 1918) share: an Albers projection with its hex grid and
 rasters, the ETOPO and Koppen lookups, the per-hex sampling of the inputs, river tracing, tile search, railways, the scenario
 records of the .Civ5Map, the rules and leader-art XML of the mod and the parts of the preview every scenario draws alike.
 

@@ -1,4 +1,4 @@
-"""Rules every war scenario (Spain 1936, Russia 1918, China 1928) adds to the game database, appended by text/build_text.py
+"""Rules every war scenario (Spain 1936, Russia 1918) adds to the game database, appended by text/build_text.py
 to the scenario's *_Uniques.sql.
 
 The fronts are drawn and research is off, so nothing should pull production away from the armies:

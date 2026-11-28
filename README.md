@@ -15,7 +15,6 @@ Each mod's README covers its sides, map, events and build details.
 | [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year |
 | [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year |
 | 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week |
-| 🇨🇳 [China 1928](src/china-1928/) | 10 October 1928 | 1 week |
 | 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week |
 
 ## Pipeline
@@ -60,7 +59,7 @@ rebuild reproduces it byte for byte, as long as NOAA serves the same ETOPO expor
 
 The scripts look for the game in the default macOS Steam location. Otherwise set `CIV5_ASSETS` to the game's `Assets` folder and
 `CIV5_MODS` to its `MODS` folder. `HEX_DATA` and `HEX_XML` move `data/` and `data/xml/`. The hex-sampling caches in `data/cache/` are
-reset with `RU_NOCACHE`, `ES_NOCACHE` or `CN_NOCACHE`.
+reset with `RU_NOCACHE` or `ES_NOCACHE`.
 
 ### Commands
 
