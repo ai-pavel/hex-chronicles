@@ -8,6 +8,13 @@
   },
   "mods": [
     {
+      "slug": "paraguay-1864",
+      "period": "13 December 1864 · one turn = two weeks",
+      "teaser": "The War of the Triple Alliance: Lopez's Paraguay against Brazil, Argentina and Flores's Colorados, ironclads on the Parana, forty-seven dated events.",
+      "map": {"countries": ["PRY", "URY"], "regions": [["ARG", "Corrientes"], ["ARG", "Misiones"], ["ARG", "Entre Ríos"], ["ARG", "Formosa"], ["ARG", "Chaco"], ["ARG", "Santa Fe"], ["ARG", "Buenos Aires"], ["ARG", "Ciudad de Buenos Aires"], ["BRA", "Mato Grosso do Sul"], ["BRA", "Rio Grande do Sul"]],
+              "box": [-62, -36, -49.8, -18.3]}
+    },
+    {
       "slug": "indonesia-1500",
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847249086",
       "period": "1500 · one turn = one year",
@@ -59,12 +66,6 @@
       "period": "The Three Kingdoms: the warlords on the eve of Guandu, 200 AD",
       "map": {"countries": ["VNM"], "regions": [["CHN", "Beijing"], ["CHN", "Tianjin"], ["CHN", "Hebei"], ["CHN", "Shanxi"], ["CHN", "Shandong"], ["CHN", "Henan"], ["CHN", "Jiangsu"], ["CHN", "Shanghai"], ["CHN", "Anhui"], ["CHN", "Zhejiang"], ["CHN", "Jiangxi"], ["CHN", "Fujian"], ["CHN", "Hubei"], ["CHN", "Hunan"], ["CHN", "Guangdong"], ["CHN", "Guangxi"], ["CHN", "Sichuan"], ["CHN", "Chongqing"], ["CHN", "Guizhou"], ["CHN", "Yunnan"], ["CHN", "Shaanxi"], ["CHN", "Gansu"], ["CHN", "Ningxia"], ["CHN", "Liaoning"]],
               "box": [94, 17, 126, 42.6]}
-    },
-    {
-      "slug": "paraguay-1864",
-      "title": "Paraguay 1864",
-      "period": "The War of the Triple Alliance, 1864-1870",
-      "map": {"countries": ["PRY", "URY"], "regions": [["ARG", "Corrientes"], ["ARG", "Misiones"], ["ARG", "Entre Ríos"], ["ARG", "Formosa"], ["BRA", "Mato Grosso do Sul"], ["BRA", "Rio Grande do Sul"]]}
     },
     {
       "slug": "yugoslavia-1991",
