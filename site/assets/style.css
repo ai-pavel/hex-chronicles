@@ -365,7 +365,7 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 table.stats { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table.stats th, table.stats td { padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 table.stats thead th { text-align: right; color: var(--muted); font-weight: 600; font-size: .9rem; }
-table.stats thead th:first-child, table.stats tbody th, table.stats tfoot th { text-align: left; }
+table.stats thead th:nth-child(2), table.stats tbody th, table.stats tfoot th { text-align: left; }
 table.stats td { text-align: right; }
 table.stats tbody th { font-weight: 400; }
 table.stats tfoot th, table.stats tfoot td { font-weight: 700; border-bottom: none; color: var(--accent); }
