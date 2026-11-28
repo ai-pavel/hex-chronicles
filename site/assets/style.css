@@ -370,3 +370,4 @@ table.stats td { text-align: right; }
 table.stats tbody th { font-weight: 400; }
 table.stats tfoot th, table.stats tfoot td { font-weight: 700; border-bottom: none; color: var(--accent); }
 .stats-updated { margin: 8px 2px 0; color: var(--muted); font-size: .85rem; }
+table.stats .when { text-align: left; color: var(--muted); }
