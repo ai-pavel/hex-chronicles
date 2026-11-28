@@ -664,20 +664,20 @@ def stats_section(mods):
     keys = ("subscriptions", "lifetime_subscriptions", "favorited", "views")
     total = {k: sum(r[2][k] for r in rows) for k in keys}
     body = "\n".join(
-        f'    <tr><th scope="row"><a href="mods/{slug}/">{html.escape(title)}</a></th><td class="when">{steam_stats.ago(v["time_created"])}</td>'
-        + "".join(f"<td>{v[k]:,}</td>" for k in keys) + "</tr>"
-        for title, slug, v in rows)
+        f'    <tr><td class="num">{n}</td><th scope="row"><a href="mods/{slug}/">{html.escape(title)}</a></th>'
+        + "".join(f"<td>{v[k]:,}</td>" for k in keys) + f'<td class="when">{steam_stats.ago(v["time_created"])}</td></tr>'
+        for n, (title, slug, v) in enumerate(rows, 1))
     print(f"stats: {len(rows)} mods, {total['subscriptions']} subscribers")
     return f"""<section class="stats-section" id="stats" aria-labelledby="stats-title">
 <div class="section-head"><h2 id="stats-title">Stats</h2></div>
 <p class="lead">Steam Workshop figures, updated with every release of the site.</p>
 <div class="stats-wrap">
 <table class="stats">
-  <thead><tr><th scope="col">Mod</th><th scope="col" class="when">Released</th><th scope="col">Subscribers</th><th scope="col">All-time subscribers</th><th scope="col">Favourites</th><th scope="col">Page views</th></tr></thead>
+  <thead><tr><th scope="col" class="num">#</th><th scope="col">Mod</th><th scope="col">Subscribers</th><th scope="col">All-time subscribers</th><th scope="col">Favourites</th><th scope="col">Page views</th><th scope="col" class="when">Released</th></tr></thead>
   <tbody>
 {body}
   </tbody>
-  <tfoot><tr><th scope="row">Total</th><td class="when"></td>{"".join(f"<td>{total[k]:,}</td>" for k in keys)}</tr></tfoot>
+  <tfoot><tr><td class="num"></td><th scope="row">Total</th>{"".join(f"<td>{total[k]:,}</td>" for k in keys)}<td class="when"></td></tr></tfoot>
 </table>
 </div>
 <p class="stats-updated">Last updated: {datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC")}</p>
