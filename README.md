@@ -12,7 +12,7 @@ Each mod's README covers its sides, map, events and build details.
 | # | Mod | Start Date | One turn | Status |
 |---|---|---|---|---|
 | 1 | 🇨🇳 [China 200](src/china-200/) | 200 (the Three Kingdoms) | 1 year | Released |
-| 2 | 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | Released |
+| 2 | [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | Released |
 | 3 | [Aztecs 1440](src/aztecs-1440/) | 1440 | 1 year | Planning |
 | 4 | 🇮🇩 [Indonesia 1500](src/indonesia-1500/) | 1500 | 1 year | Released |
 | 5 | [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year | Released |
