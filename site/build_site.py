@@ -588,7 +588,7 @@ gtag('config', '{ga}');
   <nav class="site-nav" aria-label="Sections">
     <a href="{up}#map">Map</a>
     <a href="{up}#scenarios">Scenarios</a>
-    <a href="{up}#source">Source</a>
+    <a href="{up}#source">GitHub</a>
     <a href="{up}#support">Support</a>
   </nav>
 </header>
@@ -636,7 +636,7 @@ def source_section(site):
     if not url:
         return ""
     return (f'<section class="source-section" id="source" aria-labelledby="source-title">\n'
-            f'<div class="section-head"><h2 id="source-title">Source code</h2></div>\n'
+            f'<div class="section-head"><h2 id="source-title">GitHub</h2></div>\n'
             f'<p class="lead">Every mod is built from scripts: the map generators, the texts in English and Russian, the events and the art. '
             f'The code and the data files are open under the MIT licence.</p>\n'
             f'<div class="support-links"><a class="button" href="{html.escape(url)}" rel="noopener">GitHub</a></div>\n'
@@ -691,8 +691,9 @@ def index_page(site, mods, worldmap="", previews=()):
       <p>{html.escape(mod["teaser"])}</p>
     </div>
   </a>""")
+    soon_cards, soon_rows = [], []
     for mod in sorted(previews, key=lambda m: m["title"].casefold()):
-        cards.append(f"""  <a class="card soon" href="mods/{mod["slug"]}/" data-soon="1" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
+        soon_cards.append(f"""  <a class="card soon" href="mods/{mod["slug"]}/" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
     <img src="mods/{mod["slug"]}/cover-640.jpg" width="640" height="640" alt="{html.escape(mod["title"])} map" loading="lazy">
     <div class="card-body">
       <h3>{html.escape(mod["title"])}</h3>
@@ -705,7 +706,7 @@ def index_page(site, mods, worldmap="", previews=()):
     rows = []
     for mod in mods:
         slug, title = mod["slug"], html.escape(mod["title"])
-        steam = (f'<a class="button" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" '
+        steam = (f'<a class="button primary" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" '
                  f'data-mod="{slug}">Steam Workshop</a>' if mod.get("steam") else
                  '<span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
         rows.append(f"""  <li class="mod-row" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="{mod["first_release"]}" data-updated="{mod["updated"]}">
@@ -722,7 +723,7 @@ def index_page(site, mods, worldmap="", previews=()):
   </li>""")
     for mod in sorted(previews, key=lambda m: m["title"].casefold()):
         slug, title = mod["slug"], html.escape(mod["title"])
-        rows.append(f"""  <li class="mod-row soon" data-soon="1" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
+        soon_rows.append(f"""  <li class="mod-row soon" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
     <a class="thumb" href="mods/{slug}/" tabindex="-1" aria-hidden="true"><img src="mods/{slug}/cover-192.jpg" width="192" height="192" alt="" loading="lazy"></a>
     <div class="mod-row-text">
       <h3><a href="mods/{slug}/">{title}</a></h3>
@@ -730,9 +731,22 @@ def index_page(site, mods, worldmap="", previews=()):
       <p class="teaser">{html.escape(mod.get("teaser", ""))}</p>
     </div>
     <div class="mod-row-actions">
-      <span class="button primary disabled" aria-disabled="true">Coming soon</span>
+      <span class="button soon" aria-disabled="true">Coming soon</span>
     </div>
   </li>""")
+    # the scenarios not out yet, in alphabetical order (no sort tools): cards, or rows in the list view
+    upcoming = (f"""<section class="scenarios upcoming" id="upcoming" aria-labelledby="upcoming-title">
+<div class="section-head">
+  <h2 id="upcoming-title">Upcoming</h2>
+</div>
+<div class="grid" data-view="previews">
+{chr(10).join(soon_cards)}
+</div>
+<ul class="mod-list" data-view="list" hidden>
+{chr(10).join(soon_rows)}
+</ul>
+</section>
+""" if previews else "")
     body = f"""<section class="hero">
   <h1 class="visually-hidden">{html.escape(site["title"])}</h1>
   <p>{html.escape(site["tagline"])}. Real geography, dated events and hand-built rules for Gods &amp; Kings and
@@ -740,7 +754,7 @@ def index_page(site, mods, worldmap="", previews=()):
 </section>
 {worldmap}<section class="scenarios" id="scenarios" aria-labelledby="scenarios-title">
 <div class="section-head">
-  <h2 id="scenarios-title">Scenarios</h2>
+  <h2 id="scenarios-title">Released</h2>
   <div class="list-tools">
   <div class="sort-by" hidden>
     <label for="sort-by">Sort by</label>
@@ -765,7 +779,7 @@ def index_page(site, mods, worldmap="", previews=()):
 {chr(10).join(rows)}
 </ul>
 </section>
-{source_section(site)}{support_section()}"""
+{upcoming}{source_section(site)}{support_section()}"""
     return page(site, title=f'{site["title"]}: Civilization V scenario mods', description=site["tagline"] + ".",
                 body=body, depth=0, canonical="", image=f'mods/{mods[0]["slug"]}/cover.jpg')
 
@@ -781,7 +795,7 @@ def mod_page(site, mod, zip_size, shots):
         for n, (name, (w, h)) in enumerate(shots, 1))
     released = f' · released {mod["released"]}' if mod["released"] else ""
     # a mod can go on the site before its Workshop item exists: the button waits for the link in mods.json
-    steam = (f'        <a class="button" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" data-mod="{slug}">\n'
+    steam = (f'        <a class="button primary" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" data-mod="{slug}">\n'
              f'          Steam Workshop<span>subscribe, updates come automatically</span></a>' if mod.get("steam") else
              '        <span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
     install_steam = ("<p>With the Steam version there is nothing to copy: subscribe on the Workshop page and the mod "
@@ -852,7 +866,7 @@ def preview_page(site, mod):
       {teaser}
       <p>Coming soon. The map is generated; the sides, cities and events are in the making.</p>
       <div class="actions">
-        <span class="button primary disabled big" aria-disabled="true">Coming soon</span>
+        <span class="button soon big" aria-disabled="true">Coming soon</span>
       </div>
     </div>
   </div>
