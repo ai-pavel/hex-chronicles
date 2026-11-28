@@ -323,6 +323,8 @@ CITIES = [
     ('Caraguatay', -56.82, -25.24, PAR, 2, ''), ('San Estanislao', -56.44, -24.66, PAR, 2, ''), ('Villa del Rosario', -57.10, -24.42, PAR, 2, 'port E'),
     ('San Pedro', -57.08, -24.10, PAR, 3, 'port E'), ('Curuguaty', -55.70, -24.47, PAR, 2, ''), ('Igatimi', -55.53, -24.08, PAR, 1, ''), ('Concepcion', -57.43, -23.41, PAR, 4, 'port base E'),
     ('Horqueta', -57.06, -23.34, PAR, 1, ''), ('Belen', -57.27, -23.47, PAR, 1, ''), ('Fuerte Bella Vista', -56.52, -22.13, PAR, 0.3, 'fort'),
+    # Cerro Cora on the Aquidaban: Lopez's last camp (March 1870); Paraguay's government moves here once Asuncion is lost
+    ('Cerro Cora', -55.98, -22.65, PAR, 0.3, 'fort'),
     ('Villa Occidental', -57.53, -25.10, PAR, 0.5, 'port W'), ('Fuerte Olimpo', -57.88, -21.04, PAR, 0.3, 'port fort W'),
     # --- the Empire of Brazil: Mato Grosso, Parana, Santa Catarina
     ('Corumba', -57.65, -19.01, BRA, 1, 'port W'), ('Albuquerque', -57.40, -19.40, BRA, 0.3, 'port E'), ('Forte de Coimbra', -57.79, -19.92, BRA, 0.2, 'port fort W'),
@@ -371,7 +373,7 @@ MIN_SPACING_KEY = 4      # between two key towns of the same side
 MIN_SPACING_FRONT = 4    # between cities of different sides, and the hard floor for any two cities
 _lua = open(os.path.join(HERE, 'ui', 'Paraguay1864_Events.lua'), encoding='utf-8').read()
 EVENT_CITIES = set(re.findall(r'"([^"]+)"', ' '.join(re.findall(r'city = (\{[^}]*\}|"[^"]*")', _lua))))
-KEEP = {'Asuncion', 'Porto Alegre', 'Buenos Aires', 'Salto', 'Montevideo', 'Humaita', 'Encarnacion', 'Concepcion', 'Pilar', 'Villa Rica', 'Piribebuy', 'Paraguari',
+KEEP = {'Cerro Cora', 'Asuncion', 'Porto Alegre', 'Buenos Aires', 'Salto', 'Montevideo', 'Humaita', 'Encarnacion', 'Concepcion', 'Pilar', 'Villa Rica', 'Piribebuy', 'Paraguari',
         'Fuerte Olimpo', 'Fuerte Bella Vista', 'Corumba', 'Forte de Coimbra', 'Miranda', 'Nioaque', 'Coxim', 'Rio Grande', 'Pelotas', 'Jaguarao', 'Bage', 'Alegrete',
         'Uruguaiana', 'Itaqui', 'Sao Borja', 'Paysandu', 'Melo', 'Durazno', 'Florida', 'Mercedes', 'Colonia', 'Rosario', 'Santa Fe', 'Parana', 'Corrientes', 'Goya',
         'Concepcion del Uruguay', 'Gualeguaychu', 'Esquina', 'Tacuarembo', 'Minas', 'Maldonado'}
@@ -576,7 +578,7 @@ ROAD = [
     ('Asuncion', 'Paraguari'), ('Paraguari', 'Villa Rica'), ('Villa Rica', 'Caazapa'), ('Caazapa', 'Yuty'), ('Yuty', 'Encarnacion'),
     ('Paraguari', 'San Juan Bautista'), ('San Juan Bautista', 'Encarnacion'), ('Asuncion', 'Villa Franca'), ('Villa Franca', 'Pilar'), ('Pilar', 'Humaita'),
     ('Asuncion', 'Piribebuy'), ('Piribebuy', 'San Estanislao'), ('San Estanislao', 'Curuguaty'), ('Asuncion', 'San Pedro'), ('San Pedro', 'Concepcion'),
-    ('Concepcion', 'Fuerte Bella Vista'),
+    ('Concepcion', 'Fuerte Bella Vista'), ('Concepcion', 'Cerro Cora'),   # Lopez's road to the Aquidaban, 1870
     # Corrientes and Entre Rios: Corrientes - San Roque - Goya - Esquina - La Paz - Parana; Corrientes - Itati - Caa Cati - Ituzaingo on the
     # upper Parana; Saladas - Mercedes (Paiubre) - Curuzu Cuatia (Monte Caseros) - Concordia - Concepcion del Uruguay - Gualeguaychu along the
     # Uruguay; Goya - Paiubre; Parana - Nogoya - Gualeguay - Gualeguaychu; Parana - Villaguay - Concepcion del Uruguay

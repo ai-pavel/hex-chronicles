@@ -39,8 +39,9 @@ Relations on 13 December 1864, all set in the map: Paraguay is at war with Brazi
 Brazil and the Colorados are allies (open borders, friendship); Paraguay and the Blancos are friends with open borders; Argentina is at
 peace with every side. Nothing is locked: every side may declare war on any other or make peace at any time, and no event declares a war
 (the Treaty of the Triple Alliance of 1 May 1865 makes Brazil, Argentina and the Colorados friends). Victory: the team that holds
-Asuncion, Montevideo and Buenos Aires, the original capitals of Paraguay, the Blancos and Argentina, wins (Porto Alegre and the
-Colorados' Salto do not count); the stock domination victory is off.
+Asuncion, Montevideo and Buenos Aires, the original capitals of Paraguay, the Blancos and Argentina, and Cerro Cora as well wins (Porto
+Alegre and the Colorados' Salto do not count); the stock domination victory is off. Cerro Cora, on the Aquidaban in the far north-east,
+was Lopez's last camp: once Paraguay has lost Asuncion and still holds it, Paraguay's capital moves there.
 
 ## Rules
 
@@ -73,16 +74,16 @@ Colorados' Salto do not count); the stock domination victory is off.
   Santa Fe and Buenos Aires, the estradas of Rio Grande and the tropeiro roads north to Lages and Ponta Grossa, and the post roads of the
   Banda Oriental; none in the Chaco or Mato Grosso. Strategic resources are balanced so that every side can keep its horses and its steamers, and Brazil its event ironclads.
 - Land more than four hexes from a town belongs to nobody: the Chaco, the Misiones forests and the wilds of Mato Grosso.
-- Fortnightly events (see `ui/Paraguay1864_Events.lua`), 46 dated and 5 recurring levies. Paraguay: the declaration of war and the
+- Fortnightly events (see `ui/Paraguay1864_Events.lua`), 45 dated and 5 recurring levies. Paraguay: the declaration of war and the
   Marques de Olinda, Coimbra, Dourados, the south of Mato Grosso, the invasion of Corrientes, Estigarribia's crossing
-  of the Uruguay, the evacuation of Corrientes, Tuyuti, Curupayty, the nation in arms, San Fernando, Cerro Cora. Brazil: the brigade from
+  of the Uruguay, the evacuation of Corrientes, Tuyuti, Curupayty, the nation in arms, San Fernando. Brazil: the brigade from
   Rio, the Voluntarios da Patria, the siege of Montevideo, Riachuelo, the Emperor at Uruguaiana and its surrender (a Golden Age), the Mato
   Grosso expedition and the retreat from Laguna, the ironclads, Paso de la Patria, Curuzu, Caxias, cholera, the passages of Curupayty and
   Humaita, Tayi, the fall of Humaita, the Dezembrada, Asuncion, the Count of Eu, the Cordillera. Argentina: the mobilisation, the Treaty of
   the Triple Alliance, Paunero at Corrientes, Basualdo, Toledo, the montoneras, Mitre's departure. The Colorados: Paysandu, Yatay, the
   murder of Flores. The Blancos: the raid on Jaguarao, Montevideo fights on. Units spawn in the first named city the side holds (Brazil
   may also use an Argentine or Colorado city), otherwise in its city nearest the named one, otherwise in its capital. A few events need a
-  city in given hands (the Mato Grosso spoils, Curupayty, Uruguaiana, Paysandu, Humaita, Asuncion, Cerro Cora) and lapse otherwise.
+  city in given hands (the Mato Grosso spoils, Curupayty, Uruguaiana, Paysandu, Humaita, Asuncion) and lapse otherwise.
 - The top panel shows the real date and the turn number; the engine calendar is parked.
 
 ## Files

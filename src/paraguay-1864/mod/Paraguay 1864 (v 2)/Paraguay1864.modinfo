@@ -25,16 +25,16 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="67D1A5B98CFA6A0BEE7BD59F3B2E429B" import="1">Paraguay1864.Civ5Map</File>
+    <File md5="ADA09D4C9EC984507A4BE55B96D7B18F" import="1">Paraguay1864.Civ5Map</File>
     <File md5="349F19B009EDD014C3AEE6D884335B9B" import="0">Paraguay1864_Rules.xml</File>
     <File md5="69F17DDA25A2D4702C5023DE4724BCFC" import="0">Paraguay1864LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Paraguay1864LoadScreen.xml</File>
     <File md5="E9AF6CB2EEBFDFF70E6761E890B87199" import="0">Paraguay1864_Production.lua</File>
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Paraguay1864_Production.xml</File>
-    <File md5="1E981EE48870AC1E874A139335D556B7" import="0">Paraguay1864_Events.lua</File>
+    <File md5="CD1028EF54633038AF55507A55F05675" import="0">Paraguay1864_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Paraguay1864_Events.xml</File>
     <File md5="209F8FDAFC2735562FB884399C1C5144" import="0">Paraguay1864_Uniques.sql</File>
-    <File md5="7305A1810632501D42EC5935E14A78CF" import="0">Paraguay1864_Text.xml</File>
+    <File md5="4E4C95F86136EAB3BA9A53A3BA3406B2" import="0">Paraguay1864_Text.xml</File>
     <File md5="FFD99A5BDDA25819444F9441F63EF504" import="0">Paraguay1864_Leaders.xml</File>
     <File md5="AE27D868AF1D4430D46BE6768F2D7EBE" import="0">CREDITS.txt</File>
     <File md5="C09D0825A197544CE0F0EE0EB34E4F7A" import="1">PAR1864_Lopez_Scene.xml</File>

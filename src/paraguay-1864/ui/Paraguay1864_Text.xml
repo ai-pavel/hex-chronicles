@@ -404,8 +404,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TEXT" Text="Paraguays armies are spent. Boys of fourteen and old men are called up, freedmen join the ranks, and in 1867 the women of Asuncion and the towns offer their jewels to the state. Paraguay receives 400 gold and a levy in up to six of its cities." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TITLE" Text="San Fernando" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TEXT" Text="In the camp of San Fernando on the Tebicuary, Lopezs tribunals try hundreds of officers, officials and foreigners accused of a conspiracy, among them his own brothers. Most are shot. Paraguay loses a Great General and 200 gold." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TITLE" Text="Cerro Cora" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TEXT" Text="On the Aquidaban, in the far north-east, Brazilian troops surround the last camp of Lopezs army. Lopez is killed; the war is over. Paraguay has lost a large part of its people, by most estimates more than half." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TITLE" Text="Levy" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TEXT" Text="New battalions trained at Cerro Leon march to the capital. Paraguayan infantry musters at Asuncion." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TITLE" Text="Reinforcements from Rio" />
@@ -948,8 +946,6 @@
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_NATION_TEXT" Text="Армии Парагвая истощены. Под ружьё ставят четырнадцатилетних мальчиков и стариков, в строй встают вольноотпущенники, а в 1867 году женщины Асунсьона и других городов отдают государству свои драгоценности. Парагвай получает 400 золота и ополчение в шести своих городах." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TITLE" Text="Сан-Фернандо" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_SAN_FERNANDO_TEXT" Text="В лагере Сан-Фернандо на Тебикуари трибуналы Лопеса судят сотни офицеров, чиновников и иностранцев, обвинённых в заговоре, среди них его собственных братьев. Большинство расстреляны. Парагвай теряет великого полководца и 200 золота." />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TITLE" Text="Серро-Кора" />
-    <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_CERRO_CORA_TEXT" Text="На реке Акидабан, на дальнем северо-востоке, бразильские войска окружают последний лагерь армии Лопеса. Лопес убит; война окончена. Парагвай потерял значительную часть населения, по большинству оценок больше половины." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TITLE" Text="Набор" />
     <Replace Tag="TXT_KEY_PAR1864_EVT_PAR_LEVY_TEXT" Text="Новые батальоны, обученные в Серро-Леоне, идут в столицу. В Асунсьоне собирается парагвайская пехота." />
     <Replace Tag="TXT_KEY_PAR1864_EVT_BRA_BRIGADE_TITLE" Text="Подкрепления из Рио" />

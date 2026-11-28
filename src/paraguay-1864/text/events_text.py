@@ -24,8 +24,6 @@ EVENTS = {
                 "Нация под ружьём", "Армии Парагвая истощены. Под ружьё ставят четырнадцатилетних мальчиков и стариков, в строй встают вольноотпущенники, а в 1867 году женщины Асунсьона и других городов отдают государству свои драгоценности. Парагвай получает 400 золота и ополчение в шести своих городах."),
  'PAR_SAN_FERNANDO': ("San Fernando", "In the camp of San Fernando on the Tebicuary, Lopez's tribunals try hundreds of officers, officials and foreigners accused of a conspiracy, among them his own brothers. Most are shot. Paraguay loses a Great General and 200 gold.",
                       "Сан-Фернандо", "В лагере Сан-Фернандо на Тебикуари трибуналы Лопеса судят сотни офицеров, чиновников и иностранцев, обвинённых в заговоре, среди них его собственных братьев. Большинство расстреляны. Парагвай теряет великого полководца и 200 золота."),
- 'PAR_CERRO_CORA': ("Cerro Cora", "On the Aquidaban, in the far north-east, Brazilian troops surround the last camp of Lopez's army. Lopez is killed; the war is over. Paraguay has lost a large part of its people, by most estimates more than half.",
-                    "Серро-Кора", "На реке Акидабан, на дальнем северо-востоке, бразильские войска окружают последний лагерь армии Лопеса. Лопес убит; война окончена. Парагвай потерял значительную часть населения, по большинству оценок больше половины."),
  'PAR_LEVY': ("Levy", "New battalions trained at Cerro Leon march to the capital. Paraguayan infantry musters at Asuncion.",
               "Набор", "Новые батальоны, обученные в Серро-Леоне, идут в столицу. В Асунсьоне собирается парагвайская пехота."),
  # --- the Empire of Brazil
