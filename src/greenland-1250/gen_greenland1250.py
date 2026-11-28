@@ -207,6 +207,25 @@ while True:
         end = prev[end]
 print(f'  {passes} mountain hexes of the ice-free ranges made hills to join the coast; {nunataks} hexes of nunataks made inland ice')
 
+# ============================================================== trails over the inland ice
+# Three narrow trails cross the inland ice as flat snow, one hex wide, with no roads: a long, slow way to fall on a neighbour from
+# behind. The south one follows Nansen's crossing of 1888 (the east coast near Ammassalik to the Nuuk fjord), the only crossing on
+# record; the centre one joins Disko Bay to Scoresby Sund, the north one Avanersuaq to the north-east. The trail hexes stay inland ice
+# for everything else (no city, resource, ruin or climate change on them).
+TRAILS = {
+    'south (Nansen)': [(-38.5, 65.4), (-44.0, 64.8), (-48.5, 64.4), (-50.5, 64.2)],
+    'centre': [(-49.8, 69.4), (-42.0, 70.6), (-34.0, 71.0), (-28.0, 71.2)],
+    'north': [(-66.0, 77.3), (-55.0, 79.0), (-40.0, 80.3), (-27.0, 80.5), (-22.0, 79.5)],
+}
+TRAIL = set()
+for nm, pts in TRAILS.items():
+    hs = [hex_ll(lo, la) for lo, la in pts]; n = 0
+    for a, b in zip(hs, hs[1:]):
+        for x, y in hex_path(a, b):
+            if is_land[y, x] and is_sheet[y, x] and (x, y) not in TRAIL:
+                TRAIL.add((x, y)); elev[y, x] = 0; terrain[y, x] = SNOW; feature[y, x] = NONE; n += 1
+    print(f'  trail over the inland ice, {nm}: {n} hexes')
+
 # ============================================================== sea ice
 # FEATURE_ICE is impassable. The perennial pack of the Arctic Ocean and the Lincoln Sea north of 81.5 N, the ice of Kane Basin and the
 # channels north of it (the North Water polynya below 78.6 N stays open: the crossing of Smith Sound), the middle pack of Baffin Bay
@@ -505,7 +524,7 @@ def base_preview():
     for y in range(H):
         for x in range(W):
             col = TCOL[terrain[y, x]]
-            if is_sheet[y, x]: col = (200, 222, 240)
+            if is_sheet[y, x]: col = (200, 222, 240) if (x, y) not in TRAIL else (150, 170, 195)   # the trails a shade darker
             if feature[y, x] == ICE: col = (235, 245, 255) if terrain[y, x] == OCEAN else (205, 225, 245)
             if feature[y, x] == MARSH: col = (80, 150, 130)
             o = int(owner[y, x])

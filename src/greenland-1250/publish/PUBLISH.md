@@ -78,7 +78,8 @@ north-east, and the Inuit of Scoresby Sund are city-states. Nobody knows anybody
 
 [b]The map[/b]
 57 x 114 hexes, about 27 km per hex, from Cape Farewell to Peary Land, built from the NOAA ETOPO 2022 relief model and the Koppen-Geiger
-climate on a polar projection. The inland ice is an impassable wall; the coast is tundra and snow, with the grassy inner fjords of the
+climate on a polar projection. The inland ice is an impassable wall but for three long trails
+of snow across it, the way to fall on a neighbour from behind; the coast is tundra and snow, with the grassy inner fjords of the
 far south. Seals, walrus ivory, narwhal, whales, fish, caribou, musk oxen and soapstone; the Ilulissat Icefjord and the Uunartoq Hot
 Springs as natural wonders.
 
