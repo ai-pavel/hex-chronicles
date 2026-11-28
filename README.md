@@ -13,18 +13,18 @@ Scenario mods for Civilization V (Brave New World), built by one shared Python p
 
 Each mod's README covers its sides, map, events and build details.
 
-| # | Mod | Type | Start Date | One turn | Status |
-|---|---|---|---|---|---|
-| 1 | [China 200](src/china-200/) | Campaign | 200 AD | 1 year | ✅ Released |
-| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 1250 AD | 2 years | ✅ Released |
-| 3 | [Canarias 1400](src/canarias-1400/) | Sandbox | 1400 AD | 1 year | ✅ Released |
-| 4 | [Indonesia 1500](src/indonesia-1500/) | Sandbox | 1500 AD | 1 year | ✅ Released |
-| 5 | [Hawaii 1778](src/hawaii-1778/) | Sandbox | 1778 AD | 1 year | ✅ Released |
-| 6 | [Paraguay 1864](src/paraguay-1864/) | Campaign | 13 Dec 1864 | 2 weeks | ✅ Released |
-| 7 | [Arcanum 1885](src/arcanum-1885/) | Sandbox | 1 Jan 1885 | 1 year | ✅ Released |
-| 8 | [Russia 1918](src/russia-1918/) | Campaign | 1 Jun 1918 | 1 week | ✅ Released |
-| 9 | [Spain 1936](src/spain-1936/) | Campaign | 25 Jul 1936 | 1 week | ✅ Released |
-| 10 | [Yugoslavia 1991](src/yugoslavia-1991/) | Campaign | 25 Jun 1991 | 1 week | ⏳ In Progress |
+| # | Mod | Type | Sides | Start Date | One turn | Status |
+|---|---|---|---|---|---|---|
+| 1 | [China 200](src/china-200/) | Campaign | 7 | 200 AD | 1 year | ✅ Released |
+| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 4 | 1250 AD | 2 years | ✅ Released |
+| 3 | [Canarias 1400](src/canarias-1400/) | Sandbox | 7 | 1400 AD | 1 year | ✅ Released |
+| 4 | [Indonesia 1500](src/indonesia-1500/) | Sandbox | 8 | 1500 AD | 1 year | ✅ Released |
+| 5 | [Hawaii 1778](src/hawaii-1778/) | Sandbox | 5 | 1778 AD | 1 year | ✅ Released |
+| 6 | [Paraguay 1864](src/paraguay-1864/) | Campaign | 5 | 13 Dec 1864 | 2 weeks | ✅ Released |
+| 7 | [Arcanum 1885](src/arcanum-1885/) | Sandbox | 5 | 1 Jan 1885 | 1 year | ✅ Released |
+| 8 | [Russia 1918](src/russia-1918/) | Campaign | 5 + 2 neutral | 1 Jun 1918 | 1 week | ✅ Released |
+| 9 | [Spain 1936](src/spain-1936/) | Campaign | 6 + 2 neutral | 25 Jul 1936 | 1 week | ✅ Released |
+| 10 | [Yugoslavia 1991](src/yugoslavia-1991/) | Campaign | — | 25 Jun 1991 | 1 week | ⏳ In Progress |
 
 ## Pipeline
 
