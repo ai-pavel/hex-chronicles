@@ -50,7 +50,9 @@ def stats(mods):
         d = got.get(pid)
         if d:
             rows.append((mod.get('title') or d.get('title') or mod['slug'], mod['slug'], {f: int(d.get(f, 0)) for f in FIELDS}))
-    return sorted(rows, key=lambda r: -r[2]['subscriptions'])
+    # most subscribers first; ties go by all-time subscribers, then favourites, then page views, then the older release first
+    return sorted(rows, key=lambda r: (-r[2]['subscriptions'], -r[2]['lifetime_subscriptions'], -r[2]['favorited'], -r[2]['views'],
+                                       r[2]['time_created']))
 
 
 def main():
