@@ -58,13 +58,13 @@ def stats(mods):
 def main():
     mods = json.load(open(os.path.join(ROOT, 'site', 'mods.json'), encoding='utf-8'))['mods']
     rows = stats(mods)
-    head = ('Mod', 'Released', 'Subscribers', 'All-time', 'Favourites', 'Views')
-    print(f'{head[0]:<20}{head[1]:<16}' + ''.join(f'{h:>13}' for h in head[2:]))
+    head = ('#', 'Mod', 'Subscribers', 'All-time', 'Favourites', 'Views', 'Released')
+    print(f'{head[0]:>3}  {head[1]:<20}' + ''.join(f'{h:>13}' for h in head[2:6]) + f'   {head[6]}')
     total = {f: 0 for f in FIELDS}
-    for title, slug, v in rows:
+    for n, (title, slug, v) in enumerate(rows, 1):
         for f in FIELDS: total[f] += v[f]
-        print(f'{(title or slug):<20}{ago(v["time_created"]):<16}{v["subscriptions"]:>13}{v["lifetime_subscriptions"]:>13}{v["favorited"]:>13}{v["views"]:>13}')
-    print(f'{"Total":<20}{"":<16}{total["subscriptions"]:>13}{total["lifetime_subscriptions"]:>13}{total["favorited"]:>13}{total["views"]:>13}')
+        print(f'{n:>3}  {(title or slug):<20}{v["subscriptions"]:>13}{v["lifetime_subscriptions"]:>13}{v["favorited"]:>13}{v["views"]:>13}   {ago(v["time_created"])}')
+    print(f'{"":>3}  {"Total":<20}{total["subscriptions"]:>13}{total["lifetime_subscriptions"]:>13}{total["favorited"]:>13}{total["views"]:>13}')
 
 
 if __name__ == '__main__':
