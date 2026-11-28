@@ -1,7 +1,7 @@
 # 🏛️ HEX Chronicles
 
-Scenario mods for Civilization V (Brave New World), built by one shared Python pipeline from real geographic data (Natural Earth,
-NOAA ETOPO relief, Koppen-Geiger climate), hand-tuned orders of battle, dated events and English + Russian text.
+Scenario mods for Civilization V (Brave New World), built by one shared Python pipeline from real geographic data ([Natural Earth](https://www.naturalearthdata.com/),
+[NOAA ETOPO relief](https://www.ncei.noaa.gov/products/etopo-global-relief-model), [Koppen-Geiger climate](https://koeppen-geiger.vu-wien.ac.at/)), hand-tuned orders of battle, dated events and English + Russian text.
 
 **Download:** [hex-chronicles.gitlab.io](https://hex-chronicles.gitlab.io/)
 
