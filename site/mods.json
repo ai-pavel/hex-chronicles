@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "Hex Chronicles",
+    "title": "HEX Chronicles",
     "tagline": "History and legend on the hexes: scenario mods for Civilization V",
     "url": "https://hex-chronicles.gitlab.io/",
     "ga": "G-HF4RHB9QVX",
@@ -64,11 +64,11 @@
   ],
   "soon": [
     {
-      "slug": "america-1775",
-      "title": "America 1775",
-      "period": "The American Revolutionary War, from Lexington and Concord",
-      "map": {"regions": [["USA", "Maine"], ["USA", "New Hampshire"], ["USA", "Vermont"], ["USA", "Massachusetts"], ["USA", "Rhode Island"], ["USA", "Connecticut"], ["USA", "New York"], ["USA", "New Jersey"], ["USA", "Pennsylvania"], ["USA", "Delaware"], ["USA", "Maryland"], ["USA", "District of Columbia"], ["USA", "Virginia"], ["USA", "West Virginia"], ["USA", "North Carolina"], ["USA", "South Carolina"], ["USA", "Georgia"], ["CAN", "Québec"], ["CAN", "Nova Scotia"], ["CAN", "New Brunswick"]],
-              "box": [-85, 30.3, -63.5, 47.5]}
+      "slug": "aztecs-1440",
+      "title": "Aztecs 1440",
+      "period": "The Aztec expansion, from Moctezuma I to the eve of Cortés",
+      "map": {"regions": [["MEX", "Distrito Federal"], ["MEX", "México"], ["MEX", "Hidalgo"], ["MEX", "Morelos"], ["MEX", "Puebla"], ["MEX", "Tlaxcala"], ["MEX", "Veracruz"], ["MEX", "Guerrero"], ["MEX", "Oaxaca"], ["MEX", "Michoacán"], ["MEX", "Querétaro"], ["MEX", "Chiapas"]],
+              "box": [-104, 14.5, -91.5, 22.5]}
     },
     {
       "slug": "china-200",
