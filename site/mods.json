@@ -4,7 +4,8 @@
     "tagline": "History and legend on the hexes: scenario mods for Civilization V",
     "url": "https://hex-chronicles.gitlab.io/",
     "ga": "G-HF4RHB9QVX",
-    "project": "hex-chronicles/hex-chronicles.gitlab.io"
+    "project": "hex-chronicles/hex-chronicles.gitlab.io",
+    "source": "https://github.com/ai-pavel/hex-chronicles"
   },
   "mods": [
     {
@@ -57,7 +58,8 @@
       "slug": "arcanum-1885",
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3822534458",
       "period": "1885 of Arcanum · one turn = one year",
-      "teaser": "Steam against magick: the Empires of the Smoky Skies rules on the continent of Arcanum, five nations, ten free cities and twelve lore wonders."
+      "teaser": "Steam against magick: the Empires of the Smoky Skies rules on the continent of Arcanum, five nations, ten free cities and twelve lore wonders.",
+      "inset": {"columns": 24, "width": 150}
     }
   ],
   "soon": [

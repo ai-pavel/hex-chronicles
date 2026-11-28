@@ -25,6 +25,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
@@ -355,6 +356,8 @@ def world_map(entries):
         around[a].append(b); around[b].append(a)
     zones = {}                                           # slug -> set of hex indices
     for entry in entries:
+        if "map" not in entry:                           # an inset-only mod (a fictional world) has no region here
+            continue
         spec = entry["map"]
         lon0, lat0, lon1, lat1 = spec.get("box", (-180, -90, 180, 90))
         regions = {tuple(r) for r in spec.get("regions", [])}
@@ -432,11 +435,52 @@ def world_map(entries):
         else:
             parts.append(f'<g tabindex="0" role="img" {attrs}>{shape}</g>')
         print(f'map: {" + ".join(key)}: {len(groups[key])} hexes')
+    # insets: a mod of a fictional world ("inset" in mods.json) gets its own small hex map, drawn from the land of its .Civ5Map,
+    # in a frame in the empty ocean of the lower left corner (the south Pacific), clickable like a lit region
+    x_at, y_at = left + 24, bottom - 24
+    for entry in [e for e in entries if e.get("inset")]:
+        frame, g = inset(entry, x_at, y_at)
+        parts.append(frame)
+        status = "soon" if entry.get("soon") else "released"
+        attrs = f'class="zone inset {status}" data-mods="{entry["slug"]}" aria-label="{html.escape(entry["title"])}"'
+        parts.append(f'<a href="mods/{entry["slug"]}/" {attrs}>{g}</a>' if status == "released" else f'<g tabindex="0" role="img" {attrs}>{g}</g>')
     info = {e["slug"]: {"title": e["title"], "period": e["period"], "soon": bool(e.get("soon"))} for e in entries}
     print(f"map: {MAP_W} x {rows} hexes, {int(shown.sum())} neutral land, {len(lit)} lit")
     return (f'<svg class="hexmap" viewBox="{left} {top} {right - left} {bottom - top}" tabindex="-1" role="group" aria-label="World map of the scenarios">\n'
             + "\n".join(parts) + "\n</svg>\n"
             + f'<script type="application/json" id="map-mods">{json.dumps(info, ensure_ascii=False)}</script>')
+
+
+def inset(entry, x, y):
+    """The frame and the land of an inset map: the mod's own .Civ5Map (src/<slug>/mod/*/*.Civ5Map, plot byte 5 is 4 on land)
+    reduced to entry["inset"]["columns"] hexes across, a hex land where most of the tiles under it are, drawn with its lower
+    left corner at (x, y) and scaled to entry["inset"]["width"] SVG units. Returns (frame markup, land markup)."""
+    spec = entry["inset"]
+    path = sorted((ROOT / "src" / entry["slug"] / "mod").glob("*/*.Civ5Map"))[-1]
+    sys.path.insert(0, str(ROOT / "tools"))
+    from civ5map import read_map
+    m = read_map(path)
+    w, h = m["width"], m["height"]
+    land = np.frombuffer(m["plots"], np.uint8).reshape(h, w, 8)[:, :, 5] == 4          # row 0 is the south
+    cols = spec.get("columns", 24); step = w / cols; rows = max(1, round(h / step))
+    hexes = []
+    for r in range(rows):                                  # r = 0 at the top (the north)
+        for c in range(cols):
+            x0 = int((c + 0.5 * (r & 1)) * step); y0 = int(h - (r + 1) * step)
+            block = land[max(0, y0):max(0, y0) + int(step) + 1, x0:x0 + int(step) + 1]
+            if block.size and block.mean() >= 0.5:
+                hexes.append((14 * c + 7 * (r & 1) + 7, 12 * r + 8))
+    inner_w, inner_h = 14 * cols + 7, 12 * (rows - 1) + 16
+    scale = spec.get("width", 150) / inner_w
+    pad = 14 / scale                                       # inner units
+    fw, fh = (inner_w + 2 * pad) * scale, (inner_h + 2 * pad + 34 / scale) * scale
+    fx, fy = x, y - fh
+    d = "".join(f"M{cx} {cy - 8}l7 4v8l-7 4-7-4v-8z" for cx, cy in hexes)
+    frame = (f'<rect class="inset-frame" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="8"/>'
+             f'<text class="inset-label" x="{fx + fw / 2:.1f}" y="{fy + fh - 12:.1f}" text-anchor="middle">{html.escape(entry["title"])}</text>')
+    g = f'<g transform="translate({fx + pad * scale:.1f} {fy + pad * scale:.1f}) scale({scale:.4f})"><path d="{d}"/></g>'
+    print(f'map: {entry["slug"]}: inset {cols} x {rows} hexes, {len(hexes)} land')
+    return frame, g
 
 
 # ---------------------------------------------------------------------------------------------------------- the pages
@@ -480,6 +524,7 @@ gtag('config', '{ga}');
   <nav class="site-nav" aria-label="Sections">
     <a href="{up}#map">Map</a>
     <a href="{up}#scenarios">Scenarios</a>
+    <a href="{up}#source">Source</a>
     <a href="{up}#support">Support</a>
   </nav>
 </header>
@@ -518,6 +563,19 @@ def map_section(mods, soon, svg):
 </div>
 </section>
 """
+
+
+def source_section(site):
+    """The source code section of the index page: the repository with the generators, texts and art of every mod."""
+    url = site.get("source", "").strip()
+    if not url:
+        return ""
+    return (f'<section class="source-section" id="source" aria-labelledby="source-title">\n'
+            f'<div class="section-head"><h2 id="source-title">Source code</h2></div>\n'
+            f'<p class="lead">Every mod is built from scripts: the map generators, the texts in English and Russian, the events and the art. '
+            f'The code and the data files are open under the MIT licence.</p>\n'
+            f'<div class="support-links"><a class="button" href="{html.escape(url)}" rel="noopener">GitHub</a></div>\n'
+            f'</section>\n')
 
 
 def support_section():
@@ -619,7 +677,7 @@ def index_page(site, mods, worldmap=""):
 {chr(10).join(rows)}
 </ul>
 </section>
-{support_section()}"""
+{source_section(site)}{support_section()}"""
     return page(site, title=f'{site["title"]}: Civilization V scenario mods', description=site["tagline"] + ".",
                 body=body, depth=0, canonical="", image=f'mods/{mods[0]["slug"]}/cover.jpg')
 
@@ -731,7 +789,7 @@ def build(config):
         print(f'{mod["title"]}: v{mod["version"]}, {len(shots)} images, {mod["zip_name"]} {human_size(zip_size)}')
 
     soon = [dict(entry, soon=True) for entry in config.get("soon", [])]
-    svg = world_map([mod for mod in mods if mod.get("map")] + soon)
+    svg = world_map([mod for mod in mods if mod.get("map") or mod.get("inset")] + soon)
     (PUBLIC / "index.html").write_text(index_page(site, mods, map_section(mods, soon, svg)), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found_page(site), encoding="utf-8")
     (PUBLIC / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {site["url"]}sitemap.xml\n')
