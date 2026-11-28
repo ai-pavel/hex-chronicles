@@ -401,6 +401,16 @@ def world_map(entries):
             shown[list(hexes - moved)] = False
             hexes = moved
         zones[entry["slug"]] = hexes
+        if not spec.get("islands"):
+            # a lone lit hex of a mainland region (a narrow arm of a border cut by the hexes) is joined to the rest through a land
+            # hex that touches both; one with no such neighbour is reported
+            for i in sorted(i for i in hexes if not any(j in hexes for j in around[i])):
+                bridge = [j for j in around[i] if shown[j] and j not in hexes and any(k in hexes and k != i for k in around[j])]
+                if bridge:
+                    hexes.add(bridge[0])
+                    print(f'map: {entry["slug"]}: lone hex at row {i // MAP_W}, column {i % MAP_W} joined through column {bridge[0] % MAP_W}')
+                else:
+                    print(f'map: {entry["slug"]}: lone hex at row {i // MAP_W}, column {i % MAP_W}')
 
     # each lit hex goes to the set of mods covering it, most specific (smallest region) first
     by_slug = {e["slug"]: e for e in entries}
