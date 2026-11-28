@@ -224,6 +224,12 @@ MAP_MOVE = {
                     ((53, 158), (53, 159)), ((52, 158), (52, 159)), ((51, 158), (51, 159)), ((55, 157), (55, 158))],
 }
 
+# Land too thin for any hex that the shape of a coast needs: (row, column) hexes turned to land of the neighbouring mass
+MAP_ADD = {
+    # Northland and Auckland: the North Island of New Zealand gets its long tail to the north-west
+    "North Island": [(85, 186), (84, 186)],
+}
+
 
 def miller(lon, lat):
     """Miller cylindrical projection of degree arrays, unit sphere, y up."""
@@ -361,6 +367,12 @@ def world_map(entries):
             a, b = r0 * MAP_W + c0, r1 * MAP_W + c1
             assert mass[a] and not mass[b], f"MAP_MOVE {name}: {(r0, c0)} must be land and {(r1, c1)} sea"
             mass[b], mass[a] = mass[a], 0
+    for name, cells in MAP_ADD.items():
+        for r0, c0 in cells:
+            i = r0 * MAP_W + c0
+            near = [b if a == i else a for a, b in pairs if i in (a, b) and mass[b if a == i else a]]
+            assert not mass[i] and near, f"MAP_ADD {name}: {(r0, c0)} must be sea next to land"
+            mass[i] = mass[near[0]]
     shown = mass > 0
     around = [[] for _ in range(len(cx))]                # the neighbours of every hex
     for a, b in pairs:
