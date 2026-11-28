@@ -188,6 +188,8 @@ def load_mod(entry):
 # size keeps a hex and the straits in MAP_SEA stay open.
 
 MAP_W = 190                        # hexes across the world
+MAP_SEAM = 6                       # columns the left edge lies east of 180°: in the Bering Strait (168.6° W), so Chukotka
+                                   # goes to the right edge whole and the left edge shows only Alaska
 MAP_LAT = (-56.0, 78.0)            # Cape Horn to Svalbard; Antarctica is left out
 MAP_HEX = [(0, -8), (7, -4), (7, 4), (0, 8), (-7, 4), (-7, -4)]
 MAP_LAND = 0.5                     # the share of a hex that must be land
@@ -218,17 +220,17 @@ MAP_SEA = {
 MAP_MOVE = {
     # the Gargano touched Dalmatia across an Adriatic one hex wide: it becomes the toe of Calabria, south-west of the heel of
     # Apulia, so Italy reads as a boot
-    "Italy": [((34, 103), (36, 102))],
+    "Italy": [((34, 97), (36, 96))],
     # Sicily half a hex south-east: a row clear of the new toe, and Cape Bon (Tunisia) stays a hex away
-    "Sicily": [((37, 102), (38, 103)), ((37, 101), (38, 102))],
+    "Sicily": [((37, 96), (38, 97)), ((37, 95), (38, 96))],
     # the Philippines two rows north and three columns east, under Korea, halfway between China and the lit Indonesia 1500
-    "Philippines": [((r, c), (r - 2, c + 3)) for r, c in [(57, 160), (56, 161), (56, 160), (55, 157), (54, 160), (53, 158), (52, 158), (51, 158)]],
+    "Philippines": [((r, c), (r - 2, c + 3)) for r, c in [(57, 154), (56, 155), (56, 154), (55, 151), (54, 154), (53, 152), (52, 152), (51, 152)]],
 }
 
 # Land too thin for any hex that the shape of a coast needs: (row, column) hexes turned to land of the neighbouring mass
 MAP_ADD = {
     # Northland and Auckland: the North Island of New Zealand gets its long tail to the north-west
-    "North Island": [(85, 186), (84, 186)],
+    "North Island": [(85, 180), (84, 180)],
 }
 
 
@@ -261,15 +263,17 @@ def world_map(entries):
             raise SystemExit(f"{path} missing: run tools/fetch_data.py or set HEX_DATA")
     feats = {name: json.loads(path.read_text(encoding="utf-8"))["features"] for name, path in files.items()}
 
-    x0, _ = miller(-180.0, 0.0)
+    lon0 = -180.0 + 360.0 * MAP_SEAM / MAP_W               # the longitude of the left edge
+    x0, _ = miller(lon0, 0.0)
     _, y0 = miller(0.0, MAP_LAT[1])
     _, y1 = miller(0.0, MAP_LAT[0])
-    scale = 14 * MAP_W / (-2 * x0)                       # SVG units per projected unit
+    scale = 14 * MAP_W / (2 * np.pi)                      # SVG units per projected unit: 360° across the map
     rows = int((y0 - y1) * scale - 16) // 12 + 1
     width, height = 14 * MAP_W + 7, 12 * (rows - 1) + 16
 
     def to_svg(lon, lat):
-        x, y = miller(np.asarray(lon, float), np.clip(np.asarray(lat, float), -89, 89))
+        lon = (np.asarray(lon, float) - lon0) % 360.0 + lon0       # every longitude east of the left edge
+        x, y = miller(lon, np.clip(np.asarray(lat, float), -89, 89))
         return (x - x0) * scale, (y0 - y) * scale
 
     def raster(polys, ids=None):
@@ -280,6 +284,11 @@ def world_map(entries):
             for k, ring in enumerate(poly):
                 ring = np.asarray(ring, float)
                 sx, sy = to_svg(ring[:, 0], ring[:, 1])
+                jumps = np.diff(sx)
+                if np.abs(jumps).max(initial=0) > width / 2:     # a ring across the seam: made whole, drawn at both edges
+                    sx = sx - 14 * MAP_W * np.concatenate([[0], np.cumsum(np.round(jumps / (14 * MAP_W)))])
+                    draw.polygon(list(zip((sx + 14 * MAP_W).tolist(), sy.tolist())), fill=0 if k else (ids[n] if ids else 1))
+                    draw.polygon(list(zip((sx - 14 * MAP_W).tolist(), sy.tolist())), fill=0 if k else (ids[n] if ids else 1))
                 draw.polygon(list(zip(sx.tolist(), sy.tolist())), fill=0 if k else (ids[n] if ids else 1))
         return np.array(img, np.int32 if ids else bool)
 
