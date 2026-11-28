@@ -60,7 +60,7 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 [h1]China 200[/h1]
 The Three Kingdoms from the eve of Guandu: China in Jian'an 5 (200 AD), one turn = one year. Seven sides and three city-states
 on a 64 x 68 map from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang, with the Yangtze navigable, the
-commandery seats of the Han, and 84 dated events from Guandu to the fall of Wu in 280 that arrive in their historical year
+commandery seats of the Han, and 80 dated events from Guandu to 280 that arrive in their historical year
 whoever is playing.
 
 [b]The sides[/b]
@@ -96,8 +96,8 @@ Han reign year. Domination victory only, no turn limit.
 Baima, Wuchao and Guandu, the death of Sun Ce, Zhao Wei's rebellion, Liu Bei at Xinye, the fall of Ye, White Wolf Mountain, the
 three visits, Huang Zu, Changban, Red Cliffs, Jiangling, Tong Pass, Liu Bei in Yi, Ruxu, Chengdu, Xiaoyao Ford, Zhang Lu's
 surrender, Mount Dingjun, the flood at Fan, Lü Meng in white, the deaths of Cao Cao and Liu Bei, the end of the Han and the three
-emperors, Yiling, the southern campaign, the Northern Expeditions, Wuzhang, Xiangping, the Gaoping tombs, Hefei New City, the fall
-of Shu, Jin, and the fall of Wu. Dates and outcomes follow the Sanguozhi and the Zizhi tongjian, not the novel; event texts are
+emperors, Yiling, the southern campaign, the Northern Expeditions, Wuzhang, Xiangping, the Gaoping tombs, Hefei New City and
+Jin; no event announces a side's fall, the map decides it. Dates and outcomes follow the Sanguozhi and the Zizhi tongjian, not the novel; event texts are
 neutral and factual. No event gives or takes a city.
 
 [b]Requirements[/b]

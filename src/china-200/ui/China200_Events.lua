@@ -61,8 +61,6 @@ local kEvents = {
 		hurt = { { side = "LIUBIAO", city = "Xiakou", radius = 3, damage = 40, n = 2 } } },
 	{ year = 208, month = 3, side = "MA", id = "MA_COURT", remove = { names = { "Ma Teng" }, n = 1 }, units = { { type = GG, city = "Mei", n = 1, name = "Ma Chao" } } },
 	{ year = 208, month = 6, side = "COURT", id = "COURT_CHANCELLOR", policy = 1 },
-	{ year = 208, month = 8, side = "LIUBIAO", id = "JING_LIUCONG", kill = { { side = "LIUBIAO", city = "Xiangyang", radius = 3, n = 2 } },
-		also = { { side = "CAO", war = { "LIUBIAO" }, units = { { type = S, city = { "Wan", "Xu" }, n = 2, name = "Southern Expedition" }, { type = H, city = { "Wan", "Xu" }, n = 1, name = "Tiger and Leopard Cavalry" } } } } },
 	{ year = 208, month = 9, side = "LIUBIAO", id = "JING_CHANGBAN", units = { { type = S, city = { "Xiakou", "Jiangling" }, n = 2, name = "Liu Qi's Army" }, { type = T, city = { "Xiakou", "Jiangling" }, n = 1, name = "Guan Yu's Boats", naval = true } } },
 	{ year = 208, month = 12, side = "SUN", id = "SUN_CHIBI", war = { "CAO" }, ally = { "LIUBIAO" }, hurt = { { side = "CAO", city = "Baqiu", radius = 5, damage = 50, n = 8 } }, sink = { side = "CAO", city = "Baqiu", radius = 6 },
 		units = { { type = T, city = { "Chaisang", "Baqiu" }, n = 2, name = "Huang Gai's Squadron", naval = true }, { type = W, city = { "Chaisang", "Baqiu" }, n = 1, name = "Zhou Yu's Army" } } },
@@ -94,7 +92,6 @@ local kEvents = {
 		also = { { side = "ZHANG", kill = { { side = "ZHANG", city = "Nanzheng", radius = 4, n = 1 } } } } },
 	{ year = 215, month = 8, side = "CAO", id = "CAO_XIAOYAO", units = { { type = GG, city = "Hefei", n = 1, name = "Zhang Liao" } }, hurt = { { side = "SUN", city = "Hefei", radius = 3, damage = 40, n = 4 } } },
 	{ year = 215, month = 8, side = "SUN", id = "SUN_XIANG", ally = { "LIUBIAO" } },
-	{ year = 215, month = 11, side = "ZHANG", id = "ZHANG_SURRENDER", ally = { "CAO" }, also = { { side = "CAO", gold = 200 } } },
 	-- 216-218
 	{ year = 216, month = 5, side = "COURT", id = "COURT_KING", policy = 1, cs = { key = "XIONGNU", amount = 60 } },
 	{ year = 217, month = 3, side = "CAO", id = "CAO_PESTILENCE", damage = 20, also = { { side = "SUN", damage = 20 }, { side = "YUAN", damage = 20 } } },
@@ -133,12 +130,9 @@ local kEvents = {
 	{ year = 255, month = 8, side = "LIUZHANG", id = "YI_DIDAO", gold = 100, units = { { type = H, city = { "Jicheng", "Xiabian", "Jiameng" }, n = 1, name = "Jiang Wei's Horse" } } },
 	{ year = 257, month = 5, side = "CAO", id = "CAO_SHOUCHUN", barbs = { { type = S, city = "Shouchun", n = 2, name = "Zhuge Dan's Rebels" }, { type = B, city = "Shouchun", n = 1, name = "Zhuge Dan's Rebels" } },
 		also = { { side = "SUN", units = { { type = S, city = { "Wancheng", "Jianye", "Moling" }, n = 2, name = "Relief Army of Shouchun" } } } } },
-	{ year = 263, month = 11, side = "CAO", id = "CAO_SHU", war = { "LIUZHANG" }, units = { { type = S, city = { "Chang'an", "Mei" }, n = 2, name = "Deng Ai's Army" }, { type = H, city = { "Chang'an", "Mei" }, n = 1, name = "Deng Ai's Army" }, { type = S, city = { "Chang'an", "Mei" }, n = 1, name = "Zhong Hui's Army" } },
-		also = { { side = "LIUZHANG", kill = { { side = "LIUZHANG", city = "Chengdu", radius = 4, n = 2 } } } } },
 	{ year = 264, month = 1, side = "CAO", id = "CAO_ZHONGHUI", barbs = { { type = W, city = "Chengdu", n = 2, name = "Zhong Hui's Mutineers" } } },
 	{ year = 265, month = 12, side = "CAO", id = "CAO_JIN", golden = 3 },
 	{ year = 272, month = 8, side = "SUN", id = "SUN_XILING", units = { { type = S, city = { "Yiling", "Baqiu" }, n = 2, name = "Lu Kang's Army" } } },
-	{ year = 280, month = 3, side = "CAO", id = "CAO_WU", units = { { type = T, city = { "Jiangzhou", "Bodao", "Yufu", "Yiling" }, n = 4, name = "Wang Jun's Fleet", naval = true }, { type = S, city = { "Shouchun", "Hefei" }, n = 3, name = "Army of Jin" } } },
 }
 local kRecurring = {
 	{ start = 201, every = 5, side = "CAO", id = "CAO_LEVY", gold = 150 },

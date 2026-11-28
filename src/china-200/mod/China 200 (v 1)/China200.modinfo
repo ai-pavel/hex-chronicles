@@ -31,10 +31,10 @@
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">China200LoadScreen.xml</File>
     <File md5="549294F8E74333BC351903BCB43EAD79" import="0">China200_Production.lua</File>
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">China200_Production.xml</File>
-    <File md5="9AB56213C232EE7BBEA072F15E2EDCF9" import="0">China200_Events.lua</File>
+    <File md5="EAC94FD465740C97344FBC38246196E6" import="0">China200_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">China200_Events.xml</File>
     <File md5="C055ED2CF364F1146C5356522926C530" import="0">China200_Uniques.sql</File>
-    <File md5="C50FF7C08EA62D1EDD9805862FA0C16B" import="0">China200_Text.xml</File>
+    <File md5="8F97092A96156642E0C361D75F6BA5C4" import="0">China200_Text.xml</File>
     <File md5="47B6CB9702F21623F42767A4DBC1419E" import="0">China200_Leaders.xml</File>
     <File md5="5C906968B856867B8960382FBF5141DC" import="0">CREDITS.txt</File>
     <File md5="F7AF0DD72B11D63034066B4E19280307" import="1">C200_CAO_Scene.xml</File>

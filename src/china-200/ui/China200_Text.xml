@@ -605,8 +605,6 @@
     <Replace Tag="TXT_KEY_C200_EVT_MA_COURT_TEXT" Text="Persuaded by Zhang Ji, Ma Teng accepts the post of Minister of the Guards and moves with his family to Ye; his son Ma Chao takes command of his troops. Xiliang's Great General Ma Teng leaves; Ma Chao takes his place at Mei." />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_CHANCELLOR_TITLE" Text="The Chancellor" />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_CHANCELLOR_TEXT" Text="The offices of the Three Excellencies are abolished, and Cao Cao becomes Chancellor (chengxiang) of the Han, with the whole government of the empire in his hands. Whoever holds the Imperial Court gains a free policy." />
-    <Replace Tag="TXT_KEY_C200_EVT_JING_LIUCONG_TITLE" Text="Liu Cong surrenders" />
-    <Replace Tag="TXT_KEY_C200_EVT_JING_LIUCONG_TEXT" Text="Cao Cao marches south. In the eighth month Liu Biao dies; his younger son Liu Cong succeeds him and, on the advice of Cai Mao and Kuai Yue, surrenders Jing to Cao Cao as he reaches Xinye. No city changes hands in the game: Jing loses two units near Xiangyang, the Han Court declares war on Jing and sends two units and the Tiger and Leopard Cavalry from Wan." />
     <Replace Tag="TXT_KEY_C200_EVT_JING_CHANGBAN_TITLE" Text="Changban" />
     <Replace Tag="TXT_KEY_C200_EVT_JING_CHANGBAN_TEXT" Text="Liu Bei flees south with a hundred thousand people of Jing. Cao Cao's light horse catch him at Changban, near Dangyang; Zhang Fei holds the bridge with twenty riders, and Zhao Yun carries the infant Liu Shan to safety. Liu Bei reaches Guan Yu's boats and joins Liu Qi, Liu Biao's elder son, at Jiangxia. Two units and a war boat of Liu Qi's army join Jing at Xiakou." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_CHIBI_TITLE" Text="Red Cliffs" />
@@ -645,8 +643,6 @@
     <Replace Tag="TXT_KEY_C200_EVT_CAO_XIAOYAO_TEXT" Text="Sun Quan besieges Hefei with a hundred thousand men. At dawn Zhang Liao sorties with eight hundred picked men, cuts into Sun Quan's army and nearly captures him at Xiaoyao Ford. Zhang Liao becomes the Han Court's Great General at Hefei; up to four Jiangdong units within 3 hexes of Hefei lose strength." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XIANG_TITLE" Text="The Xiang river border" />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XIANG_TEXT" Text="Sun Quan demands Jing back; Lü Meng takes Changsha, Guiyang and Lingling, and Liu Bei hurries to Gong'an. With Cao Cao in Hanzhong they settle: Jing is divided along the Xiang river, the east to Sun Quan, the west to Liu Bei. Jiangdong and Jing are allies again." />
-    <Replace Tag="TXT_KEY_C200_EVT_ZHANG_SURRENDER_TITLE" Text="Zhang Lu surrenders" />
-    <Replace Tag="TXT_KEY_C200_EVT_ZHANG_SURRENDER_TEXT" Text="Zhang Lu has fled to Bazhong, but before leaving he sealed his storehouses: 'they belong to the state'. In the eleventh month he surrenders to Cao Cao and is made General Who Guards the South and Marquis of Langzhong, and his five sons marquises. Hanzhong is allied with the Han Court; the Han Court gains 200 gold." />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_KING_TITLE" Text="King of Wei" />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_KING_TEXT" Text="Cao Cao is made King of Wei. The Xiongnu shanyu Huchuquan comes to court and is kept at Ye, and the Southern Xiongnu are divided into five divisions. Whoever holds the Imperial Court gains a free policy and friendship with the Southern Xiongnu." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_PESTILENCE_TITLE" Text="The great pestilence" />
@@ -709,16 +705,12 @@
     <Replace Tag="TXT_KEY_C200_EVT_YI_DIDAO_TEXT" Text="Jiang Wei defeats Wang Jing on the Tao river west of Didao; tens of thousands of Wei soldiers die. Yi gains 100 gold and a cavalry unit." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_SHOUCHUN_TITLE" Text="Shouchun rebels" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_SHOUCHUN_TEXT" Text="Shouchun has risen twice against the Sima: under Guanqiu Jian and Wen Qin in 255, and now under Zhuge Dan, who calls on Wu for help. Sima Zhao besieges the city for most of a year before it falls. Rebels appear by Shouchun; two units of a relief army join Jiangdong." />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_SHU_TITLE" Text="The fall of Shu" />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_SHU_TEXT" Text="Zhong Hui holds Jiang Wei at Jiange while Deng Ai crosses seven hundred li of wild mountains from Yinping, wins at Mianzhu and appears before Chengdu. In the eleventh month Liu Shan surrenders. No city changes hands in the game: the Han Court goes to war with Yi and gathers four units at Chang'an; Yi loses two units near Chengdu; the alliance of Yi and Jiangdong is lifted." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_ZHONGHUI_TITLE" Text="Zhong Hui's revolt" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_ZHONGHUI_TEXT" Text="At Chengdu Zhong Hui, with Jiang Wei at his side, plots to make himself master of Shu; his own soldiers kill them both, and Deng Ai is murdered on his way to the capital. Mutineers appear by Chengdu." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_JIN_TITLE" Text="Jin" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_JIN_TEXT" Text="The last emperor of Wei abdicates in favour of Sima Yan, who founds the Jin dynasty. The side keeps its leader. The Han Court enters a Golden Age." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XILING_TITLE" Text="Xiling" />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XILING_TEXT" Text="Bu Chan, commander at Xiling, goes over to Jin. Lu Kang besieges the city, drives off the Jin relief armies and retakes it in the winter. Two units join Jiangdong at Yiling or Baqiu." />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_WU_TITLE" Text="The fall of Wu" />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_WU_TEXT" Text="Jin attacks Wu on six roads. Wang Jun's fleet, built in Shu, comes down the Yangtze and burns away the iron chains across the gorges; Du Yu takes Jiangling. In the third month Sun Hao surrenders at Jianye, and the empire is one again. A fleet and an army join the Han Court." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_LEVY_TITLE" Text="Tuntian grain" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_LEVY_TEXT" Text="The military farm colonies deliver their grain. The Han Court gains 150 gold." />
     <Replace Tag="TXT_KEY_C200_EVT_YUAN_LEVY_TITLE" Text="Hebei levies" />
@@ -1414,8 +1406,6 @@
     <Replace Tag="TXT_KEY_C200_EVT_MA_COURT_TEXT" Text="Уговорённый Чжан Цзи, Ма Тэн принимает пост начальника дворцовой стражи и с семьёй переезжает в Ечэн; его войско принимает сын, Ма Чао. Великий полководец Ма Тэн покидает Силян; его место в Мэе занимает Ма Чао." />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_CHANCELLOR_TITLE" Text="Канцлер" />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_CHANCELLOR_TEXT" Text="Должности трёх гунов упразднены, и Цао Цао становится канцлером (чэнсяном) Хань; всё управление империей в его руках. Держатель императорского двора получает бесплатный институт." />
-    <Replace Tag="TXT_KEY_C200_EVT_JING_LIUCONG_TITLE" Text="Капитуляция Лю Цуна" />
-    <Replace Tag="TXT_KEY_C200_EVT_JING_LIUCONG_TEXT" Text="Цао Цао идёт на юг. В восьмом месяце умирает Лю Бяо; его младший сын Лю Цун наследует ему и по совету Цай Мао и Куай Юэ сдаёт Цзин Цао Цао, когда тот подходит к Синье. В игре ни один город не меняет хозяина: Цзин теряет два отряда у Сянъяна, Ханьский двор объявляет Цзину войну и шлёт из Ваня два отряда и конницу «тигров и барсов»." />
     <Replace Tag="TXT_KEY_C200_EVT_JING_CHANGBAN_TITLE" Text="Чанбань" />
     <Replace Tag="TXT_KEY_C200_EVT_JING_CHANGBAN_TEXT" Text="Лю Бэй бежит на юг со ста тысячами жителей Цзина. Лёгкая конница Цао Цао настигает его у Чанбаня близ Данъяна; Чжан Фэй с двадцатью всадниками держит мост, а Чжао Юнь выносит из боя младенца Лю Шаня. Лю Бэй добирается до лодок Гуань Юя и соединяется с Лю Ци, старшим сыном Лю Бяо, в Цзянся. Два отряда и боевое судно войска Лю Ци приходят в Сякоу." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_CHIBI_TITLE" Text="Красная скала" />
@@ -1454,8 +1444,6 @@
     <Replace Tag="TXT_KEY_C200_EVT_CAO_XIAOYAO_TEXT" Text="Сунь Цюань осаждает Хэфэй со ста тысячами. На рассвете Чжан Ляо с восемьюстами отборными воинами делает вылазку, врубается в войско Сунь Цюаня и едва не берёт его в плен у переправы Сяояо. Чжан Ляо становится великим полководцем Ханьского двора в Хэфэе; до четырёх отрядов Цзяндуна в 3 клетках от Хэфэя теряют силы." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XIANG_TITLE" Text="Граница по Сян" />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XIANG_TEXT" Text="Сунь Цюань требует вернуть Цзин; Люй Мэн берёт Чанша, Гуйян и Линлин, Лю Бэй спешит в Гунъань. Пока Цао Цао в Ханьчжуне, они договариваются: Цзин поделён по реке Сян, восток Сунь Цюаню, запад Лю Бэю. Цзяндун и Цзин снова союзники." />
-    <Replace Tag="TXT_KEY_C200_EVT_ZHANG_SURRENDER_TITLE" Text="Капитуляция Чжан Лу" />
-    <Replace Tag="TXT_KEY_C200_EVT_ZHANG_SURRENDER_TEXT" Text="Чжан Лу бежал в Бачжун, но перед уходом опечатал свои хранилища: «они принадлежат государству». В одиннадцатом месяце он сдаётся Цао Цао и получает звание полководца, усмиряющего юг, и титул хоу Ланчжуна, а пятеро его сыновей титулы хоу. Ханьчжун в союзе с Ханьским двором; Ханьский двор получает 200 золота." />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_KING_TITLE" Text="Ван Вэй" />
     <Replace Tag="TXT_KEY_C200_EVT_COURT_KING_TEXT" Text="Цао Цао получает титул вана Вэй. Шаньюй сюнну Хучуцюань приезжает ко двору и остаётся в Ечэне, а южные сюнну разделены на пять аймаков. Держатель императорского двора получает бесплатный институт и дружбу южных сюнну." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_PESTILENCE_TITLE" Text="Великий мор" />
@@ -1518,16 +1506,12 @@
     <Replace Tag="TXT_KEY_C200_EVT_YI_DIDAO_TEXT" Text="Цзян Вэй разбивает Ван Цзина на реке Тао к западу от Дидао; гибнут десятки тысяч воинов Вэй. И получает 100 золота и конный отряд." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_SHOUCHUN_TITLE" Text="Восстание в Шоучуне" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_SHOUCHUN_TEXT" Text="Шоучунь дважды восставал против Сыма: при Гуаньцю Цзяне и Вэнь Циня в 255 году и теперь при Чжугэ Дане, призвавшем на помощь У. Сыма Чжао почти год осаждает город, прежде чем тот падает. У Шоучуня появляются мятежники; два отряда войска помощи приходят в Цзяндун." />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_SHU_TITLE" Text="Падение Шу" />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_SHU_TEXT" Text="Чжун Хуэй держит Цзян Вэя у Цзяньгэ, а Дэн Ай проходит семьсот ли диких гор от Иньпина, побеждает у Мяньчжу и появляется перед Чэнду. В одиннадцатом месяце Лю Шань сдаётся. В игре ни один город не меняет хозяина: Ханьский двор вступает в войну с И и собирает четыре отряда в Чанъане; И теряет два отряда у Чэнду; союз И и Цзяндуна снят." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_ZHONGHUI_TITLE" Text="Мятеж Чжун Хуэя" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_ZHONGHUI_TEXT" Text="В Чэнду Чжун Хуэй вместе с Цзян Вэем замышляет стать хозяином Шу; собственные солдаты убивают обоих, а Дэн Ая убивают на пути в столицу. У Чэнду появляются мятежники." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_JIN_TITLE" Text="Цзинь" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_JIN_TEXT" Text="Последний император Вэй отрекается в пользу Сыма Яня, который основывает династию Цзинь. Сторона сохраняет своего правителя. У Ханьского двора начинается золотой век." />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XILING_TITLE" Text="Силин" />
     <Replace Tag="TXT_KEY_C200_EVT_SUN_XILING_TEXT" Text="Бу Чань, начальник гарнизона Силина, переходит к Цзинь. Лу Кан осаждает город, отбивает войска помощи Цзинь и зимой берёт его. Два отряда приходят в Цзяндун в Илин или Бацю." />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_WU_TITLE" Text="Падение У" />
-    <Replace Tag="TXT_KEY_C200_EVT_CAO_WU_TEXT" Text="Цзинь наступает на У по шести дорогам. Флот Ван Цзюня, построенный в Шу, спускается по Янцзы и пережигает железные цепи в ущельях; Ду Юй берёт Цзянлин. В третьем месяце Сунь Хао сдаётся в Цзянье, и империя снова едина. Ханьский двор получает флот и войско." />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_LEVY_TITLE" Text="Зерно туньтяней" />
     <Replace Tag="TXT_KEY_C200_EVT_CAO_LEVY_TEXT" Text="Военные поселения сдают зерно. Ханьский двор получает 150 золота." />
     <Replace Tag="TXT_KEY_C200_EVT_YUAN_LEVY_TITLE" Text="Ополчение Хэбэя" />
