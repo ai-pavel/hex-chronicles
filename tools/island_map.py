@@ -105,7 +105,8 @@ class IslandMap:
         centres = {}
         for i, (k, name, _) in enumerate(ISLANDS):
             ys, xs = np.where(island == i)
-            centres[i] = (float(np.mean([center(x, y)[0] for x, y in zip(xs, ys)])), float(np.mean([center(x, y)[1] for x, y in zip(xs, ys)])))
+            if not len(xs): print(f'  {name}: no hexes (merged into a neighbour)'); continue
+            centres[i] =(float(np.mean([center(x, y)[0] for x, y in zip(xs, ys)])), float(np.mean([center(x, y)[1] for x, y in zip(xs, ys)])))
             print(f'  {name}: {len(xs)} hexes ({len(xs) * self.HW * self.HW * math.sqrt(3) / 2:.0f} km2), highest {emax[island == i].max():.0f} m')
         return island, centres
 
@@ -283,9 +284,10 @@ def leader_art(here, out_dir, prefix, title, leaders_xml, PLAYERS, DONOR_LEADER,
     lx += ['  </Civilizations>']
     if f'{prefix}_Units256.dds' in art_files:   # unique unit and building icons (art/build_art.py)
         sys.path.insert(0, os.path.join(here, 'text')); import uniques
+        nu = len(uniques.UNITS)   # one icon per unique unit, clones and renamed donor units alike
         lx += ['  <IconTextureAtlases>']
-        for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>{prefix}_UNIT_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_Units{size}.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
-        lx.append(f'    <Row><Atlas>{prefix}_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>{prefix}_UnitFlags32.dds</Filename><IconsPerRow>{NP}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
+        for size in (256, 128, 80, 64, 45, 32): lx.append(f'    <Row><Atlas>{prefix}_UNIT_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_Units{size}.dds</Filename><IconsPerRow>{nu}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
+        lx.append(f'    <Row><Atlas>{prefix}_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>{prefix}_UnitFlags32.dds</Filename><IconsPerRow>{nu}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
         nb = len([b for b in uniques.BUILDINGS if b['base']])
         for size in (256, 128, 64, 45): lx.append(f'    <Row><Atlas>{prefix}_BUILDING_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{prefix}_Buildings{size}.dds</Filename><IconsPerRow>{nb}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>')
         lx += ['  </IconTextureAtlases>', '  <Units>']

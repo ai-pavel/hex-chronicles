@@ -24,8 +24,10 @@ ETOPO = {
     'etopo_ru.tif': (17.0, 37.0, 108.0, 72.0, 1820, 700),   # 0.05 deg
     'etopo_ca.tif': (-18.45, 27.55, -13.25, 29.50, 1040, 390),   # 0.005 deg: the Canary Islands need the full 15 arc-second detail
     'etopo_hi.tif': (-160.45, 18.75, -154.65, 22.40, 1160, 730),   # 0.005 deg: the Hawaiian Islands
-    'etopo_cn.tif': (84.0, 17.0, 136.0, 52.0, 1040, 700),   # 0.05 deg: China 1928
+    'etopo_cn.tif': (84.0, 17.0, 136.0, 52.0, 1040, 700),   # 0.05 deg: China 200 (the Han empire)
     'etopo_es.tif': (-10.5, 34.0, 5.0, 44.5, 1550, 1050),   # 0.01 deg: Iberia, the Balearics and northern Morocco (Spain 1936)
+    'etopo_id.tif': (94.75, -11.35, 138.05, 7.45, 2165, 940),   # 0.02 deg: the archipelago and the Malay Peninsula (Indonesia 1500)
+    'etopo_py.tif': (-63.0, -36.0, -49.0, -17.0, 1400, 1900),   # 0.01 deg: the Plata basin from Corumba to Buenos Aires and Rio Grande do Sul (Paraguay 1864)
 }
 ETOPO_URL = ('https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage'
              '?bbox={},{},{},{}&bboxSR=4326&size={},{}&imageSR=4326&format=tiff&pixelType=F32'
