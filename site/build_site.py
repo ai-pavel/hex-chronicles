@@ -490,6 +490,7 @@ gtag('config', '{ga}');
   <p>Unofficial, non-commercial fan mods. Sid Meier's Civilization V, its art and its scenario content belong to
   Firaxis Games and 2K; the other names belong to their rights holders. Credits for the maps and the art are on
   each mod's page and inside the mod.</p>
+  <p>Generative AI was used in making this project, including its code, events and art.</p>
 </footer>
 </body>
 </html>
