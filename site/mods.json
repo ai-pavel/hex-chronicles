@@ -39,7 +39,7 @@
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3831272305",
       "period": "25 July 1936 · one turn = one week",
       "teaser": "The Spanish Civil War from the coup to the Casado rising: the Republic, Franco, Mola, Catalonia, the Basques and the CNT-FAI, forty-eight dated events.",
-      "map": {"countries": ["ESP"], "box": [-10, 35.95, 5, 44]}
+      "map": {"countries": ["ESP"], "box": [-10, 35.95, 5, 44], "points": [[2.95, 39.6]]}
     },
     {
       "slug": "russia-1918",
