@@ -219,6 +219,9 @@ MAP_MOVE = {
     "Italy": [((34, 103), (36, 103))],
     # Sicily half a hex south-east: a row clear of the new toe, and Cape Bon (Tunisia) stays a hex away
     "Sicily": [((37, 102), (38, 103)), ((37, 101), (38, 102))],
+    # the Philippines a column east, so that Mindanao and Palawan stand clear of the lit Sulu and Borneo of Indonesia 1500
+    "Philippines": [((56, 161), (56, 162)), ((56, 160), (56, 161)), ((57, 160), (57, 161)), ((54, 160), (54, 161)),
+                    ((53, 158), (53, 159)), ((52, 158), (52, 159)), ((51, 158), (51, 159)), ((55, 157), (55, 158))],
 }
 
 
