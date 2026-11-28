@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from hexgrid import hexdist, rnd  # noqa: E402
 from civ5map import bitset, cfix, pow2, relbits, team_records, tile_bytes, write_map  # noqa: E402
-from scenario_map import etopo_sampler, koppen_sampler, trace_rivers, river_test, unit_records, contact_pairs  # noqa: E402
+from scenario_map import etopo_sampler, koppen_sampler, trace_rivers, river_test, unit_records  # noqa: E402
 from island_map import (IslandMap, pick, place_huts, plot_records, copy_files, leader_art, modinfo_files, draw_preview,  # noqa: E402
                         NONE, TERRAINS, FEATURES, WONDERS, GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FOREST)
 import struct  # noqa: E402
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Indonesia 1500'; MOD_ID = '5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53'
-OUT_DIR = os.path.join(HERE, 'mod', 'Indonesia 1500 (v 1)'); os.makedirs(OUT_DIR, exist_ok=True)
+OUT_DIR = os.path.join(HERE, 'mod', 'Indonesia 1500 (v 2)'); os.makedirs(OUT_DIR, exist_ok=True)
 SPEED = 'GAMESPEED_QUICK'   # as in the other island mods; one turn = one year on Standard and Quick
 OUT_MAP = os.path.join(OUT_DIR, 'Indonesia1500.Civ5Map'); OUT_PNG = os.path.join(HERE, 'Indonesia1500_preview.png')
 PREFIX = 'IDN1500'
@@ -301,7 +301,7 @@ for i in range(ccap):
         crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset(b, BID, 64)
     else: crec += bytes(136)
 city_data = struct.pack('<I', len(cities)) + bytes(crec)
-rel = relbits(contact_pairs(P, CS), T) + relbits([], T) * 4   # they all know each other: the archipelago was one trading world; nobody at war
+rel = relbits([], T) * 5           # nobody has met anybody: the archipelago is explored, as on the other island maps
 influence = bytes(P * 64 * 4)
 visibility = bytes((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
@@ -339,7 +339,7 @@ art_files = copy_files(HERE, OUT_DIR, UI_FILES, [])
 scene_files = leader_art(HERE, OUT_DIR, PREFIX, MOD_NAME, 'Indonesia1500_Leaders.xml', PLAYERS, DONOR_LEADER, art_files)
 files_xml, leaders_db = modinfo_files(OUT_DIR, 'Indonesia1500', UI_FILES, [], art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="{MOD_ID}" version="1">
+<Mod id="{MOD_ID}" version="2">
   <Properties>
     <Name>Indonesia 1500</Name>
     <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade.</Teaser>

@@ -75,7 +75,7 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
   friendships, calendar; `ui/Spain1936_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 3)` into the Civilization V `MODS` folder.
+Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 4)` into the Civilization V `MODS` folder.
 
 ## Art
 

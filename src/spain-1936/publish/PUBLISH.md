@@ -9,7 +9,7 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/spain-1936/art/build_art.py            # the 27 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/spain-1936/text/build_text.py          # only if the text or events changed
 python3 src/spain-1936/gen_spain1936.py            # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 3).civ5mod (44 files, 11.2 MB unpacked)
+python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 4).civ5mod (44 files, 11.2 MB unpacked)
 python3 src/spain-1936/publish/make_screens.py     # cover.jpg (1024x1024) and the eight 1920x1080 page images in publish/screens/
 ```
 
@@ -28,7 +28,7 @@ the modinfo instead (the `filerow` lines in `gen_spain1936.py` show which files 
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Spain 1936 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Spain 1936 (v 4).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Spain 1936`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -111,6 +111,8 @@ leaders are historical figures, their dialogue is invented. Map data: Natural Ea
 building art: Firaxis.
 
 [b]Changelog[/b]
+
+v4 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
 
 v3 (2026-11-28): nobody builds Settlers or Archaeologists, and no Great Scientists are born, so the AI spends its production on
 the war and no side gets ahead in techs; event troops arrive only in the side's own cities (an allied city no longer counts);

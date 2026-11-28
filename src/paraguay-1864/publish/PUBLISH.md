@@ -9,7 +9,7 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/paraguay-1864/art/build_art.py            # the 25 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/paraguay-1864/text/build_text.py          # only if the text or events changed
 python3 src/paraguay-1864/gen_paraguay1864.py         # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/paraguay-1864       # checks every MD5, writes dist/Paraguay 1864 (v 1).civ5mod (42 files, 9.3 MB unpacked)
+python3 tools/pack_civ5mod.py src/paraguay-1864       # checks every MD5, writes dist/Paraguay 1864 (v 2).civ5mod (42 files, 9.3 MB unpacked)
 python3 src/paraguay-1864/publish/make_screens.py     # cover.jpg (1024x1024) and the seven 1920x1080 page images in publish/screens/
 ```
 
@@ -29,7 +29,7 @@ text-only release, run `build_text.py`, copy `ui/` into `mod/` and refresh the M
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Paraguay 1864 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Paraguay 1864 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Paraguay 1864`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -104,6 +104,8 @@ Portraits and flags: Wikimedia Commons, public domain, except the flag of the Co
 are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v2 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
 
 v1 (2026-11-28): first release. Five sides with their own unique units and buildings, navigable rivers, the railways of 1864,
 forty-seven dated events.

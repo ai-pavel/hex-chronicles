@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Russia 1918'
-OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 4)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 5)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Russia1918.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Russia1918_preview.png')
@@ -777,7 +777,7 @@ LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Lenin'), ('LEADER_BIS
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'RUS1918', 'Russia 1918', 'Russia1918_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Russia1918', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="4">
+<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="5">
   <Properties>
     <Name>Russia 1918</Name>
     <Teaser>The Russian Civil War from 1 June 1918: Reds, the White South, Siberia, the Allied North, Ukraine and Poland on a {W}x{H} map from East Prussia to Irkutsk.</Teaser>
