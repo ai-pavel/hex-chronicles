@@ -6,6 +6,7 @@
   --text: #ece3d3;
   --muted: #b3a690;
   --accent: #d6a84c;
+  --accent-2: #c98a45;      /* a copper shade of the accent: the Steam Workshop buttons */
   --accent-ink: #1a1408;
   --soon: #6aaec0;
   --map-land: #3a3128;
@@ -23,6 +24,7 @@
     --text: #2a2218;
     --muted: #6b5d48;
     --accent: #9a6b14;
+    --accent-2: #8f5418;
     --accent-ink: #fffaf0;
     --soon: #2f7385;
     --map-land: #ddd0b9;
@@ -171,6 +173,7 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 }
 .button span { font-weight: 400; font-size: .8rem; opacity: .85; }
 .button.primary { background: var(--accent); color: var(--accent-ink); }
+.button.primary.steam { background: var(--accent-2); border-color: var(--accent-2); }
 .button:hover { filter: brightness(1.1); }
 .button.disabled { opacity: .45; cursor: default; filter: none; }
 .button.big { padding: 18px 40px; font-size: 1.35rem; }
