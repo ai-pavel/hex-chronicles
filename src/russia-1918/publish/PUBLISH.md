@@ -9,7 +9,7 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/russia-1918/art/build_art.py            # the 27 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/russia-1918/text/build_text.py          # only if the text or events changed
 python3 src/russia-1918/gen_russia1918.py           # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/russia-1918       # checks every MD5, writes dist/Russia 1918 (v 3).civ5mod (45 files, 11.4 MB unpacked)
+python3 tools/pack_civ5mod.py src/russia-1918       # checks every MD5, writes dist/Russia 1918 (v 4).civ5mod (45 files, 11.4 MB unpacked)
 python3 src/russia-1918/publish/make_screens.py     # the eight 1920x1080 page images in publish/screens/ (map, six sides, events); needs HEX_XML
 ```
 
@@ -29,7 +29,7 @@ and refresh the MD5s in the modinfo instead (the `filerow` lines in `gen_russia1
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Russia 1918 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Russia 1918 (v 4).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Russia 1918`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -83,7 +83,9 @@ so that every side can keep its cavalry and gunboats supplied.
 Techs through the Industrial era plus Flight, Combustion, Replaceable Parts, Railroad and Refrigeration; research is off, new
 weapons come only by event. Great War Infantry, Riflemen, Cavalry, Artillery, Gatling guns, a few Triplanes and bombers, the
 Baltic Fleet, Caspian and White Sea gunboats; British tanks arrive by event. No world wonders, no religion, no happiness, no
-leagues. The top panel shows the real date and the week of the war. Domination victory only, no turn limit.
+leagues, no Settlers, no Archaeologists, no Great Scientists. The top panel shows the real date and the week of the war. No turn
+limit: whoever holds every original capital and Irkutsk wins; when Siberia loses Omsk, Kolchak's government moves to Irkutsk; once
+the Reds have lost Moscow, the three White governments are free to fight each other. Crimea starts with the White South.
 
 [b]The events[/b]
 Compulsory service and the Latvian Riflemen, Trotsky at Sviyazhsk, the First Cavalry Army; the Second Kuban campaign, British
@@ -106,6 +108,12 @@ data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Fira
 
 [b]Changelog[/b]
 
+v4 (2026-11-28): nobody builds Settlers or Archaeologists, and no Great Scientists are born, so the AI spends its production on
+the war and no side gets ahead in techs; event troops for a city the side has lost arrive in its nearest city, not the capital;
+Crimea (Sevastopol, Simferopol, Kerch) starts with the White South and hangs on Perekop as a peninsula, with the Kerch Strait open;
+when Siberia loses Omsk its capital moves to Irkutsk, and the winner must hold Irkutsk as well as every original capital;
+once the Reds have lost Moscow, the permanent peace among the White South, Siberia and the Northern Region ends, so a White
+domination victory is possible. Same map; saved games of v3 do not carry over.
 v3 (2026-11-01): cities at least 3 hexes apart (4 within a side unless both are key towns); 119 cities instead of 121:
 Rostov-on-Don joins Novocherkassk, Novorossiysk Ekaterinodar (the British tanks of 1919 now arrive there), Kovno Vilna;
 Brest-Litovsk and Grodno stand as Polish cities again (Bialystok joins Grodno), Taganrog stays in Novocherkassk, Mogilev in Smolensk.

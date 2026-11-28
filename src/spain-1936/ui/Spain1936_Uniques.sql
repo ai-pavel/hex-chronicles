@@ -187,3 +187,11 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_SHOSHONE', 'BUILDINGCLASS_FACTORY', 'BUILDING_ESP1936_COMISSIO');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_CASTLE', 'BUILDING_ESP1936_CINTURON');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_AZTEC', 'BUILDINGCLASS_WORKSHOP', 'BUILDING_ESP1936_COLECTIVIDAD');
+
+-- scenario rules (tools/scenario_rules.py): no Settlers or Archaeologists, no Great Scientists or free techs
+DELETE FROM Civilization_UnitClassOverrides WHERE UnitClassType IN ('UNITCLASS_SETTLER', 'UNITCLASS_ARCHAEOLOGIST');
+INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_SETTLER', NULL FROM Civilizations;
+INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_ARCHAEOLOGIST', NULL FROM Civilizations;
+UPDATE Specialists SET GreatPeopleRateChange = 0 WHERE Type = 'SPECIALIST_SCIENTIST';
+UPDATE Buildings SET GreatPeopleRateChange = 0 WHERE SpecialistType = 'SPECIALIST_SCIENTIST';
+UPDATE Buildings SET FreeTechs = 0;

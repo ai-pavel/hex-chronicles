@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Spain 1936'
-OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 2)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 3)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Spain1936.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Spain1936_preview.png')
@@ -718,7 +718,7 @@ TRAD = ['POLICY_TRADITION', 'POLICY_ARISTOCRACY', 'POLICY_OLIGARCHY', 'POLICY_LE
 HONOR = ['POLICY_HONOR', 'POLICY_WARRIOR_CODE', 'POLICY_DISCIPLINE', 'POLICY_MILITARY_TRADITION', 'POLICY_MILITARY_CASTE', 'POLICY_PROFESSIONAL_ARMY', 'POLICY_HONOR_FINISHER']
 LIBERTY = ['POLICY_LIBERTY', 'POLICY_COLLECTIVE_RULE', 'POLICY_CITIZENSHIP', 'POLICY_REPUBLIC', 'POLICY_REPRESENTATION', 'POLICY_MERITOCRACY', 'POLICY_LIBERTY_FINISHER']
 PLAYER_POLICIES = {
-    REP: LIBERTY + HONOR[:3],
+    REP: LIBERTY[:5] + HONOR[:3],   # five of the six: a finished Liberty tree grants a free Great Person, offered as a choice on turn 1
     NAT: HONOR + TRAD[:3],
     NORTH: TRAD + HONOR[:4],
     CAT: LIBERTY[:5] + HONOR[:2],
@@ -778,7 +778,7 @@ LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Azana'), ('LEADER_SHA
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'ESP1936', 'Spain 1936', 'Spain1936_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Spain1936', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="2">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="3">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a {W}x{H} map of Iberia, the Balearics and Spanish Morocco.</Teaser>
@@ -843,7 +843,7 @@ for y in range(H):
         if feature[y, x] == FOREST: col = tuple(int(c * 0.6) for c in col)
         if feature[y, x] == MARSH: col = (80, 150, 130)
         o = int(owner[y, x])
-        if o != NONE:
+        if o != NONE and is_land[y, x]:   # land only: owned coastal water tinted like land blurs the coastline
             oc = OCOL.get(o, (110, 110, 110)); col = tuple(int(c * 0.55 + k * 0.45) for c, k in zip(col, oc))
         d.polygon(pcorners(x, y), fill=col)
         cx, cy = pcenter(x, y)

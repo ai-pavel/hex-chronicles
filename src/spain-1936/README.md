@@ -6,7 +6,7 @@
 black triangles are fugitive (barbarian) units, white dots cities, magenta dots capitals, dark dots railways.*
 
 The Spanish Civil War from **25 July 1936**, one week after the rising, **one turn = one week**, Quick speed, on a 120 x 110 hex map
-(about 11 km per hex) from Cape Finisterre to Menorca and from the Landes to the Rif. Domination victory only, no turn limit and no scripted victory conditions.
+(about 11 km per hex) from Cape Finisterre to Menorca and from the Landes to the Rif. Domination victory only, no turn limit; once the Republican sides have lost every capital, the permanent peace between the two Nationalist armies ends.
 
 ## Sides
 
@@ -44,6 +44,7 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
 - Techs through the Industrial era plus Flight, Combustion, Replaceable Parts, Railroad, Refrigeration and Ballistics; research is off, new weapons come
   only by event. Units: Great War Infantry, Riflemen, Cavalry, Artillery, Machine Guns and Anti-aircraft guns, Triplanes and WWI bombers, a WWI tank or two,
   the battleships Jaime I and Espana, destroyers, submarines and gunboats; German, Italian and Soviet aircraft and tanks arrive by event.
+- Nobody builds Settlers or Archaeologists, and no Great Scientists are born (`tools/scenario_rules.py`); a tech that arrives anyway is taken back.
 - No world wonders, no religion, no happiness, no leagues, raging barbarians, policy saving on. Every side's city and unit art is European.
 - 158 cities with their 1930 census populations: the 246 towns of the list are thinned so that no two cities stand closer than three hexes, and no two
   cities of one side closer than four unless both are capitals or event cities; the more important town is kept and the other merges its population
@@ -58,8 +59,8 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
   Largo Caballero and Negrin governments, Soviet aid, the Popular Army, the defence of Madrid, the International Brigades, the Jarama, Brunete, Belchite,
   the dissolution of the Council of Aragon, Teruel, the Ebro, the farewell of the Brigades, the Casado coup; the War Industries Commission, Bayo's
   landing on Mallorca, the May Days, La Retirada; the Basque government, Guernica, the Habana, Santona; the Council of Aragon, the anarchist ministers,
-  the Durruti column in Madrid and Durruti's death; the fugitives of Asturias. Units spawn in the named city if the side or a side at peace with it
-  holds it, otherwise in the capital. Guernica, the Habana and La Retirada are popups without game effects.
+  the Durruti column in Madrid and Durruti's death; the fugitives of Asturias. Units spawn in the first named city the side itself holds, otherwise in
+  its city nearest the named one, otherwise in its capital. Guernica, the Habana and La Retirada are popups without game effects.
 - The top panel shows the real date and the week number; the engine calendar is parked.
 
 ## Files
@@ -74,7 +75,7 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
   friendships, calendar; `ui/Spain1936_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 2)` into the Civilization V `MODS` folder.
+Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 3)` into the Civilization V `MODS` folder.
 
 ## Art
 

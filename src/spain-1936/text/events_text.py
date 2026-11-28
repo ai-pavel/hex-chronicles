@@ -116,4 +116,7 @@ EVENTS = {
  # --- fugitives and holdouts
  'BARB_ASTURIAS': ("Into the mountains", "With Gijon taken and the northern front gone, thousands of Republican soldiers who could not escape by sea take to the mountains of Asturias and Leon as fugitives. Armed bands appear around Oviedo.",
                    "Уход в горы", "После взятия Хихона и крушения Северного фронта тысячи республиканских солдат, не сумевших уйти морем, уходят в горы Астурии и Леона. Вооружённые отряды появляются вокруг Овьедо."),
+ # --- the end of the Nationalist alliance (not dated: when the Republican sides have lost every capital)
+ 'NAT_ALLIANCE_END': ("The common enemy is beaten", "The Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals. Franco's Army of Africa and Mola's Army of the North fought side by side against them; with the common enemy beaten, the pact between the two armies no longer binds them. Either army may now declare war on the other; a domination victory still needs every original capital.",
+                      "Общий враг разбит", "Республика, Каталония, Страна Басков и НКТ-ФАИ потеряли свои столицы. Африканская армия Франко и Северная армия Молы сражались против них бок о бок; теперь, когда общий враг разбит, договор между армиями их больше не связывает. Каждая из них может объявить войну другой; для победы господством по-прежнему нужны все изначальные столицы."),
 }

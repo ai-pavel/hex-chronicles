@@ -9,7 +9,7 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 python3 src/spain-1936/art/build_art.py            # the 27 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/spain-1936/text/build_text.py          # only if the text or events changed
 python3 src/spain-1936/gen_spain1936.py            # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 1).civ5mod (44 files, 11.2 MB unpacked)
+python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 3).civ5mod (44 files, 11.2 MB unpacked)
 python3 src/spain-1936/publish/make_screens.py     # cover.jpg (1024x1024) and the eight 1920x1080 page images in publish/screens/
 ```
 
@@ -28,7 +28,7 @@ the modinfo instead (the `filerow` lines in `gen_spain1936.py` show which files 
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Spain 1936 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Spain 1936 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Spain 1936`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -83,8 +83,9 @@ aircraft and tanks its events bring.
 Techs through the Industrial era plus Flight, Combustion, Replaceable Parts, Railroad, Refrigeration and Ballistics; research is
 off, new weapons come only by event. Great War Infantry, militia Riflemen, Cavalry, Artillery, Machine Guns and Anti-aircraft
 guns, Triplanes and bombers, the battleships Jaime I and Espana; German, Italian and Soviet aircraft and tanks arrive by event.
-No world wonders, no religion, no happiness, no leagues. The top panel shows the real date and the week of the war. Domination
-victory only, no turn limit.
+No Settlers, no Archaeologists, no Great Scientists. No world wonders, no religion, no happiness, no leagues. The top panel shows
+the real date and the week of the war. Domination victory only, no turn limit; once the Republican sides have lost every capital,
+Franco and Mola are free to fight each other for the last one.
 
 [b]The events[/b]
 The airlift and the Convoy of Victory, the relief of the Alcazar, Franco as Generalisimo, the Condor Legion, the Italian
@@ -111,6 +112,10 @@ building art: Firaxis.
 
 [b]Changelog[/b]
 
+v3 (2026-11-28): nobody builds Settlers or Archaeologists, and no Great Scientists are born, so the AI spends its production on
+the war and no side gets ahead in techs; event troops arrive only in the side's own cities (an allied city no longer counts);
+once the Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals, the permanent peace between Franco and
+Mola ends, so a Nationalist domination victory is possible. Same map; saved games of v2 do not carry over.
 v2 (2026-11-01): cities at least 3 hexes apart (4 within a side unless both are key towns), 158 cities instead of 162: Irun joins San Sebastian, La Coruna El Ferrol (the naval base), Pontevedra Vigo, Alcaniz Caspe, Algeciras Arcos (Gibraltar keeps its hex).
 v1 (2026-10-31): first release. Six sides with their own unique units and buildings, six city-states, the 1936 railways, forty-eight dated events.
 ```

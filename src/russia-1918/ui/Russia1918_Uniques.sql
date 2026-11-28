@@ -216,3 +216,11 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 UPDATE Traits SET ExtraFoundedCityTerritoryClaimRange = 0, MoveFriendlyWoodsAsRoad = 1 WHERE Type = 'TRAIT_GREAT_EXPANSE';
 UPDATE Traits SET ExtraSpies = 0, CityStateFriendshipModifier = 100 WHERE Type = 'TRAIT_OCEAN_MOVEMENT';
 UPDATE Traits SET FreeSocialPoliciesPerEra = 0, GreatGeneralRateModifier = 50, GreatGeneralExtraBonus = 15 WHERE Type = 'TRAIT_SOLIDARITY';
+
+-- scenario rules (tools/scenario_rules.py): no Settlers or Archaeologists, no Great Scientists or free techs
+DELETE FROM Civilization_UnitClassOverrides WHERE UnitClassType IN ('UNITCLASS_SETTLER', 'UNITCLASS_ARCHAEOLOGIST');
+INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_SETTLER', NULL FROM Civilizations;
+INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_ARCHAEOLOGIST', NULL FROM Civilizations;
+UPDATE Specialists SET GreatPeopleRateChange = 0 WHERE Type = 'SPECIALIST_SCIENTIST';
+UPDATE Buildings SET GreatPeopleRateChange = 0 WHERE SpecialistType = 'SPECIALIST_SCIENTIST';
+UPDATE Buildings SET FreeTechs = 0;
