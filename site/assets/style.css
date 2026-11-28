@@ -349,6 +349,5 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 
 /* the inset map of a fictional world (Arcanum) in the ocean corner of the world map */
 .hexmap .inset-frame { fill: none; stroke: var(--line); stroke-width: 2; }
-.hexmap .inset-label { fill: var(--muted); font: 600 22px "Cormorant Garamond", Georgia, serif; pointer-events: none; }
 .source-section { padding-bottom: 36px; }
 .source-section .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 18px; }

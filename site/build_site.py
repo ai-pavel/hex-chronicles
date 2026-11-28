@@ -479,11 +479,10 @@ def inset(entry, x, y):
     inner_w, inner_h = 14 * cols + 7, 12 * (rows - 1) + 16
     scale = 1.0                                            # the same hexes as the world map
     pad = 14
-    fw, fh = inner_w + 2 * pad, inner_h + 2 * pad + 34
+    fw, fh = inner_w + 2 * pad, inner_h + 2 * pad
     fx, fy = x, y - fh
     d = "".join(f"M{cx} {cy - 8}l7 4v8l-7 4-7-4v-8z" for cx, cy in hexes)
-    frame = (f'<rect class="inset-frame" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="8"/>'
-             f'<text class="inset-label" x="{fx + fw / 2:.1f}" y="{fy + fh - 12:.1f}" text-anchor="middle">{html.escape(entry["title"])}</text>')
+    frame = f'<rect class="inset-frame" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="8"/>'
     g = f'<g transform="translate({fx + pad * scale:.1f} {fy + pad * scale:.1f}) scale({scale:.4f})"><path d="{d}"/></g>'
     print(f'map: {entry["slug"]}: inset {cols} x {rows} hexes, {len(hexes)} land')
     return frame, g, (fx, fy, fx + fw, fy + fh)
@@ -550,7 +549,7 @@ gtag('config', '{ga}');
 
 def map_section(mods, soon, svg):
     by_name = lambda m: m["title"].casefold()
-    released = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in sorted(mods, key=by_name) if m.get("map"))
+    released = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in sorted(mods, key=by_name) if m.get("map") or m.get("inset"))
     coming = ", ".join(html.escape(m["title"]) for m in sorted(soon, key=by_name))
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
