@@ -9,7 +9,7 @@ NOAA ETOPO relief, Koppen-Geiger climate), hand-tuned orders of battle, dated ev
 
 Each mod's README covers its sides, map, events and build details.
 
-| # | Mod | Start | One turn | Status |
+| # | Mod | Start Date | One turn | Status |
 |---|---|---|---|---|
 | 1 | 🇨🇳 [China 200](src/china-200/) | 200 (the Three Kingdoms) | 1 year | Planning |
 | 2 | 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | Released |
