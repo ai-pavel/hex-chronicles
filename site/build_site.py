@@ -18,6 +18,7 @@ own (package = the mod's slug, version = the mod's version), once per version. N
 """
 
 import argparse
+import datetime
 import hashlib
 import html
 import json
@@ -678,6 +679,7 @@ def stats_section(mods):
   <tfoot><tr><th scope="row">Total</th>{"".join(f"<td>{total[k]:,}</td>" for k in keys)}</tr></tfoot>
 </table>
 </div>
+<p class="stats-updated">Last updated: {datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC")}</p>
 </section>
 """
 
