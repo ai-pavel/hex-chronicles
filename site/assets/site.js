@@ -240,6 +240,9 @@ if (sortBy && sortDir) {
     for (const list of lists) {
       const items = [...list.children];
       items.sort((a, b) => {
+        // the coming-soon scenarios stay after the released ones, whatever the sort
+        const soon = (a.dataset.soon ? 1 : 0) - (b.dataset.soon ? 1 : 0);
+        if (soon) return soon;
         const x = value(a, field), y = value(b, field);
         const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
         return sign * c || a.dataset.name.localeCompare(b.dataset.name);
