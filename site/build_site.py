@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Hex Chronicles download site (https://hex-chronicles.gitlab.io/) from the published mods.
+"""Build the HEX Chronicles download site (https://hex-chronicles.gitlab.io/) from the published mods.
 
 The mods to list, their order, Steam Workshop links and card texts are in site/mods.json. Everything else comes from the
 mod's publish/ folder: the title and the description from the BBCode block in PUBLISH.md, the cover, the page images, and
@@ -62,7 +62,7 @@ pages:
 """
 
 OUT_README = """\
-# Hex Chronicles
+# HEX Chronicles
 
 The download site for the Civilization V scenario mods, published at https://hex-chronicles.gitlab.io/.
 
