@@ -708,7 +708,7 @@ def index_page(site, mods, worldmap="", previews=()):
     for mod in mods:
         slug, title = mod["slug"], html.escape(mod["title"])
         steam = (f'<a class="button primary steam" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" '
-                 f'data-mod="{slug}">Steam Workshop</a>' if mod.get("steam") else
+                 f'data-mod="{slug}">Steam Workshop<span>subscribe</span></a>' if mod.get("steam") else
                  '<span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
         rows.append(f"""  <li class="mod-row" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="{mod["first_release"]}" data-updated="{mod["updated"]}">
     <a class="thumb" href="mods/{slug}/" tabindex="-1" aria-hidden="true"><img src="mods/{slug}/cover-192.jpg" width="192" height="192" alt="" loading="lazy"></a>
