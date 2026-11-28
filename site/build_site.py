@@ -587,7 +587,8 @@ gtag('config', '{ga}');
   <a class="brand" href="{up}"><img src="{up}assets/favicon.svg" alt="" width="28" height="28">{html.escape(site["title"])}</a>
   <nav class="site-nav" aria-label="Sections">
     <a href="{up}#map">Map</a>
-    <a href="{up}#scenarios">Scenarios</a>
+    <a href="{up}#scenarios">Released</a>
+    <a href="{up}#upcoming">Upcoming</a>
     <a href="{up}#source">GitHub</a>
     <a href="{up}#support">Support</a>
   </nav>
@@ -639,7 +640,7 @@ def source_section(site):
             f'<div class="section-head"><h2 id="source-title">GitHub</h2></div>\n'
             f'<p class="lead">Every mod is built from scripts: the map generators, the texts in English and Russian, the events and the art. '
             f'The code and the data files are open under the MIT licence.</p>\n'
-            f'<div class="support-links"><a class="button" href="{html.escape(url)}" rel="noopener">GitHub</a></div>\n'
+            f'<div class="support-links"><a class="button primary" href="{html.escape(url)}" rel="noopener">Source Code</a></div>\n'
             f'</section>\n')
 
 
@@ -706,7 +707,7 @@ def index_page(site, mods, worldmap="", previews=()):
     rows = []
     for mod in mods:
         slug, title = mod["slug"], html.escape(mod["title"])
-        steam = (f'<a class="button primary" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" '
+        steam = (f'<a class="button primary steam" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" '
                  f'data-mod="{slug}">Steam Workshop</a>' if mod.get("steam") else
                  '<span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
         rows.append(f"""  <li class="mod-row" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="{mod["first_release"]}" data-updated="{mod["updated"]}">
@@ -795,7 +796,7 @@ def mod_page(site, mod, zip_size, shots):
         for n, (name, (w, h)) in enumerate(shots, 1))
     released = f' · released {mod["released"]}' if mod["released"] else ""
     # a mod can go on the site before its Workshop item exists: the button waits for the link in mods.json
-    steam = (f'        <a class="button primary" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" data-mod="{slug}">\n'
+    steam = (f'        <a class="button primary steam" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" data-mod="{slug}">\n'
              f'          Steam Workshop<span>subscribe, updates come automatically</span></a>' if mod.get("steam") else
              '        <span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
     install_steam = ("<p>With the Steam version there is nothing to copy: subscribe on the Workshop page and the mod "
