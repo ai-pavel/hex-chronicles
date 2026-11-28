@@ -12,7 +12,7 @@ the centre of life moves to the south-west. Domination victory, or the best scor
 
 ![Map preview](Greenland1250_preview.png)
 
-*Generator preview: pale blue the inland ice (impassable snow mountains), brown tundra, light grey snow, green grassland and teal
+*Generator preview: pale blue the inland ice (impassable snow mountains), the three trails over it a darker blue, brown tundra, light grey snow, green grassland and teal
 marsh in the far south-west; white on the sea the pack and drift ice; triangles mountains, dots hills. Gold squares: the four capitals,
 their land tinted in the side's colour; white circles: the city-states; magenta: the natural wonders; white dots: resources (brown:
 the meteorite iron); orange specks: ancient ruins.*
@@ -83,6 +83,9 @@ Barbarians are the stock ones as **Wandering Hunters** with their **Hunters Camp
 - Inland ice from the Koppen-Geiger ice cap class (EF): snow mountains, impassable. A hex on the shore never belongs to it, so the coast is
   passable all the way round, and the ice-free lands of the far north (Peary Land, Johannes V. Jensen Land, Wulff and Nyeboe Land) are
   drawn ice-free but for the Hans Tausen ice cap. The ice caps of Ellesmere Island are inland ice too.
+- Three trails cross the inland ice as flat snow, one hex wide, without roads and without any harm to the units on them: a long, slow
+  way to fall on a neighbour from behind. South: Nansen's crossing of 1888 from the east coast near Ammassalik to the Nuuk fjord
+  (12 hexes of ice); centre: Disko Bay to Scoresby Sund (34); north: Avanersuaq to the north-east (36).
 - The ice-free strip is tundra with snow (more of it in the far north), hills and mountains from the relief of ETOPO 2022 (bedrock under
   the ice); the high ranges of the east coast stay mountains off the shore. Any pocket of open land walled in by mountains is joined to the
   coast through the ranges (never through the inland ice), and every city reaches the open land of its landmass without crossing a
