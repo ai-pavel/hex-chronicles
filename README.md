@@ -1,5 +1,7 @@
 # 🏛️ HEX Chronicles
 
+[Mods](#mods) · [Pipeline](#pipeline) · [Requirements](#requirements) · [Build](#build) · [Install](#install) · [Publish](#publish) · [Debugging](#debugging) · [License](#license)
+
 Scenario mods for Civilization V (Brave New World), built by one shared Python pipeline from real geographic data ([Natural Earth](https://www.naturalearthdata.com/),
 [NOAA ETOPO relief](https://www.ncei.noaa.gov/products/etopo-global-relief-model), [Koppen-Geiger climate](https://koeppen-geiger.vu-wien.ac.at/)), hand-tuned orders of battle, dated events and English + Russian text.
 
@@ -77,21 +79,8 @@ python3 tools/build.py russia-1918                # art, text, map, Lua check, c
 python3 tools/build.py spain-1936 russia-1918     # several in a row; `all` builds every scenario
 ```
 
-```
-russia-1918: 7 steps (log: dist/logs/russia-1918.log)
-  [1/7] art        12.3s  ok
-  [2/7] text        0.1s  ok
-  [3/7] map         3.6s  ok
-  ...
-russia-1918: done in 20s
-```
-
-It runs only the steps a scenario has: `art/build_art.py`, `text/build_text.py`, the map generator `gen_*.py` (which also copies `ui/`
-and the art into `mod/` and writes the `.modinfo`), `luac -p` on `ui/*.lua`, `tools/city_spacing.py --check` (at least 4 hexes between
-any two cities), `tools/pack_civ5mod.py` (`dist/<Mod> (v N).civ5mod`), and the copy of `mod/<Mod> (v N)` into `MODS` (older versions of
-the mod there are removed). Options: `--no-art` skips the slow art step, `--screens` also redraws the publishing images
-(`publish/make_screens.py`), `--no-install` leaves `MODS` alone. Each step's output goes to `dist/logs/<mod>.log`; on a failure the
-build stops and shows the log's last lines.
+Options: `--no-art` skips the slow art step, `--screens` also redraws the publishing images, `--no-install` leaves `MODS` alone.
+Each step's output goes to `dist/logs/<mod>.log`.
 
 Other commands:
 
@@ -113,7 +102,7 @@ Enable it in Mods, then start it from the Scenarios button. Enable one scenario 
 Bump `version` in the modinfo and the `(v N)` folder suffix for each release. The mod id never changes. The per-mod steps and page texts
 are in `src/<mod>/publish/PUBLISH.md`. The site's mod list, map regions and Workshop links are in `site/mods.json`.
 
-### Crash lessons
+## Debugging
 
 - Set `LoggingEnabled`, `MessageLog` and `ValidateGameDatabase` to 1 in `config.ini`. The logs are then written to `Logs/` next to `MODS`.
 - Every new unit needs a `UnitGameplay2DScripts` row, or the game crashes when the unit is selected.
