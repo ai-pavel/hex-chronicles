@@ -4,18 +4,18 @@
   python3 tools/city_spacing.py                       every src/*/mod/*/*.Civ5Map
   python3 tools/city_spacing.py src/russia-1918       the maps under the given folders (a mod, a mod/ folder, the game's MODS)
   python3 tools/city_spacing.py -v ...                also list the pairs closer than 4 hexes
-  python3 tools/city_spacing.py --check ...           exit 1 when two cities stand closer than 3 hexes
+  python3 tools/city_spacing.py --check ...           exit 1 when two cities stand closer than 4 hexes
 
-The rule the generators enforce: no two cities closer than 3 hexes, and 4 within a side unless both are capitals or key
-towns. Only the map is read, so the tool cannot tell key towns apart: it reports the pairs at 3 hexes within a side for a
-look, and fails only on the hard minimum. EXCEPTIONS lists the few pairs kept closer on purpose. Cities come from the plot scenario records (the last 8 bytes per hex: city id,
+The rule the generators enforce: no two cities closer than 4 hexes, whatever their sides (three free hexes between any two);
+a key town that lacks room moves a hex or two instead of being merged (tools/scenario_map.thin_cities). The tool fails on
+anything closer. EXCEPTIONS lists the few pairs kept closer on purpose. Cities come from the plot scenario records (the last 8 bytes per hex: city id,
 unit id, owner, ...) and their names from the city records (136 bytes each, the name first).
 """
 import glob, os, struct, sys
 from civ5map import read_map
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HARD_MIN = 4        # between any two cities: three free hexes between them (Russia 1918 so far; the other maps follow)
+HARD_MIN = 4        # between any two cities: three free hexes between them
 SIDE_MIN = 4        # between two cities of one side
 CITY_REC = 136
 EXCEPTIONS = set()   # (map name, frozenset of two city names) kept closer on purpose

@@ -103,4 +103,4 @@ button: choose a chiefdom and a difficulty.
 - `ui/Hawaii1778LoadScreen.lua/.xml`: scenario entry with chiefdom and difficulty choice.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: generated art, its build and the processed pieces.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_hawaii1778.py`.
+Rebuild: `python3 tools/build.py hawaii-1778` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).

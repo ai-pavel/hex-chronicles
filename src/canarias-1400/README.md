@@ -129,4 +129,4 @@ scenario button: choose an island and a difficulty.
 - `ui/Canarias1400LoadScreen.lua/.xml`: scenario entry with island and difficulty choice.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: generated leader art, its build and the processed pieces.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_canarias1400.py`.
+Rebuild: `python3 tools/build.py canarias-1400` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).

@@ -6,6 +6,12 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 ## 1. Build and check
 
 ```
+python3 tools/build.py hawaii-1778 --screens   # all of the below in one go, log in dist/logs/hawaii-1778.log
+```
+
+or step by step:
+
+```
 python3 src/hawaii-1778/art/build_art.py            # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/hawaii-1778/text/build_text.py          # only if the text or rules changed
 python3 src/hawaii-1778/gen_hawaii1778.py           # only if the map changed (needs data/, see the root README)

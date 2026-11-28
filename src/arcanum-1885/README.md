@@ -60,7 +60,8 @@ Arcanum additions, applied after the Firaxis files:
 - `ui/build_policy_screen.py`: generates `ui/SocialPolicyPopup.lua/.xml` from the game's Brave New World files.
 - `ui/Arcanum1885LoadScreen.lua/.xml`: scenario entry point with nation and difficulty choice.
 
-Rebuild: `python3 gen_arcanum1885.py && python3 text/build_text.py && python3 ui/build_policy_screen.py && python3 build_mod.py`. In game: Mods, enable Arcanum 1885,
+Rebuild: `python3 tools/build.py arcanum-1885` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images); it runs `gen_arcanum1885.py`, `text/build_text.py`, `ui/build_policy_screen.py` (with the game
+installed) and `build_mod.py` in turn. In game: Mods, enable Arcanum 1885,
 Single Player, Scenarios.
 
 ## Credits

@@ -34,6 +34,6 @@ Portuguese Lourenco Marques. This stage holds the map alone; sides, cities, unit
 
 From the repository root, with the inputs in `data/` (`tools/fetch_data.py`, which exports `etopo_za.tif`):
 
-    python3 src/south-africa-1899/gen_southafrica1899.py
+    python3 tools/build.py south-africa-1899      # the map and the city spacing check
 
 The per-hex samples are cached in `data/cache/southafrica1899_sample_118x114.pkl`; set `SA1899_NOCACHE=1` to resample.

@@ -5,6 +5,12 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 ## 1. Build and check
 
 ```
+python3 tools/build.py canarias-1400 --screens   # all of the below in one go, log in dist/logs/canarias-1400.log
+```
+
+or step by step:
+
+```
 python3 src/canarias-1400/art/build_art.py          # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/canarias-1400/text/build_text.py        # only if the text or rules changed
 python3 src/canarias-1400/gen_canarias1400.py       # only if the map changed (needs data/, see the root README)
