@@ -30,6 +30,7 @@ ETOPO = {
     'etopo_py.tif': (-63.0, -36.0, -49.0, -17.0, 1400, 1900),   # 0.01 deg: the Plata basin from Corumba to Buenos Aires and Rio Grande do Sul (Paraguay 1864)
     'etopo_mx.tif': (-105.5, 13.5, -90.0, 23.5, 1550, 1000),   # 0.01 deg: central and southern Mexico (Aztecs 1440)
     'etopo_yu.tif': (12.5, 40.0, 24.0, 47.5, 1150, 750),   # 0.01 deg: the former Yugoslavia and its neighbours' fringe (Yugoslavia 1991)
+    'etopo_za.tif': (15.5, -36.0, 34.0, -21.0, 1850, 1500),   # 0.01 deg: South Africa, Lesotho, Eswatini, southern Botswana and Maputo (South Africa 1899)
 }
 ETOPO_URL = ('https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage'
              '?bbox={},{},{},{}&bboxSR=4326&size={},{}&imageSR=4326&format=tiff&pixelType=F32'
