@@ -7,6 +7,7 @@ sys.path.insert(0, HERE)
 from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES
 import uniques
 from events_text import EVENTS
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import scenario_rules  # noqa: E402
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -116,7 +117,7 @@ F['NORTH'] = dict(prefix='TXT_KEY_LEADER_ELIZABETH_', leader_key='TXT_KEY_LEADER
 F['UKR'] = dict(prefix='TXT_KEY_LEADER_SELASSIE_', leader_key='TXT_KEY_LEADER_SELASSIE', civ='ETHIOPIA', trait_key='TXT_KEY_TRAIT_BONUS_AGAINST_TECH',
     leader='Pavlo Skoropadsky', civ_long='Ukrainian State', civ_short='Ukraine', adj='Ukrainian', trait_short='Spirit of the Haidamaks',
     trait='+20% [ICON_STRENGTH] Combat Strength against civilizations that have more cities than you.',
-    dawn="Hetman Skoropadsky, you rule in Kiev under German bayonets: the richest provinces of the old empire, Odessa, Kharkov, the Donbass and Crimea, a treasury of grain, and an army that exists mostly on paper. In November the Germans will go home and the Directory, the Reds, Denikin and the Poles will all want what you hold." + NL + "Build a Ukrainian army while the occupation still shields you, decide between the Whites and the Poles, and keep the state alive through the winter of 1919. Nobody will do it for you.",
+    dawn="Hetman Skoropadsky, you rule in Kiev under German bayonets: the richest provinces of the old empire, Odessa, Kharkov and the Donbass, a treasury of grain, and an army that exists mostly on paper. In November the Germans will go home and the Directory, the Reds, Denikin and the Poles will all want what you hold." + NL + "Build a Ukrainian army while the occupation still shields you, decide between the Whites and the Poles, and keep the state alive through the winter of 1919. Nobody will do it for you.",
     pedia="Pavlo Skoropadsky (1873-1945), a lieutenant-general of the Imperial Russian army and descendant of an eighteenth-century hetman, was installed as Hetman of the Ukrainian State by a German-backed coup on 29 April 1918. His government minted money, opened universities and shipped grain west; its army and its popularity never caught up." + NL + "When Germany collapsed in November 1918 Petliura's Directory rose against him and he fled to Berlin in a German hospital train. He died in 1945, hit by an Allied bomb in Bavaria.",
     lines={
         'FIRSTGREETING': ["I am Hetman Skoropadsky. Ukraine is a state again, and it will remain one.", "Welcome to Kiev. The Germans are our guests, not our masters, whatever you have heard.", "The Ukrainian State receives you."],
@@ -204,5 +205,5 @@ if __name__ == '__main__':
     open(OUT, 'w', encoding='utf-8').write(xml)
     print('wrote', OUT, len(rows_en), 'EN +', len(rows_ru), 'RU rows')
     sql_out = os.path.join(HERE, '..', 'ui', 'Russia1918_Uniques.sql')
-    open(sql_out, 'w', encoding='utf-8').write(uniques.sql())
+    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql())
     print('wrote', sql_out, len(uniques.UNITS), 'units +', len(uniques.BUILDINGS), 'buildings')

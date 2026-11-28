@@ -6,6 +6,7 @@ sys.path.insert(0, HERE)
 from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES
 import uniques
 from events_text import EVENTS
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import scenario_rules  # noqa: E402
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -204,5 +205,5 @@ if __name__ == '__main__':
     open(OUT, 'w', encoding='utf-8').write(xml)
     print('wrote', OUT, len(rows_en), 'EN +', len(rows_ru), 'RU rows')
     sql_out = os.path.join(HERE, '..', 'ui', 'Spain1936_Uniques.sql')
-    open(sql_out, 'w', encoding='utf-8').write(uniques.sql())
+    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql())
     print('wrote', sql_out, len(uniques.UNITS), 'units +', len(uniques.BUILDINGS), 'buildings')

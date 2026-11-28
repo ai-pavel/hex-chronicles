@@ -594,6 +594,8 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_DURRUTI_TEXT" Text="Buenaventura Durruti, shot in the University City the day before under circumstances never fully explained, dies in Madrid. Hundreds of thousands follow his coffin through Barcelona." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TITLE" Text="Into the mountains" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TEXT" Text="With Gijon taken and the northern front gone, thousands of Republican soldiers who could not escape by sea take to the mountains of Asturias and Leon as fugitives. Armed bands appear around Oviedo." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TITLE" Text="The common enemy is beaten" />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="The Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals. Franco&#x27;s Army of Africa and Mola&#x27;s Army of the North fought side by side against them; with the common enemy beaten, the pact between the two armies no longer binds them. Either army may now declare war on the other; a domination victory still needs every original capital." />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_REP" Text="Spanish Republic" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NAT" Text="Nationalists" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NORTH" Text="Army of the North" />
@@ -1257,6 +1259,8 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_DURRUTI_TEXT" Text="Буэнавентура Дуррути, раненный накануне в Университетском городке при так и не выясненных до конца обстоятельствах, умирает в Мадриде. Сотни тысяч человек идут за его гробом по Барселоне." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TITLE" Text="Уход в горы" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TEXT" Text="После взятия Хихона и крушения Северного фронта тысячи республиканских солдат, не сумевших уйти морем, уходят в горы Астурии и Леона. Вооружённые отряды появляются вокруг Овьедо." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TITLE" Text="Общий враг разбит" />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="Республика, Каталония, Страна Басков и НКТ-ФАИ потеряли свои столицы. Африканская армия Франко и Северная армия Молы сражались против них бок о бок; теперь, когда общий враг разбит, договор между армиями их больше не связывает. Каждая из них может объявить войну другой; для победы господством по-прежнему нужны все изначальные столицы." />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_REP" Text="Испанская Республика" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NAT" Text="Националисты" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NORTH" Text="Северная армия" />

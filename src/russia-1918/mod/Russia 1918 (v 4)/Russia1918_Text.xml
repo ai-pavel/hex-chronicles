@@ -333,7 +333,7 @@
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="Ukrainian State" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Ukraine" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Ukrainian" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="Hetman Skoropadsky, you rule in Kiev under German bayonets: the richest provinces of the old empire, Odessa, Kharkov, the Donbass and Crimea, a treasury of grain, and an army that exists mostly on paper. In November the Germans will go home and the Directory, the Reds, Denikin and the Poles will all want what you hold.[NEWLINE][NEWLINE]Build a Ukrainian army while the occupation still shields you, decide between the Whites and the Poles, and keep the state alive through the winter of 1919. Nobody will do it for you." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="Hetman Skoropadsky, you rule in Kiev under German bayonets: the richest provinces of the old empire, Odessa, Kharkov and the Donbass, a treasury of grain, and an army that exists mostly on paper. In November the Germans will go home and the Directory, the Reds, Denikin and the Poles will all want what you hold.[NEWLINE][NEWLINE]Build a Ukrainian army while the occupation still shields you, decide between the Whites and the Poles, and keep the state alive through the winter of 1919. Nobody will do it for you." />
     <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT" Text="Spirit of the Haidamaks" />
     <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH" Text="+20% [ICON_STRENGTH] Combat Strength against civilizations that have more cities than you." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_1" Text="Agreed." />
@@ -577,6 +577,10 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TEXT" Text="Ataman Grigoriev, who has already served the Hetman, Petliura and the Reds, turns on the Reds and loots the Kherson province. Insurgent bands appear around Elisavetgrad." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TITLE" Text="The Tambov rising" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TEXT" Text="Antonov&#x27;s peasants rise against grain requisitioning and raise an army of tens of thousands in the Tambov province. Partisan bands appear around Tambov." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TITLE" Text="The government leaves Omsk" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TEXT" Text="Omsk is lost. The Council of Ministers of the Supreme Ruler moves east along the Trans-Siberian railway to Irkutsk, which becomes the capital of Siberia. As long as Siberia holds Irkutsk it fights on: whoever wants to win must hold Irkutsk as well as Omsk." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TITLE" Text="The Reds are beaten" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Moscow, the capital of the Soviet republic, is in White hands. The White South, Siberia and the Northern Region recognised one another only against the Bolsheviks; with the common enemy beaten, the agreement between them no longer binds them. Any of the three may now declare war on another; a domination victory still needs every original capital." />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_RED" Text="Russian SFSR" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SOUTH" Text="White South" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SIB" Text="Siberia" />
@@ -967,7 +971,7 @@
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="Украинская Держава" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Украина" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Украинский" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="Гетман Скоропадский, вы правите в Киеве под немецкими штыками: богатейшие губернии старой империи, Одесса, Харьков, Донбасс и Крым, хлебная казна и армия, существующая в основном на бумаге. В ноябре немцы уйдут домой, и Директория, красные, Деникин и поляки захотят всё, что вы держите.[NEWLINE][NEWLINE]Создайте украинскую армию, пока оккупация ещё прикрывает вас, выберите между белыми и поляками и сохраните государство через зиму 1919 года. Никто не сделает этого за вас." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_ETHIOPIA_TEXT" Text="Гетман Скоропадский, вы правите в Киеве под немецкими штыками: богатейшие губернии старой империи, Одесса, Харьков и Донбасс, хлебная казна и армия, существующая в основном на бумаге. В ноябре немцы уйдут домой, и Директория, красные, Деникин и поляки захотят всё, что вы держите.[NEWLINE][NEWLINE]Создайте украинскую армию, пока оккупация ещё прикрывает вас, выберите между белыми и поляками и сохраните государство через зиму 1919 года. Никто не сделает этого за вас." />
     <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH_SHORT" Text="Дух гайдамаков" />
     <Replace Tag="TXT_KEY_TRAIT_BONUS_AGAINST_TECH" Text="+20% [ICON_STRENGTH] боевой силы против цивилизаций, у которых больше городов, чем у вас." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE_AGREE_SHORT_1" Text="Согласен." />
@@ -1211,6 +1215,10 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TEXT" Text="Атаман Григорьев, успевший послужить гетману, Петлюре и красным, поворачивает против красных и грабит Херсонщину. Повстанческие отряды появляются вокруг Елисаветграда." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TITLE" Text="Тамбовское восстание" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TEXT" Text="Крестьяне Антонова поднимаются против продразвёрстки и собирают армию в десятки тысяч в Тамбовской губернии. Партизанские отряды появляются вокруг Тамбова." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TITLE" Text="Правительство покидает Омск" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TEXT" Text="Омск потерян. Совет министров Верховного правителя уходит по Транссибу на восток, в Иркутск, который становится столицей Сибири. Пока Сибирь держит Иркутск, она продолжает борьбу: чтобы победить, нужно взять и Омск, и Иркутск." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TITLE" Text="Красные разбиты" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Москва, столица Советской республики, в руках белых. Белый Юг, Сибирь и Северная область признавали друг друга только против большевиков; теперь, когда общий враг разбит, соглашение между ними их больше не связывает. Каждое из трёх правительств может объявить войну другому; для победы господством по-прежнему нужны все изначальные столицы." />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_RED" Text="РСФСР" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SOUTH" Text="Белый Юг" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SIB" Text="Сибирь" />

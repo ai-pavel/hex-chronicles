@@ -76,4 +76,10 @@ EVENTS = {
                     "Мятеж Григорьева", "Атаман Григорьев, успевший послужить гетману, Петлюре и красным, поворачивает против красных и грабит Херсонщину. Повстанческие отряды появляются вокруг Елисаветграда."),
  'BARB_TAMBOV': ("The Tambov rising", "Antonov's peasants rise against grain requisitioning and raise an army of tens of thousands in the Tambov province. Partisan bands appear around Tambov.",
                  "Тамбовское восстание", "Крестьяне Антонова поднимаются против продразвёрстки и собирают армию в десятки тысяч в Тамбовской губернии. Партизанские отряды появляются вокруг Тамбова."),
+ # --- Siberia's capital (not dated: when Siberia has lost Omsk and still holds Irkutsk)
+ 'SIB_IRKUTSK': ("The government leaves Omsk", "Omsk is lost. The Council of Ministers of the Supreme Ruler moves east along the Trans-Siberian railway to Irkutsk, which becomes the capital of Siberia. As long as Siberia holds Irkutsk it fights on: whoever wants to win must hold Irkutsk as well as Omsk.",
+                 "Правительство покидает Омск", "Омск потерян. Совет министров Верховного правителя уходит по Транссибу на восток, в Иркутск, который становится столицей Сибири. Пока Сибирь держит Иркутск, она продолжает борьбу: чтобы победить, нужно взять и Омск, и Иркутск."),
+ # --- the end of the White alliance (not dated: when the Reds have lost Moscow)
+ 'WHITE_ALLIANCE_END': ("The Reds are beaten", "Moscow, the capital of the Soviet republic, is in White hands. The White South, Siberia and the Northern Region recognised one another only against the Bolsheviks; with the common enemy beaten, the agreement between them no longer binds them. Any of the three may now declare war on another; a domination victory still needs every original capital.",
+                        "Красные разбиты", "Москва, столица Советской республики, в руках белых. Белый Юг, Сибирь и Северная область признавали друг друга только против большевиков; теперь, когда общий враг разбит, соглашение между ними их больше не связывает. Каждое из трёх правительств может объявить войну другому; для победы господством по-прежнему нужны все изначальные столицы."),
 }

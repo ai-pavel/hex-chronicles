@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="2">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="3">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a 120x110 map of Iberia, the Balearics and Spanish Morocco.</Teaser>
@@ -25,16 +25,16 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="CC765BB78C497DD63C4E9DD7701C8776" import="1">Spain1936.Civ5Map</File>
+    <File md5="0915F9368BAFD4C1DE75BB5F1EF06848" import="1">Spain1936.Civ5Map</File>
     <File md5="CE1CE640CD36345FC89B986A94CEE16C" import="0">Spain1936_Rules.xml</File>
     <File md5="4D5E44FD1EC9CC43C98DD541B1CA4756" import="0">Spain1936LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Spain1936LoadScreen.xml</File>
-    <File md5="3F2FDF08262161AB1AE7FDF3A46566E4" import="0">Spain1936_Production.lua</File>
+    <File md5="AC5E7853BC192002707D4118FD382567" import="0">Spain1936_Production.lua</File>
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Spain1936_Production.xml</File>
-    <File md5="F7C4AF37A2EE2204E3AEA3C2E6394323" import="0">Spain1936_Events.lua</File>
+    <File md5="7E10D80E38C79E5C23990123205F965B" import="0">Spain1936_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Spain1936_Events.xml</File>
-    <File md5="AD6D22DB059EF22336D82A83E3A09C23" import="0">Spain1936_Uniques.sql</File>
-    <File md5="C7944BF4DE46BF9A3B7E477D51B19EE6" import="0">Spain1936_Text.xml</File>
+    <File md5="7992FDAF85CD6DC145FDB59BC2F1D63E" import="0">Spain1936_Uniques.sql</File>
+    <File md5="AC5332296901365D3D64863313238428" import="0">Spain1936_Text.xml</File>
     <File md5="6FC52F4BCD9F087BD9B8BBA2C753D16A" import="0">Spain1936_Leaders.xml</File>
     <File md5="B8B6335E5071F2A9B02877239AF0505D" import="0">CREDITS.txt</File>
     <File md5="C647DE9E1B05945F466002408A8D7F35" import="1">ESP1936_Azana_Scene.xml</File>

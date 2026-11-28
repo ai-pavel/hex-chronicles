@@ -1,9 +1,10 @@
 ----------------------------------------------------------------
 -- Spain 1936: dated events. One turn = one week from 25 July 1936.
 -- Sides: REP (Russia donor), NAT (Zulu), NORTH (Germany), CAT (Shoshone), EUZ (Ethiopia), CNT (Aztec), BARB (barbarians).
--- An event can give or take gold, spawn units in a named city (the first of a list that the side or a side at peace with it
--- holds; the capital otherwise; barbarians take any city), remove units by name, declare war ("war"), make peace ("peace"),
--- act for a second side ("also"), require a city to be held by given sides ("onlyif"), and always shows a popup.
+-- An event can give or take gold, spawn units in a named city (the first of a list that the side itself holds; else the
+-- side's city nearest the first named one, else its capital; barbarians take any city), remove units by name, declare war
+-- ("war"), make peace ("peace"), act for a second side ("also"), require a city to be held by given sides ("onlyif"), and
+-- always shows a popup. Once the Republican sides have lost every capital, the Nationalist alliance ends (kAllianceEnd).
 ----------------------------------------------------------------
 local kSideCiv = { REP = "CIVILIZATION_RUSSIA", NAT = "CIVILIZATION_ZULU", NORTH = "CIVILIZATION_GERMANY", CAT = "CIVILIZATION_SHOSHONE", EUZ = "CIVILIZATION_ETHIOPIA", CNT = "CIVILIZATION_AZTEC" }
 local DAYS_PER_TURN = 7
@@ -116,17 +117,28 @@ local function FindCity(name)
 	end
 	return nil
 end
--- a city the side may muster in: its own, or one of a player it is not at war with (allies, city-states)
-local function Friendly(pPlayer, pOwner)
-	if pOwner == pPlayer then return true end
-	return not Teams[pPlayer:GetTeam()]:IsAtWar(pOwner:GetTeam())
+-- a side musters only in its own cities: the first named city it holds, else its city nearest the first named city that
+-- still stands, else its capital (barbarians take any named city)
+local function NearestOwnCity(pPlayer, plot)
+	local best, bestD
+	for city in pPlayer:Cities() do
+		local d = Map.PlotDistance(city:GetX(), city:GetY(), plot:GetX(), plot:GetY())
+		if not bestD or d < bestD then best, bestD = city, d end
+	end
+	return best
 end
 local function FindCityPlot(pPlayer, side, names)
 	if type(names) ~= "table" then names = { names } end
+	local firstPlot
 	for _, name in ipairs(names) do
 		local city, pOwner = FindCity(name)
-		if city and (side == "BARB" or Friendly(pPlayer, pOwner)) then return city:Plot() end
+		if city then
+			if side == "BARB" or pOwner == pPlayer then return city:Plot() end
+			firstPlot = firstPlot or city:Plot()
+		end
 	end
+	local near = pPlayer and firstPlot and NearestOwnCity(pPlayer, firstPlot)
+	if near then return near:Plot() end
 	local cap = pPlayer and pPlayer:GetCapitalCity()
 	return cap and cap:Plot() or nil
 end
@@ -196,11 +208,58 @@ local function Apply(ev)
 end
 
 ----------------------------------------------------------------
+-- The two Nationalist armies start at permanent peace, so a domination victory, which needs every original capital, was out
+-- of their reach. Once the camp holds every original capital of the foes, the permanent peace is lifted: either army may
+-- then declare war on the other, and the war for the last capital decides the game.
+local kAllianceEnd = { id = "NAT_ALLIANCE_END", camp = { "NAT", "NORTH" }, foes = { "REP", "CAT", "EUZ", "CNT" } }
+local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is already gone
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local p = Players[i]
+		local info = p and p:IsEverAlive() and GameInfo.Civilizations[p:GetCivilizationType()]
+		if info and info.Type == kSideCiv[side] then return p end
+	end
+	return nil
+end
+local function FoesBeaten(rule)
+	local camp, foes = {}, {}
+	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then camp[p:GetID()] = true end end
+	for _, side in ipairs(rule.foes) do local p = FindPlayerEver(side); if p then foes[p:GetID()] = true end end
+	if next(foes) == nil then return false end   -- no foe found: never end the alliance by mistake
+	for i = 0, GameDefines.MAX_CIV_PLAYERS do
+		local p = Players[i]
+		if p and p:IsAlive() and not camp[i] then
+			for city in p:Cities() do
+				if city:IsOriginalCapital() and foes[city:GetOriginalOwner()] then return false end
+			end
+		end
+	end
+	return true
+end
+local function EndAlliance(rule)
+	local members = {}
+	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then table.insert(members, { side = side, player = p }) end end
+	if #members < 2 then return nil end
+	for _, a in ipairs(members) do
+		for _, b in ipairs(members) do
+			if a ~= b then Teams[a.player:GetTeam()]:SetPermanentWarPeace(b.player:GetTeam(), false) end
+		end
+	end
+	return members[1].side
+end
+
+----------------------------------------------------------------
 local function Key(id, turn) return string.format("ESP1936_EVT_%s_%d", id, turn) end
 local function AlreadyFired(key) local ok, v = pcall(function() return Modding.OpenSaveData().GetValue(key) end); return ok and v ~= nil end
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
+	local endKey = "ESP1936_EVT_" .. kAllianceEnd.id
+	if turn > 0 and not AlreadyFired(endKey) and FoesBeaten(kAllianceEnd) then
+		MarkFired(endKey)
+		local ok, side = pcall(EndAlliance, kAllianceEnd)
+		if ok and side then pcall(Apply, { side = side, id = kAllianceEnd.id, date = "" })
+		elseif not ok then print("Spain 1936 alliance end failed: " .. tostring(side)) end
+	end
 	for i, ev in ipairs(kEvents) do
 		if Turn(ev.date) == turn and not AlreadyFired(Key(i, turn)) then
 			MarkFired(Key(i, turn)); local ok, err = pcall(Apply, ev)

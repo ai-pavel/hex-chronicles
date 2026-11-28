@@ -1,8 +1,11 @@
 ----------------------------------------------------------------
 -- Russia 1918: dated events. One turn = one week from 1 June 1918.
 -- Sides: RED (Russia), SOUTH (Germany donor), SIB (Shoshone), NORTH (England), UKR (Ethiopia), POL (Poland), BARB (barbarians).
--- An event can give gold, spawn units in a named city (own city, or any city with "anycity"), remove units by name,
--- declare war ("war") or force a friendship ("friends"), and always shows a popup.
+-- An event can give gold, spawn units in a named city (own city, or any city with "anycity"; if the side does not hold it,
+-- its city nearest the named one, else its capital), remove units by name, declare war ("war") or force a friendship
+-- ("friends"), and always shows a popup. Once the Reds have lost Moscow, the White alliance ends (kAllianceEnd). When Siberia loses
+-- Omsk its government moves to Irkutsk (SiberianCapital). There is no stock victory: whoever holds every original capital and Irkutsk
+-- wins (CheckVictory).
 ----------------------------------------------------------------
 local kSideCiv = { RED = "CIVILIZATION_RUSSIA", SOUTH = "CIVILIZATION_GERMANY", SIB = "CIVILIZATION_SHOSHONE", NORTH = "CIVILIZATION_ENGLAND", UKR = "CIVILIZATION_ETHIOPIA", POL = "CIVILIZATION_POLAND" }
 local DAYS_PER_TURN = 7
@@ -84,15 +87,30 @@ local function FindPlayer(side)
 	end
 	return nil
 end
+local function NearestOwnCity(pPlayer, plot)
+	local best, bestD
+	for city in pPlayer:Cities() do
+		local d = Map.PlotDistance(city:GetX(), city:GetY(), plot:GetX(), plot:GetY())
+		if not bestD or d < bestD then best, bestD = city, d end
+	end
+	return best
+end
 local function FindCityPlot(pPlayer, side, name, anycity)
+	local namedPlot
 	for i = 0, GameDefines.MAX_CIV_PLAYERS do
 		local p = Players[i]
 		if p and p:IsAlive() then
 			for city in p:Cities() do
-				if city:GetName() == name and (side == "BARB" or anycity or p == pPlayer) then return city:Plot() end
+				if city:GetName() == name then
+					if side == "BARB" or anycity or p == pPlayer then return city:Plot() end
+					namedPlot = namedPlot or city:Plot()
+				end
 			end
 		end
 	end
+	-- the named city is in other hands: the side's own city nearest to it, not the far-off capital
+	local near = pPlayer and namedPlot and NearestOwnCity(pPlayer, namedPlot)
+	if near then return near:Plot() end
 	local cap = pPlayer and pPlayer:GetCapitalCity()
 	return cap and cap:Plot() or nil
 end
@@ -147,11 +165,121 @@ local function Apply(ev)
 end
 
 ----------------------------------------------------------------
+-- The three White governments start at permanent peace, so a domination victory, which needs every original capital, was
+-- out of their reach. Once the Whites hold Moscow, the Reds' original capital, the permanent peace among them is lifted:
+-- any of them may then declare war on another. Ukraine and Poland play no part in it.
+local kAllianceEnd = { id = "WHITE_ALLIANCE_END", camp = { "SOUTH", "SIB", "NORTH" }, foes = { "RED" } }
+local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is already gone
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local p = Players[i]
+		local info = p and p:IsEverAlive() and GameInfo.Civilizations[p:GetCivilizationType()]
+		if info and info.Type == kSideCiv[side] then return p end
+	end
+	return nil
+end
+local function FoesBeaten(rule)
+	local camp, foes = {}, {}
+	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then camp[p:GetID()] = true end end
+	for _, side in ipairs(rule.foes) do local p = FindPlayerEver(side); if p then foes[p:GetID()] = true end end
+	if next(foes) == nil then return false end   -- no foe found: never end the alliance by mistake
+	for i = 0, GameDefines.MAX_CIV_PLAYERS do
+		local p = Players[i]
+		if p and p:IsAlive() and not camp[i] then
+			for city in p:Cities() do
+				if city:IsOriginalCapital() and foes[city:GetOriginalOwner()] then return false end
+			end
+		end
+	end
+	return true
+end
+local function EndAlliance(rule)
+	local members = {}
+	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then table.insert(members, { side = side, player = p }) end end
+	if #members < 2 then return nil end
+	for _, a in ipairs(members) do
+		for _, b in ipairs(members) do
+			if a ~= b then Teams[a.player:GetTeam()]:SetPermanentWarPeace(b.player:GetTeam(), false) end
+		end
+	end
+	return members[1].side
+end
+
+----------------------------------------------------------------
+local function FindCity(name)
+	for i = 0, GameDefines.MAX_CIV_PLAYERS do
+		local p = Players[i]
+		if p and p:IsAlive() then
+			for city in p:Cities() do
+				if city:GetName() == name then return city, p end
+			end
+		end
+	end
+	return nil
+end
+-- Kolchak's government left Omsk for Irkutsk in November 1919: when Siberia has lost Omsk and holds Irkutsk, the palace moves there
+-- (the game would otherwise put it in a city of its own choosing). Returns true when it moved.
+local function SiberianCapital()
+	local pSib = FindPlayer("SIB")
+	if not pSib then return false end
+	local omsk, pOmsk = FindCity("Omsk")
+	if omsk and pOmsk == pSib then return false end
+	local irk, pIrk = FindCity("Irkutsk")
+	if not irk or pIrk ~= pSib or irk:IsCapital() then return false end
+	local palace = GameInfo.Buildings["BUILDING_PALACE"]
+	if not palace then return false end
+	local cap = pSib:GetCapitalCity()
+	if cap then cap:SetNumRealBuilding(palace.ID, 0) end
+	irk:SetNumRealBuilding(palace.ID, 1)
+	return true
+end
+-- Victory: the stock domination victory is off (the map lists no victory), because it would end the game with Omsk while Siberia
+-- fights on from Irkutsk. Whoever holds every original capital of the six sides and Irkutsk as well wins.
+local function CheckVictory()
+	local holder, need, have = nil, 0, 0
+	local function Take(city, pOwner)
+		if holder and holder ~= pOwner then return false end
+		holder = pOwner; have = have + 1; return true
+	end
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local p = Players[i]
+		if p and p:IsEverAlive() and not p:IsMinorCiv() then need = need + 1 end
+	end
+	for i = 0, GameDefines.MAX_CIV_PLAYERS do
+		local p = Players[i]
+		if p and p:IsAlive() then
+			for city in p:Cities() do
+				local orig = city:GetOriginalOwner()
+				if city:IsOriginalCapital() and orig < GameDefines.MAX_MAJOR_CIVS and not Players[orig]:IsMinorCiv() then
+					if not Take(city, p) then return end
+				end
+			end
+		end
+	end
+	local irk, pIrk = FindCity("Irkutsk")
+	if irk then need = need + 1; if not Take(irk, pIrk) then return end end
+	if holder and have == need and holder:GetID() < GameDefines.MAX_MAJOR_CIVS then
+		Game.SetWinner(holder:GetTeam(), GameInfo.Victories["VICTORY_DOMINATION"].ID)
+	end
+end
+
+----------------------------------------------------------------
 local function Key(id, turn) return string.format("RUS1918_EVT_%s_%d", id, turn) end
 local function AlreadyFired(key) local ok, v = pcall(function() return Modding.OpenSaveData().GetValue(key) end); return ok and v ~= nil end
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
+	local okCap, moved = pcall(SiberianCapital)
+	if okCap and moved and not AlreadyFired("RUS1918_EVT_SIB_IRKUTSK") then
+		MarkFired("RUS1918_EVT_SIB_IRKUTSK"); pcall(Apply, { side = "SIB", id = "SIB_IRKUTSK", date = "" })
+	elseif not okCap then print("Russia 1918 capital move failed: " .. tostring(moved)) end
+	if turn > 0 then local okWin, err = pcall(CheckVictory); if not okWin then print("Russia 1918 victory check failed: " .. tostring(err)) end end
+	local endKey = "RUS1918_EVT_" .. kAllianceEnd.id
+	if turn > 0 and not AlreadyFired(endKey) and FoesBeaten(kAllianceEnd) then
+		MarkFired(endKey)
+		local ok, side = pcall(EndAlliance, kAllianceEnd)
+		if ok and side then pcall(Apply, { side = side, id = kAllianceEnd.id, date = "" })
+		elseif not ok then print("Russia 1918 alliance end failed: " .. tostring(side)) end
+	end
 	for i, ev in ipairs(kEvents) do
 		if Turn(ev.date) == turn and not AlreadyFired(Key(i, turn)) then
 			MarkFired(Key(i, turn)); local ok, err = pcall(Apply, ev)

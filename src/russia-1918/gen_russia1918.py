@@ -5,7 +5,7 @@ Region: from East Prussia and Finland to Irkutsk, from Murmansk to Transcaspia, 
 Data: Natural Earth 10m (land, lakes, rivers, first-level regions), NOAA ETOPO 2022 relief, Koppen-Geiger climate.
 Factions (June 1918): RSFSR (Russia), the White South (Germany donor), Siberia / Kolchak (Shoshone), the Northern Region and
 later Yudenich (England), the Ukrainian State (Ethiopia), Poland (Poland); border states as city-states; Makhno, the Greens
-and the Basmachi as raging barbarians. One turn = one week; Quick speed; domination only, no timed victories.
+and the Basmachi as raging barbarians. One turn = one week; Quick speed; whoever holds every original capital and Irkutsk wins (ui/Russia1918_Events.lua).
 """
 import json, os, shutil, sys
 from collections import Counter
@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Russia 1918'
-OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 3)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 4)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Russia1918.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Russia1918_preview.png')
@@ -75,14 +75,14 @@ R_RED = ['Moscow', 'Saint Petersburg', 'Leningrad', 'Novgorod', 'Pskov', 'Tver',
          'Republic of Ingushetia', 'Chechen Republic', 'Republic of Dagestan', 'Karelia', 'Komi Republic', 'Vitebsk', 'Mahilioŭ', 'Gomel', 'Minsk',
          'Aktobe', 'Almaty', 'Jambyl', 'Turkistan', 'Kyzylorda', 'Tashkent', 'Fergana', 'Andijan', 'Namangan', 'Jizzakh', 'Sirdaryo', 'Samarqand',
          'Ahal', 'Balkan', 'Mary', 'Lebap', 'Chuy', 'Bishkek', 'Talas', 'Issyk-Kul', 'Naryn', 'Jalal-Abad', 'Osh', 'Batken', 'Khujand']
-R_SOUTH = ['Rostov', 'Krasnodar Krai', 'Republic of Adygea']
+R_SOUTH = ['Rostov', 'Krasnodar Krai', 'Republic of Adygea', 'Autonomous Republic of Crimea', 'Sevastopol']   # Crimea: German-held in June 1918, White from November (a simplification)
 R_SIB = ['Samara', 'Bashkortostan', 'Orenburg', 'Chelyabinsk', 'Kurgan', 'Tyumen', 'Omsk', 'Novosibirsk', 'Tomsk', 'Kemerovo', 'Altai Republic',
          'Krasnoyarsk Krai', 'Republic of Khakassia', 'Irkutsk', 'West Kazakhstan', 'Atyrau', 'Kostanay', 'North Kazakhstan', 'Akmola', 'Nur-Sultan',
          'Pavlodar', 'Karaganda', 'East Kazakhstan']
 R_NORTH = ['Arkhangelsk', 'Murmansk', 'Nenets Autonomous Okrug']
 R_UKR = ['Cherkasy', 'Chernihiv', 'Dnipropetrovsk', 'Donetsk', 'Kharkiv', 'Kherson', 'Khmelnytskyi', 'Kirovohrad', 'Kyiv', 'Luhansk', 'Mykolaiv', 'Odessa',
-         'Poltava', 'Rivne', 'Sumy', 'Vinnytsia', 'Volyn', 'Zaporizhzhia', 'Zhytomyr', 'Ternopil', 'Ivano-Frankivsk', 'Autonomous Republic of Crimea',
-         'Sevastopol', 'Belgorod', 'Transnistria']
+         'Poltava', 'Rivne', 'Sumy', 'Vinnytsia', 'Volyn', 'Zaporizhzhia', 'Zhytomyr', 'Ternopil', 'Ivano-Frankivsk',
+         'Belgorod', 'Transnistria']
 R_POL = ['Greater Poland Voivodeship', 'Kuyavian-Pomeranian Voivodeship', 'Lesser Poland Voivodeship', 'Lower Silesian Voivodeship', 'Lublin Voivodeship',
          'Lubusz Voivodeship', 'Masovian Voivodeship', 'Opole Voivodeship', 'Podkarpackie Voivodeship', 'Podlaskie Voivodeship', 'Pomeranian Voivodeship',
          'Silesian Voivodeship', 'Warmian-Masurian Voivodeship', 'West Pomeranian Voivodeship', 'Łódź Voivodeship', 'Świętokrzyskie Voivodeship',
@@ -126,6 +126,12 @@ wonder = np.full((H, W), NONE, np.uint8); resource = np.full((H, W), NONE, np.ui
 
 is_lake = lakefrac >= 0.5
 is_land = (landfrac >= 0.45) & ~is_lake
+# hexes forced to sea where the 47 km hexes close a coastline that must read on the map: the head of the Karkinit Bay, which merged with
+# the Sivash into a neck two hexes wide, and the Taman peninsula, which closed the Kerch Strait; Crimea now hangs on a single hex at
+# Perekop as a peninsula
+FORCE_SEA = [(33.0, 45.71), (37.1, 45.31)]
+for lo, la in FORCE_SEA:
+    t = hex_ll(lo, la); is_land[t[1], t[0]] = False
 
 # ============================================================== terrain classification
 MARSH_BOXES = [(23.5, 31.0, 51.0, 53.0, 0.30), (62.0, 88.0, 56.0, 63.5, 0.22), (39.0, 41.5, 55.0, 56.0, 0.15), (30.0, 34.0, 56.5, 60.0, 0.10)]   # Polesia, West Siberian plain, Meshchera, Ilmen lowland
@@ -312,7 +318,7 @@ CITIES = [
     ('Yuzovka', 37.80, 48.00, UKR, 50, ''), ('Mariupol', 37.55, 47.10, UKR, 55, 'port'), ('Berdyansk', 36.79, 46.76, UKR, 40, 'port'), ('Aleksandrovsk', 35.14, 47.84, UKR, 60, ''),
     ('Elisavetgrad', 32.26, 48.50, UKR, 75, ''), ('Kremenchug', 33.42, 49.07, UKR, 65, ''), ('Uman', 30.22, 48.75, UKR, 40, ''), ('Kamenets-Podolsky', 26.58, 48.68, UKR, 40, ''),
     ('Rovno', 26.25, 50.62, UKR, 35, ''), ('Lutsk', 25.33, 50.75, UKR, 30, ''), ('Proskurov', 26.98, 49.42, UKR, 30, ''), ('Berdichev', 28.60, 49.90, UKR, 55, ''),
-    ('Simferopol', 34.10, 44.95, UKR, 90, ''), ('Sevastopol', 33.52, 44.60, UKR, 80, 'base port'), ('Kerch', 36.47, 45.36, UKR, 40, 'port'),
+    ('Simferopol', 34.10, 44.95, SOUTH, 90, ''), ('Sevastopol', 33.52, 44.60, SOUTH, 80, 'base port'), ('Kerch', 36.47, 45.36, SOUTH, 40, 'port'),
     ('Melitopol', 35.37, 46.85, UKR, 30, ''),
     ('Belgorod', 36.58, 50.60, UKR, 40, ''), ('Bakhmut', 38.00, 48.60, UKR, 30, ''), ('Konotop', 33.20, 51.24, UKR, 20, ''),
     ('Nezhin', 31.88, 51.05, UKR, 30, ''), ('Tiraspol', 29.60, 46.84, UKR, 30, ''), ('Tarnopol', 25.60, 49.55, UKR, 35, ''), ('Stanislav', 24.71, 48.92, UKR, 60, ''),
@@ -596,12 +602,14 @@ DEPLOY = [   # (type, owner, lon, lat, promotions, xp, count)
     ('GREAT_WAR_INFANTRY', NORTH, 40.54, 64.54, ['DRILL_1'], 20, 2), ('RIFLEMAN', NORTH, 40.54, 64.54, [], 5, 2), ('ARTILLERY', NORTH, 40.54, 64.54, [], 10, 1), ('GREAT_GENERAL', NORTH, 40.54, 64.54, [], 0, 1),
     ('DESTROYER', NORTH, 40.0, 64.8, [], 10, 2), ('IRONCLAD', NORTH, 39.5, 64.9, [], 5, 1), ('GREAT_WAR_INFANTRY', NORTH, 33.08, 68.97, ['DRILL_1'], 20, 2), ('GATLINGGUN', NORTH, 33.08, 68.97, [], 10, 1),
     ('RIFLEMAN', NORTH, 34.6, 64.95, [], 5, 1), ('RIFLEMAN', NORTH, 38.1, 63.9, [], 5, 1), ('WORKER', NORTH, 40.54, 64.54, [], 0, 2),
-    # --- Ukrainian State: German garrisons (leave in November), the Hetman's Serdiuk division, Sich Riflemen, Black Sea fleet remnant
+    # --- the White South in Crimea (a simplification: the Germans held it until November 1918): officers' companies and the Black Sea fleet remnant
+    ('GREAT_WAR_INFANTRY', SOUTH, 34.10, 44.95, VET, 15, 1), ('RIFLEMAN', SOUTH, 33.52, 44.60, [], 5, 1), ('RIFLEMAN', SOUTH, 36.47, 45.36, [], 5, 1), ('IRONCLAD', SOUTH, 33.3, 44.5, [], 5, 1),
+    # --- Ukrainian State: German garrisons (leave in November), the Hetman's Serdiuk division, Sich Riflemen
     ('GREAT_WAR_INFANTRY', UKR, 30.52, 50.45, GERMAN, 25, 2), ('GREAT_WAR_INFANTRY', UKR, 36.23, 50.0, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 30.73, 46.48, GERMAN, 25, 1),
-    ('GREAT_WAR_INFANTRY', UKR, 35.05, 48.47, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 37.8, 48.0, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 34.1, 44.95, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 36.58, 50.6, GERMAN, 25, 1),
+    ('GREAT_WAR_INFANTRY', UKR, 35.05, 48.47, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 37.8, 48.0, GERMAN, 25, 1), ('GREAT_WAR_INFANTRY', UKR, 36.58, 50.6, GERMAN, 25, 1),
     ('GREAT_WAR_INFANTRY', UKR, 30.52, 50.45, ['DRILL_1'], 10, 2), ('ARTILLERY', UKR, 30.52, 50.45, [], 8, 2), ('GATLINGGUN', UKR, 30.52, 50.45, [], 8, 1), ('CAVALRY', UKR, 30.52, 50.45, [], 5, 1), ('GREAT_GENERAL', UKR, 30.52, 50.45, [], 0, 1),
     ('RIFLEMAN', UKR, 36.23, 50.0, [], 5, 2), ('RIFLEMAN', UKR, 35.05, 48.47, [], 5, 1), ('RIFLEMAN', UKR, 30.73, 46.48, [], 5, 1), ('RIFLEMAN', UKR, 34.55, 49.59, [], 5, 1), ('RIFLEMAN', UKR, 28.66, 50.26, [], 5, 1),
-    ('CAVALRY', UKR, 32.26, 48.5, [], 5, 1), ('RIFLEMAN', UKR, 31.3, 51.5, [], 5, 1), ('RIFLEMAN', UKR, 39.3, 48.57, [], 5, 1), ('IRONCLAD', UKR, 33.3, 44.5, [], 5, 1), ('ARTILLERY', UKR, 36.23, 50.0, [], 5, 1),
+    ('CAVALRY', UKR, 32.26, 48.5, [], 5, 1), ('RIFLEMAN', UKR, 31.3, 51.5, [], 5, 1), ('RIFLEMAN', UKR, 39.3, 48.57, [], 5, 1), ('ARTILLERY', UKR, 36.23, 50.0, [], 5, 1),
     ('GREAT_WAR_INFANTRY', UKR, 24.71, 48.92, ['DRILL_1'], 15, 1), ('RIFLEMAN', UKR, 25.6, 49.55, [], 5, 1), ('CAVALRY', UKR, 33.42, 49.07, [], 5, 1),
     ('WORKER', UKR, 30.52, 50.45, [], 0, 2), ('WORKER', UKR, 36.23, 50.0, [], 0, 1), ('WORKER', UKR, 30.73, 46.48, [], 0, 1),
     # --- Poland: the Polnische Wehrmacht and legion cadres; the real army arrives in November
@@ -713,7 +721,7 @@ TRAD = ['POLICY_TRADITION', 'POLICY_ARISTOCRACY', 'POLICY_OLIGARCHY', 'POLICY_LE
 HONOR = ['POLICY_HONOR', 'POLICY_WARRIOR_CODE', 'POLICY_DISCIPLINE', 'POLICY_MILITARY_TRADITION', 'POLICY_MILITARY_CASTE', 'POLICY_PROFESSIONAL_ARMY', 'POLICY_HONOR_FINISHER']
 LIBERTY = ['POLICY_LIBERTY', 'POLICY_COLLECTIVE_RULE', 'POLICY_CITIZENSHIP', 'POLICY_REPUBLIC', 'POLICY_REPRESENTATION', 'POLICY_MERITOCRACY', 'POLICY_LIBERTY_FINISHER']
 PLAYER_POLICIES = {
-    RED: LIBERTY + HONOR + ['POLICY_HERO_OF_THE_PEOPLE', 'POLICY_SOCIALIST_REALISM', 'POLICY_YOUNG_PIONEERS'],
+    RED: LIBERTY[:5] + HONOR + ['POLICY_HERO_OF_THE_PEOPLE', 'POLICY_SOCIALIST_REALISM', 'POLICY_YOUNG_PIONEERS'],   # five of the six: a finished Liberty tree grants a free Great Person, offered as a choice on turn 1
     SOUTH: TRAD + HONOR[:4] + ['POLICY_ELITE_FORCES', 'POLICY_MOBILIZATION'],
     SIB: TRAD + HONOR[:3] + ['POLICY_ELITE_FORCES', 'POLICY_FORTIFIED_BORDERS'],
     NORTH: TRAD + HONOR[:3] + ['POLICY_FORTIFIED_BORDERS', 'POLICY_MOBILIZATION'],
@@ -721,7 +729,7 @@ PLAYER_POLICIES = {
     POL: TRAD + HONOR[:4],
 }
 POLICIES = sorted({p for v in PLAYER_POLICIES.values() for p in v})
-VICTORIES = ['VICTORY_DOMINATION']
+VICTORIES = []   # no stock victory: ui/Russia1918_Events.lua declares the winner (every original capital and, while Siberia lives, Irkutsk too)
 GAMEOPTIONS = ['GAMEOPTION_RAGING_BARBARIANS', 'GAMEOPTION_NO_GOODY_HUTS', 'GAMEOPTION_NO_LEAGUES', 'GAMEOPTION_NO_RELIGION', 'GAMEOPTION_NO_HAPPINESS',
                'GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_DISABLE_START_BIAS', 'GAMEOPTION_NO_SCIENCE', 'GAMEOPTION_POLICY_SAVING']
 
@@ -741,7 +749,7 @@ plot_data = plot_records(W, H, city_at, tile_units, owner, improvement, route)
 # ============================================================== write map
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_QUICK', year=1918,
           description=('1 June 1918. The Russian Civil War from East Prussia to Irkutsk at ~%d km per hex: the RSFSR against the Don and Volunteer armies, the Czechoslovak Legion and Siberia, '
-                       'the Allied north, with the Ukrainian State and Poland as players and the border states as city-states. One turn is one week. Domination only.' % int(round(HW))),
+                       'the Allied north, with the Ukrainian State and Poland as players and the border states as city-states. One turn is one week. Whoever holds every capital and Irkutsk wins.' % int(round(HW))),
           terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
           improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
@@ -769,11 +777,11 @@ LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Lenin'), ('LEADER_BIS
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'RUS1918', 'Russia 1918', 'Russia1918_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Russia1918', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="3">
+<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="4">
   <Properties>
     <Name>Russia 1918</Name>
     <Teaser>The Russian Civil War from 1 June 1918: Reds, the White South, Siberia, the Allied North, Ukraine and Poland on a {W}x{H} map from East Prussia to Irkutsk.</Teaser>
-    <Description>Russia, Ukraine, Belarus, Poland, the Baltic, the Caucasus, Central Asia and Siberia to Lake Baikal as of 1 June 1918. The RSFSR (Russia) is at permanent war with the Don and Volunteer armies (Germany donor), the Czechoslovak Legion and Siberia (Shoshone) and the Allied Northern Region (England); the Ukrainian State (Ethiopia) and Poland (Poland) decide for themselves; Finland, the Baltic states, Romania, the Caucasus republics, the Ottomans, Persia, Bukhara and Khiva are city-states; Makhno, the Basmachi and the Greens are raging barbarians. One turn is one week; dated events bring the Allied landings, Kolchak, the Red cavalry, the Polish army and the German withdrawal. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Description>Russia, Ukraine, Belarus, Poland, the Baltic, the Caucasus, Central Asia and Siberia to Lake Baikal as of 1 June 1918. The RSFSR (Russia) is at permanent war with the Don and Volunteer armies (Germany donor), the Czechoslovak Legion and Siberia (Shoshone) and the Allied Northern Region (England); the Ukrainian State (Ethiopia) and Poland (Poland) decide for themselves; Finland, the Baltic states, Romania, the Caucasus republics, the Ottomans, Persia, Bukhara and Khiva are city-states; Makhno, the Basmachi and the Greens are raging barbarians. One turn is one week; dated events bring the Allied landings, Kolchak, the Red cavalry, the Polish army and the German withdrawal. Whoever holds every original capital and Irkutsk wins; when Siberia loses Omsk its capital moves to Irkutsk. Crimea starts with the White South. Start it from the Mods menu via the scenario button.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Civ5MapImage</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -836,7 +844,7 @@ for y in range(H):
         if feature[y, x] == MARSH: col = (80, 150, 130)
         if feature[y, x] == ICE: col = (225, 235, 245)
         o = int(owner[y, x])
-        if o != NONE:
+        if o != NONE and is_land[y, x]:   # land only: owned coastal water tinted like land made the Sea of Azov and the Sivash look solid
             oc = OCOL.get(o, (160, 160, 160)); col = tuple(int(c * 0.55 + k * 0.45) for c, k in zip(col, oc))
         d.polygon(pcorners(x, y), fill=col)
         cx, cy = pcenter(x, y)

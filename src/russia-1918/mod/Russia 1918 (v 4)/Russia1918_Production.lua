@@ -5,6 +5,7 @@
 --  * diplomacy: the three White governments are friends; everybody else dislikes the Reds
 --  * stance: the human player's units start fortified
 --  * calendar: one turn = one week from 1 June 1918, drawn over the top panel
+--  * research stays off: a tech that arrives anyway is taken back
 ----------------------------------------------------------------
 local kQueues = {
 	CIVILIZATION_RUSSIA   = { "UNIT_GREAT_WAR_INFANTRY", "UNIT_RIFLEMAN", "UNIT_ARTILLERY", "UNIT_GREAT_WAR_INFANTRY", "UNIT_LANCER", "UNIT_GATLINGGUN", "UNIT_GREAT_WAR_INFANTRY", "UNIT_WORKER" },
@@ -189,6 +190,15 @@ local function ApplyCalendar(force)
 end
 Events.ActivePlayerTurnStart.Add(function() pcall(ApplyCalendar, true) end)
 Events.SerialEventGameDataDirty.Add(function() pcall(ApplyCalendar, false) end)
+
+----------------------------------------------------------------
+-- Research is off, and the scenario's rules leave no Great Scientists and no free techs (tools/scenario_rules.py). A tech
+-- that still arrives (a free Great Person, a spy) is taken back, so every side keeps the techs the map gives it.
+GameEvents.TeamTechResearched.Add(function(iTeam, iTech, iChange)
+	if Game.GetElapsedGameTurns() == 0 then return end
+	local pTeam = Teams[iTeam]
+	if pTeam and pTeam:IsHasTech(iTech) then pcall(function() pTeam:SetHasTech(iTech, false) end) end
+end)
 
 ----------------------------------------------------------------
 local function SetupDone()

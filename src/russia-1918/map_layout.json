@@ -470,12 +470,12 @@
 "Sevastopol": {
 "x": 33,
 "y": 30,
-"owner": 4
+"owner": 1
 },
 "Kerch": {
 "x": 37,
 "y": 29,
-"owner": 4
+"owner": 1
 },
 "Melitopol": {
 "x": 37,
@@ -549,7 +549,7 @@
 },
 "Vilna": {
 "x": 31,
-"y": 62,
+"y": 61,
 "owner": 35
 },
 "Konigsberg": {
