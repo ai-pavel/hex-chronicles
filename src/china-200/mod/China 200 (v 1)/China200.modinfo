@@ -25,7 +25,7 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="360F469CA8EC604F9A25B88B91E35BC3" import="1">China200.Civ5Map</File>
+    <File md5="DDC371EDD887899B066EA378D00FBC93" import="1">China200.Civ5Map</File>
     <File md5="B680D17BB45D20D698FAF552B99B290C" import="0">China200_Rules.xml</File>
     <File md5="C4FB5D93EECE46287609AD72C194B5A3" import="0">China200LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">China200LoadScreen.xml</File>

@@ -430,11 +430,14 @@ def civ_pop(popk): return int(max(3, min(24, round(4.2 * math.log(popk * 1000) -
 
 class Railways:
     """Railways between city tiles over land: the cheapest path, where hills, forest and marsh cost more and track already laid
-    costs less; mountains only if there is no other way (the track then levels them to hills)."""
+    costs less; mountains only if there is no other way (the track then levels them to hills). kind is the route laid: RAILROAD,
+    or ROAD for a road network (a tile that already has a railroad keeps it)."""
+    ROAD, RAILROAD = 0, 1   # the rows of the Routes table
 
-    def __init__(self, geo, is_land, elev, feature, route, city_at):
+    def __init__(self, geo, is_land, elev, feature, route, city_at, kind=RAILROAD):
         self.neighbors = geo.grid.neighbors
         self.is_land, self.elev, self.feature, self.route, self.city_at = is_land, elev, feature, route, city_at
+        self.kind = kind
 
     def path(self, src, dst, pass_mountains=False):
         is_land, elev, feature, route = self.is_land, self.elev, self.feature, self.route
@@ -458,16 +461,22 @@ class Railways:
         while path[-1] != src: path.append(prev[path[-1]])
         return path[::-1]
 
-    def lay(self, src, dst, label):
+    def lay(self, src, dst, label, max_len=None):
+        """Lay the route from src to dst; with max_len, a path longer than that many hexes (a detour around a sea or a navigable
+        river) is not laid. Returns the path or None."""
         elev, feature = self.elev, self.feature
+        what = 'rail' if self.kind == self.RAILROAD else 'road'
         p = self.path(src, dst)
         if p is None:
             p = self.path(src, dst, pass_mountains=True)
-            if p is None: print('  !! no rail path', *label); return
+            if p is None: print(f'  !! no {what} path', *label); return None
+            if max_len is not None and len(p) - 1 > max_len: print(f'  !! {what} path too long', *label, len(p) - 1); return None
             for x, y in p:
                 if elev[y, x] == 2: elev[y, x] = 1; feature[y, x] = NONE
+        if max_len is not None and len(p) - 1 > max_len: print(f'  !! {what} path too long', *label, len(p) - 1); return None
         for x, y in p:
-            if (x, y) not in self.city_at: self.route[y, x] = 1
+            if (x, y) not in self.city_at and self.route[y, x] != self.RAILROAD: self.route[y, x] = self.kind
+        return p
 
 
 # ============================================================== scenario records of the .Civ5Map
@@ -631,6 +640,19 @@ def draw_rivers(preview, river):
             if rv & 1: d.line([pc[0], pc[5]], fill=(40, 90, 255), width=1)
             if rv & 2: d.line([pc[4], pc[5]], fill=(40, 90, 255), width=1)
             if rv & 4: d.line([pc[3], pc[4]], fill=(40, 90, 255), width=1)
+
+
+def draw_roads(preview, route, city_at, neighbors, fill=(135, 80, 35), width=2):
+    """Roads (Railways.ROAD) as brown lines from hex centre to hex centre: each road hex to its road, railway and city neighbours."""
+    d, pcenter = preview.draw, preview.pcenter
+    H, W = route.shape
+    for y in range(H):
+        for x in range(W):
+            if route[y, x] != Railways.ROAD: continue
+            for v in neighbors(x, y):
+                vx, vy = v
+                if v in city_at or (route[vy, vx] == Railways.RAILROAD) or (route[vy, vx] == Railways.ROAD and (vy, vx) > (y, x)):
+                    d.line([pcenter(x, y), pcenter(vx, vy)], fill=fill, width=width)
 
 
 def draw_units(preview, units, OCOL, BARB, NAVAL, CIVIL, AIR, outline=lambda owner: (0, 0, 0)):

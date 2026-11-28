@@ -3,7 +3,7 @@
 ![Map preview](Paraguay1864_preview.png)
 
 *Generator preview: Paraguay blue, Brazil yellow, Argentina light blue, Colorados red, Blancos white; bright blue the navigable rivers;
-black triangles are the peoples of the Chaco (barbarians), white dots cities, magenta dots capitals, dark dots railways.*
+black triangles are the peoples of the Chaco (barbarians), white dots cities, magenta dots capitals, dark dots railways, brown lines roads.*
 
 The War of the Triple Alliance from **13 December 1864**, the day Paraguay declared war on Brazil, **one turn = two weeks**, Quick speed,
 on a 64 x 113 hex map (about 20 km per hex) from Corumba and the south of Mato Grosso to Buenos Aires and Montevideo, and from the edge
@@ -36,11 +36,11 @@ unhooked, and the event units stay the stock types the events name):
 | Blancos | Guardia Nacional (Rifleman, Cover I, 200 production) | Ciudadela (Walls, +8 defence, +75 HP) |
 
 Relations on 13 December 1864, all set in the map: Paraguay is at war with Brazil; Brazil and the Colorados are at war with the Blancos.
-These wars are locked. Brazil and the Colorados are allies (locked peace, open borders, friendship); Paraguay and the Blancos are friends
-with open borders, not locked. Argentina is at locked peace with every side, and Paraguay with the Colorados, until the events end it:
-Paraguay declares war on Argentina on 18 March 1865, and the Treaty of the Triple Alliance of 1 May 1865 binds Brazil, Argentina and the
-Colorados in a locked alliance, puts Argentina at war with the Blancos and the Colorados at war with Paraguay. Once the allies hold every
-original capital of Paraguay and the Blancos, the locked peace among them is lifted, so that one of them can still win by domination.
+Brazil and the Colorados are allies (open borders, friendship); Paraguay and the Blancos are friends with open borders; Argentina is at
+peace with every side. Nothing is locked: every side may declare war on any other or make peace at any time, and no event declares a war
+(the Treaty of the Triple Alliance of 1 May 1865 makes Brazil, Argentina and the Colorados friends). Victory: the team that holds
+Asuncion, Montevideo and Buenos Aires, the original capitals of Paraguay, the Blancos and Argentina, wins (Porto Alegre and the
+Colorados' Salto do not count); the stock domination victory is off.
 
 ## Rules
 
@@ -68,10 +68,13 @@ original capital of Paraguay and the Blancos, the locked peace among them is lif
   generator asserts the rule on the final city plots. Populations are estimates (Paraguay's of 1864 is disputed: from about 300,000 to
   450,000).
 - The railways of December 1864: the Ferrocarril Central of Paraguay from Asuncion to Paraguari, and the Ferrocarril Oeste of Buenos Aires
-  towards Lujan. Strategic resources are balanced so that every side can keep its horses and its steamers, and Brazil its event ironclads.
+  towards Lujan. The cart roads of the 1860s join the towns on each bank (the rivers are crossed by boat): the camino real of Paraguay
+  from Asuncion by Paraguari, Villa Rica and Yuty to Encarnacion and the river road to Humaita, the postas of Corrientes, Entre Rios,
+  Santa Fe and Buenos Aires, the estradas of Rio Grande and the tropeiro roads north to Lages and Ponta Grossa, and the post roads of the
+  Banda Oriental; none in the Chaco or Mato Grosso. Strategic resources are balanced so that every side can keep its horses and its steamers, and Brazil its event ironclads.
 - Land more than four hexes from a town belongs to nobody: the Chaco, the Misiones forests and the wilds of Mato Grosso.
-- Fortnightly events (see `ui/Paraguay1864_Events.lua`), 47 dated and 5 recurring levies. Paraguay: the declaration of war and the
-  Marques de Olinda, Coimbra, Dourados, the south of Mato Grosso, war with Argentina, the invasion of Corrientes, Estigarribia's crossing
+- Fortnightly events (see `ui/Paraguay1864_Events.lua`), 46 dated and 5 recurring levies. Paraguay: the declaration of war and the
+  Marques de Olinda, Coimbra, Dourados, the south of Mato Grosso, the invasion of Corrientes, Estigarribia's crossing
   of the Uruguay, the evacuation of Corrientes, Tuyuti, Curupayty, the nation in arms, San Fernando, Cerro Cora. Brazil: the brigade from
   Rio, the Voluntarios da Patria, the siege of Montevideo, Riachuelo, the Emperor at Uruguaiana and its surrender (a Golden Age), the Mato
   Grosso expedition and the retreat from Laguna, the ironclads, Paso de la Patria, Curuzu, Caxias, cholera, the passages of Curupayty and

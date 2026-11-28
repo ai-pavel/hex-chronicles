@@ -4,7 +4,7 @@
 
 *Generator preview: the Han Court blue, Hebei yellow, Jiangdong red, Jing purple, Yi green, Xiliang white, Hanzhong slate, the city-states
 grey; bright blue the navigable rivers; black triangles barbarians, squares the forts at the passes; white dots cities, magenta dots
-capitals.*
+capitals, brown lines roads.*
 
 China in **Jian'an 5 (200 AD)**, on the eve of Guandu, **one turn = one year**, Quick speed, on a 64 x 68 hex map (about 30 km per hex)
 from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang: the frame stands two or three hexes beyond the outermost towns of the
@@ -78,7 +78,9 @@ Jiangdong at war from 221 and allied from 223, Hanzhong allied with the Han Cour
 - The Qinling, the Daba and the Taihang are walls of mountains at this scale; the roads the wars of the period ran on stay open as hills: the
   Baoxie, Chencang and Ziwu roads, the Jinniu road over Jiange, the Mici road, the Wu Pass, the Hu and Jingxing passes and the road along the
   Three Gorges. The generator asserts that Hanzhong reaches the Wei valley and Shu, and Ye the plateau of Shanxi, over land that is not
-  mountain, and digs a hill pass to any city walled in by mountains. Forts stand at Guandu, Hulao, Tong Pass, Yangping Pass, Jiange and Ruxu.
+  mountain, and digs a hill pass to any city walled in by mountains. Roads run along these ten passes and between neighbouring
+  commandery seats: the Han imperial roads from Luoyang and Chang'an, the plank roads of Shu, the roads of the Central Plain, Jing and Yang;
+  a navigable river is crossed by boat, so no road spans it. Forts stand at Guandu, Hulao, Tong Pass, Yangping Pass, Jiange and Ruxu.
 - 72 cities from a list of 78 commandery seats and event towns (75 for the seven sides, 3 for the city-states): no two cities closer than four
   hexes (120 km), whatever their sides (three free hexes between any two). A town that breaks the rule merges its population into the
   nearest kept city of its side: Huai into Luoyang, Chen into Runan, Dongpingling into Linzi, Lunu into Yuanshi, Tuyin into Feiru, Yin into

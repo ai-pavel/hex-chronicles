@@ -58,13 +58,13 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 [h1]Paraguay 1864[/h1]
 The War of the Triple Alliance from 13 December 1864, the day Paraguay declared war on Brazil, one turn = two weeks. Five sides on
 a 64 x 113 map from Corumba to Buenos Aires and from the Chaco to the Atlantic, with navigable rivers, the towns and railways of 1864,
-and forty-seven dated events that arrive on their historical fortnight whoever is playing.
+and forty-six dated events that arrive on their historical fortnight whoever is playing.
 
 [b]The sides[/b]
 Paraguay (Francisco Solano Lopez), at war with the Empire of Brazil (Pedro II), which is at war, with Venancio Flores's Colorados,
-against the Blanco government of Montevideo (Atanasio Aguirre), Paraguay's friend. Argentina (Bartolome Mitre) is neutral until
-Paraguay declares war on it in March 1865; in May the Treaty of the Triple Alliance binds Brazil, Argentina and the Colorados in a
-locked alliance. No event makes peace: the war ends by conquest. The peoples of the Chaco are barbarians.
+against the Blanco government of Montevideo (Atanasio Aguirre), Paraguay's friend. Argentina (Bartolome Mitre) is neutral; in May
+1865 the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends. Nothing is locked: any side may declare war
+on any other or make peace at any time. Whoever holds Asuncion, Montevideo and Buenos Aires wins. The peoples of the Chaco are barbarians.
 
 [b]Unique units and buildings[/b]
 Every side builds its own: Paraguay's chatas and casemate batteries, Brazil's Voluntarios da Patria and Naval Arsenal, Argentina's
@@ -75,7 +75,7 @@ Nacional and Ciudadela. The donor civilizations' own units and buildings are gon
 About 20 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Parana and the Paraguay up to
 Corumba, the upper Parana up to Encarnacion and the Uruguay up to Sao Borja are water one hex wide, joined to the Rio de la Plata:
 steamers and ironclads can reach Humaita, Asuncion and Corumba, and an army crosses a river by embarking. 86 towns with estimated
-populations, the Paraguayan railway to Paraguari, the marshes of the Pantanal, the Ibera and the Neembucu, the dry forest of the
+populations, the Paraguayan railway to Paraguari, the cart roads between the towns, the marshes of the Pantanal, the Ibera and the Neembucu, the dry forest of the
 Chaco and the campos of the Banda Oriental and Rio Grande.
 
 [b]The rules[/b]

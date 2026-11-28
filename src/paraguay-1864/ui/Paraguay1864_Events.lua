@@ -3,10 +3,10 @@
 -- Sides: PAR (Japan donor), BRA (England), ARG (Morocco), COL (Mongolia), BLA (Ethiopia), BARB (barbarians).
 -- An event can give or take gold, spawn units in a named city (the first of a list that the side itself holds, or that one of its
 -- "allies" holds; else the side's city nearest the first named one, else its capital), spawn a unit in each of its cities ("everycity"),
--- remove units by name or by type, damage every land unit (cholera), start a Golden Age, declare a locked war ("war"), seal a locked
--- alliance ("ally"), act for further sides ("also"), require one of some cities to be held by given sides ("onlyif"), and always shows a popup.
--- No event makes peace: the war ends only by conquest. Once Paraguay and the Blancos have lost every capital, the Triple Alliance
--- ends (kAllianceEnd), so that one of the allies can still win by domination.
+-- remove units by name or by type, damage every land unit (cholera), start a Golden Age, declare a war ("war"), seal an alliance
+-- ("ally": friendship), act for further sides ("also"), require one of some cities to be held by given sides ("onlyif"), and always shows
+-- a popup. Nothing is locked: every side may make war or peace with any other at any time, and no event declares a war. The team that
+-- holds Asuncion, Montevideo and Buenos Aires (the original capitals of Paraguay, the Blancos and Argentina) wins (CheckVictory).
 ----------------------------------------------------------------
 local kSideCiv = { PAR = "CIVILIZATION_JAPAN", BRA = "CIVILIZATION_ENGLAND", ARG = "CIVILIZATION_MOROCCO", COL = "CIVILIZATION_MONGOL", BLA = "CIVILIZATION_ETHIOPIA" }
 local DAYS_PER_TURN = 14
@@ -31,7 +31,6 @@ local kEvents = {
 	{ date = "1864-12-27", side = "PAR", id = "PAR_COIMBRA", units = { { type = "UNIT_CANNON", city = { "Fuerte Olimpo", "Concepcion" }, n = 1, name = "Barrioss Column" } } },
 	{ date = "1864-12-29", side = "PAR", id = "PAR_DOURADOS", units = { { type = "UNIT_LANCER", city = { "Fuerte Bella Vista", "Concepcion" }, n = 2, name = "Resquins Column" } } },
 	{ date = "1865-01-12", side = "PAR", id = "PAR_CORUMBA", onlyif = { city = { "Corumba", "Forte de Coimbra", "Albuquerque", "Miranda", "Dourados", "Nioaque" }, held = { "PAR" } }, gold = 300 },
-	{ date = "1865-03-18", side = "PAR", id = "PAR_WAR_ARG", war = { "ARG" } },
 	{ date = "1865-04-13", side = "PAR", id = "PAR_CORRIENTES", units = { { type = "UNIT_MUSKETMAN", city = "Humaita", n = 4, name = "Robless Army" }, { type = "UNIT_LANCER", city = "Humaita", n = 2, name = "Robless Army" }, { type = "UNIT_CANNON", city = "Humaita", n = 1, name = "Robless Army" }, { type = "UNIT_FRIGATE", city = "Humaita", n = 1, name = "25 de Mayo" } } },
 	{ date = "1865-06-10", side = "PAR", id = "PAR_ESTIGARRIBIA", units = { { type = "UNIT_MUSKETMAN", city = "Encarnacion", n = 3, name = "Estigarribias Column" }, { type = "UNIT_LANCER", city = "Encarnacion", n = 2, name = "Estigarribias Column" }, { type = "UNIT_CANNON", city = "Encarnacion", n = 1, name = "Estigarribias Column" } } },
 	{ date = "1865-10-03", side = "PAR", id = "PAR_EVACUATION", units = { { type = "UNIT_MUSKETMAN", city = { "Humaita", "Asuncion" }, n = 2, name = "Veterans of Corrientes" } } },
@@ -67,7 +66,7 @@ local kEvents = {
 	{ date = "1869-08-12", side = "BRA", id = "BRA_CORDILLERA", units = { { type = "UNIT_RIFLEMAN", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 3, name = "Count of Eus Army" }, { type = "UNIT_CAVALRY", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 1, name = "Count of Eus Army" } } },
 	-- Argentina
 	{ date = "1865-04-16", side = "ARG", id = "ARG_MOBILIZATION", gold = 500, units = { { type = "UNIT_RIFLEMAN", city = "Buenos Aires", n = 3, name = "National Guard" }, { type = "UNIT_RIFLEMAN", city = "Rosario", n = 1, name = "National Guard" } } },
-	{ date = "1865-05-01", side = "ARG", id = "ARG_ALLIANCE", gold = 500, war = { "PAR", "BLA" }, ally = { "BRA", "COL" }, also = { { side = "COL", war = { "PAR" } } } },
+	{ date = "1865-05-01", side = "ARG", id = "ARG_ALLIANCE", gold = 500, ally = { "BRA", "COL" } },
 	{ date = "1865-05-25", side = "ARG", id = "ARG_PAUNERO", units = { { type = "UNIT_RIFLEMAN", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 2, name = "Pauneros Division" }, { type = "UNIT_LANCER", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 1, name = "Pauneros Division" } } },
 	{ date = "1865-07-03", side = "ARG", id = "ARG_BASUALDO", remove = { types = { "UNIT_LANCER" }, n = 2 } },
 	{ date = "1865-11-08", side = "ARG", id = "ARG_TOLEDO", gold = -200, remove = { types = { "UNIT_LANCER" }, n = 1 } },
@@ -187,22 +186,15 @@ local function Sicken(pPlayer, damage)
 		end
 	end
 end
-local function Lock(a, b, on)
-	Teams[a:GetTeam()]:SetPermanentWarPeace(b:GetTeam(), on)
-	Teams[b:GetTeam()]:SetPermanentWarPeace(a:GetTeam(), on)
-end
--- a war declared by event is locked at once: no peace treaty ends it
 local function DeclareWar(a, b)
 	if not (a and b) then return end
 	local ta = Teams[a:GetTeam()]; local tb = b:GetTeam()
-	if not ta:IsAtWar(tb) then Lock(a, b, false); ta:DeclareWar(tb) end
-	Lock(a, b, true)
+	if not ta:IsAtWar(tb) then ta:DeclareWar(tb) end
 end
--- an alliance: friendship and a locked peace
+-- an alliance: friendship (no lock)
 local function Ally(a, b)
 	if not (a and b) then return end
 	if Teams[a:GetTeam()]:IsAtWar(b:GetTeam()) then return end
-	Lock(a, b, true)
 	if not a:IsDoF(b:GetID()) then a:DoForceDoF(b:GetID()) end
 end
 -- the condition holds when one of the named cities belongs to one of the named sides
@@ -248,7 +240,6 @@ end
 -- Brazil, Argentina and the Colorados are allies at locked peace, so a domination victory, which needs every original capital, was
 -- out of their reach. Once the allies hold every original capital of Paraguay and the Blancos, the locked peace among them is
 -- lifted: any of them may then declare war on another, and the war for the last capitals decides the game.
-local kAllianceEnd = { id = "ALLIANCE_END", camp = { "BRA", "ARG", "COL" }, foes = { "PAR", "BLA" } }
 local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is already gone
 	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 		local p = Players[i]
@@ -257,31 +248,34 @@ local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is 
 	end
 	return nil
 end
-local function FoesBeaten(rule)
-	local camp, foes = {}, {}
-	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then camp[p:GetID()] = true end end
-	for _, side in ipairs(rule.foes) do local p = FindPlayerEver(side); if p then foes[p:GetID()] = true end end
-	if next(foes) == nil then return false end   -- no foe found: never end the alliance by mistake
+
+-- Victory: the stock domination victory is off (the map lists none). The team that holds the original capitals of Paraguay, the Blancos
+-- and Argentina (Asuncion, Montevideo, Buenos Aires) wins; Porto Alegre and the Colorados' Salto do not count.
+local kWinSides = { "PAR", "BLA", "ARG" }
+local function CheckVictory()
+	local caps = {}; local n = 0
+	for _, side in ipairs(kWinSides) do
+		local p = FindPlayerEver(side)
+		if not p then return end
+		caps[p:GetID()] = true; n = n + 1
+	end
+	local team, held = nil, 0
 	for i = 0, GameDefines.MAX_CIV_PLAYERS do
 		local p = Players[i]
-		if p and p:IsAlive() and not camp[i] then
+		if p and p:IsAlive() then
 			for city in p:Cities() do
-				if city:IsOriginalCapital() and foes[city:GetOriginalOwner()] then return false end
+				if city:IsOriginalCapital() and caps[city:GetOriginalOwner()] then
+					if i >= GameDefines.MAX_MAJOR_CIVS then return end   -- a capital held by a city-state or the barbarians
+					if team and team ~= p:GetTeam() then return end
+					team = p:GetTeam(); held = held + 1
+				end
 			end
 		end
 	end
-	return true
-end
-local function EndAlliance(rule)
-	local members = {}
-	for _, side in ipairs(rule.camp) do local p = FindPlayer(side); if p then table.insert(members, { side = side, player = p }) end end
-	if #members < 2 then return nil end
-	for _, a in ipairs(members) do
-		for _, b in ipairs(members) do
-			if a ~= b then Teams[a.player:GetTeam()]:SetPermanentWarPeace(b.player:GetTeam(), false) end
-		end
+	local okW, winner = pcall(function() return Game.GetWinner() end)
+	if team and held == n and not (okW and winner and winner ~= -1) then
+		Game.SetWinner(team, GameInfo.Victories["VICTORY_DOMINATION"].ID)
 	end
-	return members[1].side
 end
 
 ----------------------------------------------------------------
@@ -290,13 +284,7 @@ local function AlreadyFired(key) local ok, v = pcall(function() return Modding.O
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
-	local endKey = "PAR1864_EVT_" .. kAllianceEnd.id
-	if turn > 0 and not AlreadyFired(endKey) and FoesBeaten(kAllianceEnd) then
-		MarkFired(endKey)
-		local ok, side = pcall(EndAlliance, kAllianceEnd)
-		if ok and side then pcall(Apply, { side = side, id = kAllianceEnd.id, date = "" })
-		elseif not ok then print("Paraguay 1864 alliance end failed: " .. tostring(side)) end
-	end
+	if turn > 0 then local okWin, err = pcall(CheckVictory); if not okWin then print("Paraguay 1864 victory check failed: " .. tostring(err)) end end
 	for i, ev in ipairs(kEvents) do
 		if Turn(ev.date) == turn and not AlreadyFired(Key(i, turn)) then
 			MarkFired(Key(i, turn)); local ok, err = pcall(Apply, ev)
