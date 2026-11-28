@@ -10,6 +10,7 @@
   "mods": [
     {
       "slug": "greenland-1250",
+      "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847601489",
       "period": "1250 · one turn = two years",
       "teaser": "The Thule cross Smith Sound and spread along the ice-free coast: four Inuit peoples, the Tuniit of the north, pantheons and the Little Ice Age in five waves.",
       "map": {"countries": ["GRL"], "box": [-62, 59.5, -10, 84]}
