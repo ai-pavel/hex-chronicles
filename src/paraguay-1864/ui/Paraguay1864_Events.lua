@@ -6,7 +6,8 @@
 -- remove units by name or by type, damage every land unit (cholera), start a Golden Age, declare a war ("war"), seal an alliance
 -- ("ally": friendship), act for further sides ("also"), require one of some cities to be held by given sides ("onlyif"), and always shows
 -- a popup. Nothing is locked: every side may make war or peace with any other at any time, and no event declares a war. The team that
--- holds Asuncion, Montevideo and Buenos Aires (the original capitals of Paraguay, the Blancos and Argentina) wins (CheckVictory).
+-- holds Asuncion, Montevideo and Buenos Aires (the original capitals of Paraguay, the Blancos and Argentina) and Cerro Cora wins
+-- (CheckVictory); Paraguay's capital moves to Cerro Cora once Asuncion is lost (ParaguayanCapital).
 ----------------------------------------------------------------
 local kSideCiv = { PAR = "CIVILIZATION_JAPAN", BRA = "CIVILIZATION_ENGLAND", ARG = "CIVILIZATION_MOROCCO", COL = "CIVILIZATION_MONGOL", BLA = "CIVILIZATION_ETHIOPIA" }
 local DAYS_PER_TURN = 14
@@ -38,7 +39,6 @@ local kEvents = {
 	{ date = "1866-09-22", side = "PAR", id = "PAR_CURUPAYTY", onlyif = { city = "Humaita", held = { "PAR" } }, units = { { type = "UNIT_CANNON", city = "Humaita", n = 2, name = "Curupayty Battery" } }, also = { { side = "ARG", gold = -300 } } },
 	{ date = "1867-02-24", side = "PAR", id = "PAR_NATION", gold = 400, everycity = { type = "UNIT_MUSKETMAN", max = 6, name = "Levy of 1867" } },
 	{ date = "1868-07-15", side = "PAR", id = "PAR_SAN_FERNANDO", gold = -200, remove = { types = { "UNIT_GREAT_GENERAL" }, n = 1 } },
-	{ date = "1870-03-01", side = "PAR", id = "PAR_CERRO_CORA", onlyif = { city = "Asuncion", held = { "BRA", "ARG", "COL" } } },
 	-- the Empire of Brazil
 	{ date = "1865-01-01", side = "BRA", id = "BRA_BRIGADE", units = { { type = "UNIT_RIFLEMAN", city = { "Paysandu", "Mercedes", "Salto" }, allies = ALLIED, n = 2, name = "Brigade from Rio" } } },
 	{ date = "1865-01-07", side = "BRA", id = "BRA_VOLUNTARIOS", units = { { type = "UNIT_RIFLEMAN", city = "Porto Alegre", n = 3, name = "Voluntarios da Patria" }, { type = "UNIT_RIFLEMAN", city = "Rio Grande", n = 1, name = "Voluntarios da Patria" } } },
@@ -249,8 +249,23 @@ local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is 
 	return nil
 end
 
+-- Lopez's government left Asuncion and fought on from the hills; it ended at Cerro Cora in March 1870. When Paraguay has lost Asuncion
+-- and holds Cerro Cora, the palace moves there (the game would otherwise put it in a city of its own choosing).
+local function ParaguayanCapital()
+	local pPar = FindPlayer("PAR")
+	if not pPar then return end
+	local asu, pAsu = FindCity("Asuncion")
+	if asu and pAsu == pPar then return end
+	local cc, pCc = FindCity("Cerro Cora")
+	if not cc or pCc ~= pPar or cc:IsCapital() then return end
+	local palace = GameInfo.Buildings["BUILDING_PALACE"]
+	if not palace then return end
+	local cap = pPar:GetCapitalCity()
+	if cap then cap:SetNumRealBuilding(palace.ID, 0) end
+	cc:SetNumRealBuilding(palace.ID, 1)
+end
 -- Victory: the stock domination victory is off (the map lists none). The team that holds the original capitals of Paraguay, the Blancos
--- and Argentina (Asuncion, Montevideo, Buenos Aires) wins; Porto Alegre and the Colorados' Salto do not count.
+-- and Argentina (Asuncion, Montevideo, Buenos Aires) and Cerro Cora as well wins; Porto Alegre and the Colorados' Salto do not count.
 local kWinSides = { "PAR", "BLA", "ARG" }
 local function CheckVictory()
 	local caps = {}; local n = 0
@@ -272,6 +287,8 @@ local function CheckVictory()
 			end
 		end
 	end
+	local cc, pCc = FindCity("Cerro Cora")   -- Lopez's last stand must fall too
+	if cc and (not team or pCc:GetTeam() ~= team) then return end
 	local okW, winner = pcall(function() return Game.GetWinner() end)
 	if team and held == n and not (okW and winner and winner ~= -1) then
 		Game.SetWinner(team, GameInfo.Victories["VICTORY_DOMINATION"].ID)
@@ -284,6 +301,7 @@ local function AlreadyFired(key) local ok, v = pcall(function() return Modding.O
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
+	if turn > 0 then pcall(ParaguayanCapital) end
 	if turn > 0 then local okWin, err = pcall(CheckVictory); if not okWin then print("Paraguay 1864 victory check failed: " .. tostring(err)) end end
 	for i, ev in ipairs(kEvents) do
 		if Turn(ev.date) == turn and not AlreadyFired(Key(i, turn)) then
