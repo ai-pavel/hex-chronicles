@@ -161,7 +161,7 @@
     <Replace Tag="TXT_KEY_LEADER_SHAKA_WINWAR_1" Text="The war is over. Our troops have reached their last objectives." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_WINWAR_2" Text="Victory. Now order." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Emilio Mola" />
-    <Replace Tag="TXT_KEY_LEADER_BISMARCK_PEDIA" Text="Emilio Mola Vidal (1887-1937), born in Cuba and a veteran of the Moroccan wars, was the last director-general of security of the monarchy. Sent to command at Pamplona in 1936, he became the &#x27;Director&#x27; who planned the military rising of July 1936.[NEWLINE][NEWLINE]He commanded the Army of the North through the Basque campaign and was killed when his aircraft crashed near Alcocero, Burgos, on 3 June 1937." />
+    <Replace Tag="TXT_KEY_LEADER_BISMARCK_PEDIA" Text="Emilio Mola Vidal (1887-1937), born in Cuba and a veteran of the Moroccan wars, was the last director-general of security of the monarchy. Sent to command at Pamplona in 1936, he became the Director who planned the military rising of July 1936.[NEWLINE][NEWLINE]He commanded the Army of the North through the Basque campaign and was killed when his aircraft crashed near Alcocero, Burgos, on 3 June 1937." />
     <Replace Tag="TXT_KEY_CIV_GERMANY_DESC" Text="Army of the North" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="Army of the North" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="Nationalist" />
@@ -251,7 +251,7 @@
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_DESC" Text="Generalitat of Catalonia" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_SHORT_DESC" Text="Catalonia" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_ADJECTIVE" Text="Catalan" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="President Companys, in Barcelona the rising was crushed in two days by the Assault Guards, the Guardia Civil and the workers of the CNT, and General Goded is a prisoner. The Generalitat governs; the Central Committee of Antifascist Militias rules the streets, and the columns are already on the road to Zaragoza and Huesca.[NEWLINE][NEWLINE]Turn the factories of Barcelona into a war industry, take back Mallorca if you can, and hold Catalonia together between the government in Madrid, the anarchist committees and the Aragon front. Catalonia&#x27;s autonomy has never been so complete, nor so fragile." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="President Companys, in Barcelona the rising was crushed in two days by the Assault Guards, the Guardia Civil and the workers of the CNT, and General Goded is a prisoner. The Generalitat governs; the Central Committee of Antifascist Militias rules the streets, and the columns are already on the road to Zaragoza and Huesca.[NEWLINE][NEWLINE]Turn the factories of Barcelona into a war industry, take back Mallorca if you can, and hold Catalonia together between the government in Madrid, the anarchist committees and the Aragon front. Catalonias autonomy has never been so complete, nor so fragile." />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="Visca Catalunya" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Units receive a combat bonus when fighting within their own territory. Founded cities start with additional territory." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Agreed." />
@@ -474,30 +474,211 @@
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WARBLUFF_5" Text="Careful." />
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WARBLUFF_6" Text="You would regret it." />
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WINWAR_1" Text="The revolution holds. Now we build." />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_PORTUGAL" Text="Portugal" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_PORTUGAL" Text="Lisbon" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Leon Blum" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_PEDIA" Text="Andre Leon Blum (1872-1950), a literary critic and jurist, led the French Socialist Party (SFIO) from the 1920s. After the Popular Front won the elections of May 1936 he became the first socialist and the first Jewish prime minister of France, in June 1936; his government brought in paid holidays and the forty-hour week.[NEWLINE][NEWLINE]In July 1936 he first meant to sell arms to the Spanish Republic, then, under pressure at home and from London, proposed the Non-Intervention Agreement of August 1936, while allowing some aid through a relaxed non-intervention. He fell in June 1937 and led a second, brief government in March and April 1938. Tried by Vichy at Riom and held at Buchenwald and Dachau, he survived the war, headed a provisional government in the winter of 1946-1947, and died in 1950." />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_DESC" Text="French Republic" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="France" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="French" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_FRANCE_TEXT" Text="Prime Minister Blum, your Popular Front government is seven weeks old. The Spanish Republic, a Popular Front like yours, has asked Paris for aircraft and guns, and you were inclined to send them; but the Radicals in your own cabinet, the right-wing press and the British government warn that intervention could split France and spread the war to Europe.[NEWLINE][NEWLINE]Keep France out of the war. Your border at Perpignan and Hendaye, and your ports in Algeria, are the gates through which arms, volunteers and refugees will pass, or not. Trade with whom you will; nobody can make you fight." />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT" Text="Non-Intervention" />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="Museum and World Wonder theming bonuses are doubled in the capital. France stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_6" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_7" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_1" Text="You attack France? Europe will not forgive it." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_2" Text="This is madness." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_3" Text="France will defend itself." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_1" Text="France regrets it deeply." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_2" Text="So be it, though France wanted none of this." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_1" Text="France has fallen before, and risen." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_2" Text="Take what you will. The Republic endures." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_3" Text="So it ends." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_ANGRY" Text="You will provide this." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_HAPPY" Text="Pay, and remain on good terms." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_NEUTRAL" Text="France asks for a contribution." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_2" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_5" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_1" Text="Leon Blum, President of the Council of the French Republic." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_2" Text="Welcome. France wishes the Spanish people peace, and stays out of their war." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_3" Text="The French government receives you. Let us speak as neighbours." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_4" Text="Leon Blum, President of the Council of the French Republic." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_2" Text="Au revoir." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_3" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_5" Text="Au revoir." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_6" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_7" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_2" Text="What can France do for you?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_3" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_5" Text="What can France do for you?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_6" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_7" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_7" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LOSEWAR_1" Text="Peace. France wants nothing else." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_HAPPY" Text="Consider this, as a neighbour." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_NEUTRAL" Text="A proposal from Paris." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_ANGRY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_HAPPY" Text="France cannot accept that." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_HAPPY" Text="France pays nobody." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_1" Text="France does not answer threats." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_4" Text="France does not answer threats." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_5" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_6" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WINWAR_1" Text="Peace, at last." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I" Text="Antonio de Oliveira Salazar" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_PEDIA" Text="Antonio de Oliveira Salazar (1889-1970), a professor of economics at Coimbra, became minister of finance of the military dictatorship in 1928 and President of the Council of Ministers in 1932. The constitution of 1933 made Portugal the Estado Novo, an authoritarian, Catholic and corporatist state that he ruled for thirty-six years.[NEWLINE][NEWLINE]In the Spanish war he favoured the Nationalists: supplies crossed Portugal, Republican refugees were turned back, and several thousand Portuguese volunteers, the Viriatos, fought for Franco, while Portugal sat on the Non-Intervention Committee. He recognised Francos government in May 1938 and signed the Iberian Pact with him in March 1939. He kept Portugal neutral in the Second World War, was disabled by a stroke in 1968 and died in 1970." />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_DESC" Text="Portuguese Republic" />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_SHORT_DESC" Text="Portugal" />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_ADJECTIVE" Text="Portuguese" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_PORTUGAL_TEXT" Text="Doctor Salazar, across the border Spain is at war with itself. The generals who rose against the Popular Front are your natural friends, and a red Spain on your frontier would be a danger to the Estado Novo; but Britain, Portugals oldest ally, wants the war contained, and Portugal is too small to take risks.[NEWLINE][NEWLINE]Keep Portugal out of the war. Your railways and your ports can serve whom you choose, and your volunteers may go where they wish; your army stays at home. Nobody can make you fight." />
+    <Replace Tag="TXT_KEY_TRAIT_EXTRA_TRADE_SHORT" Text="Estado Novo" />
+    <Replace Tag="TXT_KEY_TRAIT_EXTRA_TRADE" Text="Resource diversity grants twice as much [ICON_GOLD] Gold in Trade Routes. Portugal stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_1" Text="You attack Portugal? Our ally in London will hear of it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_2" Text="This is a grave mistake." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_3" Text="Portugal will defend itself." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_1" Text="Portugal regrets it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_2" Text="So be it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_3" Text="Very well. Portugal will defend itself." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_1" Text="Portugal has lost before, and endured." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_2" Text="Take what you will. Portugal remains." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_3" Text="So it ends." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_ANGRY" Text="You will provide this." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_HAPPY" Text="Pay, and remain on good terms." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_NEUTRAL" Text="Portugal asks for a contribution." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_2" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_5" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_1" Text="Salazar, President of the Council of Ministers of the Portuguese Republic." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_2" Text="Welcome to Lisbon. Portugal watches the war in Spain closely, and stays out of it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_3" Text="The Portuguese government receives you." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_1" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_2" Text="Adeus." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_3" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_4" Text="Good day." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_5" Text="Adeus." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_6" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_2" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_3" Text="What brings you to Lisbon?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_5" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_6" Text="What brings you to Lisbon?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LOSEWAR_1" Text="Peace. Portugal wants nothing else." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LOSEWAR_2" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_NEUTRAL" Text="A proposal from Lisbon." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_ANGRY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_HAPPY" Text="Portugal cannot accept that." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_HAPPY" Text="Portugal pays nobody." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_1" Text="Portugal does not answer threats." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WINWAR_1" Text="Order is restored." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WINWAR_2" Text="Peace, at last." />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_0" Text="Toulouse" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_1" Text="Perpignan" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_2" Text="Bayonne" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_3" Text="Pau" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_4" Text="Tarbes" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_5" Text="Carcassonne" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_6" Text="Narbonne" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_7" Text="Foix" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_8" Text="Mont-de-Marsan" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_9" Text="Oran" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_10" Text="Algiers" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_11" Text="Tlemcen" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_12" Text="Sidi Bel Abbes" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_13" Text="Mostaganem" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_14" Text="Orleansville" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_15" Text="Blida" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_16" Text="Ouezzane" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_17" Text="Nemours" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_0" Text="Lisbon" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_1" Text="Oporto" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_2" Text="Coimbra" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_3" Text="Evora" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_4" Text="Faro" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_5" Text="Braga" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_6" Text="Guarda" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_7" Text="Elvas" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_8" Text="Santarem" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_9" Text="Viseu" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_10" Text="Braganca" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_11" Text="Beja" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_12" Text="Castelo Branco" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_GIBRALTAR" Text="Gibraltar (British)" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_GIBRALTAR" Text="Gibraltar" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_TANGIER" Text="Tangier International Zone" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_TANGIER" Text="Tangier" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_ANDORRA" Text="Andorra" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_ANDORRA" Text="Andorra la Vella" />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_FRANCE" Text="France" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_FRANCE" Text="Perpignan" />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_NAFRICA" Text="French North Africa" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_NAFRICA" Text="Oran" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_AIRLIFT_TITLE" Text="The airlift" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_AIRLIFT_TEXT" Text="Since 29 July German Ju 52 transports, joined by Italian SM.81s, have been flying the Army of Africa from Tetuan to Seville over the Republican fleet: the first airlift of troops in the history of war. Two banderas of the Legion, a tabor of Regulares and a Ju 52 arrive at Seville." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CONVOY_TITLE" Text="The Convoy of Victory" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CONVOY_TEXT" Text="Under air cover, a convoy of merchant ships escorted by a gunboat and a torpedo boat crosses the Strait from Ceuta and lands some 2,500 men, guns and ammunition at Algeciras. A bandera of the Legion, two tabors of Regulares and a battery land at Algeciras." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALCAZAR_TITLE" Text="The relief of the Alcazar" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALCAZAR_TEXT" Text="Varela&#x27;s columns, diverted from the road to Madrid, enter Toledo and relieve the cadets, Guardia Civil and civilians besieged in the Alcazar since 21 July. The delay gives Madrid time to prepare its defence. Units and 300 gold at Toledo." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALCAZAR_TEXT" Text="Varelas columns, diverted from the road to Madrid, enter Toledo and relieve the cadets, Guardia Civil and civilians besieged in the Alcazar since 21 July. The delay gives Madrid time to prepare its defence. Units and 300 gold at Toledo." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_GENERALISIMO_TITLE" Text="Generalisimo" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_GENERALISIMO_TEXT" Text="At Burgos the Junta de Defensa Nacional names Franco commander-in-chief of all the Nationalist forces and Head of the Government of the State. The two armies now answer to one man. The Nationalists receive 1000 gold and a Great General, the Army of the North 500 gold." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CONDOR_TITLE" Text="The Condor Legion" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CONDOR_TEXT" Text="Germany sends a complete air legion under Sperrle: bombers, fighters, anti-aircraft guns and a tank battalion, with their own crews, landing at Cadiz and Seville. Ju 52 bombers, He 51 fighters, Panzer I tanks and an 88 mm Flak battery at Seville." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CTV_TITLE" Text="Italian Blackshirts at Cadiz" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CTV_TEXT" Text="The first three thousand Italian Blackshirt volunteers land at Cadiz; by February Mussolini&#x27;s Corpo Truppe Volontarie will number some forty thousand men with tanks and aircraft. Blackshirt battalions, CV-33 tankettes and CR.32 fighters at Cadiz." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CTV_TEXT" Text="The first three thousand Italian Blackshirt volunteers land at Cadiz; by February Mussolinis Corpo Truppe Volontarie will number some forty thousand men with tanks and aircraft. Blackshirt battalions, CV-33 tankettes and CR.32 fighters at Cadiz." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_GUADALAJARA_TITLE" Text="The Italian offensive on Guadalajara" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_GUADALAJARA_TEXT" Text="The CTV attacks from the Siguenza front towards Guadalajara to encircle Madrid from the north-east, its motorised columns strung out on a single road in sleet and fog. CTV divisions and tankettes at Siguenza." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_UNIFICATION_TITLE" Text="The Decree of Unification" />
@@ -533,23 +714,23 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_LARGO_TITLE" Text="The Largo Caballero government" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_LARGO_TEXT" Text="Francisco Largo Caballero, the leader of the UGT, forms a government of the Popular Front parties and sets out to rebuild a state and an army from the committees and the militias. The Republic receives 800 gold." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_SOVIET_TITLE" Text="Soviet aid" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_SOVIET_TEXT" Text="The freighter Komsomol docks at Cartagena with fifty T-26 tanks; fighters and bombers follow within weeks. In return most of the Bank of Spain&#x27;s gold reserve will be shipped from Cartagena to Odessa. T-26 tanks, I-15 fighters and an SB bomber at Cartagena." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_SOVIET_TEXT" Text="The freighter Komsomol docks at Cartagena with fifty T-26 tanks; fighters and bombers follow within weeks. In return most of the Bank of Spains gold reserve will be shipped from Cartagena to Odessa. T-26 tanks, I-15 fighters and an SB bomber at Cartagena." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_POPULAR_ARMY_TITLE" Text="The Popular Army" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_POPULAR_ARMY_TEXT" Text="The militias are militarised and the first six mixed brigades of the new Popular Army are formed: infantry, artillery and services under one command, with a political commissar beside every commander. Three mixed brigades at Madrid." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_MADRID_TITLE" Text="The defence of Madrid" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_MADRID_TEXT" Text="The government leaves for Valencia and General Miaja&#x27;s Junta de Defensa takes charge of the capital, with Varela&#x27;s columns in the Casa de Campo and the University City. The city is mobilised street by street. A Great General, the Fifth Regiment, machine guns and 500 gold at Madrid." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_MADRID_TEXT" Text="The government leaves for Valencia and General Miajas Junta de Defensa takes charge of the capital, with Varelas columns in the Casa de Campo and the University City. The city is mobilised street by street. A Great General, the Fifth Regiment, machine guns and 500 gold at Madrid." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BRIGADES_TITLE" Text="The International Brigades" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BRIGADES_TEXT" Text="Volunteers from fifty countries, organised at Albacete since mid-October, march through Madrid to the front: the XI International Brigade goes into the line in the Casa de Campo. Two International Brigades at Madrid." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_JARAMA_TITLE" Text="The Jarama" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_JARAMA_TEXT" Text="The Nationalists attack across the Jarama to cut the road from Madrid to Valencia; the International Brigades, the XV among them, are thrown in to hold the heights. International Brigades, a T-26 and a battery at Madrid." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_GUADALAJARA_TITLE" Text="Guadalajara" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_GUADALAJARA_TEXT" Text="Lister&#x27;s division, the International Brigades and Republican aircraft counter-attack the Italian columns stalled on the Guadalajara road. Republican units and I-15 fighters at Guadalajara." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_GUADALAJARA_TEXT" Text="Listers division, the International Brigades and Republican aircraft counter-attack the Italian columns stalled on the Guadalajara road. Republican units and I-15 fighters at Guadalajara." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_NEGRIN_TITLE" Text="The Negrin government" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_NEGRIN_TEXT" Text="After the May crisis Largo Caballero resigns and Juan Negrin, the finance minister, forms a government committed to a centralised war effort. The Republic receives 800 gold." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BRUNETE_TITLE" Text="The Brunete offensive" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BRUNETE_TEXT" Text="The Popular Army&#x27;s first great offensive strikes west of Madrid at Brunete, to draw the Nationalists away from the north. Mixed brigades, T-26 tanks and artillery at Madrid." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BRUNETE_TEXT" Text="The Popular Armys first great offensive strikes west of Madrid at Brunete, to draw the Nationalists away from the north. Mixed brigades, T-26 tanks and artillery at Madrid." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_ARAGON_TITLE" Text="The Council of Aragon dissolved" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_ARAGON_TEXT" Text="A government decree dissolves the anarchist Council of Aragon; Lister&#x27;s 11th Division occupies Caspe and the regional committees are replaced by a governor-general. The Republic receives 300 gold, the CNT-FAI loses 300." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_REP_ARAGON_TEXT" Text="A government decree dissolves the anarchist Council of Aragon; Listers 11th Division occupies Caspe and the regional committees are replaced by a governor-general. The Republic receives 300 gold, the CNT-FAI loses 300." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BELCHITE_TITLE" Text="The Zaragoza offensive" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BELCHITE_TEXT" Text="The Army of the East attacks towards Zaragoza; the advance stalls in the fight for the small town of Belchite. Divisions and a BT-5 tank at Caspe." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_BARCELONA_TITLE" Text="The government moves to Barcelona" />
@@ -566,8 +747,8 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_REP_QUINTAS_TEXT" Text="The Republic calls up another age class into the mixed brigades. A mixed brigade at Madrid and one at Valencia." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_INDUSTRY_TITLE" Text="The War Industries Commission" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_INDUSTRY_TEXT" Text="The Generalitat sets up the Commission of War Industries under Josep Tarradellas, turning the metal and textile works of Barcelona to shells, guns and armoured cars. Artillery, machine guns and 500 gold at Barcelona." />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MALLORCA_TITLE" Text="Bayo&#x27;s landing on Mallorca" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MALLORCA_TEXT" Text="Captain Alberto Bayo lands Catalan and Valencian militia at Porto Cristo to retake Mallorca; Italian aircraft arrive on the island, and early in September the expedition re-embarks. Bayo&#x27;s expedition at Mahon." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MALLORCA_TITLE" Text="Bayos landing on Mallorca" />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MALLORCA_TEXT" Text="Captain Alberto Bayo lands Catalan and Valencian militia at Porto Cristo to retake Mallorca; Italian aircraft arrive on the island, and early in September the expedition re-embarks. Bayos expedition at Mahon." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MAYDAYS_TITLE" Text="The May Days" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MAYDAYS_TEXT" Text="Assault Guards try to take the Telefonica building in Barcelona from the CNT; barricades go up across the city, and the Generalitat, the PSUC, the CNT, the POUM and the anarchist Friends of Durruti fight in the streets. The Republic sends Assault Guards from Valencia. Catalonia is at war with the CNT-FAI." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_MAYDAYS_END_TITLE" Text="The end of the May Days" />
@@ -575,7 +756,7 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_RETIRADA_TITLE" Text="La Retirada" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_RETIRADA_TEXT" Text="France opens its border to the civilians fleeing Catalonia; within weeks about half a million people cross the Pyrenees in winter, to be held in camps on the beaches of Roussillon." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_LEVY_TITLE" Text="Catalan levy" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_LEVY_TEXT" Text="The Generalitat&#x27;s departments raise another division for the Aragon front. A division at Barcelona." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_CAT_LEVY_TEXT" Text="The Generalitats departments raise another division for the Aragon front. A division at Barcelona." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_EUZ_AGUIRRE_TITLE" Text="The Basque government" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_EUZ_AGUIRRE_TEXT" Text="The Cortes have approved the Statute of Autonomy, and under the oak of Guernica Jose Antonio Aguirre takes the oath as the first lehendakari. The Basque government raises its own army, the Euzko Gudarostea. Three Basque battalions and 600 gold at Bilbao." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_EUZ_GUERNICA_TITLE" Text="Guernica" />
@@ -585,7 +766,7 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_EUZ_SANTONA_TITLE" Text="Santona" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_EUZ_SANTONA_TEXT" Text="With Bilbao lost, the Basque battalions withdraw to Santona and surrender to the Italian CTV on the promise of safe passage abroad, a promise the Nationalist command does not honour. Basque battalions leave the Basque army." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_COUNCIL_TITLE" Text="The Council of Aragon" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_COUNCIL_TEXT" Text="The columns&#x27; committees and the villages of eastern Aragon found the Regional Defence Council of Aragon under Joaquin Ascaso, seated first at Fraga and later at Caspe, to govern the collectivised countryside. Two columns and 400 gold at Caspe." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_COUNCIL_TEXT" Text="The columns committees and the villages of eastern Aragon found the Regional Defence Council of Aragon under Joaquin Ascaso, seated first at Fraga and later at Caspe, to govern the collectivised countryside. Two columns and 400 gold at Caspe." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_MINISTERS_TITLE" Text="Anarchists in the government" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_MINISTERS_TEXT" Text="For the first time in history anarchists enter a government: Juan Garcia Oliver, Federica Montseny, Juan Peiro and Juan Lopez become ministers under Largo Caballero. The CNT-FAI receives 300 gold." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_CNT_DURRUTI_MADRID_TITLE" Text="The Durruti column in Madrid" />
@@ -595,7 +776,9 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TITLE" Text="Into the mountains" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TEXT" Text="With Gijon taken and the northern front gone, thousands of Republican soldiers who could not escape by sea take to the mountains of Asturias and Leon as fugitives. Armed bands appear around Oviedo." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TITLE" Text="The common enemy is beaten" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="The Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals. Franco&#x27;s Army of Africa and Mola&#x27;s Army of the North fought side by side against them; with the common enemy beaten, the pact between the two armies no longer binds them. Either army may now declare war on the other; a domination victory still needs every original capital." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="The Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals. Francos Army of Africa and Molas Army of the North fought side by side against them; with the common enemy beaten, the pact between the two armies no longer binds them. Either army may now declare war on the other; victory still needs the original capitals of all six war sides." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NEUTRAL_AT_WAR_TITLE" Text="A capital in neutral hands" />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NEUTRAL_AT_WAR_TEXT" Text="A neutral power now holds the original capital of one of the six war sides. Its permanent peace with the war sides is over: any of them may declare war on it and take the capital back." />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_REP" Text="Spanish Republic" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NAT" Text="Nationalists" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NORTH" Text="Army of the North" />
@@ -603,6 +786,8 @@
     <Replace Tag="TXT_KEY_ESP1936_SIDE_EUZ" Text="Basque Country" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_CNT" Text="CNT-FAI" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_BARB" Text="Fugitives and insurgents" />
+    <Replace Tag="TXT_KEY_ESP1936_SIDE_FRA" Text="France" />
+    <Replace Tag="TXT_KEY_ESP1936_SIDE_POR" Text="Portugal" />
     <Replace Tag="TXT_KEY_ESP1936_WEEK" Text="Week {1_Num}" />
     <Replace Tag="TXT_KEY_ESP1936_WEEK_TT" Text="Week {1_Num} of the Civil War, counted from 25 July 1936" />
     <Replace Tag="TXT_KEY_ESP1936_MONTH_1" Text="January" />
@@ -632,7 +817,7 @@
     <Replace Tag="TXT_KEY_UNIT_ESP1936_BLINDAT" Text="Blindat" />
     <Replace Tag="TXT_KEY_UNIT_ESP1936_BLINDAT_HELP" Text="Catalan replacement for the Landship. 20% cheaper (280 [ICON_PRODUCTION]) and +1 [ICON_MOVES] Movement, but 52 [ICON_STRENGTH] Combat Strength instead of 60." />
     <Replace Tag="TXT_KEY_UNIT_ESP1936_BLINDAT_STRATEGY" Text="The Blindat is an armoured car from the factories of Barcelona: cheap and fast, weaker than a tank. Use it to rush reinforcements along the roads and to pick off broken units." />
-    <Replace Tag="TXT_KEY_CIV5_ESP1936_BLINDAT_TEXT" Text="Within days of the rising the metal works of Barcelona were building armoured cars on lorry chassis for the militia columns leaving for Aragon. From August 1936 the Generalitat&#x27;s War Industries Commission put the city&#x27;s industry on a war footing, and the Catalan factories turned out armoured cars, lorries, shells and rifles for the whole Republican army." />
+    <Replace Tag="TXT_KEY_CIV5_ESP1936_BLINDAT_TEXT" Text="Within days of the rising the metal works of Barcelona were building armoured cars on lorry chassis for the militia columns leaving for Aragon. From August 1936 the Generalitats War Industries Commission put the citys industry on a war footing, and the Catalan factories turned out armoured cars, lorries, shells and rifles for the whole Republican army." />
     <Replace Tag="TXT_KEY_UNIT_ESP1936_GUDARI" Text="Gudaris" />
     <Replace Tag="TXT_KEY_UNIT_ESP1936_GUDARI_HELP" Text="Basque replacement for the Great War Infantry. The Drill I promotion (+15% in rough terrain) and Cover I (+25% defence against ranged attacks); a little more expensive (340 [ICON_PRODUCTION])." />
     <Replace Tag="TXT_KEY_UNIT_ESP1936_GUDARI_STRATEGY" Text="The Gudaris are defenders: on the hills around Bilbao, under bombing and shelling, they hold. Dig them into the mountains and let the enemy come to them." />
@@ -652,7 +837,7 @@
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_JUNTA" Text="Carlist War Junta" />
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_JUNTA_HELP" Text="Army of the North replacement for the Armory. A quarter cheaper (120 [ICON_PRODUCTION]) and no maintenance." />
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_JUNTA_STRATEGY" Text="The Carlist War Junta gives new land units the experience of an Armory for less. Build it in every city that raises requetes." />
-    <Replace Tag="TXT_KEY_CIV5_ESP1936_JUNTA_TEXT" Text="The Carlist War Junta of Navarre took charge of the requetes in Pamplona in July 1936: it raised, armed and supplied the Navarrese tercios, and ran Navarre almost as a state of its own until the Decree of Unification of April 1937 merged the Carlists into Franco&#x27;s single party." />
+    <Replace Tag="TXT_KEY_CIV5_ESP1936_JUNTA_TEXT" Text="The Carlist War Junta of Navarre took charge of the requetes in Pamplona in July 1936: it raised, armed and supplied the Navarrese tercios, and ran Navarre almost as a state of its own until the Decree of Unification of April 1937 merged the Carlists into Francos single party." />
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_COMISSIO" Text="War Industries Commission" />
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_COMISSIO_HELP" Text="Catalan replacement for the Factory. +5 [ICON_PRODUCTION] Production instead of +4, and 2 [ICON_GOLD] maintenance instead of 3." />
     <Replace Tag="TXT_KEY_BUILDING_ESP1936_COMISSIO_STRATEGY" Text="The War Industries Commission makes Catalonia the arsenal of the Republic. Build it in Barcelona and the industrial towns first." />
@@ -1139,18 +1324,199 @@
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WARBLUFF_5" Text="Осторожнее." />
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WARBLUFF_6" Text="Пожалеете." />
     <Replace Tag="TXT_KEY_LEADER_MONTEZUMA_WINWAR_1" Text="Революция устояла. Теперь строить." />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_PORTUGAL" Text="Португалия" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_PORTUGAL" Text="Лиссабон" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Леон Блюм" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_PEDIA" Text="Андре Леон Блюм (1872-1950), литературный критик и юрист, с 1920-х годов возглавлял Французскую социалистическую партию (СФИО). После победы Народного фронта на выборах в мае 1936 года он в июне стал первым социалистом и первым евреем во главе правительства Франции; его кабинет ввёл оплачиваемые отпуска и сорокачасовую рабочую неделю.[NEWLINE][NEWLINE]В июле 1936 года он поначалу собирался продать оружие Испанской Республике, затем под давлением внутри страны и из Лондона предложил соглашение о невмешательстве в августе 1936 года, допуская часть помощи через «смягчённое» невмешательство. Его правительство пало в июне 1937 года; второй, короткий кабинет он возглавлял в марте и апреле 1938 года. Судимый режимом Виши в Риоме и заключённый в Бухенвальде и Дахау, он пережил войну, зимой 1946-1947 годов возглавлял временное правительство и умер в 1950 году." />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_DESC" Text="Французская Республика" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="Франция" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Французский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_FRANCE_TEXT" Text="Господин премьер-министр, вашему правительству Народного фронта семь недель. Испанская Республика, такой же Народный фронт, просит у Парижа самолёты и орудия, и вы склонялись их дать; но радикалы в вашем же кабинете, правая печать и британское правительство предупреждают, что вмешательство расколет Францию и разнесёт войну по Европе.[NEWLINE][NEWLINE]Удержите Францию вне войны. Ваша граница у Перпиньяна и Андая и ваши порты в Алжире станут воротами, через которые пойдут или не пойдут оружие, добровольцы и беженцы. Торгуйте с кем хотите; заставить вас воевать никто не может." />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT" Text="Невмешательство" />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="Бонусы тематических коллекций музеев и мировых чудес в столице удваиваются. Франция остаётся вне испанской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_6" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_7" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_1" Text="Вы напали на Францию? Европа этого не простит." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_2" Text="Это безумие." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_ATTACKED_3" Text="Франция будет защищаться." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_1" Text="Франция глубоко сожалеет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_2" Text="Пусть так, хотя Франция ничего этого не хотела." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DECLAREWAR_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_1" Text="Франция уже падала и поднималась." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_2" Text="Берите что хотите. Республика выстоит." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEFEATED_3" Text="Вот и всё." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_ANGRY" Text="Вы это дадите." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_HAPPY" Text="Платите, и останемся в добрых отношениях." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DEMANDTRIBUTE_NEUTRAL" Text="Франция просит взноса." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_2" Text="Исключено." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_3" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_5" Text="Исключено." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_6" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_1" Text="Леон Блюм, председатель Совета министров Французской Республики." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_2" Text="Добро пожаловать. Франция желает испанскому народу мира и остаётся вне его войны." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_3" Text="Французское правительство принимает вас. Поговорим как соседи." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_FIRSTGREETING_4" Text="Леон Блюм, председатель Совета министров Французской Республики." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_2" Text="Au revoir." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_3" Text="До следующего раза." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_5" Text="Au revoir." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_6" Text="До следующего раза." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GOODBYE_7" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_2" Text="Что Франция может для вас сделать?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_3" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_5" Text="Что Франция может для вас сделать?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_6" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_GREETING_7" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LETSHEARIT_7" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_LOSEWAR_1" Text="Мир. Ничего другого Франция не хочет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_ANGRY" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_HAPPY" Text="Рассмотрите его, по-соседски." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADEREQUEST_NEUTRAL" Text="Предложение из Парижа." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_ANGRY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_HAPPY" Text="Франция не может на это пойти." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_ANGRY" Text="Договорились." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_HAPPY" Text="Франция никому не платит." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_1" Text="Франция на угрозы не отвечает." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_3" Text="Пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_4" Text="Франция на угрозы не отвечает." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_5" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WARBLUFF_6" Text="Пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON_WINWAR_1" Text="Наконец-то мир." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I" Text="Антониу ди Оливейра Салазар" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_PEDIA" Text="Антониу ди Оливейра Салазар (1889-1970), профессор экономики в Коимбре, в 1928 году стал министром финансов военной диктатуры, а в 1932 году председателем Совета министров. Конституция 1933 года сделала Португалию Новым государством (Estado Novo), авторитарным, католическим и корпоративным, которым он правил тридцать шесть лет.[NEWLINE][NEWLINE]В испанской войне он поддерживал националистов: через Португалию шли поставки, республиканских беженцев возвращали назад, несколько тысяч португальских добровольцев, «вириатуш», воевали за Франко, а Португалия заседала в Комитете по невмешательству. В мае 1938 года он признал правительство Франко, а в марте 1939 года подписал с ним Иберийский пакт. Во Второй мировой войне он сохранил нейтралитет Португалии; в 1968 году его разбил инсульт, умер он в 1970 году." />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_DESC" Text="Португальская Республика" />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_SHORT_DESC" Text="Португалия" />
+    <Replace Tag="TXT_KEY_CIV_PORTUGAL_ADJECTIVE" Text="Португальский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_PORTUGAL_TEXT" Text="Доктор Салазар, за границей Испания воюет сама с собой. Генералы, восставшие против Народного фронта, ваши естественные друзья, а красная Испания на вашей границе была бы угрозой Новому государству; но Британия, старейший союзник Португалии, хочет удержать войну в границах Испании, а Португалия слишком мала, чтобы рисковать.[NEWLINE][NEWLINE]Удержите Португалию вне войны. Ваши железные дороги и порты могут служить тому, кому вы выберете, и ваши добровольцы могут ехать куда хотят; армия остаётся дома. Заставить вас воевать никто не может." />
+    <Replace Tag="TXT_KEY_TRAIT_EXTRA_TRADE_SHORT" Text="Новое государство" />
+    <Replace Tag="TXT_KEY_TRAIT_EXTRA_TRADE" Text="Разнообразие ресурсов приносит в торговых путях вдвое больше [ICON_GOLD] золота. Португалия остаётся вне испанской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_1" Text="Вы напали на Португалию? Наш союзник в Лондоне об этом услышит." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_2" Text="Это тяжёлая ошибка." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_ATTACKED_3" Text="Португалия будет защищаться." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_1" Text="Португалия сожалеет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_2" Text="Пусть так." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DECLAREWAR_3" Text="Хорошо. Португалия будет защищаться." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_1" Text="Португалия уже проигрывала и выстояла." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_2" Text="Берите что хотите. Португалия останется." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEFEATED_3" Text="Вот и всё." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_ANGRY" Text="Вы это дадите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_HAPPY" Text="Платите, и останемся в добрых отношениях." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DEMANDTRIBUTE_NEUTRAL" Text="Португалия просит взноса." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_2" Text="Исключено." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_3" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_5" Text="Исключено." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_6" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_1" Text="Салазар, председатель Совета министров Португальской Республики." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_2" Text="Добро пожаловать в Лиссабон. Португалия внимательно следит за войной в Испании и держится от неё в стороне." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_FIRSTGREETING_3" Text="Португальское правительство принимает вас." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_1" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_2" Text="Adeus." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_3" Text="До следующего раза." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_4" Text="Всего доброго." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_5" Text="Adeus." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GOODBYE_6" Text="До следующего раза." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_2" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_3" Text="Что привело вас в Лиссабон?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_5" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_GREETING_6" Text="Что привело вас в Лиссабон?" />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LOSEWAR_1" Text="Мир. Ничего другого Португалия не хочет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_LOSEWAR_2" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_ANGRY" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_HAPPY" Text="Рассмотрите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADEREQUEST_NEUTRAL" Text="Предложение из Лиссабона." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_ANGRY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_HAPPY" Text="Португалия не может на это пойти." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_ANGRY" Text="Договорились." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_HAPPY" Text="Португалия никому не платит." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_1" Text="Португалия на угрозы не отвечает." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WARBLUFF_3" Text="Пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WINWAR_1" Text="Порядок восстановлен." />
+    <Replace Tag="TXT_KEY_LEADER_MARIA_I_WINWAR_2" Text="Наконец-то мир." />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_0" Text="Тулуза" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_1" Text="Перпиньян" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_2" Text="Байонна" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_3" Text="По" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_4" Text="Тарб" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_5" Text="Каркасон" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_6" Text="Нарбон" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_7" Text="Фуа" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_8" Text="Мон-де-Марсан" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_9" Text="Оран" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_10" Text="Алжир" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_11" Text="Тлемсен" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_12" Text="Сиди-Бель-Аббес" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_13" Text="Мостаганем" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_14" Text="Орлеанвиль" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_15" Text="Блида" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_16" Text="Уэззан" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_FRA_17" Text="Немур" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_0" Text="Лиссабон" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_1" Text="Порту" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_2" Text="Коимбра" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_3" Text="Эвора" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_4" Text="Фару" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_5" Text="Брага" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_6" Text="Гуарда" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_7" Text="Элваш" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_8" Text="Сантарен" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_9" Text="Визеу" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_10" Text="Браганса" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_11" Text="Бежа" />
+    <Replace Tag="TXT_KEY_CITY_NAME_ESP1936_POR_12" Text="Каштелу-Бранку" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_GIBRALTAR" Text="Гибралтар (британский)" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_GIBRALTAR" Text="Гибралтар" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_TANGIER" Text="Международная зона Танжера" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_TANGIER" Text="Танжер" />
     <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_ANDORRA" Text="Андорра" />
     <Replace Tag="TXT_KEY_CITY_ESP1936_ANDORRA" Text="Андорра-ла-Велья" />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_FRANCE" Text="Франция" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_FRANCE" Text="Перпиньян" />
-    <Replace Tag="TXT_KEY_CITYSTATE_ESP1936_NAFRICA" Text="Французская Северная Африка" />
-    <Replace Tag="TXT_KEY_CITY_ESP1936_NAFRICA" Text="Оран" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_AIRLIFT_TITLE" Text="Воздушный мост" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_AIRLIFT_TEXT" Text="С 29 июля немецкие транспортники Ju 52, а за ними итальянские SM.81, перебрасывают Африканскую армию из Тетуана в Севилью над головами республиканского флота: первая воздушная перевозка войск в истории войн. В Севилью прибывают две бандеры Легиона, табор регуларес и Ju 52." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_CONVOY_TITLE" Text="Конвой Победы" />
@@ -1260,7 +1626,9 @@
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TITLE" Text="Уход в горы" />
     <Replace Tag="TXT_KEY_ESP1936_EVT_BARB_ASTURIAS_TEXT" Text="После взятия Хихона и крушения Северного фронта тысячи республиканских солдат, не сумевших уйти морем, уходят в горы Астурии и Леона. Вооружённые отряды появляются вокруг Овьедо." />
     <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TITLE" Text="Общий враг разбит" />
-    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="Республика, Каталония, Страна Басков и НКТ-ФАИ потеряли свои столицы. Африканская армия Франко и Северная армия Молы сражались против них бок о бок; теперь, когда общий враг разбит, договор между армиями их больше не связывает. Каждая из них может объявить войну другой; для победы господством по-прежнему нужны все изначальные столицы." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NAT_ALLIANCE_END_TEXT" Text="Республика, Каталония, Страна Басков и НКТ-ФАИ потеряли свои столицы. Африканская армия Франко и Северная армия Молы сражались против них бок о бок; теперь, когда общий враг разбит, договор между армиями их больше не связывает. Каждая из них может объявить войну другой; для победы по-прежнему нужны изначальные столицы всех шести воюющих сторон." />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NEUTRAL_AT_WAR_TITLE" Text="Столица в нейтральных руках" />
+    <Replace Tag="TXT_KEY_ESP1936_EVT_NEUTRAL_AT_WAR_TEXT" Text="Нейтральная держава теперь владеет исходной столицей одной из шести воюющих сторон. Её вечный мир с воюющими сторонами окончен: любая из них может объявить ей войну и вернуть столицу." />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_REP" Text="Испанская Республика" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NAT" Text="Националисты" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_NORTH" Text="Северная армия" />
@@ -1268,6 +1636,8 @@
     <Replace Tag="TXT_KEY_ESP1936_SIDE_EUZ" Text="Страна Басков" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_CNT" Text="CNT-FAI" />
     <Replace Tag="TXT_KEY_ESP1936_SIDE_BARB" Text="Беглецы и повстанцы" />
+    <Replace Tag="TXT_KEY_ESP1936_SIDE_FRA" Text="Франция" />
+    <Replace Tag="TXT_KEY_ESP1936_SIDE_POR" Text="Португалия" />
     <Replace Tag="TXT_KEY_ESP1936_WEEK" Text="Неделя {1_Num}" />
     <Replace Tag="TXT_KEY_ESP1936_WEEK_TT" Text="Неделя {1_Num} Гражданской войны, счёт с 25 июля 1936 года" />
     <Replace Tag="TXT_KEY_ESP1936_MONTH_1" Text="января" />

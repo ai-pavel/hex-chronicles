@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files,
+                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files, thin_cities,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FLOOD, FOREST)
 
@@ -362,13 +362,13 @@ CITIES = [
     ('Paiubre', -58.08, -29.18, ARG, 2, ''), ('Curuzu Cuatia', -58.05, -29.79, ARG, 2, ''), ('Monte Caseros', -57.64, -30.25, ARG, 1, 'port W'), ('Restauracion', -57.09, -29.71, ARG, 1, 'port W'),
     ('Yapeyu', -56.82, -29.47, ARG, 0.5, 'port W'), ('La Cruz', -56.65, -29.17, ARG, 0.5, 'port W'), ('Santo Tome', -56.04, -28.55, ARG, 1, 'port W'),
 ]
-# Thin the city list. The rule of every historical map, with no exceptions: no two cities closer than 3 hexes; two cities of one side at
-# least 4 apart unless both are key towns (capitals and the towns the events name, ui/Paraguay1864_Events.lua), then 3. Towns are taken in
-# order of importance (capitals, KEEP towns, IMPORTANT towns, the rest, each by population, PRIORITY first within a tier); a town that
-# breaks the rule joins the nearest kept city of its owner (population added), or is dropped if none is near.
+# Thin the city list. The rule of every historical map, with no exceptions: no two cities closer than 4 hexes, whatever their sides.
+# Towns are taken in order of importance (capitals, KEEP and event towns (ui/Paraguay1864_Events.lua), IMPORTANT towns, the rest, each
+# by population, Humaita and then PRIORITY first within a tier); a town that breaks the rule joins the nearest kept city of its owner
+# (population added), or is dropped if none is near; a key town moves instead (tools/scenario_map.thin_cities).
 MIN_SPACING = 4          # between cities of the same side
-MIN_SPACING_KEY = 3      # between two key towns of the same side
-MIN_SPACING_FRONT = 3    # between cities of different sides, and the hard floor for any two cities
+MIN_SPACING_KEY = 4      # between two key towns of the same side
+MIN_SPACING_FRONT = 4    # between cities of different sides, and the hard floor for any two cities
 _lua = open(os.path.join(HERE, 'ui', 'Paraguay1864_Events.lua'), encoding='utf-8').read()
 EVENT_CITIES = set(re.findall(r'"([^"]+)"', ' '.join(re.findall(r'city = (\{[^}]*\}|"[^"]*")', _lua))))
 KEEP = {'Asuncion', 'Porto Alegre', 'Buenos Aires', 'Salto', 'Montevideo', 'Humaita', 'Encarnacion', 'Concepcion', 'Pilar', 'Villa Rica', 'Piribebuy', 'Paraguari',
@@ -391,7 +391,7 @@ def spacing(a, b):
 # within its tier a town of PRIORITY goes first: on a conflict the town that mattered in the war stays (Humaita, not Pilar; Paysandu, not
 # Concepcion del Uruguay across the river; Rio Grande, the naval base, not Pelotas)
 PRIORITY = {'Humaita', 'Paysandu', 'Rio Grande', 'Corrientes', 'Uruguaiana', 'Encarnacion'}
-order = sorted(range(len(CITIES)), key=lambda i: (tier(CITIES[i]), CITIES[i][0] not in PRIORITY, IMP_RANK.get(CITIES[i][0], 0), -CITIES[i][4], CITIES[i][0]))
+order = sorted(range(len(CITIES)), key=lambda i: (tier(CITIES[i]), CITIES[i][0] != 'Humaita', CITIES[i][0] not in PRIORITY, IMP_RANK.get(CITIES[i][0], 0), -CITIES[i][4], CITIES[i][0]))
 def water_next(x, y): return any(not is_land[b, a] for a, b in neighbors(x, y))
 kept = []; dropped = []; ABSORBED = {}
 def absorb(i, h, pool):
@@ -400,12 +400,7 @@ def absorb(i, h, pool):
     same = [j for j in pool if CITIES[j][3] == pl and hexdist(h, pool[j]) <= 6]
     ABSORBED[name] = CITIES[min(same, key=lambda j: (hexdist(h, pool[j]), j))][0] if same else None
 for i in order:
-    h = approx[CITIES[i][0]]
-    if h is None: print('  !! off the map', CITIES[i][0]); continue
-    if all(hexdist(h, approx[CITIES[j][0]]) >= spacing(CITIES[i], CITIES[j]) for j in kept): kept.append(i); continue
-    absorb(i, h, {j: approx[CITIES[j][0]] for j in kept})
-# Place the kept cities in the same order, each on the nearest fitting land hex to its real position (a port on a hex beside open water or a
-# channel); the rule is checked against the cities already placed, so it holds on the final plots. A city that finds no hex merges.
+    if approx[CITIES[i][0]] is None: print('  !! off the map', CITIES[i][0])
 # The channels split the land into masses (the Chaco bank, Paraguay with the Littoral and Brazil, ...): a town stays on its own bank, the
 # land mass of its real position or, where that hex is now water, the mass found a quarter of a degree towards its bank tag.
 land_id = {}
@@ -426,6 +421,19 @@ def bank_of(name, lo, la, tags):
             print('  !! no bank for', name); return None
     h = hex_ll(lo, la)
     return land_id.get(h) if h else None
+# A key town (capital, KEEP, event town) too close to a kept city moves up to 2 hexes, to the nearest hex that keeps the rule (land, not
+# mountain, its own bank, beside the water for a port, its own side's or nobody's if it can); with none, the non-key towns in its way give way.
+HOME = {i: bank_of(*c[:3], c[5]) for i, c in enumerate(CITIES) if tier(c) <= 2}
+def fits(i, x, y):
+    return is_land[y, x] and elev[y, x] != 2 and ('port' not in CITIES[i][5] or water_next(x, y)) and (HOME[i] is None or land_id.get((x, y)) == HOME[i])
+def fits_own(i, x, y): return fits(i, x, y) and owner[y, x] in (NONE, CITIES[i][3])
+def key_rank(i): return 2 if is_key(CITIES[i]) else 1 if tier(CITIES[i]) <= 2 else 0   # an event town outranks a KEEP town
+pos = {i: approx[c[0]] for i, c in enumerate(CITIES)}
+kept, MOVED, GAVE_WAY, LOST = thin_cities(geo, order, pos, lambda i, j: spacing(CITIES[i], CITIES[j]), key_rank, absorb, [fits_own, fits],
+                                          movable=lambda j: 'cap' not in CITIES[j][5])
+for i in MOVED: approx[CITIES[i][0]] = pos[i]
+# Place the kept cities in the same order, each on the nearest fitting land hex to its real position (a port on a hex beside open water or a
+# channel); the rule is checked against the cities already placed, so it holds on the final plots. A city that finds no hex merges.
 city_tile_of = {}
 def friendly(o, pl): return o == NONE or o == pl
 for i in kept:
@@ -433,7 +441,12 @@ for i in kept:
     home = bank_of(name, lo, la, tags)
     def spaced(x, y, i=i): return all(hexdist((x, y), t) >= spacing(CITIES[i], CITIES[j]) for j, t in city_tile_of.items())
     def ok(x, y): return is_land[y, x] and elev[y, x] != 2 and spaced(x, y) and ('port' not in tags or water_next(x, y)) and (home is None or land_id.get((x, y)) == home)
-    t = find_tile(lo, la, lambda x, y, pl=pl: ok(x, y) and friendly(owner[y, x], pl), 1) or find_tile(lo, la, ok, 2)
+    t = None
+    if i in MOVED:   # a key town moved off its real hex to keep the rule: on that hex, else as near it as 2 hexes from its real one allow
+        t = find_tile(*lonlat(*MOVED[i][1]), ok, 0) or find_tile(lo, la, ok, 2)
+        lo, la = lonlat(*MOVED[i][1])
+        if t is None: print('  !! no hex within 2 of its real one for', name, '(the cities placed before it stand off their own hexes)')
+    t = t or find_tile(lo, la, lambda x, y, pl=pl: ok(x, y) and friendly(owner[y, x], pl), 1) or find_tile(lo, la, ok, 2)
     if t is None and 'port' in tags:
         t = find_tile(lo, la, lambda x, y: is_land[y, x] and elev[y, x] != 2 and spaced(x, y) and (home is None or land_id.get((x, y)) == home), 2)
         if t is not None: print('  !! port placed inland:', name)
@@ -447,11 +460,16 @@ for i in dropped: absorb(i, approx[CITIES[i][0]], city_tile_of)
 extra = Counter()
 for name, tgt in ABSORBED.items():
     if tgt: extra[tgt] += next(c[4] for c in CITIES if c[0] == name)
+print('  key towns moved to keep the rule:', ', '.join(f'{CITIES[i][0]} {hex_ll(*CITIES[i][1:3])}->{city_tile_of.get(i)} ({hexdist(hex_ll(*CITIES[i][1:3]), city_tile_of[i]) if i in city_tile_of else "-"} hex)' for i in MOVED) or 'none',
+      '; gave way to a key town:', ', '.join(f'{CITIES[i][0]} -> {ABSORBED.get(CITIES[i][0])}' for i in GAVE_WAY) or 'none')
+for i, c in LOST: print('  !! key town with no room, merged:', CITIES[i][0], '->', ABSORBED.get(CITIES[i][0]), '; in its way:', ', '.join(CITIES[j][0] for j in c))
 idx = sorted(city_tile_of)
 city_tiles = [city_tile_of[i] for i in idx]
 CITIES = [(c[0], c[1], c[2], c[3], c[4] + extra[c[0]], c[5]) for c in (CITIES[i] for i in idx)]
 city_at = {t: k for k, t in enumerate(city_tiles)}
 CNAME = {c[0]: i for i, c in enumerate(CITIES)}
+lost_events = sorted(n for n in EVENT_CITIES if n in ABSORBED)
+assert not lost_events, f'event towns merged away: {[(n, ABSORBED[n]) for n in lost_events]}'
 key_merged = sorted(n for n in ABSORBED if n in KEEP)
 print(f'  cities: kept {len(CITIES)}, merged {sum(1 for v in ABSORBED.values() if v)}, dropped {sum(1 for v in ABSORBED.values() if not v)};',
       'key towns merged:', ', '.join(f'{n} -> {ABSORBED[n]}' for n in key_merged) or 'none')

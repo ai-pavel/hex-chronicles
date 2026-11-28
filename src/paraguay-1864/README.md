@@ -57,13 +57,16 @@ original capital of Paraguay and the Blancos, the locked peace among them is lif
   sea and to Porto Alegre. Each channel follows the hexes its Natural Earth river line crosses (the cheapest path through them between
   waypoints). Ships reach Humaita, Asuncion, Concepcion, Corumba, Corrientes, Uruguaiana and Salto; an army crosses a river by embarking.
   River towns stand on their own bank (a bank tag in the city list keeps Asuncion east of the Paraguay and Corumba west of it).
-- 86 cities from a list of 175 towns, under the rule of every historical map: no two cities closer than three hexes (60 km), and two
-  cities of one side at least four apart unless both are key towns (capitals and the towns the events name), then three. The more
-  important town is kept and the other merges its population into the nearest kept city of its side (Luque, Villeta and Villa Occidental
-  into Asuncion, Piribebuy and the Cordillera towns into Paraguari, Pilar into Humaita, Parana into Santa Fe, Concepcion del Uruguay
-  into Gualeguaychu, Pelotas into Rio Grande); a town the events name is never merged away. The generator asserts the rule on the
-  final city plots. Populations are estimates (Paraguay's of 1864 is disputed: from about
-  300,000 to 450,000).
+- 86 cities from a list of 175 towns: no two cities closer than four hexes (80 km), whatever their sides (three free hexes between any
+  two). The more important town is kept and the other merges its population into the nearest kept city of its side (Luque, Villeta and
+  Villa Occidental into Asuncion, the Cordillera towns into Paraguari and Piribebuy, Pilar into Villa Franca, Concepcion del Uruguay,
+  between Paysandu and Gualeguaychu, into Gualeguaychu). A capital, KEEP or event town that would merge moves one or two hexes instead,
+  to the nearest hex that keeps the rule, Humaita first, which keeps its own hex: Corrientes two hexes south, Paraguari two south and
+  Piribebuy three north-east (Asuncion stands a hex east of its own hex), Pelotas two north and Rio Grande one south, Parana two east and
+  Santa Fe one south, Mercedes two south-west and Gualeguaychu one north, Albuquerque three south of its own hex (Corumba stands a hex
+  south of its own), Colonia a hex east, Minas a hex west, Dourados a hex north; a town the events name is never merged away. The
+  generator asserts the rule on the final city plots. Populations are estimates (Paraguay's of 1864 is disputed: from about 300,000 to
+  450,000).
 - The railways of December 1864: the Ferrocarril Central of Paraguay from Asuncion to Paraguari, and the Ferrocarril Oeste of Buenos Aires
   towards Lujan. Strategic resources are balanced so that every side can keep its horses and its steamers, and Brazil its event ironclads.
 - Land more than four hexes from a town belongs to nobody: the Chaco, the Misiones forests and the wilds of Mato Grosso.

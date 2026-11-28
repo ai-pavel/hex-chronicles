@@ -6,8 +6,9 @@ scenario text (text/build_text.py, text/events_text.py, ui/Spain1936_Events.lua)
   python3 src/spain-1936/art/build_art.py             # first: fills art/tmp (not committed)
   python3 src/spain-1936/publish/make_screens.py      -> publish/cover.jpg (1024x1024), publish/screens/*.jpg (1920x1080)
 
-The cover (six portraits, the map, the title), a map card with the six sides and the city-states, one card per side (scene, emblem,
-leader, ability, starting position, Dawn of Man), and a timeline of the dated events."""
+The cover (six portraits, the map, the title), a map card with the six sides, the two neutral powers and the city-states, one card per side (scene, emblem,
+leader, ability, starting position, Dawn of Man), and a timeline of the dated events. France and Portugal are AI-only neutrals:
+they get no side card and appear only as neutral powers."""
 import os, re, sys
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); MOD = os.path.dirname(HERE)
@@ -24,7 +25,9 @@ START = {'REP': 'Madrid, New Castile, the Levante, eastern Andalusia, southern E
          'CAT': 'The four Catalan provinces from Barcelona, the Assault Guards and the first militias. At peace with the other Republican sides, but not for certain.',
          'EUZ': 'Biscay and Gipuzkoa from Bilbao, cut off from the rest of the Republic; San Sebastian and the border at Irun on the front line.',
          'CNT': 'Eastern Aragon from Caspe behind the Durruti, Ascaso and Ortiz columns, facing Zaragoza and Huesca.'}
-CS = ['Portugal', 'Gibraltar (British)', 'Tangier International Zone', 'Andorra', 'France', 'French North Africa']
+CS = ['Gibraltar (British)', 'Tangier International Zone', 'Andorra']
+NEUTRAL = ('France (Leon Blum) with Algeria and northern French Morocco, and Portugal (Salazar): AI powers at locked peace with everybody. '
+           'Nobody can declare war on them; they trade and sign open borders, and their capitals do not count for victory.')
 SIDE_NAME = {k: build_text.EXTRA_EN[f'TXT_KEY_ESP1936_SIDE_{k}'] for k in ('REP', 'NAT', 'NORTH', 'CAT', 'EUZ', 'CNT', 'BARB')}
 F = {k: dict(build_text.F[k], dawn=build_text.F[k]['dawn'].split('[NEWLINE]')[0]) for k, *_ in SIDES}   # the first paragraph of the Dawn of Man
 lua = open(os.path.join(MOD, 'ui', 'Spain1936_Events.lua'), encoding='utf-8').read()
@@ -45,7 +48,7 @@ def cover():
 def map_card():
     img = Image.new('RGBA', (W, H), BG + (255,)); draw = ImageDraw.Draw(img)
     t = font(68, 'b'); draw.text(((W - draw.textlength('Spain 1936', font=t)) / 2, 22), 'Spain 1936', font=t, fill=INK)
-    s = '120 x 110 hexes from Finisterre to Menorca and from the Landes to the Rif, about 11 km per hex, as of 25 July 1936. Colours: the six sides; grey: city-states; black triangles: fugitives; dots: the 1936 railways.'
+    s = '120 x 110 hexes from Finisterre to Menorca and from the Landes to the Rif, about 11 km per hex, as of 25 July 1936. Colours: the six sides; blue: France, dark green: Portugal (neutral); grey: city-states; black triangles: fugitives; dots: the 1936 railways.'
     for i, l in enumerate(wrap(draw, s, font(23), 1600)): draw.text(((W - draw.textlength(l, font=font(23))) / 2, 104 + i * 30), l, font=font(23), fill=INK2)
     m = pages.preview(); h = 880; m = m.resize((round(m.width * h / m.height), h), Image.LANCZOS)
     img.paste(m, (60, 180))
@@ -53,7 +56,9 @@ def map_card():
     for key, leader, donor in SIDES:
         em = pages.piece(f'emb_{leader}.png', 70); img.paste(em, (x, y), em)
         draw.text((x + 90, y - 2), F[key]['civ_short'], font=font(28, 'b'), fill=INK); draw.text((x + 90, y + 34), f"{F[key]['leader']}  ·  {donor}", font=font(20), fill=INK2); y += 84
-    y = label(draw, (x, y + 10), 'Six city-states') + 2
+    y = label(draw, (x, y + 10), 'Neutral powers') + 2
+    y = block(draw, (x, y), NEUTRAL, font(21), width, INK2, 5)
+    y = label(draw, (x, y + 14), 'Three city-states') + 2
     y = block(draw, (x, y), ', '.join(CS) + '.', font(21), width, INK2, 5)
     y = label(draw, (x, y + 14), 'Fugitives') + 2
     block(draw, (x, y), 'Men hiding in the sierras of the Nationalist zone, and after October 1937 in the mountains of Asturias and Leon: raging barbarians, bred by the empty land between the towns.', font(21), width, INK2, 5)

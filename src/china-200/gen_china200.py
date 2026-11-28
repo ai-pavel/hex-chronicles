@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """China 200: Civilization V scenario map of China in Jian'an 5 (200 AD), on the eve of Guandu.
 
-Region: 94-126 E, 17-42.6 N, from Dunhuang to Lelang and from Liucheng and Liaodong to Jiuzhen, 116 hexes wide (about 30 km per hex,
-114 rows). The Yangtze from the sea up to Jiangzhou and Bodao, the Han up to Xiangyang, the Xiang up to Linxiang (Changsha) and the
+Region: 103-122 E on 25 N and 102-124 E on 40 N, 24.4-40.8 N, from Chengdu and Jincheng to the Yellow Sea west of Korea and from
+Dai and Ji to Guiyang, 64 hexes wide (about 30 km per hex, 68 rows). The Yangtze from the sea up to Jiangzhou and Bodao, the Han up to Xiangyang, the Xiang up to Linxiang (Changsha) and the
 Gan up to Nanchang are burnt into the map as one-hex-wide water channels joined to the sea; the Yellow River (along its Eastern Han
 course below Mengjin), the Wei, the Huai and the rest are ordinary rivers.
 Data: Natural Earth 10m (land, lakes, rivers), NOAA ETOPO 2022 relief, Koppen-Geiger climate; the cities are the commandery seats
 of the Hou Hanshu treatise on commanderies with its 140 AD census, scaled for the wars of the 190s.
 Sides (200 AD): the Han Court of Cao Cao (China donor), Hebei of Yuan Shao (Greece), Jiangdong of Sun Quan (England), Jing of Liu Biao
-(Siam), Yi of Liu Zhang (Inca), Xiliang of Ma Teng (Mongolia), Hanzhong of Zhang Lu (Ethiopia); nine city-states; barbarians.
+(Siam), Yi of Liu Zhang (Inca), Xiliang of Ma Teng (Mongolia), Hanzhong of Zhang Lu (Ethiopia); three city-states; barbarians.
 One turn = one year; Quick speed; domination only, no timed victories.
 """
 import heapq, json, os, re, shutil, struct, sys
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import bitset, cfix, relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          unit_records, city_records, contact_pairs, plot_records, rules_xml, leader_art, modinfo_files,
+                          unit_records, city_records, contact_pairs, plot_records, rules_xml, leader_art, modinfo_files, mountain_passes, thin_cities,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FLOOD, FOREST)
 
@@ -34,7 +34,7 @@ OUT_MAP = os.path.join(OUT_DIR, 'China200.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'China200_preview.png')
 
 # ============================================================== projection / grid (Albers equal-area conic)
-geo = AlbersMap(lon0=110.0, lats=(25.0, 38.0), lat_origin=31.0, box=(94.0, 126.0, 17.0, 42.6), width=116)
+geo = AlbersMap(lon0=110.0, lats=(25.0, 38.0), lat_origin=31.0, box=(103.157, 122.165, 24.964, 40.275), width=64)
 LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = geo.box
 W, H, HW = geo.W, geo.H, geo.HW
 assert W <= 160 and H <= 114, (W, H)   # the largest maps tested in the game
@@ -58,15 +58,9 @@ NP = len(PLAYERS)
 BARB = 96
 # city-states: key, capital (city name), minor civ type, trait, lon, lat (filled from the city table)
 CITY_STATES = [
-    ('LIAODONG', 'Xiangping', 'MINOR_CIV_C200_LIAODONG', 'MINOR_TRAIT_MILITARISTIC'),   # Gongsun Du, Marquis of Liaodong
-    ('WUHUAN', 'Liucheng', 'MINOR_CIV_C200_WUHUAN', 'MINOR_TRAIT_MILITARISTIC'),        # Tadun's Wuhuan of Liaoxi
     ('XIONGNU', 'Pingyang', 'MINOR_CIV_C200_XIONGNU', 'MINOR_TRAIT_MILITARISTIC'),      # the Southern Xiongnu court of Huchuquan
     ('HANSUI', 'Jincheng', 'MINOR_CIV_C200_HANSUI', 'MINOR_TRAIT_MILITARISTIC'),        # Han Sui at Jincheng (Yunwu), Ma Teng's partner
     ('SONGJIAN', 'Fuhan', 'MINOR_CIV_C200_SONGJIAN', 'MINOR_TRAIT_CULTURED'),           # Song Jian, "King of the Pacified River"
-    ('QIANG', 'Xiping', 'MINOR_CIV_C200_QIANG', 'MINOR_TRAIT_MILITARISTIC'),            # the Qiang of Huangzhong
-    ('HEXI', 'Guzang', 'MINOR_CIV_C200_HEXI', 'MINOR_TRAIT_MERCANTILE'),                # the Hexi commanderies, cut off from the court
-    ('NANZHONG', 'Dianchi', 'MINOR_CIV_C200_NANZHONG', 'MINOR_TRAIT_MILITARISTIC'),     # the Yong clan and the peoples of Nanzhong
-    ('JIAOZHOU', 'Luy Lau', 'MINOR_CIV_C200_JIAOZHOU', 'MINOR_TRAIT_CULTURED'),         # Shi Xie and his brothers
 ]
 NCS = len(CITY_STATES)
 CSIDX = {c[0]: i for i, c in enumerate(CITY_STATES)}
@@ -78,7 +72,7 @@ HOLDER = dict(PIDX, **{c[0]: 32 + i for i, c in enumerate(CITY_STATES)})
 # factor | tags (cap: side capital; fort: walled stronghold; port: on open water or a channel; E W N S: the bank of a channel).
 # Population in 200 = census / share * factor: about 0.1 for the ravaged Central Plain (Luoyang burned in 190, Nanyang, Runan,
 # Chen, Yingchuan), 0.2-0.4 for Yan, Xu, Guanzhong, Qing and Ji, 0.4-0.8 for the south and Yi, which took in refugees, 1 or more on
-# the thinly registered frontier. No 140 figure for Jiaozhi, Yulin and Jiuquan: estimates. Coordinates are the Han seats' modern positions.
+# the thinly registered frontier. Coordinates are the Han seats' modern positions.
 CITY_TABLE = """
 Luoyang|洛陽|112.62|34.72|CAO|1011|1|0.05|fort
 Huai|懷|113.40|35.10|CAO|802|1|0.25|
@@ -148,8 +142,6 @@ Jiangzhou|江州|106.55|29.57|LIUZHANG|586|1|0.5|port N
 Yufu|魚復|109.50|31.05|LIUZHANG|100|1|0.6|fort port N
 Nan'an|南安|103.76|29.56|LIUZHANG|250|1|0.5|
 Bodao|僰道|104.62|28.77|LIUZHANG|160|1|0.5|port N
-Qiongdu|邛都|102.26|27.88|LIUZHANG|623|1|0.15|
-Buwei|不韋|99.17|25.12|LIUZHANG|1897|1|0.05|
 Mei|郿|107.76|34.27|MA|93|1|0.6|cap fort
 Jicheng|冀|105.25|34.74|MA|130|1|0.8|
 Linjing|臨涇|107.25|35.60|MA|48|1|1.0|
@@ -157,26 +149,9 @@ Xiabian|下辨|105.70|33.75|MA|82|1|0.8|
 Nanzheng|南鄭|107.03|33.07|ZHANG|267|1|0.6|cap fort
 Xicheng|西城|109.03|32.68|ZHANG|60|1|0.8|
 Shangyong|上庸|110.20|32.20|ZHANG|40|1|1.0|
-Xiangping|襄平|123.17|41.27|LIAODONG|125|1|1.2|cap
-Chaoxian|朝鮮|125.75|39.02|LIAODONG|257|1|0.5|port
-Liucheng|柳城|120.45|41.57|WUHUAN|60|1|1.0|cap
 Pingyang|平陽|111.52|36.08|XIONGNU|100|1|0.6|cap
 Jincheng|允吾|102.75|36.25|HANSUI|19|1|1.5|cap
 Fuhan|枹罕|103.20|35.60|SONGJIAN|30|1|1.0|cap
-Xiping|西平|101.78|36.62|QIANG|20|1|1.5|cap
-Guzang|姑臧|102.63|37.93|HEXI|34|1|1.0|cap
-Lude|觻得|100.45|38.93|HEXI|26|1|1.0|
-Lufu|祿福|98.50|39.73|HEXI|30|1|1.0|
-Dunhuang|敦煌|94.66|40.14|HEXI|29|1|1.0|
-Dianchi|滇池|102.65|24.70|NANZHONG|111|1|1.0|cap
-Qielan|且蘭|107.50|26.70|NANZHONG|267|1|0.3|
-Luy Lau|羸𨻻|106.07|21.03|JIAOZHOU|500|1|0.6|cap
-Xupu|胥浦|105.80|19.90|JIAOZHOU|210|1|0.6|port
-Hepu|合浦|109.20|21.67|JIAOZHOU|87|1|1.0|port
-Panyu|番禺|113.27|23.13|JIAOZHOU|250|1|0.8|port
-Guangxin|廣信|111.30|23.48|JIAOZHOU|467|1|0.4|
-Bushan|布山|109.60|23.10|JIAOZHOU|70|1|1.0|
-Qujiang|曲江|113.60|24.80|JIAOZHOU|60|1|1.0|
 """
 POP_CAP = 230   # thousands: no city starts above population 12 (civ_pop), a Classical start
 CITIES = []
@@ -197,14 +172,14 @@ LAND = geo.rasterize(json.load(open(f'{DATA}/ne_10m_land.geojson'))['features'],
 # natural lakes only: Hongze, Gaoyou, Weishan and Dongping formed after the Yellow River took the Huai in 1194, the rest are reservoirs.
 # Dongting and Poyang are taken as Natural Earth draws them; in Han times Dongting was part of the larger Yunmeng marshes and the
 # Pengli marsh lay north of today's Poyang.
-LAKE_NAMES = {'Tai Hu', 'Poyang Hu', 'Daguan Hu', 'Long Hu', 'Po Hu', 'Chao Hu', 'Dongting Hu', 'Hong Hu', 'Liangzi Hu', 'Qinghai Hu', 'Ngoring Hu', 'Gyaring Hu'}
+LAKE_NAMES = {'Tai Hu', 'Poyang Hu', 'Daguan Hu', 'Long Hu', 'Po Hu', 'Chao Hu', 'Dongting Hu', 'Hong Hu', 'Liangzi Hu'}
 LAKES = geo.rasterize(json.load(open(f'{DATA}/ne_10m_lakes.geojson'))['features'], lambda f: 255 if f['properties'].get('name') in LAKE_NAMES else None) > 127
 FACT = np.zeros(LAND.shape, np.uint8)   # holders come from the cities, not from regions
 
 print('loading ETOPO / Koppen...')
 etopo_at = etopo_sampler(f'{DATA}/etopo_cn.tif', 84.0, 52.0, 0.05, 1040, 700)   # bbox 84..136 E, 17..52 N at 0.05 deg
 kop_at = koppen_sampler(f'{DATA}/koppen/Koeppen-Geiger-ASCII.txt', geo.box)
-landfrac, lakefrac, emean, emax, relief, depth, fact, clim = hex_samples(geo, os.path.join(CACHE, f'china200_sample_{W}x{H}.pkl'), 'C200_NOCACHE',
+landfrac, lakefrac, emean, emax, relief, depth, fact, clim = hex_samples(geo, os.path.join(CACHE, f'china200_sample_{W}x{H}_' + '_'.join(f'{v:g}' for v in geo.box) + '.pkl'), 'C200_NOCACHE',
                                                                           LAND, FACT, etopo_at, kop_at, LAKES)
 
 # ============================================================== type lists
@@ -216,10 +191,9 @@ is_land = (landfrac >= 0.45) & ~is_lake
 # ============================================================== terrain classification
 # (lon0, lon1, lat0, lat1, marsh probability): the Yunmeng marshes between Jiangling and Xiakou, the Pengli marsh, the shores of Tai Hu
 # and Dongting, the lowlands of the lower Huai, the Daye marsh of Shanyang and Jiyin, the lakes of central Hebei, the Yellow River
-# mouth, the Liao marshes west of Xiangping
+# mouth
 MARSH_BOXES = [(112.3, 114.3, 29.6, 30.9, 0.40), (115.8, 117.0, 29.0, 30.3, 0.30), (119.8, 121.2, 30.8, 31.8, 0.30), (111.8, 113.2, 28.5, 29.6, 0.30),
-               (117.5, 119.8, 32.6, 34.0, 0.30), (115.8, 116.4, 35.1, 35.6, 0.60), (115.8, 117.2, 38.0, 39.2, 0.25), (118.0, 119.2, 37.2, 38.2, 0.30),
-               (121.8, 122.8, 41.0, 42.0, 0.40)]
+               (117.5, 119.8, 32.6, 34.0, 0.30), (115.8, 116.4, 35.1, 35.6, 0.60), (115.8, 117.2, 38.0, 39.2, 0.25), (118.0, 119.2, 37.2, 38.2, 0.30)]
 # farmed and cleared: the North China Plain, the Wei valley (Guanzhong), the Chengdu plain, the loess plateau
 CLEARED = [(112.5, 119.8, 33.0, 40.2, 0.04), (107.0, 110.5, 34.0, 34.8, 0.04), (103.5, 105.0, 30.2, 31.5, 0.06), (104.0, 112.0, 34.6, 39.5, 0.06)]
 def boxval(boxes, lo, la, default=None):
@@ -403,27 +377,25 @@ def place_res(res, lon, lat, amt=1, water=False):
 HAND_RES = [
     # iron: the Han iron offices of Nanyang (Wan), Henan, Taishan, Pengcheng, Hedong and Linqiong in Shu
     ('IRON', 112.45, 33.10, 2), ('IRON', 113.10, 34.75, 2), ('IRON', 117.30, 36.10, 2), ('IRON', 117.30, 34.30, 2), ('IRON', 111.60, 35.40, 2), ('IRON', 103.46, 30.41, 2),
-    # copper of Danyang and of Yuexi and Zhuti, the silver and gold of Yongchang
-    ('COPPER', 118.40, 31.00, 1), ('COPPER', 103.10, 26.10, 1), ('GOLD', 99.50, 25.40, 1), ('SILVER', 101.80, 25.20, 1),
+    # copper of Danyang and of Zhuti
+    ('COPPER', 118.40, 31.00, 1), ('COPPER', 103.10, 26.10, 1),
     # salt: the salt lake of Anyi (Xie), the brine wells of Shu, the sea salt of Qi, Bohai and the Wu coast
     ('SALT', 110.95, 35.00, 1), ('SALT', 104.77, 29.35, 1), ('SALT', 118.80, 37.30, 1), ('SALT', 117.60, 38.40, 1), ('SALT', 120.90, 32.30, 1),
-    # horses: Liang, the Hexi corridor, Bing and the Wuhuan and Xianbei borders, the Qiang of Huangzhong
-    ('HORSE', 105.80, 35.30, 2), ('HORSE', 102.30, 37.70, 2), ('HORSE', 112.30, 39.40, 2), ('HORSE', 114.70, 40.30, 2), ('HORSE', 120.00, 41.20, 2), ('HORSE', 101.30, 36.70, 2),
+    # horses: Liang and the way to Hexi, Bing and the Xianbei borders, Anding, the Yan border
+    ('HORSE', 105.80, 35.30, 2), ('HORSE', 102.30, 37.70, 2), ('HORSE', 112.30, 39.40, 2), ('HORSE', 114.70, 40.30, 2),
     ('HORSE', 107.40, 35.80, 2), ('HORSE', 117.00, 40.40, 2),
     # silk: the brocade of Shu, the silks of Qi and of Xiangyi (Chenliu), mulberries of Jing; lacquer and dyes of Shu and Jing as dye
     ('SILK', 104.10, 30.85, 1), ('SILK', 118.10, 36.70, 1), ('SILK', 115.00, 34.40, 1), ('SILK', 112.30, 30.50, 1), ('DYE', 103.80, 30.30, 1), ('DYE', 111.80, 29.30, 1),
-    # oranges of Jiangling and Shu, the grape wine of Liang, the pearls of Hepu, ivory, incense and bananas of Jiaozhou and Nanzhong
-    ('CITRUS', 112.00, 30.10, 1), ('CITRUS', 106.30, 29.80, 1), ('CITRUS', 119.80, 29.40, 1), ('WINE', 102.70, 37.80, 1), ('WINE', 100.60, 38.80, 1),
-    ('PEARLS', 109.30, 21.40, 1), ('IVORY', 105.50, 20.50, 1), ('IVORY', 99.40, 24.80, 1), ('INCENSE', 106.50, 21.30, 1), ('BANANA', 106.20, 20.80, 1),
-    ('SUGAR', 105.90, 21.30, 1), ('SPICES', 108.50, 22.50, 1),
+    # oranges of Jiangling and Shu, the grape wine of Liang
+    ('CITRUS', 112.00, 30.10, 1), ('CITRUS', 106.30, 29.80, 1), ('CITRUS', 119.80, 29.40, 1), ('WINE', 102.70, 37.80, 1),
     # wheat and millet of the north plain and Guanzhong
     ('WHEAT', 114.90, 35.30, 1), ('WHEAT', 116.40, 36.60, 1), ('WHEAT', 108.40, 34.50, 1), ('WHEAT', 115.10, 37.90, 1), ('WHEAT', 113.80, 34.40, 1),
     ('WHEAT', 116.20, 34.00, 1), ('WHEAT', 111.70, 35.60, 1),
     # stone and marble: Taishan, the Taihang
     ('MARBLE', 117.10, 36.10, 1), ('STONE', 113.50, 35.60, 1),
-    # sea: the Bohai, the Yellow Sea, the Zhejiang and Fujian coast, the Gulf of Tonkin
-    ('FISH', 119.30, 38.60, 1), ('FISH', 121.50, 37.90, 1), ('FISH', 120.30, 35.30, 1), ('FISH', 122.20, 30.20, 1), ('FISH', 120.30, 26.80, 1), ('FISH', 107.80, 20.60, 1),
-    ('FISH', 114.20, 22.30, 1), ('CRAB', 121.60, 31.10, 1), ('WHALE', 124.00, 38.20, 1),
+    # sea: the Bohai, the Yellow Sea, the Zhejiang and Fujian coast
+    ('FISH', 119.30, 38.60, 1), ('FISH', 121.50, 37.90, 1), ('FISH', 120.30, 35.30, 1), ('FISH', 122.20, 30.20, 1), ('FISH', 120.30, 26.80, 1),
+    ('CRAB', 121.60, 31.10, 1), ('WHALE', 123.00, 38.00, 1),
 ]
 for res, lo, la, amt in HAND_RES: place_res(res, lo, la, amt, water=res in ('FISH', 'WHALE', 'CRAB', 'PEARLS'))
 for y in range(H):
@@ -445,13 +417,13 @@ for y in range(H):
             if (nl > 0 and r < 0.04) or (nl == 0 and r < 0.012): resource[y, x] = RID['FISH']; resamt[y, x] = 1
 
 # ============================================================== cities
-# Thin the city list. The rule of every historical map, with no exceptions: no two cities closer than 3 hexes; two cities of one side at
-# least 4 apart unless both are key towns (capitals and the towns the events name, ui/China200_Events.lua), then 3. Towns are taken in
-# order of importance (side capitals, city-state capitals, event towns, the rest by population); a town that breaks the rule joins the
-# nearest kept city of its holder (population added), or is dropped if none is near. No event town may be merged away.
+# Thin the city list. The rule of every historical map, with no exceptions: no two cities closer than 4 hexes, whatever their sides.
+# Towns are taken in order of importance (side capitals, city-state capitals, event towns (ui/China200_Events.lua), the rest by
+# population); a town that breaks the rule joins the nearest kept city of its holder (population added), or is dropped if none is near;
+# a key town (capital, event town) moves instead (tools/scenario_map.thin_cities). No event town may be merged away.
 MIN_SPACING = 4          # between cities of the same side
-MIN_SPACING_KEY = 3      # between two key towns of the same side
-MIN_SPACING_FRONT = 3    # between cities of different sides, and the hard floor for any two cities
+MIN_SPACING_KEY = 4      # between two key towns of the same side
+MIN_SPACING_FRONT = 4    # between cities of different sides, and the hard floor for any two cities
 _lua = open(os.path.join(HERE, 'ui', 'China200_Events.lua'), encoding='utf-8').read()
 EVENT_CITIES = set(re.findall(r'"([^"]+)"', ' '.join(re.findall(r'city = (\{[^}]*\}|"[^"]*")', _lua)))) | set(re.findall(r'walls = "([^"]+)"', _lua))
 unknown = sorted(n for n in EVENT_CITIES if n not in names and n != 'Jianye')
@@ -470,14 +442,9 @@ def absorb(i, h, pool):
     same = [j for j in pool if CITIES[j][3] == pl and hexdist(h, pool[j]) <= 6]
     ABSORBED[name] = CITIES[min(same, key=lambda j: (hexdist(h, pool[j]), j))][0] if same else None
 for i in order:
-    h = approx[CITIES[i][0]]
-    if h is None: print('  !! off the map', CITIES[i][0]); continue
-    if all(hexdist(h, approx[CITIES[j][0]]) >= spacing(CITIES[i], CITIES[j]) for j in kept): kept.append(i); continue
-    absorb(i, h, {j: approx[CITIES[j][0]] for j in kept})
-# Place the kept cities in the same order, each on the nearest fitting land hex to its real position (a port beside open water or a
-# channel); the rule is checked against the cities already placed, so it holds on the final plots. The channels split the land into
-# masses: a town stays on its own bank, the land mass of its real position or, where that hex is now water, the mass found a quarter
-# of a degree towards its bank tag.
+    if approx[CITIES[i][0]] is None: print('  !! off the map', CITIES[i][0])
+# The channels split the land into masses: a town stays on its own bank, the land mass of its real position or, where that hex is now
+# water, the mass found a quarter of a degree towards its bank tag.
 land_id = {}
 for y0 in range(H):
     for x0 in range(W):
@@ -496,10 +463,22 @@ def bank_of(name, lo, la, tags):
             print('  !! no bank for', name); return None
     h = hex_ll(lo, la)
     return land_id.get(h) if h and is_land[h[1], h[0]] else None
+# A key town (capital, event town) too close to a kept city moves up to 2 hexes, to the nearest hex that keeps the rule (land, not
+# mountain, its own bank, beside the water for a port); with none, the non-key towns in its way give way.
+HOME = {i: bank_of(*c[:3], c[5]) for i, c in enumerate(CITIES) if is_key(c)}
+def fits(i, x, y):
+    return is_land[y, x] and elev[y, x] != 2 and ('port' not in CITIES[i][5] or water_next(x, y)) and (HOME[i] is None or land_id.get((x, y)) == HOME[i])
+pos = {i: approx[c[0]] for i, c in enumerate(CITIES)}
+kept, MOVED, GAVE_WAY, LOST = thin_cities(geo, order, pos, lambda i, j: spacing(CITIES[i], CITIES[j]), lambda i: is_key(CITIES[i]), absorb, fits,
+                                          movable=lambda j: 'cap' not in CITIES[j][5])
+for i in MOVED: approx[CITIES[i][0]] = pos[i]
+# Place the kept cities in the same order, each on the nearest fitting land hex to its real position (a port beside open water or a
+# channel); the rule is checked against the cities already placed, so it holds on the final plots.
 city_tile_of = {}
 for i in kept:
     name, lo, la, pl, popk, tags = CITIES[i]
     home = bank_of(name, lo, la, tags)
+    if i in MOVED: lo, la = lonlat(*MOVED[i][1])   # a key town moved off its real hex to keep the rule
     def spaced(x, y, i=i): return all(hexdist((x, y), t) >= spacing(CITIES[i], CITIES[j]) for j, t in city_tile_of.items())
     def ok(x, y): return is_land[y, x] and elev[y, x] != 2 and spaced(x, y) and ('port' not in tags or water_next(x, y)) and (home is None or land_id.get((x, y)) == home)
     t = find_tile(lo, la, ok, 2)
@@ -514,6 +493,9 @@ for i in dropped: absorb(i, approx[CITIES[i][0]], city_tile_of)
 extra = Counter()
 for name, tgt in ABSORBED.items():
     if tgt: extra[tgt] += next(c[4] for c in CITIES if c[0] == name)
+print('  key towns moved to keep the rule:', ', '.join(f'{CITIES[i][0]} {MOVED[i][0]}->{city_tile_of.get(i)} ({hexdist(MOVED[i][0], city_tile_of[i]) if i in city_tile_of else "-"} hex)' for i in MOVED) or 'none',
+      '; gave way to a key town:', ', '.join(f'{CITIES[i][0]} -> {ABSORBED.get(CITIES[i][0])}' for i in GAVE_WAY) or 'none')
+for i, c in LOST: print('  !! key town with no room, merged:', CITIES[i][0], '->', ABSORBED.get(CITIES[i][0]), '; in its way:', ', '.join(CITIES[j][0] for j in c))
 idx = sorted(city_tile_of)
 city_tiles = [city_tile_of[i] for i in idx]
 CITIES = [(c[0], c[1], c[2], c[3], min(POP_CAP, c[4] + extra[c[0]]), c[5]) for c in (CITIES[i] for i in idx)]
@@ -672,19 +654,19 @@ DEPLOY = [   # (type, owner, lon, lat, promotions, count)
     ('ARCHER', ZHANG, 106.30, 33.05, [], 1), ('SPEARMAN', ZHANG, 109.03, 32.68, [], 1), ('SPEARMAN', ZHANG, 110.20, 32.20, [], 1),
     ('WORKER', ZHANG, 107.03, 33.07, [], 1),
     # --- barbarians: the Shanyue of Danyang, Kuaiji and Jian'an, the Black Mountain bands in the Taihang, the Xianbei beyond Dai and
-    # Yanmen, the Wuling Man, the Sou and Yi of Yuexi, the Di and Qiang of Wudu and Longxi, the Yellow Turbans of Runan and Qing,
+    # Yanmen, the Wuling Man, the Yi of Zhuti south of Bodao, the Di and Qiang of Wudu and Longxi, the Yellow Turbans of Runan and Qing,
     # Zhang Xian's rebels at Changsha
     ('SPEARMAN', BARB, 119.30, 30.30, [], 1), ('SPEARMAN', BARB, 118.00, 29.80, [], 1), ('ARCHER', BARB, 119.60, 28.50, [], 1), ('SPEARMAN', BARB, 117.60, 27.60, [], 1),
     ('SPEARMAN', BARB, 113.80, 37.00, [], 1), ('ARCHER', BARB, 113.60, 36.60, [], 1), ('SPEARMAN', BARB, 113.90, 38.30, [], 1),
-    ('HORSEMAN', BARB, 112.50, 40.80, [], 1), ('HORSEMAN', BARB, 115.00, 41.00, [], 1), ('HORSEMAN', BARB, 110.50, 40.50, [], 1),
+    ('HORSEMAN', BARB, 112.50, 40.40, [], 1), ('HORSEMAN', BARB, 115.00, 40.40, [], 1), ('HORSEMAN', BARB, 110.50, 40.30, [], 1),
     ('ARCHER', BARB, 110.50, 28.80, [], 1), ('SPEARMAN', BARB, 110.00, 28.00, [], 1),
-    ('SPEARMAN', BARB, 101.80, 28.60, [], 1), ('ARCHER', BARB, 102.80, 27.00, [], 1),
+    ('SPEARMAN', BARB, 103.80, 27.40, [], 1), ('ARCHER', BARB, 105.20, 27.20, [], 1),
     ('HORSEMAN', BARB, 104.60, 33.60, [], 1), ('HORSEMAN', BARB, 103.80, 34.60, [], 1),
     ('SPEARMAN', BARB, 114.90, 32.70, [], 1), ('SPEARMAN', BARB, 119.00, 36.30, [], 1),
     ('SPEARMAN', BARB, 113.15, 28.30, [], 1), ('SWORDSMAN', BARB, 112.80, 28.05, [], 1),
 ]
 # every city-state keeps a garrison and a worker in its capital, a garrison in its other towns (horse for the steppe peoples)
-HORSE_CS = {'WUHUAN', 'XIONGNU', 'HANSUI', 'QIANG'}
+HORSE_CS = {'XIONGNU', 'HANSUI'}
 for i, (key, cap, mtype, trait, lo, la, popk) in enumerate(CITY_STATES):
     DEPLOY.append(('SPEARMAN', 32 + i, lo, la, GARRISON, 1)); DEPLOY.append(('HORSEMAN' if key in HORSE_CS else 'COMPOSITE_BOWMAN', 32 + i, lo, la, [], 1))
     DEPLOY.append(('WORKER', 32 + i, lo, la, [], 1))
@@ -778,48 +760,7 @@ for pl in range(NP):
     sup = supply_of(pl)
     print(f"  {PLAYERS[pl]['key']} strategic: " + ', '.join(f"{r} {sup[r]}/{need[pl][r]}" for r in STRATEGIC))
 # a city walled in by mountains gets a pass: the fewest mountain hexes between it and the main open land of its landmass become hills
-def open_land():
-    comp = {}; sizes = []
-    for y in range(H):
-        for x in range(W):
-            if is_land[y, x] and elev[y, x] != 2 and (x, y) not in comp:
-                k = len(sizes); comp[(x, y)] = k; q = deque([(x, y)]); n = 0
-                while q:
-                    u = q.popleft(); n += 1
-                    for v in neighbors(*u):
-                        if v not in comp and is_land[v[1], v[0]] and elev[v[1], v[0]] != 2: comp[v] = k; q.append(v)
-                sizes.append(n)
-    return comp, sizes
-comp, sizes = open_land(); main = max(range(len(sizes)), key=sizes.__getitem__)
-for ci, c in enumerate(CITIES):
-    t = city_tiles[ci]
-    if comp[t] == main: continue
-    dist = {t: 0}; prev = {}; pq = [(0, t)]; end = None
-    while pq:
-        d, u = heapq.heappop(pq)
-        if d > dist[u]: continue
-        if comp.get(u) == main: end = u; break
-        for v in neighbors(*u):
-            if not is_land[v[1], v[0]]: continue
-            nd = d + (1 if elev[v[1], v[0]] == 2 else 0)
-            if nd < dist.get(v, 1 << 30): dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
-    if end is None: continue   # an island: its own land is all it has
-    cut = []
-    while end != t:
-        if elev[end[1], end[0]] == 2: elev[end[1], end[0]] = 1; cut.append(end)
-        end = prev[end]
-    print(f'  pass dug to {c[0]}: {len(cut)} mountain hexes made hills')
-comp, sizes = open_land(); main = max(range(len(sizes)), key=sizes.__getitem__)
-landmass = {}
-for t in city_tiles:   # every city of the main landmass reaches the main open land
-    if t not in landmass:
-        seen = {t}; q = deque([t])
-        while q:
-            u = q.popleft()
-            for v in neighbors(*u):
-                if v not in seen and is_land[v[1], v[0]]: seen.add(v); q.append(v)
-        for u in seen: landmass[u] = any(comp.get(w) == main for w in seen)
-assert all(comp[t] == main for t in city_tiles if landmass[t]), 'a city is walled in by mountains'
+mountain_passes(geo, is_land, elev, [(c[0], city_tiles[ci]) for ci, c in enumerate(CITIES)])
 # the passes: Hanzhong reaches the Wei valley and Shu over land that is not mountain
 def land_path(a, b):
     seen = {a}; q = deque([a])
@@ -873,9 +814,9 @@ plot_data = plot_records(W, H, city_at, tile_units, owner, improvement, route)
 
 # ============================================================== write map
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_QUICK', year=200,
-          description=('Jian\'an 5 (200 AD). China on the eve of Guandu at ~%d km per hex, from Dunhuang to Lelang and from Liaodong to Jiaozhi: '
+          description=('Jian\'an 5 (200 AD). China on the eve of Guandu at ~%d km per hex, from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang: '
                        'Cao Cao with the Han emperor at Xu against Yuan Shao, Sun Quan in Jiangdong, Liu Biao in Jing, Liu Zhang in Yi, Ma Teng in Xiliang '
-                       'and Zhang Lu in Hanzhong, with nine city-states. The Yangtze, the Han, the Xiang and the Gan are navigable. One turn is one year. '
+                       'and Zhang Lu in Hanzhong, with three city-states. The Yangtze, the Han, the Xiang and the Gan are navigable. One turn is one year. '
                        'Domination only.' % int(round(HW))),
           terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
@@ -898,8 +839,7 @@ for fn in UI_FILES:
 WONDERS_OFF = [l.strip() for l in open(f'{XMLDIR}/WORLD_WONDERS.txt') if l.strip()]
 PCOL = {'CAO': ('#E8E8F0', '#1F3F8C'), 'YUAN': ('#3A2A0A', '#E0B832'), 'SUN': ('#F5E6C8', '#A11E1E'), 'LIUBIAO': ('#F2F2F2', '#6B4A8C'),
         'LIUZHANG': ('#F5F0D0', '#2E7D3A'), 'MA': ('#2A2A2A', '#D9D2C0'), 'ZHANG': ('#F7E9B0', '#3E6470')}
-MCOL = ['PLAYERCOLOR_MINOR_LIGHT_BLUE', 'PLAYERCOLOR_MINOR_PEACH', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN',
-        'PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_LIGHT_ORANGE', 'PLAYERCOLOR_MINOR_GREEN', 'PLAYERCOLOR_MINOR_MIDDLE_PURPLE']
+MCOL = ['PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN']
 open(os.path.join(OUT_DIR, 'China200_Rules.xml'), 'w').write(rules_xml('China 200: no world wonders, no Manhattan Project, no Apollo Program; yearly calendar parked; faction colours; Asian city and unit art for every side.',
                                                                     200, PREFIX, PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF, civ_style='ASIAN', cs_style=lambda key: 'ASIAN'))
 # --- leader art: static diplomacy scenes, portrait atlas, faction emblem atlases, Dawn of Man images, unique unit and building icons
@@ -928,7 +868,7 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   <Properties>
     <Name>China 200</Name>
     <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a {W}x{H} map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>
-    <Description>China from Dunhuang to Lelang and from Liaodong to Jiaozhi in Jian'an 5 (200 AD). Cao Cao holds Emperor Xian at Xu as the Han Court (China donor) and faces Yuan Shao's Hebei (Greece) across the Yellow River at Guandu; Sun Quan's Jiangdong (England) holds the lower Yangtze, Liu Biao's Jing (Siam) the middle Yangtze and the Han, Liu Zhang's Yi (Inca) the Sichuan basin, Ma Teng's Xiliang (Mongolia) the north-west and Zhang Lu's Five Pecks of Rice church (Ethiopia) Hanzhong. Liaodong, the Wuhuan, the Southern Xiongnu, Han Sui, Song Jian, the Qiang, the Hexi commanderies, Nanzhong and Shi Xie's Jiaozhou are city-states. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are navigable water. One turn is one year; dated events follow the Sanguozhi from Guandu to the fall of Wu in 280: Red Cliffs, Tong Pass, Hanzhong, Fan, Yiling, the Northern Expeditions, the founding of Wei, Shu-Han, Wu and Jin. The Imperial Court at Xu rewards whoever holds it. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Description>China from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang in Jian'an 5 (200 AD). Cao Cao holds Emperor Xian at Xu as the Han Court (China donor) and faces Yuan Shao's Hebei (Greece) across the Yellow River at Guandu; Sun Quan's Jiangdong (England) holds the lower Yangtze, Liu Biao's Jing (Siam) the middle Yangtze and the Han, Liu Zhang's Yi (Inca) the Sichuan basin, Ma Teng's Xiliang (Mongolia) the north-west and Zhang Lu's Five Pecks of Rice church (Ethiopia) Hanzhong. The Southern Xiongnu, Han Sui and Song Jian are city-states. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are navigable water. One turn is one year; dated events follow the Sanguozhi from Guandu to the fall of Wu in 280: Red Cliffs, Tong Pass, Hanzhong, Fan, Yiling, the Northern Expeditions, the founding of Wei, Shu-Han, Wu and Jin. The Imperial Court at Xu rewards whoever holds it. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Wikimedia Commons</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>

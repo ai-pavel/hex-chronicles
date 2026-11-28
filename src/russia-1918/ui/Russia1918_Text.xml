@@ -3,7 +3,7 @@
 <GameData>
   <Language_en_US>
     <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Vladimir Lenin" />
-    <Replace Tag="TXT_KEY_LEADER_CATHERINE_PEDIA" Text="Vladimir Ilyich Ulyanov, Lenin (1870-1924), led the Bolshevik seizure of power in October 1917 and chaired the Council of People&#x27;s Commissars through the Civil War. He signed the Brest-Litovsk peace to save the revolution, built the Red Army with Trotsky and held the centre while every border province fell away.[NEWLINE][NEWLINE]By 1921 his government had defeated the Whites, lost the war with Poland and faced a country in ruins; the New Economic Policy was his answer. He suffered his first stroke in 1922 and died in January 1924." />
+    <Replace Tag="TXT_KEY_LEADER_CATHERINE_PEDIA" Text="Vladimir Ilyich Ulyanov, Lenin (1870-1924), led the Bolshevik seizure of power in October 1917 and chaired the Council of Peoples Commissars through the Civil War. He signed the Brest-Litovsk peace to save the revolution, built the Red Army with Trotsky and held the centre while every border province fell away.[NEWLINE][NEWLINE]By 1921 his government had defeated the Whites, lost the war with Poland and faced a country in ruins; the New Economic Policy was his answer. He suffered his first stroke in 1922 and died in January 1924." />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_DESC" Text="Russian Socialist Federative Soviet Republic" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Russian SFSR" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Soviet" />
@@ -37,7 +37,7 @@
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_DISAGREE_SHORT_5" Text="Out of the question." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_DISAGREE_SHORT_6" Text="Refused." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_DISAGREE_SHORT_7" Text="No." />
-    <Replace Tag="TXT_KEY_LEADER_CATHERINE_FIRSTGREETING_1" Text="I am Lenin. The Council of People&#x27;s Commissars speaks for the workers and peasants of Russia; who speaks for you?" />
+    <Replace Tag="TXT_KEY_LEADER_CATHERINE_FIRSTGREETING_1" Text="I am Lenin. The Council of Peoples Commissars speaks for the workers and peasants of Russia; who speaks for you?" />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_FIRSTGREETING_2" Text="Welcome to Moscow. The old order is gone, and you are talking to what replaced it." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_FIRSTGREETING_3" Text="The Soviet Republic receives you. Be brief, there is a war on." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_GOODBYE_1" Text="Until the next time." />
@@ -87,12 +87,12 @@
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_WARBLUFF_5" Text="Do not test the Red Army." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE_WINWAR_1" Text="The counter-revolution is broken. Now we build." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Anton Denikin" />
-    <Replace Tag="TXT_KEY_LEADER_BISMARCK_PEDIA" Text="Anton Ivanovich Denikin (1872-1947), a general of peasant stock, took command of the Volunteer Army after Kornilov&#x27;s death in April 1918 and of the Armed Forces of South Russia from January 1919. His 1919 offensive reached Oryol, two hundred miles from Moscow, before Red cavalry and overstretched supply lines broke it.[NEWLINE][NEWLINE]He handed command to Wrangel after the Novorossiysk evacuation of March 1920 and spent the rest of his life in exile, writing a five-volume history of the Russian turmoil and refusing to serve the Germans in 1941." />
+    <Replace Tag="TXT_KEY_LEADER_BISMARCK_PEDIA" Text="Anton Ivanovich Denikin (1872-1947), a general of peasant stock, took command of the Volunteer Army after Kornilovs death in April 1918 and of the Armed Forces of South Russia from January 1919. His 1919 offensive reached Oryol, two hundred miles from Moscow, before Red cavalry and overstretched supply lines broke it.[NEWLINE][NEWLINE]He handed command to Wrangel after the Novorossiysk evacuation of March 1920 and spent the rest of his life in exile, writing a five-volume history of the Russian turmoil and refusing to serve the Germans in 1941." />
     <Replace Tag="TXT_KEY_CIV_GERMANY_DESC" Text="Armed Forces of South Russia" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="White South" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="White" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_GERMANY_TEXT" Text="General Denikin, the Volunteer Army is nine thousand officers, cadets and students in the Don steppe, and the Don Cossacks of Ataman Krasnov hold Novocherkassk and Rostov with German blessing. Kuban is Red, Tsaritsyn is Red, and between you and the Siberians lies the whole of the Volga.[NEWLINE][NEWLINE]Your soldiers are the best in Russia and there are not enough of them. Take Ekaterinodar and the Kuban, bring the Cossack hosts into the fold, open the Black Sea ports to British tanks, and march on Moscow before the Reds learn how to fight." />
-    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT" Text="Officers&#x27; Army" />
+    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS_SHORT" Text="Officers Army" />
     <Replace Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS" Text="When a land unit defeats a barbarian unit inside an encampment there is a 67% chance it joins your army. Land unit maintenance reduced by 25%." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_AGREE_SHORT_2" Text="Yes." />
@@ -105,7 +105,7 @@
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_ATTACKED_2" Text="One more enemy. Russia has survived worse." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_ATTACKED_3" Text="Very well. The Volunteers do not retreat without a fight." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_DECLAREWAR_1" Text="Then it is war. We have been at war since 1917 anyway." />
-    <Replace Tag="TXT_KEY_LEADER_BISMARCK_DECLAREWAR_2" Text="You have chosen the Bolsheviks&#x27; side. You will share their fate." />
+    <Replace Tag="TXT_KEY_LEADER_BISMARCK_DECLAREWAR_2" Text="You have chosen the Bolsheviks side. You will share their fate." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_DECLAREWAR_3" Text="So be it." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_DEFEATED_1" Text="The army is beaten. Russia is not." />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK_DEFEATED_2" Text="Take the Don. The cause survives in exile." />
@@ -177,7 +177,7 @@
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_DESC" Text="Provisional All-Russian Government" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_SHORT_DESC" Text="Siberia" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_ADJECTIVE" Text="Siberian" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="Admiral Kolchak, from Samara to Irkutsk the Czechoslovak Legion has thrown the Soviets off the Trans-Siberian in a fortnight. Komuch sits in Samara with its People&#x27;s Army, the Siberian Government in Omsk, the Orenburg and Ural Cossacks guard the steppe, and in November the generals will make you Supreme Ruler.[NEWLINE][NEWLINE]Your land is endless and empty, your army is a railway and a few regiments, your supplies come from Vladivostok, five thousand miles away. Take the Volga crossings, link up with the Don, and bring the Supreme Ruler to Moscow before the winter." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="Admiral Kolchak, from Samara to Irkutsk the Czechoslovak Legion has thrown the Soviets off the Trans-Siberian in a fortnight. Komuch sits in Samara with its Peoples Army, the Siberian Government in Omsk, the Orenburg and Ural Cossacks guard the steppe, and in November the generals will make you Supreme Ruler.[NEWLINE][NEWLINE]Your land is endless and empty, your army is a railway and a few regiments, your supplies come from Vladivostok, five thousand miles away. Take the Volga crossings, link up with the Don, and bring the Supreme Ruler to Moscow before the winter." />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="Endless Siberia" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Land units receive +15% [ICON_STRENGTH] Combat Strength in friendly territory, and move through forest in friendly territory as along a road. The taiga is home ground." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Agreed." />
@@ -247,7 +247,7 @@
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_WINWAR_1" Text="Russia is one again. The Supreme Ruler lays down his title." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_WINWAR_2" Text="The Reds are broken. Now the hard part." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Nikolai Yudenich" />
-    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_PEDIA" Text="Nikolai Nikolayevich Yudenich (1862-1933), the most successful Russian commander of the World War, beat the Ottomans at Sarikamish and took Erzurum in 1916. In 1919 he led the Northwestern Army from Estonia to the suburbs of Petrograd, reaching Pulkovo Heights in October before Trotsky&#x27;s counter-attack threw it back.[NEWLINE][NEWLINE]The army was interned and disbanded in Estonia; Yudenich died in exile in Nice. The separate Northern Region government in Arkhangelsk, under General Miller, fell in February 1920 after the Allies had gone." />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH_PEDIA" Text="Nikolai Nikolayevich Yudenich (1862-1933), the most successful Russian commander of the World War, beat the Ottomans at Sarikamish and took Erzurum in 1916. In 1919 he led the Northwestern Army from Estonia to the suburbs of Petrograd, reaching Pulkovo Heights in October before Trotskys counter-attack threw it back.[NEWLINE][NEWLINE]The army was interned and disbanded in Estonia; Yudenich died in exile in Nice. The separate Northern Region government in Arkhangelsk, under General Miller, fell in February 1920 after the Allies had gone." />
     <Replace Tag="TXT_KEY_CIV_ENGLAND_DESC" Text="Northern Region and Northwestern Army" />
     <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Northern Region" />
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Northern" />
@@ -329,7 +329,7 @@
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WARBLUFF_6" Text="You would regret it." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_WINWAR_1" Text="Petrograd is free. Russia is whole." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE" Text="Pavlo Skoropadsky" />
-    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Pavlo Skoropadsky (1873-1945), a lieutenant-general of the Imperial Russian army and descendant of an eighteenth-century hetman, was installed as Hetman of the Ukrainian State by a German-backed coup on 29 April 1918. His government minted money, opened universities and shipped grain west; its army and its popularity never caught up.[NEWLINE][NEWLINE]When Germany collapsed in November 1918 Petliura&#x27;s Directory rose against him and he fled to Berlin in a German hospital train. He died in 1945, hit by an Allied bomb in Bavaria." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Pavlo Skoropadsky (1873-1945), a lieutenant-general of the Imperial Russian army and descendant of an eighteenth-century hetman, was installed as Hetman of the Ukrainian State by a German-backed coup on 29 April 1918. His government minted money, opened universities and shipped grain west; its army and its popularity never caught up.[NEWLINE][NEWLINE]When Germany collapsed in November 1918 Petliuras Directory rose against him and he fled to Berlin in a German hospital train. He died in 1945, hit by an Allied bomb in Bavaria." />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="Ukrainian State" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Ukraine" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Ukrainian" />
@@ -406,9 +406,9 @@
     <Replace Tag="TXT_KEY_CIV_POLAND_DESC" Text="Republic of Poland" />
     <Replace Tag="TXT_KEY_CIV_POLAND_SHORT_DESC" Text="Poland" />
     <Replace Tag="TXT_KEY_CIV_POLAND_ADJECTIVE" Text="Polish" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_POLAND_TEXT" Text="Commandant Pilsudski, Poland does not yet exist; it will in November. Until then you have the Regency Council in Warsaw, the legion cadres and the certainty that the German occupation is ending and that neither Berlin nor Moscow will draw your borders for you.[NEWLINE][NEWLINE]Raise the army, hold Lwow, take Wilno and Minsk, decide how far east the border runs and whether to march with Petliura on Kiev, and when the Red Army turns west in the summer of 1920, hold Warsaw." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_POLAND_TEXT" Text="Commandant Pilsudski, Poland does not yet exist; it will in November. Until then you have the Regency Council in Warsaw, the legion cadres and the certainty that the German occupation is ending and that neither Berlin nor Moscow will draw your borders for you.[NEWLINE][NEWLINE]Keep Poland out of the Russian war. Raise the army, build the state, trade with whom you will; nobody can force you to fight, and you will fight nobody." />
     <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY_SHORT" Text="Miracle on the Vistula" />
-    <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY" Text="Great Generals are earned 50% faster and give nearby units 15% more [ICON_STRENGTH] Combat Strength." />
+    <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY" Text="Great Generals are earned 50% faster and give nearby units 15% more [ICON_STRENGTH] Combat Strength. Poland stays out of the Russian war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_3" Text="Very well." />
@@ -475,6 +475,97 @@
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WARBLUFF_3" Text="You would regret it." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WINWAR_1" Text="Poland is secure. The border is where we drew it." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WINWAR_2" Text="Victory. Now to build the state." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN" Text="Mehmed V Reshad" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_PEDIA" Text="Mehmed V Reshad (1844-1918), a son of Sultan Abdulmejid, spent thirty years in seclusion under his brother Abdulhamid II and came to the throne in April 1909, when the Young Turks deposed Abdulhamid. A constitutional sovereign with little power, he reigned while the Committee of Union and Progress, and from 1913 its triumvirate of Enver, Talat and Djemal Pasha, ruled; in November 1914 he proclaimed the holy war that took the empire into the World War on the side of Germany.[NEWLINE][NEWLINE]He died on 3 July 1918, a month after the treaties of Batum gave the empire Kars, Ardahan and Batum; his brother Mehmed VI Vahideddin followed him. On 30 October 1918 the empire signed the armistice of Mudros, and its troops left the Caucasus." />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_DESC" Text="Ottoman Empire" />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_SHORT_DESC" Text="Ottoman Empire" />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_ADJECTIVE" Text="Ottoman" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_OTTOMANS_TEXT" Text="Your Majesty, the treaty of Brest-Litovsk has given back Kars, Ardahan and Batum, lost to Russia in 1878, and the Third Army has taken them. Russias Caucasus army has dissolved; Georgia, Armenia and Azerbaijan have declared themselves states, and Enver Pashas Army of Islam is marching on Baku.[NEWLINE][NEWLINE]Keep the empire out of the Russian civil war. Hold the provinces of 1878 and eastern Anatolia, trade with whom you will; nobody can force you to fight, and you will fight nobody." />
+    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT" Text="The Gains of Brest-Litovsk" />
+    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS" Text="All melee naval units can capture defeated ships, and naval unit maintenance costs a third. The Ottoman Empire stays out of the Russian war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_1" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_2" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_3" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_4" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_5" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_6" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_7" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_1" Text="You attack the empire? Gallipoli was not so long ago." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_2" Text="This is a grave mistake." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_3" Text="The empire will defend itself." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_1" Text="The empire regrets it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_2" Text="So be it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_3" Text="Very well. The empire will defend itself." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_1" Text="Empires fall. Ours has fallen slowly." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_2" Text="Take what you will. The faith remains." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_3" Text="So it ends." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_ANGRY" Text="You will provide this." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_HAPPY" Text="Pay, and remain on good terms." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_NEUTRAL" Text="The empire asks for a contribution." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_1" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_2" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_3" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_4" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_5" Text="Out of the question." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_6" Text="Refused." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_7" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_1" Text="Mehmed Reshad, Sultan of the Ottomans, Caliph of the faithful." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_2" Text="Welcome to the Sublime State. The empire watches the war in Russia, and stays out of it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_3" Text="The Sublime Porte receives you." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_1" Text="Go in peace." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_2" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_3" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_4" Text="Go in peace." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_5" Text="Farewell." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_6" Text="Until the next time." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_7" Text="Go in peace." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_1" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_2" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_3" Text="What brings you to the Porte?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_4" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_5" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_6" Text="What brings you to the Porte?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_7" Text="Yes?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_1" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_2" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_3" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_4" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_5" Text="I am listening." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_6" Text="Speak." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_7" Text="Go on." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LOSEWAR_1" Text="Peace. The empire wants nothing else." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_ANGRY" Text="An offer." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_HAPPY" Text="Consider this." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_NEUTRAL" Text="A proposal from the Porte." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_ANGRY" Text="Unacceptable." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_HAPPY" Text="The empire cannot accept that." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_ANGRY" Text="Done." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_HAPPY" Text="Yes." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_NEUTRAL" Text="Agreed." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_ANGRY" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_HAPPY" Text="The empire pays nobody." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_NEUTRAL" Text="No." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_ANGRY" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_HAPPY" Text="Very well." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_NEUTRAL" Text="Take it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_1" Text="The empire does not answer threats." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_2" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_3" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_4" Text="The empire does not answer threats." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_5" Text="Careful." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_6" Text="You would regret it." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WINWAR_1" Text="The frontier is secure." />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_0" Text="Constantinople" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_1" Text="Ankara" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_2" Text="Samsun" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_3" Text="Erzurum" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_4" Text="Trebizond" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_5" Text="Batum" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_6" Text="Kars" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_7" Text="Sivas" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_8" Text="Ardahan" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_9" Text="Erzincan" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_FINLAND" Text="Finland" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_FINLAND" Text="Helsinki" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_ESTONIA" Text="Estonia" />
@@ -493,10 +584,6 @@
     <Replace Tag="TXT_KEY_CITY_RUS1918_AZERBAIJAN" Text="Baku" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_ARMENIA" Text="Armenia" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_ARMENIA" Text="Erivan" />
-    <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_OTTOMAN" Text="Ottoman Empire" />
-    <Replace Tag="TXT_KEY_CITY_RUS1918_OTTOMAN" Text="Kars" />
-    <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_PERSIA" Text="Persia" />
-    <Replace Tag="TXT_KEY_CITY_RUS1918_PERSIA" Text="Tabriz" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_BUKHARA" Text="Emirate of Bukhara" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_BUKHARA" Text="Bukhara" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_KHIVA" Text="Khanate of Khiva" />
@@ -505,14 +592,14 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_VSEVOBUCH_TEXT" Text="The Central Executive Committee abolishes the volunteer principle: workers and peasants of the central provinces are called up by decree, and the Red Guards become the Red Army. Moscow receives three rifle divisions and 500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_LATVIANS_TITLE" Text="The Latvian Riflemen" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_LATVIANS_TEXT" Text="The most disciplined regiments of the old army put down the Left SR rising in Moscow and become the backbone of the Red Army. Two veteran divisions join in Moscow." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_SVIYAZHSK_TITLE" Text="Trotsky&#x27;s train at Sviyazhsk" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_SVIYAZHSK_TEXT" Text="The People&#x27;s Commissar for War arrives on the Kazan front in his armoured train, shoots deserters and commissars alike and turns a rout into an army. A Great General and an armoured train appear at Kazan." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_SVIYAZHSK_TITLE" Text="Trotskys train at Sviyazhsk" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_SVIYAZHSK_TEXT" Text="The Peoples Commissar for War arrives on the Kazan front in his armoured train, shoots deserters and commissars alike and turns a rout into an army. A Great General and an armoured train appear at Kazan." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_BREST_TITLE" Text="Brest-Litovsk annulled" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_BREST_TEXT" Text="Germany has surrendered in the west. The Soviet government tears up the Brest-Litovsk treaty and claims everything the Germans are leaving behind. The RSFSR receives 1000 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_UKRWAR_TITLE" Text="The Ukrainian Soviet offensive" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_UKRWAR_TEXT" Text="With the Germans gone, the Ukrainian Soviet Government in Kursk proclaims itself and the Red Army crosses the border. The RSFSR is at war with the Ukrainian State." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_KONARMIYA_TITLE" Text="The First Cavalry Army" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_KONARMIYA_TEXT" Text="Budyonny&#x27;s cavalry corps becomes an army: four divisions of horsemen with tachankas and armoured cars, the answer to the Cossack raids. They muster at Voronezh." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_RED_KONARMIYA_TEXT" Text="Budyonnys cavalry corps becomes an army: four divisions of horsemen with tachankas and armoured cars, the answer to the Cossack raids. They muster at Voronezh." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_NEP_TITLE" Text="The New Economic Policy" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_NEP_TEXT" Text="The Tenth Party Congress replaces grain requisitioning with a tax in kind and lets the markets reopen. The country begins to breathe. The RSFSR receives 1500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_RED_MOBILIZATION_TITLE" Text="Mobilisation" />
@@ -520,25 +607,25 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_KUBAN_TITLE" Text="The Second Kuban Campaign" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_KUBAN_TEXT" Text="Denikin leads the Volunteer Army out of the Don steppe against the Red North Caucasus. Two Volunteer regiments and two Don Cossack regiments join at Novocherkassk." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_AFSR_TITLE" Text="The Armed Forces of South Russia" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_AFSR_TEXT" Text="The Don Army submits to Denikin&#x27;s command: Volunteers, Don and Kuban Cossacks under one staff. The South receives 1000 gold and a Great General." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_AFSR_TEXT" Text="The Don Army submits to Denikins command: Volunteers, Don and Kuban Cossacks under one staff. The South receives 1000 gold and a Great General." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_BRITISH_TITLE" Text="British tanks at Novorossiysk" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_BRITISH_TEXT" Text="The first Mark V tanks and RAF squadrons are unloaded in Novorossiysk with uniforms for a hundred thousand men. The South receives two tanks, two squadrons and 1500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_MOSCOW_DIRECTIVE_TITLE" Text="The Moscow Directive" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_MOSCOW_DIRECTIVE_TEXT" Text="From Tsaritsyn Denikin orders the march on Moscow on three axes. Fresh Volunteer regiments and Kuban cavalry muster at Kharkov, or at the capital if Kharkov is not held." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_MAMONTOV_TITLE" Text="Mamontov&#x27;s raid" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_MAMONTOV_TITLE" Text="Mamontovs raid" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_MAMONTOV_TEXT" Text="Six thousand Don Cossacks break through the Red front and ride for Tambov and Voronezh, wrecking the railways behind the Red armies. Three cavalry regiments appear at Novocherkassk." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_WRANGEL_TITLE" Text="Wrangel takes command" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_WRANGEL_TEXT" Text="After the Novorossiysk disaster Denikin resigns and Baron Wrangel reorganises the remnant in Crimea as the Russian Army. The South receives 800 gold and two regiments at Sevastopol." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_ENTENTE_TITLE" Text="Allied supplies" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SOUTH_ENTENTE_TEXT" Text="Another convoy of British and French stores reaches the Black Sea ports. The South receives 600 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_KOMUCH_TITLE" Text="Komuch in Samara" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_KOMUCH_TEXT" Text="Members of the dispersed Constituent Assembly proclaim a government in Samara under Czech protection and begin raising the People&#x27;s Army. Siberia receives three regiments and 500 gold." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_KOMUCH_TEXT" Text="Members of the dispersed Constituent Assembly proclaim a government in Samara under Czech protection and begin raising the Peoples Army. Siberia receives three regiments and 500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_KOLCHAK_TITLE" Text="Supreme Ruler" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_KOLCHAK_TEXT" Text="A coup in Omsk sweeps away the Directory and makes Admiral Kolchak Supreme Ruler of Russia. Siberia receives 1500 gold and a Great General." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_ENTENTE_TITLE" Text="British supplies via Vladivostok" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_ENTENTE_TEXT" Text="Trains of British rifles, guns and uniforms reach Omsk from the Pacific. Siberia receives 2000 gold, two batteries and two machine-gun companies." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_SPRING_TITLE" Text="The spring offensive" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_SPRING_TEXT" Text="Kolchak&#x27;s Western Army breaks the Red front and drives for the Volga. Fresh regiments and Orenburg Cossacks muster at Ufa, or at the capital if Ufa is lost." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_SPRING_TEXT" Text="Kolchaks Western Army breaks the Red front and drives for the Volga. Fresh regiments and Orenburg Cossacks muster at Ufa, or at the capital if Ufa is lost." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_ENTENTE2_TITLE" Text="Allied recognition" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_ENTENTE2_TEXT" Text="The Allied powers promise to recognise the Omsk government in exchange for democratic guarantees. Siberia receives 1500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_VLADIVOSTOK_TITLE" Text="The Trans-Siberian lifeline" />
@@ -550,62 +637,61 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_NWCORPS_TITLE" Text="The Northern Corps" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_NWCORPS_TEXT" Text="Russian volunteers in Estonia form a corps under Rodzianko and strike at Yamburg and Pskov. Three regiments, a cavalry regiment and a Great General appear at Reval." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_EVACUATION_TITLE" Text="The Allies leave" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_EVACUATION_TEXT" Text="London has had enough: the last British and American troops sail from Arkhangelsk, leaving General Miller&#x27;s Russians to hold the North alone. Up to five Allied units withdraw and the North loses 500 gold." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_EVACUATION_TEXT" Text="London has had enough: the last British and American troops sail from Arkhangelsk, leaving General Millers Russians to hold the North alone. Up to five Allied units withdraw and the North loses 500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_PETROGRAD_TITLE" Text="Yudenich marches on Petrograd" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_NORTH_PETROGRAD_TEXT" Text="The Northwestern Army, with British tanks and Estonian support, drives for Petrograd and reaches Pulkovo Heights. Three regiments and a tank appear at Reval; the North receives 800 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ARMISTICE_TITLE" Text="The Germans go home" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ARMISTICE_TEXT" Text="The armistice at Compiegne ends the war in the west, and the German divisions start boarding trains for home. The Hetman&#x27;s protection is gone, Petliura&#x27;s Directory rises at Belaya Tserkov. German garrisons leave, insurgents appear at Vinnitsa, the treasury loses 500 gold." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ARMISTICE_TEXT" Text="The armistice at Compiegne ends the war in the west, and the German divisions start boarding trains for home. The Hetmans protection is gone, Petliuras Directory rises at Belaya Tserkov. German garrisons leave, insurgents appear at Vinnitsa, the treasury loses 500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_DIRECTORY_TITLE" Text="The Directory enters Kiev" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_DIRECTORY_TEXT" Text="Skoropadsky abdicates and leaves with the Germans; the Sich Riflemen bring Petliura&#x27;s Directory into Kiev. Two regiments of Sich Riflemen join the Ukrainian army." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_DIRECTORY_TEXT" Text="Skoropadsky abdicates and leaves with the Germans; the Sich Riflemen bring Petliuras Directory into Kiev. Two regiments of Sich Riflemen join the Ukrainian army." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ZLUKA_TITLE" Text="The Act of Unity" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ZLUKA_TEXT" Text="The West Ukrainian People&#x27;s Republic unites with the Directory on St Sophia Square. Two regiments of the Galician Army join at Tarnopol." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ZLUKA_TEXT" Text="The West Ukrainian Peoples Republic unites with the Directory on St Sophia Square. Two regiments of the Galician Army join at Tarnopol." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TITLE" Text="The Warsaw agreement" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TEXT" Text="Petliura cedes Galicia and Volhynia to Poland in exchange for an alliance against the Reds. Ukraine and Poland become friends; Ukraine receives 500 gold." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TEXT" Text="Petliura gives up Galicia and western Volhynia to Poland; in return Warsaw recognises the Directory and arms its army. Poland stays out of the Russian war, but Ukraine and Poland become friends; Ukraine receives 500 gold." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_KIEV_TITLE" Text="The Kiev offensive" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_KIEV_TEXT" Text="Petliuras army, rearmed with Polish rifles and guns, marches on Kiev. Two divisions of the Ukrainian Peoples Army and a cavalry regiment muster at Vinnitsa; Ukraine receives 500 gold." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_INDEPENDENCE_TITLE" Text="Poland reborn" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_INDEPENDENCE_TEXT" Text="Pilsudski returns from Magdeburg, the Regency Council hands him the army and the Germans leave Warsaw. Poland receives three regiments and 1500 gold." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_WAR_TITLE" Text="Bereza Kartuska" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_WAR_TEXT" Text="Polish and Soviet troops meet in the former German zone and fire the first shots of the Polish-Soviet War. Poland is at war with the RSFSR." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_HALLER_TITLE" Text="The Blue Army" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_HALLER_TEXT" Text="General Haller&#x27;s army, raised in France and equipped by the French, arrives by rail with tanks, aircraft and seventy thousand men. Poland receives four veteran regiments, two batteries and a squadron." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_HALLER_TEXT" Text="General Hallers army, raised in France and equipped by the French, arrives by rail with tanks, aircraft and seventy thousand men. Poland receives four veteran regiments, two batteries and a squadron." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_GREATER_POLAND_TITLE" Text="The Greater Poland Army" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_GREATER_POLAND_TEXT" Text="The uprising in Poznan has won; its army joins the republic. Two regiments muster at Lodz." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_KIEV_TITLE" Text="The Kiev offensive" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_KIEV_TEXT" Text="Pilsudski and Petliura march on Kiev. Uhlans and infantry muster at Lwow; Poland receives 800 gold." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_VOLUNTEERS_TITLE" Text="The Volunteer Army" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_VOLUNTEERS_TEXT" Text="With the Red Army at the Vistula, a hundred thousand volunteers enlist in a month. Three regiments and two cavalry regiments muster at Warsaw; Poland receives 1000 gold." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TITLE" Text="Grigoriev&#x27;s mutiny" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TITLE" Text="Grigorievs mutiny" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TEXT" Text="Ataman Grigoriev, who has already served the Hetman, Petliura and the Reds, turns on the Reds and loots the Kherson province. Insurgent bands appear around Elisavetgrad." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TITLE" Text="The Tambov rising" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TEXT" Text="Antonov&#x27;s peasants rise against grain requisitioning and raise an army of tens of thousands in the Tambov province. Partisan bands appear around Tambov." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TEXT" Text="Antonovs peasants rise against grain requisitioning and raise an army of tens of thousands in the Tambov province. Partisan bands appear around Tambov." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TITLE" Text="The government leaves Omsk" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TEXT" Text="Omsk is lost. The Council of Ministers of the Supreme Ruler moves east along the Trans-Siberian railway to Irkutsk, which becomes the capital of Siberia. As long as Siberia holds Irkutsk it fights on: whoever wants to win must hold Irkutsk as well as Omsk." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TITLE" Text="The Reds are beaten" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Moscow, the capital of the Soviet republic, is in White hands. The White South, Siberia and the Northern Region recognised one another only against the Bolsheviks; with the common enemy beaten, the agreement between them no longer binds them. Any of the three may now declare war on another; a domination victory still needs every original capital." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Moscow, the capital of the Soviet republic, is in White hands. The White South, Siberia and the Northern Region recognised one another only against the Bolsheviks; with the common enemy beaten, the agreement between them no longer binds them. Any of the three may now declare war on another; victory still needs the original capitals of the five war sides and Irkutsk." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_NEUTRAL_AT_WAR_TITLE" Text="A capital in neutral hands" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_NEUTRAL_AT_WAR_TEXT" Text="A neutral power now holds the original capital of one of the five war sides, or Irkutsk. Its permanent peace with the war sides is over: any of them may declare war on it and take the city back." />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_RED" Text="Russian SFSR" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SOUTH" Text="White South" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SIB" Text="Siberia" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_NORTH" Text="Northern Region" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_UKR" Text="Ukrainian State" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_POL" Text="Poland" />
+    <Replace Tag="TXT_KEY_RUS1918_SIDE_TUR" Text="Ottoman Empire" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_BARB" Text="Insurgents" />
     <Replace Tag="TXT_KEY_RUS1918_WEEK" Text="Week {1_Num}" />
     <Replace Tag="TXT_KEY_RUS1918_WEEK_TT" Text="Week {1_Num} of the Civil War, counted from 1 June 1918" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_TACHANKA" Text="Tachanka" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_TACHANKA_HELP" Text="Soviet replacement for the Gatling Gun. 3 [ICON_MOVES] Movement instead of 2." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_TACHANKA_STRATEGY" Text="The Tachanka is a machine gun on a horse cart: as strong as a Gatling Gun and a third faster. Bring it up behind the cavalry and the infantry to hold what they take." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_TACHANKA_TEXT" Text="The tachanka was a light sprung cart drawn by two to four horses, with a Maxim machine gun mounted to fire over the back. It became the emblem of the mobile war in the steppe: Nestor Makhno&#x27;s insurgent army in southern Ukraine made it famous, and the Red cavalry took it up in numbers, Budyonny&#x27;s First Cavalry Army above all. A tachanka could keep pace with the horsemen, wheel round and open fire in moments." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_TACHANKA_TEXT" Text="The tachanka was a light sprung cart drawn by two to four horses, with a Maxim machine gun mounted to fire over the back. It became the emblem of the mobile war in the steppe: Nestor Makhnos insurgent army in southern Ukraine made it famous, and the Red cavalry took it up in numbers, Budyonnys First Cavalry Army above all. A tachanka could keep pace with the horsemen, wheel round and open fire in moments." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_COLOURED" Text="Coloured Regiment" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_COLOURED_HELP" Text="White South replacement for the Great War Infantry. 54 [ICON_STRENGTH] Combat Strength instead of 50 and the Shock I promotion; 10% more expensive." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_COLOURED_STRATEGY" Text="The Coloured Regiments are the shock troops of the Volunteer Army: stronger and dearer than ordinary infantry. Lead every attack with them and leave the line to the Cossacks and the mobilised." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_COLOURED_TEXT" Text="The Kornilov, Markov, Drozdovsky and Alekseev regiments of the Volunteer Army were called the coloured units after the distinctive colours of their caps and shoulder boards. They were raised in 1917 and 1918 largely from officers serving in the ranks: the Kornilov Shock Regiment dated from the summer of 1917, Markov&#x27;s Officer Regiment fought through the Ice March of 1918, and Drozdovsky&#x27;s brigade marched some 1,200 km from the Romanian front to the Don that spring. Expanded into divisions, they led the 1919 drive on Moscow, and the Kornilov division took Oryol in October." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_COLOURED_TEXT" Text="The Kornilov, Markov, Drozdovsky and Alekseev regiments of the Volunteer Army were called the coloured units after the distinctive colours of their caps and shoulder boards. They were raised in 1917 and 1918 largely from officers serving in the ranks: the Kornilov Shock Regiment dated from the summer of 1917, Markovs Officer Regiment fought through the Ice March of 1918, and Drozdovskys brigade marched some 1,200 km from the Romanian front to the Don that spring. Expanded into divisions, they led the 1919 drive on Moscow, and the Kornilov division took Oryol in October." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_ARMOURED_TRAIN" Text="Armoured Train" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_ARMOURED_TRAIN_HELP" Text="Siberian replacement for the Artillery. 30 [ICON_STRENGTH] Combat Strength instead of 21 and 3 [ICON_MOVES] Movement instead of 2; 10% more expensive." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_ARMOURED_TRAIN_STRATEGY" Text="The Armoured Train hits as hard as Artillery, defends itself better and moves faster. Use it to shell the enemy from behind the infantry, and move it along the railway to where the front breaks." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_ARMOURED_TRAIN_TEXT" Text="In May 1918 the Czechoslovak Legion, some forty thousand former Austro-Hungarian soldiers strung out along the Trans-Siberian on their way to Vladivostok, rose against the Soviets and within weeks held the railway from the Volga to the Pacific. Its war was fought along the line, and its spearheads were armoured trains: some improvised in the railway workshops from flatcars, sandbags and boiler plate, some captured from the Red Guards. The best known, Orlik, had begun life in 1916 as the Russian army&#x27;s Zaamurets." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_ARMOURED_TRAIN_TEXT" Text="In May 1918 the Czechoslovak Legion, some forty thousand former Austro-Hungarian soldiers strung out along the Trans-Siberian on their way to Vladivostok, rose against the Soviets and within weeks held the railway from the Volga to the Pacific. Its war was fought along the line, and its spearheads were armoured trains: some improvised in the railway workshops from flatcars, sandbags and boiler plate, some captured from the Red Guards. The best known, Orlik, had begun life in 1916 as the Russian armys Zaamurets." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_MARK_V" Text="Mark V Tank" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_MARK_V_HELP" Text="Northern Region replacement for the Landship. 65 [ICON_STRENGTH] Combat Strength instead of 60, but 3 [ICON_MOVES] Movement instead of 4." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_MARK_V_STRATEGY" Text="The Mark V is a slow, heavy tank that breaks a line the infantry cannot. Send it against entrenched positions and towns, with infantry beside it." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_MARK_V_TEXT" Text="The Mark V, the last of the British rhomboid heavy tanks of the World War, entered service in 1918; it was the first that one driver could steer alone. In 1919 Britain shipped tanks with instructors to the White armies: most went to the south through Novorossiysk, and a small detachment went to Yudenich&#x27;s Northwestern Army in Estonia, whose tanks joined its October advance on Petrograd." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_MARK_V_TEXT" Text="The Mark V, the last of the British rhomboid heavy tanks of the World War, entered service in 1918; it was the first that one driver could steer alone. In 1919 Britain shipped tanks with instructors to the White armies: most went to the south through Novorossiysk, and a small detachment went to Yudenichs Northwestern Army in Estonia, whose tanks joined its October advance on Petrograd." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_SERDIUK" Text="Serdiuk Division" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_SERDIUK_HELP" Text="Ukrainian replacement for the Great War Infantry. 52 [ICON_STRENGTH] Combat Strength instead of 50 and the Cover I promotion (+25% defence against ranged attacks); a little more expensive (340 [ICON_PRODUCTION])." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_SERDIUK_STRATEGY" Text="The Serdiuk Division is a guard infantry that holds well under shelling. Put it in the cities and on the lines the enemy artillery will hit first." />
@@ -613,15 +699,15 @@
     <Replace Tag="TXT_KEY_UNIT_RUS1918_UHLAN" Text="Uhlans" />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_UHLAN_HELP" Text="Polish replacement for the Lancer. 32 [ICON_STRENGTH] Combat Strength instead of 25; a little more expensive (200 [ICON_PRODUCTION])." />
     <Replace Tag="TXT_KEY_UNIT_RUS1918_UHLAN_STRATEGY" Text="The Uhlans are the Polish cavalry: fast and strong for horsemen, but no match for entrenched infantry. Use them to raid, to pursue and to hit the enemy where the line is thin." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_UHLAN_TEXT" Text="The uhlan regiments of the reborn Polish Army were raised from 1918 from the Legions, from Polish units of the three partitioning armies and from volunteers, and they kept the lance and the traditions of the Polish cavalry. In the war of 1920 they fought the Soviet cavalry on its own terms: at Komarow on 31 August 1920 Polish cavalry defeated Budyonny&#x27;s First Cavalry Army in one of the last great cavalry battles in Europe." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_UHLAN_TEXT" Text="The uhlan regiments of the reborn Polish Army were raised from 1918 from the Legions, from Polish units of the three partitioning armies and from volunteers, and they kept the lance and the traditions of the Polish cavalry. In the war of 1920 they fought the Soviet cavalry on its own terms: at Komarow on 31 August 1920 Polish cavalry defeated Budyonnys First Cavalry Army in one of the last great cavalry battles in Europe." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_VOENKOMAT" Text="Military Commissariat" />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_VOENKOMAT_HELP" Text="Soviet replacement for the Barracks. +15% [ICON_PRODUCTION] Production of land units as well, and no maintenance." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_VOENKOMAT_STRATEGY" Text="The Military Commissariat trains new units like Barracks and raises them faster. Build it in every city that sends men to the front." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_VOENKOMAT_TEXT" Text="A decree of the Council of People&#x27;s Commissars of 8 April 1918 set up military commissariats in every volost, uezd, governorate and military district. They registered the men liable for service, carried out the mobilisations that followed the decree on compulsory service of 29 May 1918, and turned the volunteer Red Army into a conscript army of millions." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_VOENKOMAT_TEXT" Text="A decree of the Council of Peoples Commissars of 8 April 1918 set up military commissariats in every volost, uezd, governorate and military district. They registered the men liable for service, carried out the mobilisations that followed the decree on compulsory service of 29 May 1918, and turned the volunteer Red Army into a conscript army of millions." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_STANITSA" Text="Cossack Stanitsa" />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_STANITSA_HELP" Text="White South replacement for the Stable. Mounted units built here get +15 XP, and no maintenance." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_STANITSA_STRATEGY" Text="The Cossack Stanitsa trains horsemen who start their war already promoted. Build it in the Don and Kuban towns with horses nearby." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_STANITSA_TEXT" Text="The stanitsa was the self-governing village of the Cossack hosts, whose men owed the state military service with their own horse and equipment in exchange for their land. The Don and Kuban stanitsas rose against the Soviets in the spring of 1918 and gave the White South the bulk of its cavalry; Krasnov&#x27;s Don Army and the Kuban regiments fought beside the Volunteers to the end of the war." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_STANITSA_TEXT" Text="The stanitsa was the self-governing village of the Cossack hosts, whose men owed the state military service with their own horse and equipment in exchange for their land. The Don and Kuban stanitsas rose against the Soviets in the spring of 1918 and gave the White South the bulk of its cavalry; Krasnovs Don Army and the Kuban regiments fought beside the Volunteers to the end of the war." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_RAILWAY_WORKSHOPS" Text="Railway Workshops" />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_RAILWAY_WORKSHOPS_HELP" Text="Siberian replacement for the Workshop. +3 [ICON_PRODUCTION] Production instead of +2, and 1 [ICON_GOLD] maintenance instead of 2." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_RAILWAY_WORKSHOPS_STRATEGY" Text="The Railway Workshops are the industry of Siberia. Build them in the towns along the Trans-Siberian." />
@@ -629,7 +715,7 @@
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUPPLY_BASE" Text="Allied Supply Base" />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUPPLY_BASE_HELP" Text="Northern Region replacement for the Seaport. +2 [ICON_PRODUCTION] Production as well, and cheaper (200 [ICON_PRODUCTION] instead of 250)." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUPPLY_BASE_STRATEGY" Text="The Allied Supply Base turns a harbour into a depot for Allied munitions. Build it in Arkhangelsk and Murmansk first." />
-    <Replace Tag="TXT_KEY_CIV5_RUS1918_SUPPLY_BASE_TEXT" Text="The Allies first came to Murmansk and Arkhangelsk to guard the war stores they had shipped to Russia since 1914, a great mass of munitions, metal and equipment piled on the quays. From 1918 the two ports became the bases of the Allied intervention in the north, and through them came the guns, uniforms and food of the Northern Region&#x27;s army until the Allies left in the autumn of 1919." />
+    <Replace Tag="TXT_KEY_CIV5_RUS1918_SUPPLY_BASE_TEXT" Text="The Allies first came to Murmansk and Arkhangelsk to guard the war stores they had shipped to Russia since 1914, a great mass of munitions, metal and equipment piled on the quays. From 1918 the two ports became the bases of the Allied intervention in the north, and through them came the guns, uniforms and food of the Northern Regions army until the Allies left in the autumn of 1919." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUGAR_MILL" Text="Sugar Refinery" />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUGAR_MILL_HELP" Text="Ukrainian replacement for the Windmill. +2 [ICON_GOLD] Gold as well." />
     <Replace Tag="TXT_KEY_BUILDING_RUS1918_SUGAR_MILL_STRATEGY" Text="The Sugar Refinery adds gold to the production of a Windmill. Build it in the farming towns of the Right Bank and the Left Bank." />
@@ -1044,9 +1130,9 @@
     <Replace Tag="TXT_KEY_CIV_POLAND_DESC" Text="Польская Республика" />
     <Replace Tag="TXT_KEY_CIV_POLAND_SHORT_DESC" Text="Польша" />
     <Replace Tag="TXT_KEY_CIV_POLAND_ADJECTIVE" Text="Польский" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_POLAND_TEXT" Text="Комендант Пилсудский, Польши ещё нет; она появится в ноябре. Пока у вас Регентский совет в Варшаве, кадры легионов и уверенность, что немецкая оккупация кончается и что ни Берлин, ни Москва не станут чертить ваши границы за вас.[NEWLINE][NEWLINE]Соберите армию, удержите Львов, возьмите Вильно и Минск, решите, как далеко на восток пройдёт граница и идти ли с Петлюрой на Киев, а когда летом 1920 года Красная армия повернёт на запад, удержите Варшаву." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_POLAND_TEXT" Text="Комендант Пилсудский, Польши ещё нет; она появится в ноябре. Пока у вас Регентский совет в Варшаве, кадры легионов и уверенность, что немецкая оккупация кончается и что ни Берлин, ни Москва не станут чертить ваши границы за вас.[NEWLINE][NEWLINE]Удержите Польшу вне русской войны. Соберите армию, постройте государство, торгуйте с кем хотите; заставить вас воевать никто не может, и вы не воюете ни с кем." />
     <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY_SHORT" Text="Чудо на Висле" />
-    <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY" Text="Великие полководцы появляются на 50% быстрее и дают юнитам рядом на 15% больше [ICON_STRENGTH] боевой силы." />
+    <Replace Tag="TXT_KEY_TRAIT_SOLIDARITY" Text="Великие полководцы появляются на 50% быстрее и дают юнитам рядом на 15% больше [ICON_STRENGTH] боевой силы. Польша остаётся вне русской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_AGREE_SHORT_3" Text="Хорошо." />
@@ -1113,6 +1199,97 @@
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WARBLUFF_3" Text="Пожалеете." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WINWAR_1" Text="Польша в безопасности. Граница там, где мы её провели." />
     <Replace Tag="TXT_KEY_LEADER_CASIMIR_WINWAR_2" Text="Победа. Теперь строить государство." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN" Text="Мехмед V Решад" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_PEDIA" Text="Мехмед V Решад (1844-1918), сын султана Абдул-Меджида, тридцать лет провёл в затворничестве при своём брате Абдул-Хамиде II и взошёл на престол в апреле 1909 года, когда младотурки свергли Абдул-Хамида. Конституционный монарх почти без власти, он царствовал, пока правил комитет «Единение и прогресс», а с 1913 года его триумвират Энвер-, Талаат- и Джемаль-паши; в ноябре 1914 года он провозгласил священную войну, которая ввела империю в мировую войну на стороне Германии.[NEWLINE][NEWLINE]Он умер 3 июля 1918 года, через месяц после того, как Батумские договоры отдали империи Карс, Ардаган и Батум; ему наследовал брат Мехмед VI Вахидеддин. 30 октября 1918 года империя подписала Мудросское перемирие, и её войска ушли с Кавказа." />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_DESC" Text="Османская империя" />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_SHORT_DESC" Text="Османская империя" />
+    <Replace Tag="TXT_KEY_CIV_OTTOMAN_ADJECTIVE" Text="Османский" />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_OTTOMANS_TEXT" Text="Ваше величество, Брест-Литовский договор вернул Карс, Ардаган и Батум, потерянные в 1878 году, и Третья армия их заняла. Кавказская армия России распалась; Грузия, Армения и Азербайджан объявили себя государствами, а Армия ислама Энвер-паши идёт на Баку.[NEWLINE][NEWLINE]Удержите империю вне русской гражданской войны. Держите области 1878 года и восточную Анатолию, торгуйте с кем хотите; заставить вас воевать никто не может, и вы не воюете ни с кем." />
+    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS_SHORT" Text="Плоды Брест-Литовска" />
+    <Replace Tag="TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS" Text="Все рукопашные корабли могут захватывать побеждённые суда, а содержание флота стоит втрое меньше. Османская империя остаётся вне русской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_1" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_2" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_3" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_4" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_5" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_6" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_AGREE_SHORT_7" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_1" Text="Вы напали на империю? Галлиполи было не так давно." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_2" Text="Это тяжёлая ошибка." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_ATTACKED_3" Text="Империя будет защищаться." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_1" Text="Империя сожалеет об этом." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_2" Text="Пусть так." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_3" Text="Хорошо. Империя будет защищаться." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_1" Text="Империи падают. Наша падала долго." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_2" Text="Берите что хотите. Вера останется." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_3" Text="Так всё кончается." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_ANGRY" Text="Вы это дадите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_HAPPY" Text="Платите и оставайтесь в добрых отношениях." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_NEUTRAL" Text="Империя просит взнос." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_1" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_2" Text="Об этом не может быть и речи." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_3" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_4" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_5" Text="Об этом не может быть и речи." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_6" Text="Отказ." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DISAGREE_SHORT_7" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_1" Text="Мехмед Решад, султан османов, халиф правоверных." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_2" Text="Добро пожаловать в Высокое государство. Империя следит за войной в России и остаётся вне её." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_FIRSTGREETING_3" Text="Блистательная Порта принимает вас." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_1" Text="Ступайте с миром." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_2" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_3" Text="До встречи." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_4" Text="Ступайте с миром." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_5" Text="Прощайте." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_6" Text="До встречи." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GOODBYE_7" Text="Ступайте с миром." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_1" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_2" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_3" Text="Что привело вас к Порте?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_4" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_5" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_6" Text="Что привело вас к Порте?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_GREETING_7" Text="Да?" />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_1" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_2" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_3" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_4" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_5" Text="Слушаю." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_6" Text="Говорите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LETSHEARIT_7" Text="Продолжайте." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_LOSEWAR_1" Text="Мир. Империи больше ничего не нужно." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_ANGRY" Text="Предложение." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_HAPPY" Text="Рассмотрите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADEREQUEST_NEUTRAL" Text="Предложение от Порты." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_ANGRY" Text="Неприемлемо." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_HAPPY" Text="Империя не может на это согласиться." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_ANGRY" Text="Договорились." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_HAPPY" Text="Да." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRADE_YES_NEUTRAL" Text="Согласен." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_ANGRY" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_HAPPY" Text="Империя никому не платит." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_NO_NEUTRAL" Text="Нет." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_ANGRY" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_HAPPY" Text="Хорошо." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_TRIBUTE_YES_NEUTRAL" Text="Берите." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_1" Text="Империя не отвечает на угрозы." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_2" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_3" Text="Пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_4" Text="Империя не отвечает на угрозы." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_5" Text="Осторожнее." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_6" Text="Пожалеете." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WINWAR_1" Text="Граница в безопасности." />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_0" Text="Константинополь" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_1" Text="Анкара" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_2" Text="Самсун" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_3" Text="Эрзурум" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_4" Text="Трапезунд" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_5" Text="Батум" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_6" Text="Карс" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_7" Text="Сивас" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_8" Text="Ардаган" />
+    <Replace Tag="TXT_KEY_CITY_NAME_RUS1918_TUR_9" Text="Эрзинджан" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_FINLAND" Text="Финляндия" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_FINLAND" Text="Гельсингфорс" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_ESTONIA" Text="Эстония" />
@@ -1131,10 +1308,6 @@
     <Replace Tag="TXT_KEY_CITY_RUS1918_AZERBAIJAN" Text="Баку" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_ARMENIA" Text="Армения" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_ARMENIA" Text="Эривань" />
-    <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_OTTOMAN" Text="Османская империя" />
-    <Replace Tag="TXT_KEY_CITY_RUS1918_OTTOMAN" Text="Карс" />
-    <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_PERSIA" Text="Персия" />
-    <Replace Tag="TXT_KEY_CITY_RUS1918_PERSIA" Text="Тебриз" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_BUKHARA" Text="Бухарский эмират" />
     <Replace Tag="TXT_KEY_CITY_RUS1918_BUKHARA" Text="Бухара" />
     <Replace Tag="TXT_KEY_CITYSTATE_RUS1918_KHIVA" Text="Хивинское ханство" />
@@ -1198,19 +1371,15 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ZLUKA_TITLE" Text="Акт Злуки" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_ZLUKA_TEXT" Text="Западно-Украинская Народная Республика объединяется с Директорией на Софийской площади. Два полка Галицкой армии присоединяются в Тарнополе." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TITLE" Text="Варшавский договор" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TEXT" Text="Петлюра уступает Польше Галицию и Волынь в обмен на союз против красных. Украина и Польша становятся друзьями; Украина получает 500 золота." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_WARSAW_TEXT" Text="Петлюра отказывается от Галиции и Западной Волыни в пользу Польши; в ответ Варшава признаёт Директорию и вооружает её армию. Польша остаётся вне русской войны, но Украина и Польша становятся друзьями; Украина получает 500 золота." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_KIEV_TITLE" Text="Киевский поход" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_UKR_KIEV_TEXT" Text="Армия Петлюры, перевооружённая польскими винтовками и пушками, идёт на Киев. Две дивизии Армии УНР и кавалерийский полк собираются в Виннице; Украина получает 500 золота." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_INDEPENDENCE_TITLE" Text="Возрождение Польши" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_INDEPENDENCE_TEXT" Text="Пилсудский возвращается из Магдебурга, Регентский совет передаёт ему армию, немцы уходят из Варшавы. Польша получает три полка и 1500 золота." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_WAR_TITLE" Text="Берёза-Картузская" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_WAR_TEXT" Text="Польские и советские части сталкиваются в бывшей немецкой зоне и делают первые выстрелы советско-польской войны. Польша в войне с РСФСР." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_HALLER_TITLE" Text="Голубая армия" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_HALLER_TEXT" Text="Армия генерала Галлера, набранная во Франции и снаряжённая французами, прибывает по железной дороге с танками, самолётами и семьюдесятью тысячами солдат. Польша получает четыре ветеранских полка, две батареи и эскадрилью." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_GREATER_POLAND_TITLE" Text="Великопольская армия" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_POL_GREATER_POLAND_TEXT" Text="Познанское восстание победило; его армия входит в состав республики. Два полка собираются в Лодзи." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_KIEV_TITLE" Text="Киевская операция" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_KIEV_TEXT" Text="Пилсудский и Петлюра идут на Киев. Уланы и пехота собираются во Львове; Польша получает 800 золота." />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_VOLUNTEERS_TITLE" Text="Добровольческая армия" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_POL_VOLUNTEERS_TEXT" Text="Красная армия у Вислы, и за месяц записываются сто тысяч добровольцев. Три полка и два кавалерийских полка собираются в Варшаве; Польша получает 1000 золота." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TITLE" Text="Мятеж Григорьева" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_GRIGORIEV_TEXT" Text="Атаман Григорьев, успевший послужить гетману, Петлюре и красным, поворачивает против красных и грабит Херсонщину. Повстанческие отряды появляются вокруг Елисаветграда." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_BARB_TAMBOV_TITLE" Text="Тамбовское восстание" />
@@ -1218,13 +1387,16 @@
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TITLE" Text="Правительство покидает Омск" />
     <Replace Tag="TXT_KEY_RUS1918_EVT_SIB_IRKUTSK_TEXT" Text="Омск потерян. Совет министров Верховного правителя уходит по Транссибу на восток, в Иркутск, который становится столицей Сибири. Пока Сибирь держит Иркутск, она продолжает борьбу: чтобы победить, нужно взять и Омск, и Иркутск." />
     <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TITLE" Text="Красные разбиты" />
-    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Москва, столица Советской республики, в руках белых. Белый Юг, Сибирь и Северная область признавали друг друга только против большевиков; теперь, когда общий враг разбит, соглашение между ними их больше не связывает. Каждое из трёх правительств может объявить войну другому; для победы господством по-прежнему нужны все изначальные столицы." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_WHITE_ALLIANCE_END_TEXT" Text="Москва, столица Советской республики, в руках белых. Белый Юг, Сибирь и Северная область признавали друг друга только против большевиков; теперь, когда общий враг разбит, соглашение между ними их больше не связывает. Каждое из трёх правительств может объявить войну другому; для победы по-прежнему нужны изначальные столицы всех пяти воюющих сторон и Иркутск." />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_NEUTRAL_AT_WAR_TITLE" Text="Столица в нейтральных руках" />
+    <Replace Tag="TXT_KEY_RUS1918_EVT_NEUTRAL_AT_WAR_TEXT" Text="Нейтральная держава теперь владеет изначальной столицей одной из пяти воюющих сторон или Иркутском. Её вечный мир с воюющими сторонами окончен: любая из них может объявить ей войну и вернуть город." />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_RED" Text="РСФСР" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SOUTH" Text="Белый Юг" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_SIB" Text="Сибирь" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_NORTH" Text="Северная область" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_UKR" Text="Украинская Держава" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_POL" Text="Польша" />
+    <Replace Tag="TXT_KEY_RUS1918_SIDE_TUR" Text="Османская империя" />
     <Replace Tag="TXT_KEY_RUS1918_SIDE_BARB" Text="Повстанцы" />
     <Replace Tag="TXT_KEY_RUS1918_WEEK" Text="Неделя {1_Num}" />
     <Replace Tag="TXT_KEY_RUS1918_WEEK_TT" Text="Неделя {1_Num} Гражданской войны, счёт с 1 июня 1918 года" />

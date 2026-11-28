@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 -- Russia 1918 scenario load screen
 -- Modelled on Firaxis' scenario load screens (Korea / Civil War):
--- picks the scenario map, locks the civ list to the five factions,
+-- picks the scenario map, locks the civ list to the five war sides (Poland and the Ottoman Empire stay AI),
 -- lets the player choose a side and a difficulty, and starts the game.
 ----------------------------------------------------------------
 include( "IconSupport" );
@@ -15,15 +15,13 @@ ktScenario = {
 	[0] = { Civ = "CIVILIZATION_RUSSIA", Name = "Russian SFSR", Leader = "Vladimir Lenin",
 		Blurb = "1 June 1918. The revolution holds Moscow, Petrograd and the heart of the country, and nothing else is certain: the Czechoslovak Legion has seized the Trans-Siberian, the Don has risen, the Germans sit in Kiev and the Allies are landing in the north.[NEWLINE][NEWLINE]You have the railways, the factories and the manpower of central Russia. Hold the Volga, build the Red Army from the Red Guards, and strike the Whites one front at a time before they can join hands." },
 	[1] = { Civ = "CIVILIZATION_GERMANY", Name = "White South", Leader = "Anton Denikin",
-		Blurb = "The Volunteer Army is nine thousand officers and cadets in the Don steppe; Krasnov's Cossacks hold Novocherkassk and Rostov. Kuban is Red, Tsaritsyn is Red, and between you and Siberia lies the whole Volga.[NEWLINE][NEWLINE]Take Ekaterinodar and the Kuban, win the Cossacks, open the Black Sea ports to British tanks, and march on Moscow before the Reds learn to fight." },
+		Blurb = "The Volunteer Army is nine thousand officers and cadets in the Don steppe; Krasnovs Cossacks hold Novocherkassk and Rostov. Kuban is Red, Tsaritsyn is Red, and between you and Siberia lies the whole Volga.[NEWLINE][NEWLINE]Take Ekaterinodar and the Kuban, win the Cossacks, open the Black Sea ports to British tanks, and march on Moscow before the Reds learn to fight." },
 	[2] = { Civ = "CIVILIZATION_SHOSHONE", Name = "Siberia", Leader = "Alexander Kolchak",
 		Blurb = "From Samara to Irkutsk the Czechoslovak Legion has thrown out the Soviets along the Trans-Siberian in a fortnight. Komuch sits in Samara, the Siberian Government in Omsk, the Orenburg and Ural Cossacks guard the steppe.[NEWLINE][NEWLINE]Your land is endless and empty, your army is a railway and a few regiments. Take the Volga crossings, link up with the Don, and bring the Supreme Ruler to Moscow." },
 	[3] = { Civ = "CIVILIZATION_ENGLAND", Name = "Northern Region", Leader = "Nikolai Yudenich",
 		Blurb = "Murmansk and Arkhangelsk, British battalions, American infantry and a few thousand Russians of the Slavo-British Legion, with the Royal Navy behind you and the taiga in front.[NEWLINE][NEWLINE]Push down the Dvina and the Murmansk railway towards Vologda and Petrograd, and when the Baltic states break free, raise the Northwestern Army on the Estonian border for the drive on the old capital." },
 	[4] = { Civ = "CIVILIZATION_ETHIOPIA", Name = "Ukrainian State", Leader = "Pavlo Skoropadsky",
 		Blurb = "The Hetman rules in Kiev under German bayonets: the richest provinces of the old empire, Odessa, Kharkov and the Donbass, and an army that exists mostly on paper. In November the Germans will go home.[NEWLINE][NEWLINE]Build a Ukrainian army before the Reds come back, decide between the Whites and the Poles, and keep the state alive through the winter of 1919." },
-	[5] = { Civ = "CIVILIZATION_POLAND", Name = "Poland", Leader = "Jozef Pilsudski",
-		Blurb = "Poland does not yet exist; it will in November. Until then you have the Regency Council, the legion cadres and the certainty that the German occupation is ending.[NEWLINE][NEWLINE]Raise the army, hold Lwow, take Wilno and Minsk, decide how far east the border runs, and when the Red Army turns west in 1920, hold Warsaw." },
 }
 
 g_CurrentPlayerIndex = nil; -- nil = random
@@ -221,7 +219,7 @@ function SetPlayerIndex(playerIndex)
 			Controls["B"..buttonNum]:SetHide(false);
 			Controls["BF"..buttonNum]:SetHide(false);
 		end
-		Controls.Quote:SetText( "Russia, 1 June 1918. Reds against three White fronts, a Ukraine under German occupation and a Poland about to be born, with the border states as city-states and Makhno, the Greens and the Basmachi loose in the countryside. One turn is one week. Only domination ends the war." );
+		Controls.Quote:SetText( "Russia, 1 June 1918. Reds against three White fronts, a Ukraine under German occupation, with Poland and the Ottoman Empire neutral, the border states as city-states and Makhno, the Greens and the Basmachi loose in the countryside. One turn is one week. The side that holds every capital of the war and Irkutsk wins." );
 	end
 	Controls.MainStack:CalculateSize();
 	Controls.MainStack:ReprocessAnchoring();

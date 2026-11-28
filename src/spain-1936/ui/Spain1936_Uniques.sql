@@ -86,6 +86,8 @@ DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATI
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_SHOSHONE';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ETHIOPIA';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_AZTEC';
+DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_FRANCE';
+DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_PORTUGAL';
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_RUSSIA', 'UNITCLASS_WWI_TANK', 'UNIT_ESP1936_T26');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ZULU', 'UNITCLASS_GREAT_WAR_INFANTRY', 'UNIT_ESP1936_LEGION');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_GERMANY', 'UNITCLASS_GREAT_WAR_INFANTRY', 'UNIT_ESP1936_REQUETE');
@@ -181,6 +183,8 @@ DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILI
 DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_SHOSHONE';
 DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_ETHIOPIA';
 DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_AZTEC';
+DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_FRANCE';
+DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_PORTUGAL';
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_RUSSIA', 'BUILDINGCLASS_MILITARY_ACADEMY', 'BUILDING_ESP1936_COMISARIADO');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ZULU', 'BUILDINGCLASS_BARRACKS', 'BUILDING_ESP1936_BANDERIN');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_GERMANY', 'BUILDINGCLASS_ARMORY', 'BUILDING_ESP1936_JUNTA');
@@ -197,3 +201,38 @@ UPDATE Buildings SET GreatPeopleRateChange = 0 WHERE SpecialistType = 'SPECIALIS
 UPDATE Buildings SET FreeTechs = 0;
 -- no religion in the scenario, so no Piety
 UPDATE PolicyBranchTypes SET EraPrereq = 'ERA_FUTURE' WHERE Type = 'POLICY_BRANCH_PIETY';
+
+-- the city lists of France and Portugal: their towns on the map
+DELETE FROM Civilization_CityNames WHERE CivilizationType = 'CIVILIZATION_FRANCE';
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_0');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_1');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_2');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_3');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_4');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_5');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_6');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_7');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_8');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_9');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_10');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_11');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_12');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_13');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_14');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_15');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_16');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_FRANCE', 'TXT_KEY_CITY_NAME_ESP1936_FRA_17');
+DELETE FROM Civilization_CityNames WHERE CivilizationType = 'CIVILIZATION_PORTUGAL';
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_0');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_1');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_2');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_3');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_4');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_5');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_6');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_7');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_8');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_9');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_10');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_11');
+INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('CIVILIZATION_PORTUGAL', 'TXT_KEY_CITY_NAME_ESP1936_POR_12');

@@ -99,38 +99,16 @@
     <Update><Where Type="CIVILIZATION_ETHIOPIA" /><Set DefaultPlayerColor="PLAYERCOLOR_C200_ZHANG" ArtStyleType="ARTSTYLE_ASIAN" ArtStyleSuffix="_ASIA" ArtStylePrefix="ASIAN " /></Update>
   </Civilizations>
   <MinorCivilizations>
-    <Row><Type>MINOR_CIV_C200_LIAODONG</Type><Description>TXT_KEY_CITYSTATE_C200_LIAODONG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_LIAODONG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_LIAODONG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_LIAODONG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_BLUE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
-    <Row><Type>MINOR_CIV_C200_WUHUAN</Type><Description>TXT_KEY_CITYSTATE_C200_WUHUAN</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_WUHUAN</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_WUHUAN</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_WUHUAN</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_PEACH</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
     <Row><Type>MINOR_CIV_C200_XIONGNU</Type><Description>TXT_KEY_CITYSTATE_C200_XIONGNU</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_XIONGNU</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_XIONGNU</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_XIONGNU</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_GOLDENROD</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
     <Row><Type>MINOR_CIV_C200_HANSUI</Type><Description>TXT_KEY_CITYSTATE_C200_HANSUI</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_HANSUI</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_HANSUI</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_HANSUI</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_PURPLE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
     <Row><Type>MINOR_CIV_C200_SONGJIAN</Type><Description>TXT_KEY_CITYSTATE_C200_SONGJIAN</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_SONGJIAN</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_SONGJIAN</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_SONGJIAN</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_CYAN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait></Row>
-    <Row><Type>MINOR_CIV_C200_QIANG</Type><Description>TXT_KEY_CITYSTATE_C200_QIANG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_QIANG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_QIANG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_QIANG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_GREEN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
-    <Row><Type>MINOR_CIV_C200_HEXI</Type><Description>TXT_KEY_CITYSTATE_C200_HEXI</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_HEXI</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_HEXI</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_HEXI</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_ORANGE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MERCANTILE</MinorCivTrait></Row>
-    <Row><Type>MINOR_CIV_C200_NANZHONG</Type><Description>TXT_KEY_CITYSTATE_C200_NANZHONG</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_NANZHONG</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_NANZHONG</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_NANZHONG</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_GREEN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
-    <Row><Type>MINOR_CIV_C200_JIAOZHOU</Type><Description>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Description><Civilopedia>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_C200_JIAOZHOU</ShortDescription><Adjective>TXT_KEY_CITYSTATE_C200_JIAOZHOU</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_PURPLE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType><ArtStyleSuffix>_ASIA</ArtStyleSuffix><ArtStylePrefix>ASIAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait></Row>
   </MinorCivilizations>
   <MinorCivilization_CityNames>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><CityName>TXT_KEY_CITY_C200_LIAODONG</CityName></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><CityName>TXT_KEY_CITY_C200_WUHUAN</CityName></Row>
     <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><CityName>TXT_KEY_CITY_C200_XIONGNU</CityName></Row>
     <Row><MinorCivType>MINOR_CIV_C200_HANSUI</MinorCivType><CityName>TXT_KEY_CITY_C200_HANSUI</CityName></Row>
     <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><CityName>TXT_KEY_CITY_C200_SONGJIAN</CityName></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><CityName>TXT_KEY_CITY_C200_QIANG</CityName></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><CityName>TXT_KEY_CITY_C200_HEXI</CityName></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><CityName>TXT_KEY_CITY_C200_NANZHONG</CityName></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><CityName>TXT_KEY_CITY_C200_JIAOZHOU</CityName></Row>
   </MinorCivilization_CityNames>
   <MinorCivilization_Flavors>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_LIAODONG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_WUHUAN</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_C200_XIONGNU</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
@@ -146,25 +124,5 @@
     <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_C200_SONGJIAN</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_QIANG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_HEXI</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_NANZHONG</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>9</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>4</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
-    <Row><MinorCivType>MINOR_CIV_C200_JIAOZHOU</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
   </MinorCivilization_Flavors>
 </GameData>

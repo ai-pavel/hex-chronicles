@@ -96,12 +96,12 @@ local function SpecialName(civType, unit, ut)
 	elseif civType == "CIVILIZATION_ENGLAND" then
 		if ut.Type == "UNIT_MUSKETMAN" and drill and cover then return "Coimbra Garrison" end
 		if ut.Type == "UNIT_RIFLEMAN" and shock then return "Army of the South" end
-		if ut.Type == "UNIT_LANCER" and mobility then return "Netto's Gauchos" end
+		if ut.Type == "UNIT_LANCER" and mobility then return "Nettos Gauchos" end
 	elseif civType == "CIVILIZATION_MONGOL" then
 		if ut.Type == "UNIT_LANCER" and mobility then return "Cruzada Libertadora" end
 	elseif civType == "CIVILIZATION_ETHIOPIA" then
 		if ut.Type == "UNIT_MUSKETMAN" and drill and cover then return "Defenders of the Laws" end
-		if ut.Type == "UNIT_LANCER" and mobility then return "Saa's Column" end
+		if ut.Type == "UNIT_LANCER" and mobility then return "Saas Column" end
 	end
 	return nil
 end
@@ -229,7 +229,7 @@ local function SetupBuildings()
 			end
 		end
 	end
-	print("Paraguay 1864: " .. n .. " buildings swapped for their owners' own")
+	print("Paraguay 1864: " .. n .. " buildings swapped for their owners own")
 end
 
 ----------------------------------------------------------------

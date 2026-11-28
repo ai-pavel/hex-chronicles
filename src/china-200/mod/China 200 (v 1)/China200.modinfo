@@ -2,8 +2,8 @@
 <Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="1">
   <Properties>
     <Name>China 200</Name>
-    <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a 116x114 map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>
-    <Description>China from Dunhuang to Lelang and from Liaodong to Jiaozhi in Jian'an 5 (200 AD). Cao Cao holds Emperor Xian at Xu as the Han Court (China donor) and faces Yuan Shao's Hebei (Greece) across the Yellow River at Guandu; Sun Quan's Jiangdong (England) holds the lower Yangtze, Liu Biao's Jing (Siam) the middle Yangtze and the Han, Liu Zhang's Yi (Inca) the Sichuan basin, Ma Teng's Xiliang (Mongolia) the north-west and Zhang Lu's Five Pecks of Rice church (Ethiopia) Hanzhong. Liaodong, the Wuhuan, the Southern Xiongnu, Han Sui, Song Jian, the Qiang, the Hexi commanderies, Nanzhong and Shi Xie's Jiaozhou are city-states. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are navigable water. One turn is one year; dated events follow the Sanguozhi from Guandu to the fall of Wu in 280: Red Cliffs, Tong Pass, Hanzhong, Fan, Yiling, the Northern Expeditions, the founding of Wei, Shu-Han, Wu and Jin. The Imperial Court at Xu rewards whoever holds it. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a 64x68 map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>
+    <Description>China from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang in Jian'an 5 (200 AD). Cao Cao holds Emperor Xian at Xu as the Han Court (China donor) and faces Yuan Shao's Hebei (Greece) across the Yellow River at Guandu; Sun Quan's Jiangdong (England) holds the lower Yangtze, Liu Biao's Jing (Siam) the middle Yangtze and the Han, Liu Zhang's Yi (Inca) the Sichuan basin, Ma Teng's Xiliang (Mongolia) the north-west and Zhang Lu's Five Pecks of Rice church (Ethiopia) Hanzhong. The Southern Xiongnu, Han Sui and Song Jian are city-states. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are navigable water. One turn is one year; dated events follow the Sanguozhi from Guandu to the fall of Wu in 280: Red Cliffs, Tong Pass, Hanzhong, Fan, Yiling, the Northern Expeditions, the founding of Wei, Shu-Han, Wu and Jin. The Imperial Court at Xu rewards whoever holds it. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Wikimedia Commons</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -25,16 +25,16 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="1A644A89DC98B7B3130607D5715A2823" import="1">China200.Civ5Map</File>
-    <File md5="C7535F02502FA17077933650E88EE225" import="0">China200_Rules.xml</File>
+    <File md5="360F469CA8EC604F9A25B88B91E35BC3" import="1">China200.Civ5Map</File>
+    <File md5="B680D17BB45D20D698FAF552B99B290C" import="0">China200_Rules.xml</File>
     <File md5="C4FB5D93EECE46287609AD72C194B5A3" import="0">China200LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">China200LoadScreen.xml</File>
-    <File md5="BBCCBB7CCBD0FE2E1BFB2FA025325D22" import="0">China200_Production.lua</File>
+    <File md5="549294F8E74333BC351903BCB43EAD79" import="0">China200_Production.lua</File>
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">China200_Production.xml</File>
-    <File md5="97587E533881161623CC481998BCDDE9" import="0">China200_Events.lua</File>
+    <File md5="9AB56213C232EE7BBEA072F15E2EDCF9" import="0">China200_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">China200_Events.xml</File>
     <File md5="C055ED2CF364F1146C5356522926C530" import="0">China200_Uniques.sql</File>
-    <File md5="9C00952CF863E3103FF7E058356B23EB" import="0">China200_Text.xml</File>
+    <File md5="C50FF7C08EA62D1EDD9805862FA0C16B" import="0">China200_Text.xml</File>
     <File md5="47B6CB9702F21623F42767A4DBC1419E" import="0">China200_Leaders.xml</File>
     <File md5="5C906968B856867B8960382FBF5141DC" import="0">CREDITS.txt</File>
     <File md5="F7AF0DD72B11D63034066B4E19280307" import="1">C200_CAO_Scene.xml</File>

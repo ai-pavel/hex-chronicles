@@ -13,12 +13,16 @@ companys.jpg     "Lluís Companys.jpg" - unknown author, 1933-1934, Narodowe Arc
 aguirre.jpg      "Agirre Lekube lehendakaria.jpg" - Jesús Elósegui Irazusta, 1939, GureGipuzkoa 1021080 - CC BY-SA 3.0
                  (https://creativecommons.org/licenses/by-sa/3.0/); cropped here to the photograph inside the pinned print
 durruti.jpg      "Jose Buenaventura Durruti Dumange 1936.jpg" - unknown author, 1936, Narodowe Archiwum Cyfrowe (published in Na Szerokim Świecie, 25 Oct 1936) - public domain (PD-Polish, PD-Spain-photo)
+blum.jpg         "Léon Blum 1936.jpg" - anonymous (Keystone France), 1936 - public domain (PD-anon-70-EU)
+salazar.jpg      "Slazar 1939.jpg" - unknown author, 1939, oliveirasalazar.org image 1145 - public domain (PD-Portugal-URAA); shown in grey here
 emb_rep.png      "Coat of Arms of Spain (1931-1939).svg" - Heralder - CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), rendered by Commons as PNG
 emb_nat.png      "Flag of Spain (Civil) alternate colours.svg" - R-41 - CC0 1.0 (the red-yellow-red flag adopted by the Junta on 29 August 1936)
 emb_north.png    "Flag of Cross of Burgundy.svg" - Ningyou - public domain (PD-self)
 emb_cat.png      "Flag of Catalonia.svg" - Motoroil - public domain (PD-ineligible)
 emb_euz.png      "Flag of the Basque Country.svg" - Daniele Schirmo (Frankie688) - CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5/)
 emb_cnt.png      "Flag of the CNT-FAI.svg" - Martufellon (vector) - CC0 1.0
+emb_fra.png      "Flag of France.svg" - public domain (rendered by Commons as PNG)
+emb_por.png      "Flag of Portugal.svg" - after Columbano Bordalo Pinheiro (1910) - public domain (rendered by Commons as PNG)
 
-The leaders are historical figures; their in-game dialogue is invented. The white unit-flag glyphs of the five flags are simple shapes drawn
+The leaders are historical figures; their in-game dialogue is invented. The white unit-flag glyphs of the seven flags are simple shapes drawn
 by art/build_art.py; the Republic's glyph is the silhouette of the coat of arms above.

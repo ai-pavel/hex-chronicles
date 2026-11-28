@@ -6,9 +6,11 @@
 grey; bright blue the navigable rivers; black triangles barbarians, squares the forts at the passes; white dots cities, magenta dots
 capitals.*
 
-China in **Jian'an 5 (200 AD)**, on the eve of Guandu, **one turn = one year**, Quick speed, on a 116 x 114 hex map (about 30 km per hex)
-from Dunhuang to Lelang (Pyongyang) and from Liucheng and Liaodong to Jiaozhi and Jiuzhen (Thanh Hoa). Domination victory only, no turn
-limit; dated events run from Guandu to the fall of Wu in 280. Rinan and the new kingdom of Linyi (Champa) lie south of 17 N, off the map.
+China in **Jian'an 5 (200 AD)**, on the eve of Guandu, **one turn = one year**, Quick speed, on a 64 x 68 hex map (about 30 km per hex)
+from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang: the frame stands two or three hexes beyond the outermost towns of the
+seven sides, and in the east takes in the Bohai, Shandong and the Yellow Sea and stops at the mouth of the Yalu, west of Korea. Liaodong, the
+Wuhuan of Liaoxi, the Hexi corridor, Nanzhong and Jiaozhou lie off the map. Domination victory only, no turn limit; dated events run from
+Guandu to the fall of Wu in 280.
 
 ## Sides
 
@@ -18,7 +20,7 @@ limit; dated events run from Guandu to the fall of Wu in 280. Rinan and the new 
 | Hebei (Yuan Shao) | Greece | city-state influence lasts: four generations of the Three Excellencies and their clients, the Wuhuan chiefs he named | Ye | the four northern provinces, Ji, Qing (Yuan Tan), You (Yuan Xi) and Bing (Gao Gan); the main army at Liyang on the north bank of the Yellow River |
 | Jiangdong (Sun Quan) | England | +2 movement for ships: the Yangtze fleets | Wu | Wu, Kuaiji, Danyang, Yuzhang and Lujiang; the fleet at Chaisang; Sun Ce, who dies on the first turn, at Dantu |
 | Jing (Liu Biao) | Siam | more from friendly city-states: the refuge of the north's scholars | Xiangyang | Jing province, the Han and the middle Yangtze, Huang Zu's fleet at Xiakou, the army besieging rebel Changsha |
-| Yi (Liu Zhang) | Inca | hills cost nothing to enter: the basin ringed by mountains and its plank roads | Chengdu | the Sichuan basin, the Three Gorges, Yuexi and Yongchang |
+| Yi (Liu Zhang) | Inca | hills cost nothing to enter: the basin ringed by mountains and its plank roads | Chengdu | the Sichuan basin and the Three Gorges |
 | Xiliang (Ma Teng) | Mongolia | +1 movement for mounted units: the Liang cavalry and their Qiang allies | Mei | western Guanzhong, Jicheng (Hanyang), Anding and Wudu |
 | Hanzhong (Zhang Lu) | Ethiopia | +20% against sides with more cities: a mountain valley state | Nanzheng | the Hanzhong valley with Xicheng and Shangyong, Yangping Pass |
 
@@ -27,12 +29,10 @@ Jing as a Great General from 201 (Xinye), goes to Yi in 211 and from 212 the sid
 Liu Zhang staying its leader, as Cao Cao stays the Han Court's after 220 and Yuan Shao Hebei's after 202. The Han Court carries Wei and Jin,
 Jiangdong Wu, and Jing the Jing of Liu Qi, Liu Bei and Guan Yu from 208 to 219.
 
-City-states: Liaodong (Gongsun Du; Xiangping and Chaoxian), the Wuhuan (Tadun; Liucheng), the Southern Xiongnu (Huchuquan; Pingyang), Han Sui
-(Jincheng), Song Jian (Fuhan), the Qiang of Huangzhong (Xiping), the Hexi commanderies (Guzang, Lude, Lufu, Dunhuang), Nanzhong (the Yong
-clan; Dianchi, Qielan) and Jiaozhou (Shi Xie; Luy Lau, Xupu, Hepu, Panyu, Guangxin, Bushan, Qujiang). Han Sui is Ma Teng's ally and joins his
-war at Tong Pass; the Wuhuan and the Xiongnu lean to Yuan Shao. Barbarians: the Shanyue of Danyang, Kuaiji and Jian'an, the Black Mountain bands
-of the Taihang, the Xianbei beyond Dai and Yanmen, the Wuling Man, the Sou and Yi of Yuexi, the Di and Qiang of Wudu and Longxi, the Yellow
-Turbans of Runan and Qing, and Zhang Xian's rebels at Changsha.
+City-states: the Southern Xiongnu (Huchuquan; Pingyang), Han Sui (Jincheng) and Song Jian (Fuhan). Han Sui is Ma Teng's ally and joins his
+war at Tong Pass; the Xiongnu lean to Yuan Shao. Barbarians: the Shanyue of Danyang, Kuaiji and Jian'an, the Black Mountain bands of the
+Taihang, the Xianbei beyond Dai and Yanmen, the Wuling Man, the Yi of Zhuti south of Bodao, the Di and Qiang of Wudu and Longxi, the Yellow
+Turbans of Runan and Qing, and Zhang Xian's rebels at Changsha; the Nanzhong rising of 223 appears as rebels by Bodao.
 
 Unique units and buildings (`text/uniques.py`, cloned from the stock rows by `ui/China200_Uniques.sql`; the donors' own uniques, the
 Mongol Khan among them, are unhooked; the event units stay the stock types the events name):
@@ -72,23 +72,24 @@ Jiangdong at war from 221 and allied from 223, Hanzhong allied with the Han Cour
   fords, not a fleet route. Below Mengjin it follows its Eastern Han course (after Wang Jing's works of 69-70 AD), north of Puyang, between
   Baima and Liyang and past Pingyuan to the sea near Qiansheng, drawn from waypoints; the Natural Earth line of the modern river is cut there.
   The Huai is not a channel: its lower course and mouth of 200 differ from the modern line, shaped by the Yellow River after 1194.
-- Lakes: Dongting, Poyang, Tai, Chao, Qinghai and the lakes of the Yellow River's source, as Natural Earth draws them (Dongting was then part of
+- Lakes: Dongting, Poyang, Tai and Chao, as Natural Earth draws them (Dongting was then part of
   the larger Yunmeng marshes, and the Pengli marsh lay north of today's Poyang). Hongze, Gaoyou, Weishan and Dongping, which formed after 1194,
-  and the reservoirs are left out. Marshes stand for Yunmeng, Pengli, the Daye marsh of Shanyang, the lakes of central Hebei and the Liao marshes.
+  and the reservoirs are left out. Marshes stand for Yunmeng, Pengli, the Daye marsh of Shanyang and the lakes of central Hebei.
 - The Qinling, the Daba and the Taihang are walls of mountains at this scale; the roads the wars of the period ran on stay open as hills: the
   Baoxie, Chencang and Ziwu roads, the Jinniu road over Jiange, the Mici road, the Wu Pass, the Hu and Jingxing passes and the road along the
   Three Gorges. The generator asserts that Hanzhong reaches the Wei valley and Shu, and Ye the plateau of Shanxi, over land that is not
   mountain, and digs a hill pass to any city walled in by mountains. Forts stand at Guandu, Hulao, Tong Pass, Yangping Pass, Jiange and Ruxu.
-- 90 cities from a list of 97 commandery seats and event towns (70 for the seven sides, 20 for the city-states): no two cities closer than three
-  hexes (90 km), and two cities of one side at least four apart unless both are key towns (capitals and the towns the events name), then three.
-  A town that breaks the rule merges its population into the nearest kept city of its side: Huai into Luoyang, Chen into Runan, Xindu into
-  Pingyuan, Dongpingling into Linzi, Lunu into Yuanshi, Tuyin into Feiru, Yin into Kuaiji. The generator asserts the rule on the final city plots
-  and that no event town is merged away.
+- 72 cities from a list of 78 commandery seats and event towns (75 for the seven sides, 3 for the city-states): no two cities closer than four
+  hexes (120 km), whatever their sides (three free hexes between any two). A town that breaks the rule merges its population into the
+  nearest kept city of its side: Huai into Luoyang, Chen into Runan, Dongpingling into Linzi, Lunu into Yuanshi, Tuyin into Feiru, Yin into
+  Kuaiji. A capital or event town that would merge moves one or two hexes instead, to the nearest hex that keeps the rule: Jincheng a hex
+  north-east, Pingyuan and Chang'an a hex south-east, Hefei a hex east, Yiling a hex north-west. The generator
+  asserts the rule on the final city plots and that no event town is merged away.
 - Populations: the 140 AD census of each commandery from the Treatise on Commanderies of the Hou Hanshu (Sima Biao's Xu Han zhi), scaled for the
   wars of the 190s: about a tenth for the ravaged Central Plain (Luoyang, Nanyang, Runan, Chen, Yingchuan), a quarter to two fifths for Yan, Xu,
   Guanzhong, Qing and Ji, two fifths to four fifths for the south and Yi, which had taken in refugees, and the full figure or more on the thinly
-  registered frontier. The treatise gives no figure for Jiaozhi, Yulin and Jiuquan (estimates). No city starts above population 12.
-- Land more than four hexes from a town belongs to nobody: the Tibetan plateau, the Ordos and the Gobi, the far south-west.
+  registered frontier. No city starts above population 12.
+- Land more than four hexes from a town belongs to nobody: the edge of the Tibetan plateau, the Ordos, the hills of Zangke south of Bodao.
 - Yearly events (see `ui/China200_Events.lua`): 84 dated and 7 recurring levies, 71 of them up to Zhuge Liang's death in 234. An event of the
   winter months (the 10th to 12th lunar months) arrives at the start of the next year's turn. Units spawn in the first named city the side holds,
   otherwise in its city nearest the named one, otherwise in its capital; ships only in a coastal city. A few events need a city in given hands

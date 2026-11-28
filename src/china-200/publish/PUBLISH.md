@@ -10,7 +10,7 @@ python3 src/china-200/art/build_art.py pick         # only if the chosen variant
 python3 src/china-200/art/build_art.py              # the 40 DDS textures into art/out and the pieces into art/tmp and art/cut
 python3 src/china-200/text/build_text.py            # only if the text, events or uniques changed
 python3 src/china-200/gen_china200.py               # needs data/ and data/xml from an INSTALLED game (see the root README)
-python3 tools/city_spacing.py --check src/china-200 # no two cities closer than 3 hexes
+python3 tools/city_spacing.py --check src/china-200 # no two cities closer than 4 hexes
 python3 tools/pack_civ5mod.py src/china-200         # checks every MD5, writes dist/China 200 (v 1).civ5mod (59 files, 14.5 MB unpacked)
 python3 src/china-200/publish/make_screens.py       # cover.jpg (1024x1024) and the ten 1920x1080 page images in publish/screens/
 ```
@@ -58,17 +58,18 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 
 ```
 [h1]China 200[/h1]
-The Three Kingdoms from the eve of Guandu: China in Jian'an 5 (200 AD), one turn = one year. Seven sides and nine city-states on
-a 116 x 114 map from Dunhuang to Lelang and from Liaodong to Jiaozhi, with the Yangtze navigable, the commandery seats of the
-Han, and 84 dated events from Guandu to the fall of Wu in 280 that arrive in their historical year whoever is playing.
+The Three Kingdoms from the eve of Guandu: China in Jian'an 5 (200 AD), one turn = one year. Seven sides and three city-states
+on a 64 x 68 map from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang, with the Yangtze navigable, the
+commandery seats of the Han, and 84 dated events from Guandu to the fall of Wu in 280 that arrive in their historical year
+whoever is playing.
 
 [b]The sides[/b]
 The Han Court of Cao Cao, who holds Emperor Xian at Xu, against Yuan Shao's Hebei, the four provinces of the north, across the
 Yellow River at Guandu. Sun Quan's Jiangdong on the lower Yangtze (Sun Ce dies on the first turn), Liu Biao's Jing on the Han and
 the middle Yangtze, Liu Zhang's Yi in the Sichuan basin, Ma Teng's Xiliang in the north-west and Zhang Lu's Hanzhong, the state of
 the Five Pecks of Rice church. Liu Bei is not a side: he serves Jing and then Yi as a Great General, and Yi carries his Shu-Han.
-City-states: Liaodong, the Wuhuan, the Southern Xiongnu, Han Sui, Song Jian, the Qiang, the Hexi commanderies, Nanzhong and Shi
-Xie's Jiaozhou. Barbarians: the Shanyue, the Black Mountain bands, the Xianbei, the Wuling Man and others.
+City-states: the Southern Xiongnu, Han Sui and Song Jian. Barbarians: the Shanyue, the Black Mountain bands, the Xianbei,
+the Wuling Man and others.
 
 [b]The Imperial Court[/b]
 Xu holds the Emperor. The Imperial Court gives culture, gold and defence to whoever holds the city, and the events done in the
@@ -84,7 +85,7 @@ About 30 km per hex, built from Natural Earth and NOAA ETOPO relief with the Kop
 the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are water one hex wide, joined to the sea: war boats
 reach Jiangling, Xiakou and Chaisang, and an army crosses the Yangtze by embarking. The Yellow River runs in its Eastern Han bed.
 The Qinling and the Taihang are walls of mountains with the old roads open through them: the Baoxie and Chencang roads, Jiange,
-the Wu Pass. 90 cities with populations from the 140 AD census, scaled for the wars of the 190s.
+the Wu Pass. 72 cities with populations from the 140 AD census, scaled for the wars of the 190s.
 
 [b]The rules[/b]
 All Ancient and Classical techs, research off: spearmen, swordsmen, crossbowmen, cavalry, trebuchets and river war boats. No

@@ -12,8 +12,9 @@ LEADERS = [
     ('Yudenich',    'yudenich.jpg',    (800, 50, 60),    ('#FFFFFF', '#0B3D91'), 'emb_north.png', '#0B3D91'),
     ('Skoropadsky', 'skoropadsky.jpg', (500, 12, 30),    ('#005BBB', '#FFD500'), 'emb_ukr.png',   '#005BBB'),
     ('Pilsudski',   'pilsudski.jpg',   (1100, 300, 60),  ('#FFFFFF', '#DC143C'), 'emb_pol.png',   '#DC143C'),
+    ('Mehmed',      'mehmed.jpg',      (860, 150, 70),   ('#E30A17', '#FFFFFF'), 'emb_tur.png',   '#C8102E'),
 ]
-GLYPH = {'Lenin': ('file', 'glyph_red.png'), 'Kolchak': ('triangle', None), 'Yudenich': ('saltire', None), 'Pilsudski': ('light', None)}
+GLYPH = {'Lenin': ('file', 'glyph_red.png'), 'Kolchak': ('triangle', None), 'Yudenich': ('saltire', None), 'Pilsudski': ('light', None), 'Mehmed': ('crescent', None)}
 def glyph(leader, raw, wht):
     key, img, crop, cols, emb, disc = leader
     mode, gfile = GLYPH.get(key, (None, None))
@@ -22,6 +23,9 @@ def glyph(leader, raw, wht):
     elif mode == 'light':   # bright parts of the emblem become the glyph (the white eagle on the red shield)
         M(os.path.join(SRC, emb), '-background', 'black', '-flatten', '-colorspace', 'Gray', '-threshold', '60%', '-gravity', 'center', '-resize', '440x440', '-extent', '512x512', '-background', 'black', '-flatten',
           '(', '+clone', ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', '-fill', 'white', '-colorize', '100', wht)
+    elif mode == 'crescent':   # the Ottoman flag: its white crescent and star, cut out of the red and trimmed to fill the glyph
+        M(os.path.join(SRC, emb), '-background', 'black', '-flatten', '-colorspace', 'Gray', '-threshold', '60%', '-trim', '+repage', '-resize', '420x420', '-gravity', 'center',
+          '-background', 'black', '-extent', '512x512', '(', '+clone', ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', '-fill', 'white', '-colorize', '100', wht)
     elif mode == 'triangle':   # the Siberian flag: its green half as a glyph
         M('-size', '512x512', 'xc:none', '-fill', 'white', '-draw', 'polygon 66,150 446,362 66,362', wht)
     elif mode == 'saltire':    # St Andrew's cross

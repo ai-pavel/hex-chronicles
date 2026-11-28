@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="5">
+  <Properties>
+    <Name>Spain 1936</Name>
+    <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a 120x110 map of Iberia, the Balearics and Spanish Morocco.</Teaser>
+    <Description>Spain, Portugal, the Balearics, Spanish Morocco and the French border as of 25 July 1936, one week after the rising. The Spanish Republic (Russia donor), the Generalitat of Catalonia (Shoshone), the Basque Country (Ethiopia) and the CNT-FAI columns in Aragon (Aztec) are at permanent war with Franco's Army of Africa and the South (Zulu) and Mola's Army of the North (Germany); the four Republican sides are allies who can still fall out. France with French North Africa (Leon Blum) and Portugal (Salazar) are neutral AI players at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders. Gibraltar, Tangier and Andorra are city-states; fugitives in the sierras are raging barbarians. One turn is one week; dated events bring the airlift, the International Brigades, Soviet aid, the Condor Legion and the Italian CTV, Guadalajara, Teruel, the Ebro and the Casado coup. The leaders are historical figures; their dialogue is invented. Whoever holds every original capital of the six war sides wins. Start it from the Mods menu via the scenario button.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Civ5MapImage</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>1</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="B249D6CA774FAB18FC41004B1DD2CCEA" import="1">Spain1936.Civ5Map</File>
+    <File md5="4B94E5A791C14F1571C65600500D21CC" import="0">Spain1936_Rules.xml</File>
+    <File md5="45445E85529ACE7B261A4B118F048410" import="0">Spain1936LoadScreen.lua</File>
+    <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Spain1936LoadScreen.xml</File>
+    <File md5="1ED4AD687C8338C7DF9625A0DAAFF3A8" import="0">Spain1936_Production.lua</File>
+    <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Spain1936_Production.xml</File>
+    <File md5="0E6C5EF758FCBBB1D69D178AA84B9237" import="0">Spain1936_Events.lua</File>
+    <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Spain1936_Events.xml</File>
+    <File md5="7BABD1AB86ACFFF1C9EC207338E182A9" import="0">Spain1936_Uniques.sql</File>
+    <File md5="241974B3F502EA95C486F6EEAD3393A8" import="0">Spain1936_Text.xml</File>
+    <File md5="5D0CB74DC852F9443E9AE3E513265514" import="0">Spain1936_Leaders.xml</File>
+    <File md5="270E75BD67CF9B432D597E89B070424C" import="0">CREDITS.txt</File>
+    <File md5="C647DE9E1B05945F466002408A8D7F35" import="1">ESP1936_Azana_Scene.xml</File>
+    <File md5="28EADD12376D55ECEEE9A34D59F8ED58" import="1">ESP1936_Franco_Scene.xml</File>
+    <File md5="ABCB51D4615C48DDD6A3C3E335EAFD88" import="1">ESP1936_Mola_Scene.xml</File>
+    <File md5="35707C92A42B6B37A893A1D6884D8D64" import="1">ESP1936_Companys_Scene.xml</File>
+    <File md5="A8981E04AE6540A19A640D3C96778CC4" import="1">ESP1936_Aguirre_Scene.xml</File>
+    <File md5="31F251ED2C9B21BC26E75664C41227F5" import="1">ESP1936_Durruti_Scene.xml</File>
+    <File md5="FCE018920483CA908200A41362B325BE" import="1">ESP1936_Blum_Scene.xml</File>
+    <File md5="6F844366D36172F78B62015598DC4172" import="1">ESP1936_Salazar_Scene.xml</File>
+    <File md5="4105A16C7FC05D570BCC0C80E2D5DB8E" import="1">ESP1936_CivColor128.dds</File>
+    <File md5="8ABFC9C305A337EBC2978C913D4A3459" import="1">ESP1936_CivColor256.dds</File>
+    <File md5="343DDAE0DC52A4752259C3E194F0F411" import="1">ESP1936_CivColor32.dds</File>
+    <File md5="08627A025322682B4C99D7AC9B112EED" import="1">ESP1936_CivColor45.dds</File>
+    <File md5="5816A44D473A7840DA89D66D7F5C8F7D" import="1">ESP1936_CivColor64.dds</File>
+    <File md5="FECE2EAD2275EA7A47211611141F86AD" import="1">ESP1936_CivColor80.dds</File>
+    <File md5="10C4B196CD886FB0740966D3C456E856" import="1">ESP1936_CivWhite128.dds</File>
+    <File md5="5C8A85F1646B1E7E11FA113C7625C284" import="1">ESP1936_CivWhite16.dds</File>
+    <File md5="2200E90567EFD87AD857E5D2CDFE181F" import="1">ESP1936_CivWhite24.dds</File>
+    <File md5="0DE324D106AB23A72BBDC4A6F9833E2E" import="1">ESP1936_CivWhite32.dds</File>
+    <File md5="6E0ABE5AC98C688FFC2EADEF3731FC72" import="1">ESP1936_CivWhite48.dds</File>
+    <File md5="F856DCC30BC29CAEBA6410DAD5F0356B" import="1">ESP1936_CivWhite64.dds</File>
+    <File md5="56A02BF3C1DFB9CA4FAE1A7347CB41B8" import="1">ESP1936_DOM_Aguirre.dds</File>
+    <File md5="F24FDABAE745037F3E047071BF0258A3" import="1">ESP1936_DOM_Azana.dds</File>
+    <File md5="212EB55AA304EBCC3A38873DF594C2F3" import="1">ESP1936_DOM_Blum.dds</File>
+    <File md5="A64CBA817D28FEDECD175C0F68925AB7" import="1">ESP1936_DOM_Companys.dds</File>
+    <File md5="C4F7776B1915B972D0D1DE34D5510517" import="1">ESP1936_DOM_Durruti.dds</File>
+    <File md5="07F2EB86B873C63F95A02ECBAC14F0BF" import="1">ESP1936_DOM_Franco.dds</File>
+    <File md5="A2E531A1302F8730667F24FB6A1BFEC7" import="1">ESP1936_DOM_Mola.dds</File>
+    <File md5="25366E10535172A84F3029CFEA7880AB" import="1">ESP1936_DOM_Salazar.dds</File>
+    <File md5="AC6155F9A9B9EFA9845292F20C829641" import="1">ESP1936_Leaders128.dds</File>
+    <File md5="CC4EFB66EBC351CE1A8CE7A70240F19A" import="1">ESP1936_Leaders256.dds</File>
+    <File md5="997BF0850BE5EAE6B60FDA8A910364F0" import="1">ESP1936_Leaders64.dds</File>
+    <File md5="EB5AC4E2908C00A9225CFB9582230982" import="1">ESP1936_Scene_Aguirre.dds</File>
+    <File md5="F84BB02C330BD53DFA39D23E019A30E8" import="1">ESP1936_Scene_Azana.dds</File>
+    <File md5="136963503A6A72D436831EB7FF32EB33" import="1">ESP1936_Scene_Blum.dds</File>
+    <File md5="EB265AE1E30C4450557562FBA5D6A6D6" import="1">ESP1936_Scene_Companys.dds</File>
+    <File md5="C29377BCF3D6F1AF640E130D1FBBECA8" import="1">ESP1936_Scene_Durruti.dds</File>
+    <File md5="B070C68E1F5F65912A72AF08D57646E6" import="1">ESP1936_Scene_Franco.dds</File>
+    <File md5="B06CCD390140256C4B57A7ECAC5BC9AD" import="1">ESP1936_Scene_Mola.dds</File>
+    <File md5="EF84EE35EEC1CA404D013281EB0CBA4B" import="1">ESP1936_Scene_Salazar.dds</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>Spain1936_Rules.xml</UpdateDatabase>
+      <UpdateDatabase>Spain1936_Uniques.sql</UpdateDatabase>
+      <UpdateDatabase>Spain1936_Leaders.xml</UpdateDatabase>
+      <UpdateDatabase>Spain1936_Text.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="Spain1936LoadScreen.xml">
+      <Name>Spain 1936</Name>
+      <Description>July 1936: the Republic, Catalonia, the Basques and the anarchists against Franco and Mola. Choose your side and difficulty.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Spain1936_Production.xml">
+      <Name>Spain 1936 setup</Name>
+      <Description>Production queues, unit names, alliances, weekly calendar.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Spain1936_Events.xml">
+      <Name>Spain 1936 events</Name>
+      <Description>Dated events of the Civil War, July 1936 to March 1939.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

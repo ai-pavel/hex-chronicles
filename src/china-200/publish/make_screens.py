@@ -24,7 +24,7 @@ START = {'CAO': 'Xu with the Emperor, the Central Plain, Yan, Xu and Yu province
          'YUAN': 'Ye and the four northern provinces, Ji, Qing, You and Bing; Yuan Shao\'s main army at Liyang on the north bank of the Yellow River. At war with the Han Court; friend of Liu Biao.',
          'SUN': 'Wu and the lower Yangtze, Kuaiji, Danyang, Yuzhang and Lujiang; the fleet at Chaisang. Sun Ce dies on the first turn. At war with Jing over Huang Zu.',
          'LIUBIAO': 'Xiangyang and Jing province, the Han and the middle Yangtze with their fleets; the army besieging rebel Changsha. At war with Jiangdong; friend of Yuan Shao.',
-         'LIUZHANG': 'Chengdu and the Sichuan basin, the Three Gorges and the south-west to Yongchang. At war with Zhang Lu; Zhao Wei\'s rebellion is coming.',
+         'LIUZHANG': 'Chengdu and the Sichuan basin, the Three Gorges down to Yufu. At war with Zhang Lu; Zhao Wei\'s rebellion is coming.',
          'MA': 'Mei and western Guanzhong, Jicheng and Liang; the best cavalry in China. At peace with the Han Court; Han Sui is an ally.',
          'ZHANG': 'Nanzheng and the Hanzhong valley with Xicheng and Shangyong, walled by mountains, Yangping Pass held. At war with Liu Zhang.'}
 SIDE_NAME = {k: build_text.EXTRA_EN[f'TXT_KEY_C200_SIDE_{k}'] for k in ('CAO', 'YUAN', 'SUN', 'LIUBIAO', 'LIUZHANG', 'MA', 'ZHANG')}
@@ -49,7 +49,7 @@ def cover():
 def map_card():
     img = Image.new('RGBA', (W, H), BG + (255,)); draw = ImageDraw.Draw(img)
     t = font(68, 'b'); draw.text(((W - draw.textlength('China 200', font=t)) / 2, 22), 'China 200', font=t, fill=INK)
-    s = '116 x 114 hexes from Dunhuang to Lelang and from Liaodong to Jiaozhi, about 30 km per hex, as of Jian\'an 5 (200 AD). Colours: the seven sides, grey the city-states; bright blue: the navigable rivers; black triangles: barbarians; squares: the forts at the passes.'
+    s = '64 x 68 hexes from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang, about 30 km per hex, as of Jian\'an 5 (200 AD). Colours: the seven sides, grey the city-states; bright blue: the navigable rivers; black triangles: barbarians; squares: the forts at the passes.'
     for i, l in enumerate(wrap(draw, s, font(23), 1650)): draw.text(((W - draw.textlength(l, font=font(23))) / 2, 104 + i * 30), l, font=font(23), fill=INK2)
     m = pages.preview(); h = 880; m = m.resize((round(m.width * h / m.height), h), Image.LANCZOS)
     img.paste(m, (60, 180))
@@ -60,7 +60,7 @@ def map_card():
     y = label(draw, (x, y + 8), 'The rivers') + 2
     y = block(draw, (x, y), 'The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are water one hex wide, joined to the sea: war boats reach Jiangling, Xiakou and Chaisang, and an army crosses the Yangtze by embarking. The Yellow River runs in its Eastern Han bed, north of Puyang.', font(20), width, INK2, 5)
     y = label(draw, (x, y + 12), 'City-states') + 2
-    block(draw, (x, y), 'Liaodong, the Wuhuan, the Southern Xiongnu, Han Sui, Song Jian, the Qiang, the Hexi commanderies, Nanzhong and Shi Xie\'s Jiaozhou.', font(20), width, INK2, 5)
+    block(draw, (x, y), 'The Southern Xiongnu, Han Sui and Song Jian.', font(20), width, INK2, 5)
     pages.save(img, '01_map.jpg')
 
 def side_card(n, key, donor):

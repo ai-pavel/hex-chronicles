@@ -1,13 +1,16 @@
 ----------------------------------------------------------------
 -- Russia 1918: dated events. One turn = one week from 1 June 1918.
--- Sides: RED (Russia), SOUTH (Germany donor), SIB (Shoshone), NORTH (England), UKR (Ethiopia), POL (Poland), BARB (barbarians).
+-- War sides: RED (Russia), SOUTH (Germany donor), SIB (Shoshone), NORTH (England), UKR (Ethiopia); neutrals: POL (Poland), TUR (Ottoman);
+-- BARB (barbarians).
 -- An event can give gold, spawn units in a named city (own city, or any city with "anycity"; if the side does not hold it,
 -- its city nearest the named one, else its capital), remove units by name, declare war ("war") or force a friendship
 -- ("friends"), and always shows a popup. Once the Reds have lost Moscow, the White alliance ends (kAllianceEnd). When Siberia loses
--- Omsk its government moves to Irkutsk (SiberianCapital). There is no stock victory: whoever holds every original capital and Irkutsk
--- wins (CheckVictory).
+-- Omsk its government moves to Irkutsk (SiberianCapital). There is no stock victory: the team that holds the original capitals of the
+-- five war sides and Irkutsk wins (CheckVictory). Poland and the Ottoman Empire are neutral majors (AI only) at locked peace with
+-- everybody: no event declares war on them, and their capitals do not count for victory. Only if one of them comes to hold a
+-- capital of a war side (or Irkutsk) is its peace with the war sides lifted (CheckNeutrals).
 ----------------------------------------------------------------
-local kSideCiv = { RED = "CIVILIZATION_RUSSIA", SOUTH = "CIVILIZATION_GERMANY", SIB = "CIVILIZATION_SHOSHONE", NORTH = "CIVILIZATION_ENGLAND", UKR = "CIVILIZATION_ETHIOPIA", POL = "CIVILIZATION_POLAND" }
+local kSideCiv = { RED = "CIVILIZATION_RUSSIA", SOUTH = "CIVILIZATION_GERMANY", SIB = "CIVILIZATION_SHOSHONE", NORTH = "CIVILIZATION_ENGLAND", UKR = "CIVILIZATION_ETHIOPIA", POL = "CIVILIZATION_POLAND", TUR = "CIVILIZATION_OTTOMAN" }
 local DAYS_PER_TURN = 7
 
 local function DaysFromCivil(y, m, d)
@@ -28,7 +31,7 @@ local kEvents = {
 	-- RSFSR
 	{ date = "1918-06-12", side = "RED", id = "RED_VSEVOBUCH", gold = 500, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Moscow", n = 3, name = "Red Army Rifle Division", xp = 5 } } },
 	{ date = "1918-07-10", side = "RED", id = "RED_LATVIANS", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Moscow", n = 2, promos = { "PROMOTION_DRILL_1" }, name = "Latvian Riflemen", xp = 25 } } },
-	{ date = "1918-08-10", side = "RED", id = "RED_SVIYAZHSK", units = { { type = "UNIT_GREAT_GENERAL", city = "Kazan", n = 1, name = "Trotsky's Train" }, { type = "UNIT_ARTILLERY", city = "Kazan", n = 1, name = "Armoured Train", xp = 10 } } },
+	{ date = "1918-08-10", side = "RED", id = "RED_SVIYAZHSK", units = { { type = "UNIT_GREAT_GENERAL", city = "Kazan", n = 1, name = "Trotskys Train" }, { type = "UNIT_ARTILLERY", city = "Kazan", n = 1, name = "Armoured Train", xp = 10 } } },
 	{ date = "1918-11-13", side = "RED", id = "RED_BREST", gold = 1000 },
 	{ date = "1918-12-24", side = "RED", id = "RED_UKRWAR", war = { "UKR" } },
 	{ date = "1919-11-17", side = "RED", id = "RED_KONARMIYA", units = { { type = "UNIT_CAVALRY", city = "Voronezh", n = 4, promos = { "PROMOTION_SHOCK_1", "PROMOTION_MOBILITY" }, name = "First Cavalry Army", xp = 20 } } },
@@ -38,35 +41,33 @@ local kEvents = {
 	{ date = "1918-12-26", side = "SOUTH", id = "SOUTH_AFSR", gold = 1000, units = { { type = "UNIT_GREAT_GENERAL", city = "Novocherkassk", n = 1, name = "Wrangel" } } },
 	{ date = "1919-03-25", side = "SOUTH", id = "SOUTH_BRITISH", gold = 1500, units = { { type = "UNIT_WWI_TANK", city = "Ekaterinodar", n = 2, name = "Mark V (British)", xp = 10 }, { type = "UNIT_TRIPLANE", city = "Ekaterinodar", n = 2, name = "RAF 47 Squadron", xp = 10 } } },
 	{ date = "1919-07-03", side = "SOUTH", id = "SOUTH_MOSCOW_DIRECTIVE", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Kharkov", n = 3, name = "Volunteer Regiment", xp = 15 }, { type = "UNIT_CAVALRY", city = "Kharkov", n = 2, name = "Kuban Cossack Regiment", xp = 15 } } },
-	{ date = "1919-08-10", side = "SOUTH", id = "SOUTH_MAMONTOV", units = { { type = "UNIT_CAVALRY", city = "Novocherkassk", n = 3, promos = { "PROMOTION_MOBILITY" }, name = "Mamontov's Corps", xp = 20 } } },
+	{ date = "1919-08-10", side = "SOUTH", id = "SOUTH_MAMONTOV", units = { { type = "UNIT_CAVALRY", city = "Novocherkassk", n = 3, promos = { "PROMOTION_MOBILITY" }, name = "Mamontovs Corps", xp = 20 } } },
 	{ date = "1920-04-04", side = "SOUTH", id = "SOUTH_WRANGEL", gold = 800, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Sevastopol", n = 2, name = "Russian Army (Wrangel)", xp = 20 } } },
 	-- Siberia
-	{ date = "1918-06-08", side = "SIB", id = "SIB_KOMUCH", gold = 500, units = { { type = "UNIT_RIFLEMAN", city = "Samara", n = 3, name = "People's Army", xp = 5 } } },
-	{ date = "1918-11-18", side = "SIB", id = "SIB_KOLCHAK", gold = 1500, units = { { type = "UNIT_GREAT_GENERAL", city = "Omsk", n = 1, name = "Supreme Ruler's Staff" } } },
+	{ date = "1918-06-08", side = "SIB", id = "SIB_KOMUCH", gold = 500, units = { { type = "UNIT_RIFLEMAN", city = "Samara", n = 3, name = "Peoples Army", xp = 5 } } },
+	{ date = "1918-11-18", side = "SIB", id = "SIB_KOLCHAK", gold = 1500, units = { { type = "UNIT_GREAT_GENERAL", city = "Omsk", n = 1, name = "Supreme Rulers Staff" } } },
 	{ date = "1919-01-15", side = "SIB", id = "SIB_ENTENTE", gold = 2000, units = { { type = "UNIT_ARTILLERY", city = "Omsk", n = 2, name = "British-equipped Battery", xp = 10 }, { type = "UNIT_GATLINGGUN", city = "Omsk", n = 2, name = "Machine-gun Company", xp = 10 } } },
 	{ date = "1919-03-04", side = "SIB", id = "SIB_SPRING", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Ufa", n = 3, name = "Western Army Regiment", xp = 10 }, { type = "UNIT_CAVALRY", city = "Ufa", n = 2, name = "Orenburg Cossacks", xp = 10 } } },
 	{ date = "1919-06-01", side = "SIB", id = "SIB_ENTENTE2", gold = 1500 },
 	-- Northern Region / Northwestern Army
 	{ date = "1918-08-02", side = "NORTH", id = "NORTH_ARKHANGELSK", gold = 1000, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Arkhangelsk", n = 3, name = "Royal Scots", xp = 20 }, { type = "UNIT_ARTILLERY", city = "Arkhangelsk", n = 1, name = "Royal Artillery Battery", xp = 10 }, { type = "UNIT_DESTROYER", city = "Arkhangelsk", n = 1, name = "Royal Navy Destroyer", xp = 10 } } },
 	{ date = "1918-09-04", side = "NORTH", id = "NORTH_US", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Arkhangelsk", n = 2, name = "US 339th Infantry", xp = 10 } } },
-	{ date = "1919-05-13", side = "NORTH", id = "NORTH_NWCORPS", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Reval", anycity = true, n = 3, name = "Northern Corps", xp = 15 }, { type = "UNIT_CAVALRY", city = "Reval", anycity = true, n = 1, name = "Northwestern Army Cavalry", xp = 10 }, { type = "UNIT_GREAT_GENERAL", city = "Reval", anycity = true, n = 1, name = "Yudenich's Staff" } } },
+	{ date = "1919-05-13", side = "NORTH", id = "NORTH_NWCORPS", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Reval", anycity = true, n = 3, name = "Northern Corps", xp = 15 }, { type = "UNIT_CAVALRY", city = "Reval", anycity = true, n = 1, name = "Northwestern Army Cavalry", xp = 10 }, { type = "UNIT_GREAT_GENERAL", city = "Reval", anycity = true, n = 1, name = "Yudenichs Staff" } } },
 	{ date = "1919-09-27", side = "NORTH", id = "NORTH_EVACUATION", gold = -500, remove = { names = { "Royal Scots", "US 339th Infantry" }, n = 5 } },
 	{ date = "1919-10-10", side = "NORTH", id = "NORTH_PETROGRAD", gold = 800, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Reval", anycity = true, n = 3, name = "Northwestern Army", xp = 15 }, { type = "UNIT_WWI_TANK", city = "Reval", anycity = true, n = 1, name = "Mark V (Yudenich)", xp = 10 } } },
 	-- Ukraine
 	{ date = "1918-11-11", side = "UKR", id = "UKR_ARMISTICE", gold = -500, remove = { names = { "German garrison" }, n = 8 }, units = { { type = "UNIT_RIFLEMAN", city = "Vinnitsa", n = 3, name = "Directory Insurgents", xp = 5 } } },
 	{ date = "1918-12-14", side = "UKR", id = "UKR_DIRECTORY", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Kiev", n = 2, name = "Sich Riflemen", xp = 15 } } },
-	{ date = "1919-01-22", side = "UKR", id = "UKR_ZLUKA", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Tarnopol", n = 2, promos = { "PROMOTION_DRILL_1" }, name = "Galician Army", xp = 20 } } },
+	{ date = "1919-01-22", side = "UKR", id = "UKR_ZLUKA", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Kolomyia", n = 2, promos = { "PROMOTION_DRILL_1" }, name = "Galician Army", xp = 20 } } },
 	{ date = "1920-04-21", side = "UKR", id = "UKR_WARSAW", gold = 500, friends = { "POL" } },
-	-- Poland
+	{ date = "1920-04-25", side = "UKR", id = "UKR_KIEV", gold = 500, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Vinnitsa", n = 2, name = "Ukrainian Peoples Army", xp = 15 }, { type = "UNIT_CAVALRY", city = "Vinnitsa", n = 1, name = "Zaporozhian Cavalry", xp = 10 } } },
+	-- Poland, neutral: the news of the new state, no wars
 	{ date = "1918-11-11", side = "POL", id = "POL_INDEPENDENCE", gold = 1500, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Warsaw", n = 3, name = "Polish Army Regiment", xp = 10 } } },
-	{ date = "1919-02-14", side = "POL", id = "POL_WAR", war = { "RED" } },
 	{ date = "1919-04-15", side = "POL", id = "POL_HALLER", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Warsaw", n = 4, promos = { "PROMOTION_DRILL_1" }, name = "Blue Army", xp = 25 }, { type = "UNIT_ARTILLERY", city = "Warsaw", n = 2, name = "Field Artillery Battery", xp = 15 }, { type = "UNIT_TRIPLANE", city = "Warsaw", n = 1, name = "Kosciuszko Squadron", xp = 10 } } },
 	{ date = "1919-12-01", side = "POL", id = "POL_GREATER_POLAND", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Lodz", n = 2, name = "Greater Poland Army", xp = 15 } } },
-	{ date = "1920-04-25", side = "POL", id = "POL_KIEV", gold = 800, units = { { type = "UNIT_CAVALRY", city = "Lwow", n = 2, name = "Uhlan Regiment", xp = 15 }, { type = "UNIT_GREAT_WAR_INFANTRY", city = "Lwow", n = 2, name = "Polish Army Regiment", xp = 15 } } },
-	{ date = "1920-08-01", side = "POL", id = "POL_VOLUNTEERS", gold = 1000, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Warsaw", n = 3, name = "Volunteer Army", xp = 10 }, { type = "UNIT_CAVALRY", city = "Warsaw", n = 2, name = "Uhlan Regiment", xp = 10 } } },
 	-- barbarians: Grigoriev's mutiny, the Tambov rising
-	{ date = "1919-05-10", side = "BARB", id = "BARB_GRIGORIEV", units = { { type = "UNIT_RIFLEMAN", city = "Elisavetgrad", anycity = true, n = 2, promos = { "PROMOTION_SHOCK_1" }, name = "Grigoriev's Men", xp = 15 }, { type = "UNIT_CAVALRY", city = "Elisavetgrad", anycity = true, n = 2, promos = { "PROMOTION_MOBILITY" }, name = "Grigoriev's Cavalry", xp = 15 } } },
-	{ date = "1920-08-19", side = "BARB", id = "BARB_TAMBOV", units = { { type = "UNIT_RIFLEMAN", city = "Tambov", anycity = true, n = 3, promos = { "PROMOTION_SHOCK_1" }, name = "Antonov's Partisans", xp = 15 }, { type = "UNIT_CAVALRY", city = "Tambov", anycity = true, n = 1, name = "Antonov's Partisans", xp = 10 } } },
+	{ date = "1919-05-10", side = "BARB", id = "BARB_GRIGORIEV", units = { { type = "UNIT_RIFLEMAN", city = "Elisavetgrad", anycity = true, n = 2, promos = { "PROMOTION_SHOCK_1" }, name = "Grigorievs Men", xp = 15 }, { type = "UNIT_CAVALRY", city = "Elisavetgrad", anycity = true, n = 2, promos = { "PROMOTION_MOBILITY" }, name = "Grigorievs Cavalry", xp = 15 } } },
+	{ date = "1920-08-19", side = "BARB", id = "BARB_TAMBOV", units = { { type = "UNIT_RIFLEMAN", city = "Tambov", anycity = true, n = 3, promos = { "PROMOTION_SHOCK_1" }, name = "Antonovs Partisans", xp = 15 }, { type = "UNIT_CAVALRY", city = "Tambov", anycity = true, n = 1, name = "Antonovs Partisans", xp = 10 } } },
 }
 local kRecurring = {
 	{ start = "1918-09-01", every = 8, side = "RED", id = "RED_MOBILIZATION", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Moscow", n = 2, name = "Red Army Rifle Division", xp = 5 }, { type = "UNIT_RIFLEMAN", city = "Petrograd", n = 1, name = "Red Guards", xp = 5 } } },
@@ -167,7 +168,7 @@ end
 ----------------------------------------------------------------
 -- The three White governments start at permanent peace, so a domination victory, which needs every original capital, was
 -- out of their reach. Once the Whites hold Moscow, the Reds' original capital, the permanent peace among them is lifted:
--- any of them may then declare war on another. Ukraine and Poland play no part in it.
+-- any of them may then declare war on another. Ukraine, Poland and the Ottoman Empire play no part in it.
 local kAllianceEnd = { id = "WHITE_ALLIANCE_END", camp = { "SOUTH", "SIB", "NORTH" }, foes = { "RED" } }
 local function FindPlayerEver(side)   -- as FindPlayer, but also a side that is already gone
 	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
@@ -233,32 +234,40 @@ local function SiberianCapital()
 	return true
 end
 -- Victory: the stock domination victory is off (the map lists no victory), because it would end the game with Omsk while Siberia
--- fights on from Irkutsk. Whoever holds every original capital of the six sides and Irkutsk as well wins.
+-- fights on from Irkutsk, and would need Warsaw and Constantinople too, which nobody can take. The team that holds the original capitals
+-- of the five war sides, its own included, and Irkutsk as well wins.
+local kWarSides = { "RED", "SOUTH", "SIB", "NORTH", "UKR" }
+local kNeutrals = { "POL", "TUR" }
+local function WarSidePlayers()   -- player id -> player of every war side that was ever alive
+	local sides, n = {}, 0
+	for _, side in ipairs(kWarSides) do local p = FindPlayerEver(side); if p then sides[p:GetID()] = p; n = n + 1 end end
+	return sides, n
+end
 local function CheckVictory()
-	local holder, need, have = nil, 0, 0
-	local function Take(city, pOwner)
-		if holder and holder ~= pOwner then return false end
-		holder = pOwner; have = have + 1; return true
-	end
-	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		local p = Players[i]
-		if p and p:IsEverAlive() and not p:IsMinorCiv() then need = need + 1 end
+	local sides, nSides = WarSidePlayers()
+	if nSides < #kWarSides then return end   -- a side not found: never declare a winner by mistake
+	local team, held = nil, 0
+	local function Take(pOwner)
+		if not sides[pOwner:GetID()] then return false end   -- held by a neutral, a city-state or the insurgents
+		if team and team ~= pOwner:GetTeam() then return false end
+		team = pOwner:GetTeam(); held = held + 1; return true
 	end
 	for i = 0, GameDefines.MAX_CIV_PLAYERS do
 		local p = Players[i]
 		if p and p:IsAlive() then
 			for city in p:Cities() do
-				local orig = city:GetOriginalOwner()
-				if city:IsOriginalCapital() and orig < GameDefines.MAX_MAJOR_CIVS and not Players[orig]:IsMinorCiv() then
-					if not Take(city, p) then return end
+				if city:IsOriginalCapital() and sides[city:GetOriginalOwner()] then
+					if not Take(p) then return end
 				end
 			end
 		end
 	end
+	local need = nSides
 	local irk, pIrk = FindCity("Irkutsk")
-	if irk then need = need + 1; if not Take(irk, pIrk) then return end end
-	if holder and have == need and holder:GetID() < GameDefines.MAX_MAJOR_CIVS then
-		Game.SetWinner(holder:GetTeam(), GameInfo.Victories["VICTORY_DOMINATION"].ID)
+	if irk then need = need + 1; if not Take(pIrk) then return end end
+	local okW, winner = pcall(function() return Game.GetWinner() end)
+	if team and held == need and not (okW and winner and winner ~= -1) then
+		Game.SetWinner(team, GameInfo.Victories["VICTORY_DOMINATION"].ID)
 	end
 end
 
@@ -266,8 +275,35 @@ end
 local function Key(id, turn) return string.format("RUS1918_EVT_%s_%d", id, turn) end
 local function AlreadyFired(key) local ok, v = pcall(function() return Modding.OpenSaveData().GetValue(key) end); return ok and v ~= nil end
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
+-- A neutral power that comes to hold an original capital of a war side, or Irkutsk (a deal can hand one over), would make the
+-- victory unreachable, since nobody can fight it. Its permanent peace with the war sides is then lifted for good: they may
+-- declare war on it and take the city back.
+local function CheckNeutrals()
+	local sides = WarSidePlayers()
+	for _, n in ipairs(kNeutrals) do
+		local pN = FindPlayer(n)
+		local key = "RUS1918_NEUTRAL_AT_WAR_" .. n
+		if pN and not AlreadyFired(key) then
+			local holds = false
+			for city in pN:Cities() do
+				if (city:IsOriginalCapital() and sides[city:GetOriginalOwner()]) or city:GetName() == "Irkutsk" then holds = true; break end
+			end
+			if holds then
+				MarkFired(key)
+				for _, p in pairs(sides) do
+					if p:IsAlive() then
+						Teams[pN:GetTeam()]:SetPermanentWarPeace(p:GetTeam(), false)
+						Teams[p:GetTeam()]:SetPermanentWarPeace(pN:GetTeam(), false)
+					end
+				end
+				pcall(Apply, { side = n, id = "NEUTRAL_AT_WAR", date = "" })
+			end
+		end
+	end
+end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
+	if turn > 0 then local okN, errN = pcall(CheckNeutrals); if not okN then print("Russia 1918 neutral check failed: " .. tostring(errN)) end end
 	local okCap, moved = pcall(SiberianCapital)
 	if okCap and moved and not AlreadyFired("RUS1918_EVT_SIB_IRKUTSK") then
 		MarkFired("RUS1918_EVT_SIB_IRKUTSK"); pcall(Apply, { side = "SIB", id = "SIB_IRKUTSK", date = "" })

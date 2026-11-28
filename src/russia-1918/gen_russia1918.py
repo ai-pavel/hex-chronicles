@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Russia 1918: Civilization V scenario map of the Russian Civil War, 1 June 1918.
 
-Region: from East Prussia and Finland to Irkutsk, from Murmansk to Transcaspia, 160 hexes wide (about 43 km per hex).
+Region: from Congress Poland and East Prussia to Irkutsk, from Murmansk to the Caucasus and Samarkand, 121 x 86 hexes (about 47 km per hex).
 Data: Natural Earth 10m (land, lakes, rivers, first-level regions), NOAA ETOPO 2022 relief, Koppen-Geiger climate.
 Factions (June 1918): RSFSR (Russia), the White South (Germany donor), Siberia / Kolchak (Shoshone), the Northern Region and
-later Yudenich (England), the Ukrainian State (Ethiopia), Poland (Poland); border states as city-states; Makhno, the Greens
-and the Basmachi as raging barbarians. One turn = one week; Quick speed; whoever holds every original capital and Irkutsk wins (ui/Russia1918_Events.lua).
+later Yudenich (England), the Ukrainian State (Ethiopia); Poland (Poland) and the Ottoman Empire (Ottoman) as neutral majors at locked
+peace with everybody; border states as city-states; Makhno, the Greens and the Basmachi as raging barbarians. One turn = one week; Quick
+speed; whoever holds the original capitals of the five war sides and Irkutsk wins (ui/Russia1918_Events.lua).
 """
 import json, os, shutil, sys
 from collections import Counter
@@ -14,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files,
+                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files, mountain_passes,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, ICE, MARSH, OASIS, FLOOD, FOREST)
 
@@ -22,18 +23,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Russia 1918'
-OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 5)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Russia 1918 (v 6)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Russia1918.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Russia1918_preview.png')
 
 # ============================================================== projection / grid (Albers equal-area conic)
-geo = AlbersMap(lon0=62.0, lats=(47.0, 65.0), lat_origin=56.0, box=(18.0, 106.0, 37.5, 70.5), width=160, margin=(12, 6))
-LON_MIN, LON_MAX, LAT_MIN, LAT_MAX = geo.box
+# The frame is the theatre of war: two or three hexes of air beyond the westernmost Polish towns (Kalisz, Czestochowa, Krakow), Irkutsk,
+# Murmansk and the south of the Caucasus (Erzurum, Erivan, Baku); Samarkand and Bukhara just fit, Transcaspia south of Krasnovodsk and
+# eastern Anatolia beyond Erzurum stay outside. The central meridian 52 E turns the map so that the Caucasus and Samarkand lie on one
+# line along the bottom edge (at 62 E the arc of the parallels put Baku three rows below Erzurum and Samarkand three more). The box
+# is the frame's lower corners and its top: the frame itself reaches about 2-115 E and 32-70 N, hence the wide margin for the rasters.
+geo = AlbersMap(lon0=52.0, lats=(47.0, 65.0), lat_origin=56.0, box=(24.7, 91.9, 39.54, 66.25), width=121, margin=(24, 8))
 W, H, HW = geo.W, geo.H, geo.HW
 proj, hex_ll, lonlat = geo.proj, geo.hex_ll, geo.lonlat
 center, neighbors = geo.grid.center, geo.grid.neighbors
 def find_tile(lon, lat, pred, radius=2): return geo.find_tile(lon, lat, pred, radius, exact_ties=False)
+_edge = [lonlat(x, y) for x in range(W) for y in (0, H - 1)] + [lonlat(x, y) for y in range(H) for x in (0, W - 1)]
+FRAME_LL = (min(p[0] for p in _edge), max(p[0] for p in _edge), min(p[1] for p in _edge), max(p[1] for p in _edge))   # lon/lat extent of the whole frame
 
 # ============================================================== factions and regions
 # Major players (map slot order). Donor civs are chosen for their traits; names and leaders are replaced by the text file.
@@ -43,15 +50,18 @@ PLAYERS = [
     dict(key='SIB', civ='CIVILIZATION_SHOSHONE', leader='Alexander Kolchak', name='Siberia', color='PLAYERCOLOR_RUS1918_SIB', gold=1500),
     dict(key='NORTH', civ='CIVILIZATION_ENGLAND', leader='Nikolai Yudenich', name='Northern Region', color='PLAYERCOLOR_RUS1918_NORTH', gold=1800),
     dict(key='UKR', civ='CIVILIZATION_ETHIOPIA', leader='Pavlo Skoropadsky', name='Ukrainian State', color='PLAYERCOLOR_RUS1918_UKR', gold=1000),
+    # the two neutrals, AI only (the load screen offers the five war sides), at locked peace with everybody
     dict(key='POL', civ='CIVILIZATION_POLAND', leader='Jozef Pilsudski', name='Poland', color='PLAYERCOLOR_RUS1918_POL', gold=1200),
+    dict(key='TUR', civ='CIVILIZATION_OTTOMAN', leader='Mehmed V Reshad', name='Ottoman Empire', color='PLAYERCOLOR_RUS1918_TUR', gold=1000),
 ]
 PIDX = {p['key']: i for i, p in enumerate(PLAYERS)}
-RED, SOUTH, SIB, NORTH, UKR, POL = range(6)
+RED, SOUTH, SIB, NORTH, UKR, POL, TUR = range(7)
 NP = len(PLAYERS)
+WAR_SIDES = [RED, SOUTH, SIB, NORTH, UKR]; NEUTRALS = [POL, TUR]
 BARB = 96
 # City-states: (key, EN name of the city, type, trait, lon, lat, population in thousands)
 CITY_STATES = [
-    ('FINLAND', 'Helsinki', 'MINOR_CIV_RUS1918_FINLAND', 'MINOR_TRAIT_MILITARISTIC', 24.94, 60.17, 180),
+    ('FINLAND', 'Helsinki', 'MINOR_CIV_RUS1918_FINLAND', 'MINOR_TRAIT_MILITARISTIC', 24.50, 60.55, 180),   # two hexes inland: four from Reval across the gulf
     ('ESTONIA', 'Reval', 'MINOR_CIV_RUS1918_ESTONIA', 'MINOR_TRAIT_MARITIME', 24.75, 59.44, 150),
     ('LATVIA', 'Riga', 'MINOR_CIV_RUS1918_LATVIA', 'MINOR_TRAIT_MILITARISTIC', 24.10, 56.95, 500),
     ('LITHUANIA', 'Vilna', 'MINOR_CIV_RUS1918_LITHUANIA', 'MINOR_TRAIT_MERCANTILE', 25.28, 54.69, 200),   # the Taryba's seat; Kovno became the capital only in 1920
@@ -60,8 +70,6 @@ CITY_STATES = [
     ('GEORGIA', 'Tiflis', 'MINOR_CIV_RUS1918_GEORGIA', 'MINOR_TRAIT_CULTURED', 44.80, 41.72, 350),
     ('AZERBAIJAN', 'Baku', 'MINOR_CIV_RUS1918_AZERBAIJAN', 'MINOR_TRAIT_MERCANTILE', 49.87, 40.40, 250),
     ('ARMENIA', 'Erivan', 'MINOR_CIV_RUS1918_ARMENIA', 'MINOR_TRAIT_CULTURED', 44.51, 40.18, 30),
-    ('OTTOMAN', 'Kars', 'MINOR_CIV_RUS1918_OTTOMAN', 'MINOR_TRAIT_MILITARISTIC', 43.10, 40.61, 20),
-    ('PERSIA', 'Tabriz', 'MINOR_CIV_RUS1918_PERSIA', 'MINOR_TRAIT_MERCANTILE', 46.30, 38.08, 200),
     ('BUKHARA', 'Bukhara', 'MINOR_CIV_RUS1918_BUKHARA', 'MINOR_TRAIT_MERCANTILE', 64.43, 39.78, 75),
     ('KHIVA', 'Khiva', 'MINOR_CIV_RUS1918_KHIVA', 'MINOR_TRAIT_MERCANTILE', 60.36, 41.38, 20),
 ]
@@ -90,16 +98,18 @@ R_POL = ['Greater Poland Voivodeship', 'Kuyavian-Pomeranian Voivodeship', 'Lesse
 REGION_OF = {}
 for lst, key in ((R_RED, 'RED'), (R_SOUTH, 'SOUTH'), (R_SIB, 'SIB'), (R_NORTH, 'NORTH'), (R_UKR, 'UKR'), (R_POL, 'POL')):
     for n in lst: REGION_OF[n] = key
-CS_ADMIN = {'Finland': 'FINLAND', 'Estonia': 'ESTONIA', 'Latvia': 'LATVIA', 'Lithuania': 'LITHUANIA', 'Romania': 'ROMANIA', 'Moldova': 'ROMANIA',
-            'Georgia': 'GEORGIA', 'Azerbaijan': 'AZERBAIJAN', 'Armenia': 'ARMENIA', 'Turkey': 'OTTOMAN', 'Iran': 'PERSIA'}
-CS_REGION = {'Kaliningrad': 'GERMANY', 'Bukhara': 'BUKHARA', 'Navoiy': 'BUKHARA', 'Qashqadaryo': 'BUKHARA', 'Surxondaryo': 'BUKHARA',
-             'Xorazm': 'KHIVA', 'Karakalpakstan': 'KHIVA', 'Daşoguz': 'KHIVA'}
+# the Ottoman Empire: Turkey of today, with Kars and Ardahan, and Adjara with Batum (Ottoman under Brest-Litovsk; the troops entered Batum in April 1918)
+ADMIN = {'Finland': 'FINLAND', 'Estonia': 'ESTONIA', 'Latvia': 'LATVIA', 'Lithuania': 'LITHUANIA', 'Romania': 'ROMANIA', 'Moldova': 'ROMANIA',
+         'Georgia': 'GEORGIA', 'Azerbaijan': 'AZERBAIJAN', 'Armenia': 'ARMENIA', 'Turkey': 'TUR'}
+REGION = {'Kaliningrad': 'GERMANY', 'Bukhara': 'BUKHARA', 'Navoiy': 'BUKHARA', 'Qashqadaryo': 'BUKHARA', 'Surxondaryo': 'BUKHARA',
+          'Xorazm': 'KHIVA', 'Karakalpakstan': 'KHIVA', 'Daşoguz': 'KHIVA', 'Adjara': 'TUR'}
+def code(k): return 1 + PIDX[k] if k in PIDX else 100 + CSIDX[k]
 def faction_code(f):
     p = f['properties']; adm = p.get('admin'); nm = p.get('name_en') or p.get('name')
-    if nm in CS_REGION: return 100 + CSIDX[CS_REGION[nm]]
+    if nm in REGION: return code(REGION[nm])
     if nm in REGION_OF and adm in ('Russia', 'Ukraine', 'Belarus', 'Kazakhstan', 'Poland', 'Lithuania', 'Uzbekistan', 'Turkmenistan', 'Kyrgyzstan', 'Tajikistan', 'Moldova'):
-        return 1 + PIDX[REGION_OF[nm]]
-    if adm in CS_ADMIN: return 100 + CSIDX[CS_ADMIN[adm]]
+        return code(REGION_OF[nm])
+    if adm in ADMIN: return code(ADMIN[adm])
     return None
 
 # ============================================================== rasters
@@ -116,7 +126,7 @@ if missing: print('  !! regions not found in Natural Earth:', missing)
 
 print('loading ETOPO / Koppen...')
 etopo_at = etopo_sampler(f'{DATA}/etopo_ru.tif', 17.0, 72.0, 0.05, 1820, 700)   # bbox 17..108 E, 37..72 N -> 0.05 deg
-kop_at = koppen_sampler(f'{DATA}/koppen/Koeppen-Geiger-ASCII.txt', geo.box)
+kop_at = koppen_sampler(f'{DATA}/koppen/Koeppen-Geiger-ASCII.txt', FRAME_LL)
 landfrac, lakefrac, emean, emax, relief, depth, fact, clim = hex_samples(geo, os.path.join(DATA, 'cache', f'russia1918_sample_{W}x{H}.pkl'), 'RU_NOCACHE',
                                                                          LAND, FACT, etopo_at, kop_at, LAKES)
 
@@ -126,10 +136,12 @@ wonder = np.full((H, W), NONE, np.uint8); resource = np.full((H, W), NONE, np.ui
 
 is_lake = lakefrac >= 0.5
 is_land = (landfrac >= 0.45) & ~is_lake
-# hexes forced to sea where the 47 km hexes close a coastline that must read on the map: the head of the Karkinit Bay, which merged with
-# the Sivash into a neck two hexes wide, and the Taman peninsula, which closed the Kerch Strait; Crimea now hangs on a single hex at
+# hexes forced to sea where the hexes close a coastline that must read on the map: the Chongar shore of the Sivash, which made a
+# second neck beside Perekop, and the tip of the Taman peninsula, which closed the Kerch Strait; Crimea hangs on a single hex at
 # Perekop as a peninsula
-FORCE_SEA = [(33.0, 45.71), (37.1, 45.31)]
+FORCE_SEA = [(34.38, 46.22), (36.81, 45.22), (33.95, 46.23),   # the Chongar shore (twice: the hex grid shifts with the scale) and the tip of Taman
+             (26.15, 40.10), (26.65, 40.26), (27.15, 40.41),    # the Dardanelles: the Aegean reaches the Sea of Marmara
+             (28.79, 41.26)]                                    # the Bosporus beside Constantinople: ships pass without entering the city
 for lo, la in FORCE_SEA:
     t = hex_ll(lo, la); is_land[t[1], t[0]] = False
 
@@ -184,7 +196,7 @@ for f in json.load(open(f'{DATA}/ne_10m_rivers_lake_centerlines.geojson'))['feat
     if (p.get('scalerank') or 99) > 7: continue
     g = f['geometry']; lines = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
     for line in lines:
-        if any(LON_MIN < lo < LON_MAX and LAT_MIN < la < LAT_MAX for lo, la in line): river_feats.append((nm or f'r{len(river_feats)}', line))
+        if any(FRAME_LL[0] < lo < FRAME_LL[1] and FRAME_LL[2] < la < FRAME_LL[3] for lo, la in line): river_feats.append((nm or f'r{len(river_feats)}', line))
 trace_rivers(geo, river_feats, etopo_at, is_land, river, sorted_corners=False, sorted_names=False)
 has_river = river_test(geo, river)
 for y in range(H):   # flood plains on desert river banks (Amu Darya, Syr Darya, lower Volga)
@@ -209,8 +221,8 @@ HAND_RES = [
     # iron: Krivoy Rog, Kerch, Urals (Magnitnaya, Nizhny Tagil, Bakal), Tula, Kursk anomaly, Olonets
     ('IRON', 33.4, 47.9, 6), ('IRON', 33.6, 48.1, 4), ('IRON', 36.4, 45.25, 2), ('IRON', 59.05, 53.4, 6), ('IRON', 59.95, 57.9, 4), ('IRON', 58.8, 54.95, 4),
     ('IRON', 37.4, 54.3, 2), ('IRON', 37.0, 51.3, 2), ('IRON', 33.2, 61.2, 2), ('IRON', 85.5, 53.5, 2),
-    # oil: Baku, Grozny, Maikop, Emba, Cheleken, Fergana, Ukhta
-    ('OIL', 49.6, 40.5, 6), ('OIL', 49.3, 40.7, 4), ('OIL', 45.6, 43.4, 6), ('OIL', 40.0, 44.7, 3), ('OIL', 56.3, 47.4, 3), ('OIL', 53.1, 39.4, 2), ('OIL', 71.8, 40.4, 2), ('OIL', 53.7, 63.5, 2),
+    # oil: Baku, Grozny, Maikop, Emba, Fergana, Ukhta
+    ('OIL', 49.6, 40.5, 6), ('OIL', 49.3, 40.7, 4), ('OIL', 45.6, 43.4, 6), ('OIL', 40.0, 44.7, 3), ('OIL', 56.3, 47.4, 3), ('OIL', 71.8, 40.4, 2), ('OIL', 53.7, 63.5, 2),
     # horses: Don, Kuban, Orenburg and Kazakh steppe, Trans-Volga, Transbaikal fringe
     ('HORSE', 41.5, 47.8, 4), ('HORSE', 43.0, 48.6, 2), ('HORSE', 40.5, 45.6, 4), ('HORSE', 42.5, 46.5, 2), ('HORSE', 54.0, 51.5, 4), ('HORSE', 56.5, 52.5, 2), ('HORSE', 62.0, 52.5, 2),
     ('HORSE', 66.5, 51.5, 4), ('HORSE', 71.0, 51.6, 2), ('HORSE', 78.0, 50.5, 2), ('HORSE', 48.0, 50.5, 2), ('HORSE', 77.0, 43.6, 2), ('HORSE', 92.0, 54.3, 2), ('HORSE', 37.0, 49.0, 2),
@@ -222,7 +234,7 @@ HAND_RES = [
     ('MARBLE', 34.0, 61.5, 1), ('MARBLE', 33.4, 44.6, 1), ('MARBLE', 59.5, 56.6, 1), ('STONE', 36.0, 56.3, 1), ('STONE', 30.5, 59.0, 1), ('STONE', 24.0, 50.4, 1), ('STONE', 50.4, 53.4, 1),
     # luxuries: wine, cotton, silk, citrus, furs, dyes, truffles, sugar beet as sugar, incense none
     ('WINE', 34.0, 44.5, 1), ('WINE', 28.5, 46.7, 1), ('WINE', 45.5, 41.8, 1), ('WINE', 30.1, 46.3, 1), ('WINE', 39.9, 44.9, 1), ('WINE', 48.1, 46.5, 1),
-    ('COTTON', 71.4, 40.5, 1), ('COTTON', 72.3, 40.9, 1), ('COTTON', 68.5, 40.6, 1), ('COTTON', 61.9, 37.7, 1), ('COTTON', 60.5, 41.6, 1), ('COTTON', 48.3, 40.0, 1),
+    ('COTTON', 71.4, 40.5, 1), ('COTTON', 72.3, 40.9, 1), ('COTTON', 68.5, 40.6, 1), ('COTTON', 60.5, 41.6, 1), ('COTTON', 48.3, 40.0, 1),
     ('SILK', 71.0, 41.0, 1), ('SILK', 66.8, 39.7, 1), ('SILK', 47.0, 41.0, 1), ('CITRUS', 41.6, 41.7, 1), ('CITRUS', 39.7, 43.6, 1),
     ('FUR', 83.5, 60.5, 1), ('FUR', 90.0, 60.0, 1), ('FUR', 97.0, 57.5, 1), ('FUR', 75.0, 60.0, 1), ('FUR', 55.0, 63.5, 1), ('FUR', 48.0, 64.5, 1), ('FUR', 42.0, 66.0, 1),
     ('FUR', 62.0, 60.5, 1), ('FUR', 102.0, 56.5, 1), ('FUR', 68.0, 62.5, 1), ('FUR', 31.0, 62.5, 1), ('FUR', 86.0, 58.0, 1),
@@ -232,7 +244,7 @@ HAND_RES = [
     # sea: fish, whales
     ('FISH', 28.0, 59.7, 1), ('FISH', 23.0, 57.5, 1), ('FISH', 22.5, 59.3, 1), ('FISH', 20.0, 55.3, 1), ('FISH', 37.0, 65.0, 1), ('FISH', 39.5, 64.7, 1), ('FISH', 35.5, 69.3, 1),
     ('FISH', 32.0, 46.4, 1), ('FISH', 36.5, 46.1, 1), ('FISH', 38.0, 46.8, 1), ('FISH', 33.0, 44.3, 1), ('FISH', 48.3, 45.5, 1), ('FISH', 50.5, 44.0, 1), ('FISH', 51.3, 46.3, 1), ('FISH', 49.5, 41.5, 1),
-    ('FISH', 60.5, 45.5, 1), ('FISH', 74.5, 46.5, 1), ('FISH', 107.5, 52.5, 1), ('FISH', 31.5, 60.8, 1), ('FISH', 35.5, 61.8, 1), ('FISH', 53.0, 40.8, 1), ('FISH', 73.0, 61.0, 1),
+    ('FISH', 60.5, 45.5, 1), ('FISH', 74.5, 46.5, 1), ('FISH', 31.5, 60.8, 1), ('FISH', 35.5, 61.8, 1), ('FISH', 53.0, 40.8, 1), ('FISH', 73.0, 61.0, 1),
     ('WHALE', 36.0, 66.0, 1), ('WHALE', 34.0, 69.9, 1), ('WHALE', 44.0, 69.6, 1), ('WHALE', 50.0, 70.0, 1), ('CRAB', 39.0, 69.4, 1), ('CRAB', 37.5, 65.6, 1),
 ]
 for res, lo, la, amt in HAND_RES: place_res(res, lo, la, amt, water=res in ('FISH', 'CRAB', 'PEARLS', 'WHALE'))
@@ -289,8 +301,7 @@ CITIES = [
     ('Bobruisk', 29.23, 53.15, RED, 40, ''), ('Borisov', 28.50, 54.23, RED, 15, ''), ('Chistopol', 50.64, 55.36, RED, 20, ''), ('Yelabuga', 52.06, 55.76, RED, 10, ''),
     ('Orsk', 58.57, 51.20, RED, 20, ''), ('Aktyubinsk', 57.17, 50.28, RED, 15, ''), ('Tuapse', 39.08, 44.10, RED, 10, 'port'),     ('Tashkent', 69.27, 41.30, RED, 270, 'base'), ('Samarkand', 66.96, 39.65, RED, 100, ''), ('Kokand', 70.94, 40.53, RED, 120, ''), ('Andijan', 72.35, 40.78, RED, 75, ''),
     ('Verny', 76.95, 43.25, RED, 40, ''), ('Pishpek', 74.60, 42.87, RED, 20, ''), ('Aulie-Ata', 71.37, 42.90, RED, 25, ''),
-    ('Chimkent', 69.60, 42.30, RED, 20, ''), ('Perovsk', 65.50, 44.85, RED, 15, ''), ('Ashkhabad', 58.38, 37.95, RED, 45, ''), ('Krasnovodsk', 53.00, 40.02, RED, 10, 'port'),
-    ('Merv', 61.83, 37.60, RED, 15, ''), ('Chardzhui', 63.57, 39.08, RED, 15, ''), 
+    ('Chimkent', 69.60, 42.30, RED, 20, ''), ('Perovsk', 65.50, 44.85, RED, 15, ''), ('Krasnovodsk', 53.00, 40.02, RED, 10, 'port'),
     # --- White South (Don Host and the Volunteer Army)
     ('Novocherkassk', 40.08, 47.42, SOUTH, 70, 'cap base'), ('Rostov-on-Don', 39.72, 47.23, SOUTH, 170, 'base port'), ('Taganrog', 38.90, 47.22, SOUTH, 70, 'port'),
     ('Ekaterinodar', 38.98, 45.04, SOUTH, 110, 'base'), ('Novorossiysk', 37.77, 44.72, SOUTH, 70, 'port'), ('Yeysk', 38.27, 46.71, SOUTH, 45, 'port'), ('Maikop', 40.10, 44.60, SOUTH, 55, ''),
@@ -328,13 +339,19 @@ CITIES = [
     ('Cherkassy', 32.06, 49.44, UKR, 40, ''), ('Genichesk', 34.80, 46.17, UKR, 10, ''), ('Vladimir-Volynsky', 24.32, 50.85, UKR, 15, ''), ('Stryi', 23.85, 49.26, UKR, 30, ''),
     ('Drohobych', 23.50, 49.35, UKR, 35, ''), ('Akhtyrka', 34.90, 50.31, UKR, 25, ''), ('Gulyai-Pole', 36.26, 47.66, UKR, 15, ''),
     # --- Poland
-    ('Warsaw', 21.01, 52.23, POL, 900, 'cap base'), ('Lodz', 19.46, 51.77, POL, 500, ''), ('Lublin', 22.57, 51.25, POL, 90, ''), ('Krakow', 19.94, 50.06, POL, 180, 'base'),
+    # Lodz (19.46 E, 51.77 N) stands south-west of its own hex: on its own hex it was three hexes from Warsaw, two free hexes between them
+    ('Warsaw', 21.01, 52.23, POL, 900, 'cap base'), ('Lodz', 18.70, 51.50, POL, 500, ''), ('Lublin', 22.57, 51.25, POL, 90, ''), ('Krakow', 19.94, 50.06, POL, 180, 'base'),
     ('Lwow', 24.03, 49.84, POL, 210, 'base'), ('Bialystok', 23.16, 53.13, POL, 80, ''), ('Grodno', 23.83, 53.68, POL, 60, ''),
     ('Brest-Litovsk', 23.70, 52.10, POL, 50, ''), ('Kielce', 20.63, 50.87, POL, 45, ''), ('Radom', 21.15, 51.40, POL, 50, ''), ('Czestochowa', 19.12, 50.81, POL, 80, ''),
     ('Plock', 19.70, 52.55, POL, 30, ''), ('Siedlce', 22.29, 52.17, POL, 30, ''), ('Lomza', 22.08, 53.18, POL, 25, ''), ('Suwalki', 22.93, 54.10, POL, 25, ''),
     ('Przemysl', 22.77, 49.78, POL, 55, ''), ('Rzeszow', 22.00, 50.04, POL, 25, ''), ('Tarnow', 20.99, 50.01, POL, 40, ''), ('Pinsk', 26.10, 52.12, POL, 35, ''),
     ('Baranovichi', 26.02, 53.13, POL, 15, ''), ('Lida', 25.30, 53.89, POL, 15, ''), ('Chelm', 23.47, 51.13, POL, 25, ''), ('Zamosc', 23.25, 50.72, POL, 15, ''),
     ('Slonim', 25.32, 53.09, POL, 15, ''), ('Sambor', 23.20, 49.52, POL, 20, ''), ('Kalisz', 18.09, 51.76, POL, 50, ''), ('Novogrudok', 25.83, 53.60, POL, 8, ''),
+    # --- the Ottoman Empire: the north-east of Anatolia inside the frame (Erzurum, Trebizond, Sivas) and the three provinces of Brest-Litovsk;
+    # Erzurum, the fortress of the Third Army and of Vehip Pasha's Army Group East, is the capital (Constantinople is far outside the map).
+    ('Constantinople', 28.98, 41.01, TUR, 1100, 'cap base port'), ('Ankara', 32.85, 39.93, TUR, 30, ''), ('Samsun', 36.33, 41.29, TUR, 30, 'port'),
+    ('Erzurum', 41.27, 39.90, TUR, 40, 'base'), ('Trebizond', 39.42, 40.75, TUR, 45, 'port'), ('Batum', 41.64, 41.64, TUR, 30, 'port'), ('Kars', 43.10, 40.61, TUR, 20, ''),
+    ('Ardahan', 42.70, 41.11, TUR, 4, ''), ('Erzincan', 39.49, 39.75, TUR, 20, ''), ('Sivas', 37.02, 39.75, TUR, 60, ''),
 ]
 for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES): CITIES.append((name, lo, la, 32 + i, popk, 'cap'))
 CITIES.append(('Kovno', 23.90, 54.90, 32 + CSIDX['LITHUANIA'], 90, ''))   # Lithuania's second town, 2 hexes from Vilna: it merges into the capital
@@ -343,20 +360,22 @@ CITIES.append(('Kovno', 23.90, 54.90, 32 + CSIDX['LITHUANIA'], 90, ''))   # Lith
 # Towns are taken in order of importance (side capitals, city-state capitals, KEEP towns, IMPORTANT towns, the rest, each by
 # population); a town that breaks the rule joins the nearest kept city of its owner (population added), or is dropped if none is near.
 MIN_SPACING = 4          # between cities of the same side
-MIN_SPACING_KEY = 3      # between two key towns (capitals, KEEP) of the same side
-MIN_SPACING_FRONT = 3    # between cities of different sides, and the hard floor for any two cities
+MIN_SPACING_KEY = 4      # between two key towns (capitals, KEEP) of the same side
+MIN_SPACING_FRONT = 4    # between cities of different sides, and the hard floor for any two cities
 # every city the events name (Russia1918_Events.lua), plus the towns the history turns on
 # (Brest-Litovsk, the town of the March 1918 treaty, and Lublin, seat of the Austrian occupation and of Daszynski's government of
 # November 1918, stand three hexes apart; Bialystok yields to Grodno, the provincial capital, and merges into it)
-KEEP = {'Kazan', 'Voronezh', 'Novocherkassk', 'Novorossiysk', 'Kharkov', 'Sevastopol', 'Samara', 'Omsk', 'Ufa', 'Arkhangelsk', 'Reval', 'Vinnitsa', 'Kiev', 'Tarnopol',
+KEEP = {'Erzurum', 'Trebizond', 'Kazan', 'Voronezh', 'Novocherkassk', 'Novorossiysk', 'Kharkov', 'Sevastopol', 'Samara', 'Omsk', 'Ufa', 'Arkhangelsk', 'Reval', 'Vinnitsa', 'Kiev', 'Tarnopol',
         'Warsaw', 'Lodz', 'Lwow', 'Elisavetgrad', 'Tambov', 'Moscow', 'Petrograd', 'Tsaritsyn', 'Orenburg', 'Ekaterinburg', 'Rostov-on-Don', 'Ekaterinodar', 'Odessa', 'Irkutsk', 'Tashkent', 'Smolensk', 'Simbirsk',
-        'Brest-Litovsk', 'Lublin'}
+        'Brest-Litovsk', 'Lublin',
+        'Kars', 'Batum'}   # the Ottoman gains of Brest-Litovsk
 # historically important towns: placed before the rest, but still subject to the spacing rule
 IMPORTANT = ['Yaroslavl', 'Smolensk', 'Kursk', 'Oryol', 'Tula', 'Simbirsk', 'Penza', 'Saratov', 'Astrakhan', 'Perm', 'Vyatka', 'Vologda', 'Nizhny Novgorod', 'Tver', 'Pskov', 'Novgorod', 'Minsk',
              'Vitebsk', 'Gomel', 'Mogilev', 'Stavropol', 'Vladikavkaz', 'Grozny', 'Petrovsk', 'Taganrog', 'Lugansk', 'Yuzovka', 'Mariupol', 'Poltava', 'Zhitomir', 'Chernigov', 'Nikolaev', 'Kherson',
              'Simferopol', 'Kamenets-Podolsky', 'Rovno', 'Grodno', 'Brest-Litovsk', 'Krakow', 'Lublin', 'Chelyabinsk', 'Tyumen', 'Tomsk', 'Krasnoyarsk', 'Uralsk', 'Troitsk',
-             'Semipalatinsk', 'Barnaul', 'Murmansk', 'Kem', 'Verny', 'Samarkand', 'Kokand', 'Ashkhabad', 'Krasnovodsk', 'Izhevsk', 'Ekaterinoslav', 'Aleksandrovsk', 'Kremenchug', 'Ryazan', 'Kaluga',
-             'Kostroma', 'Vladimir', 'Syzran', 'Kamyshin', 'Petropavlovsk', 'Kurgan', 'Novonikolaevsk', 'Berdichev', 'Lutsk', 'Sumy', 'Konotop', 'Kerch', 'Melitopol', 'Berdyansk', 'Pinsk']
+             'Semipalatinsk', 'Barnaul', 'Murmansk', 'Kem', 'Verny', 'Samarkand', 'Kokand', 'Krasnovodsk', 'Izhevsk', 'Ekaterinoslav', 'Aleksandrovsk', 'Kremenchug', 'Ryazan', 'Kaluga',
+             'Kostroma', 'Vladimir', 'Syzran', 'Kamyshin', 'Petropavlovsk', 'Kurgan', 'Novonikolaevsk', 'Berdichev', 'Lutsk', 'Sumy', 'Konotop', 'Kerch', 'Melitopol', 'Berdyansk', 'Pinsk',
+             'Trebizond']
 IMP_RANK = {n: i for i, n in enumerate(IMPORTANT)}
 approx = {c[0]: hex_ll(c[1], c[2]) for c in CITIES}
 def tier(c): return (0 if c[3] < 32 else 1) if 'cap' in c[5] else 2 if c[0] in KEEP else 3 if c[0] in IMP_RANK else 4
@@ -385,6 +404,14 @@ for i in order:
 # A city that finds no hex joins the nearest placed city of its owner.
 city_tile_of = {}
 def friendly(o, pl): return o == NONE or o == pl
+# towns of the Caucasus and Anatolia whose own hex reads as mountain at this scale: Tiflis on the Kura, Erivan in the Ararat plain, Kars and
+# Erzurum on their plateaus, Trebizond on its coast. The hex becomes hills, so the town stands where it is and not a hex or two closer to its neighbours
+# (Erivan had moved two hexes north, three from Tiflis and from Kars; Trebizond had moved inland, off the sea)
+VALLEY_TOWNS = {'Tiflis', 'Erivan', 'Kars', 'Erzurum', 'Trebizond'}
+for c in CITIES:
+    if c[0] in VALLEY_TOWNS:
+        t = hex_ll(c[1], c[2])
+        if is_land[t[1], t[0]] and elev[t[1], t[0]] == 2: elev[t[1], t[0]] = 1
 for i in kept:
     name, lo, la, pl, popk, tags = CITIES[i]
     def spaced(x, y, i=i): return all(hexdist((x, y), t) >= spacing(CITIES[i], CITIES[j]) for j, t in city_tile_of.items())
@@ -392,7 +419,7 @@ for i in kept:
     t = find_tile(lo, la, lambda x, y, pl=pl: ok(x, y) and friendly(owner[y, x], pl), 2)
     if t is None: t = find_tile(lo, la, ok, 3)
     if t is None:
-        t = find_tile(lo, la, lambda x, y: is_land[y, x] and spaced(x, y), 3)   # Kars in the Armenian highland: a mountain hex becomes hills
+        t = find_tile(lo, la, lambda x, y: is_land[y, x] and spaced(x, y), 3)   # a town in the highlands: a mountain hex becomes hills
         if t is not None: elev[t[1], t[0]] = min(int(elev[t[1], t[0]]), 1); terrain[t[1], t[0]] = PLAINS if terrain[t[1], t[0]] == SNOW else terrain[t[1], t[0]]
         print('  !! relaxed placement for', name, t)
     if t is None: dropped.append(i); print('  !! no room for', name); continue
@@ -402,6 +429,15 @@ for i in kept:
     for nb in neighbors(*t):
         if is_land[nb[1], nb[0]] and (owner[nb[1], nb[0]] == NONE or owner[nb[1], nb[0]] != pl) and nb not in city_tile_of.values(): owner[nb[1], nb[0]] = pl
 for i in dropped: absorb(i, approx[CITIES[i][0]], city_tile_of, final=True)
+# Crimea wholly the White South's: the land south of the Perekop line (46.17 N) that Sevastopol reaches; the Perekop hex itself reads as
+# Kherson province on the admin raster. The peninsula must hang on that one hex.
+CRIMEA = {hex_ll(33.52, 44.60)}; _st = list(CRIMEA)
+while _st:
+    for nb in neighbors(*_st.pop()):
+        if nb not in CRIMEA and is_land[nb[1], nb[0]] and lonlat(*nb)[1] <= 46.17: CRIMEA.add(nb); _st.append(nb)
+_necks = {h for h in CRIMEA if any(is_land[nb[1], nb[0]] and nb not in CRIMEA for nb in neighbors(*h))}
+assert len(_necks) == 1 and 10 < len(CRIMEA) < 60, f'Crimea: {len(CRIMEA)} hexes, links to the mainland from {sorted(_necks)}'
+for x, y in CRIMEA: owner[y, x] = SOUTH
 extra = Counter()
 for name, tgt in ABSORBED.items():
     if tgt: extra[tgt] += next(c[4] for c in CITIES if c[0] == name)
@@ -426,10 +462,11 @@ for y in range(H):
     for x in range(W):
         o = owner[y, x]
         if o == NONE or (x, y) in city_at: continue
-        lim = 4 if o >= 32 else 8
+        lim = 4 if o >= 32 else 8   # the neutral majors as the war sides
         if min((hexdist((x, y), t) for t in near.get(int(o), [])), default=99) > lim: owner[y, x] = NONE
 # coastal / lake water: nearest land owner within 2 hexes
 own_coastal_water(geo, is_land, terrain, owner, exact_ties=False)
+assert all(owner[y, x] == SOUTH for x, y in CRIMEA), 'Crimea is not wholly the White South\'s'
 
 BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_GRANARY', 'BUILDING_LIBRARY', 'BUILDING_MARKET', 'BUILDING_BARRACKS', 'BUILDING_WALLS',
              'BUILDING_AQUEDUCT', 'BUILDING_WORKSHOP', 'BUILDING_AMPHITHEATER', 'BUILDING_UNIVERSITY', 'BUILDING_BANK', 'BUILDING_PUBLIC_SCHOOL',
@@ -534,9 +571,9 @@ RAIL = [
     # South, Caucasus, Transcaspia
     ('Rostov-on-Don', 'Novocherkassk'), ('Rostov-on-Don', 'Ekaterinodar'), ('Ekaterinodar', 'Novorossiysk'), ('Ekaterinodar', 'Armavir'), ('Armavir', 'Pyatigorsk'),
     ('Armavir', 'Stavropol'), ('Armavir', 'Maikop'), ('Armavir', 'Tuapse'), ('Pyatigorsk', 'Vladikavkaz'), ('Pyatigorsk', 'Grozny'), ('Grozny', 'Petrovsk'), ('Petrovsk', 'Derbent'), ('Derbent', 'Baku'),
-    ('Baku', 'Tiflis'), ('Tiflis', 'Erivan'), ('Tiflis', 'Kars'), ('Erivan', 'Tabriz'), ('Rostov-on-Don', 'Yeysk'), ('Novocherkassk', 'Millerovo'), ('Millerovo', 'Voronezh'),
+    ('Baku', 'Tiflis'), ('Tiflis', 'Erivan'), ('Tiflis', 'Kars'), ('Tiflis', 'Batum'), ('Kars', 'Erzurum'), ('Rostov-on-Don', 'Yeysk'), ('Novocherkassk', 'Millerovo'), ('Millerovo', 'Voronezh'),
     ('Ekaterinodar', 'Salsk'), ('Salsk', 'Tsaritsyn'), ('Astrakhan', 'Kizlyar'),
-    ('Krasnovodsk', 'Ashkhabad'), ('Ashkhabad', 'Merv'), ('Merv', 'Chardzhui'), ('Chardzhui', 'Bukhara'), ('Bukhara', 'Samarkand'), ('Samarkand', 'Tashkent'), ('Tashkent', 'Kokand'), ('Kokand', 'Andijan'),
+    ('Bukhara', 'Samarkand'), ('Samarkand', 'Tashkent'), ('Tashkent', 'Kokand'), ('Kokand', 'Andijan'),
     ('Tashkent', 'Chimkent'), ('Chimkent', 'Aulie-Ata'), ('Chimkent', 'Perovsk'), ('Orenburg', 'Uralsk'), ('Uralsk', 'Guryev'),
     # Finland, Baltic, East Prussia, Romania
     ('Helsinki', 'Reval'), ('Konigsberg', 'Suwalki'), ('Suwalki', 'Grodno'), ('Kishinev', 'Tiraspol'), ('Tiraspol', 'Odessa'), ('Vitebsk', 'Smolensk'), ('Velikie Luki', 'Rzhev'), ('Rzhev', 'Moscow'),
@@ -550,6 +587,23 @@ for a, b in RAIL:
     rail_pairs.add((a, b) if a < b else (b, a))
 for a, b in sorted(rail_pairs): rail(a, b)
 print(f'  {int((route != NONE).sum())} railroad tiles, {int((improvement != NONE).sum())} improvements')
+# a city still walled in by mountains after the railways have cut their way (the Caucasus, the Armenian highland) gets a pass: the fewest
+# mountain hexes between it and the main open land of its landmass become hills
+# the road from Sivas to Trebizond stays open as hills whatever the Pontic mountains say: the two Ottoman towns are joined by land
+def pass_line(points):
+    out = []
+    for (lo0, la0), (lo1, la1) in zip(points, points[1:]):
+        (x0, y0), (x1, y1) = proj(lo0, la0), proj(lo1, la1)
+        n = max(1, int(np.hypot(x1 - x0, y1 - y0) / (0.25 * HW)))
+        for i in range(n + 1):
+            h = geo.grid.hex_at(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)
+            if h and (not out or out[-1] != h): out.append(h)
+    return out
+_road = pass_line([(37.02, 39.75), (38.3, 40.2), (39.42, 40.75)])
+print(f"  the Sivas-Trebizond road: {len(_road)} hexes, {sum(1 for x, y in _road if is_land[y, x] and elev[y, x] == 2)} mountains made hills")
+for x, y in _road:
+    if is_land[y, x] and elev[y, x] == 2: elev[y, x] = 1
+PASSES = mountain_passes(geo, is_land, elev, [(c[0], city_tiles[ci]) for ci, c in enumerate(CITIES)])
 
 # ============================================================== units
 UNITS = ['UNIT_GREAT_WAR_INFANTRY', 'UNIT_RIFLEMAN', 'UNIT_CAVALRY', 'UNIT_ARTILLERY', 'UNIT_GATLINGGUN', 'UNIT_TRIPLANE', 'UNIT_WWI_BOMBER', 'UNIT_WWI_TANK',
@@ -579,7 +633,7 @@ DEPLOY = [   # (type, owner, lon, lat, promotions, xp, count)
     ('GREAT_WAR_INFANTRY', RED, 41.97, 45.05, [], 5, 2), ('RIFLEMAN', RED, 44.68, 43.03, [], 5, 1), ('RIFLEMAN', RED, 45.69, 43.32, [], 5, 1), ('RIFLEMAN', RED, 43.05, 44.04, [], 5, 1),
     ('CAVALRY', RED, 42.2, 45.4, [], 5, 1), ('RIFLEMAN', RED, 47.5, 42.98, [], 5, 1),
     ('GREAT_WAR_INFANTRY', RED, 69.27, 41.3, [], 5, 2), ('RIFLEMAN', RED, 69.27, 41.3, [], 5, 1), ('RIFLEMAN', RED, 66.96, 39.65, [], 5, 1), ('RIFLEMAN', RED, 70.94, 40.53, [], 5, 1),
-    ('RIFLEMAN', RED, 58.38, 37.95, [], 5, 1), ('RIFLEMAN', RED, 76.95, 43.25, [], 5, 1), ('CAVALRY', RED, 69.6, 42.0, [], 5, 1),
+    ('RIFLEMAN', RED, 76.95, 43.25, [], 5, 1), ('CAVALRY', RED, 69.6, 42.0, [], 5, 1),
     ('WORKER', RED, 37.62, 55.75, [], 0, 3), ('WORKER', RED, 30.32, 59.94, [], 0, 1), ('WORKER', RED, 46.03, 51.53, [], 0, 1), ('WORKER', RED, 69.27, 41.3, [], 0, 1),
     # --- White South: the Don Army and the small, elite Volunteer Army before the Second Kuban campaign
     ('GREAT_WAR_INFANTRY', SOUTH, 40.08, 47.42, VET, 30, 2), ('CAVALRY', SOUTH, 40.08, 47.42, COSSACK, 15, 2), ('ARTILLERY', SOUTH, 40.08, 47.42, [], 10, 1), ('GREAT_GENERAL', SOUTH, 40.08, 47.42, [], 0, 1),
@@ -614,9 +668,14 @@ DEPLOY = [   # (type, owner, lon, lat, promotions, xp, count)
     ('WORKER', UKR, 30.52, 50.45, [], 0, 2), ('WORKER', UKR, 36.23, 50.0, [], 0, 1), ('WORKER', UKR, 30.73, 46.48, [], 0, 1),
     # --- Poland: the Polnische Wehrmacht and legion cadres; the real army arrives in November
     ('GREAT_WAR_INFANTRY', POL, 21.01, 52.23, ['DRILL_1'], 15, 2), ('RIFLEMAN', POL, 21.01, 52.23, [], 5, 2), ('CAVALRY', POL, 21.01, 52.23, ['MOBILITY'], 10, 1), ('ARTILLERY', POL, 21.01, 52.23, [], 5, 1), ('GREAT_GENERAL', POL, 21.01, 52.23, [], 0, 1),
-    ('GREAT_WAR_INFANTRY', POL, 19.94, 50.06, ['DRILL_1'], 15, 1), ('RIFLEMAN', POL, 19.46, 51.77, [], 5, 1), ('GREAT_WAR_INFANTRY', POL, 24.03, 49.84, ['DRILL_1'], 15, 1), ('CAVALRY', POL, 24.03, 49.84, ['MOBILITY'], 10, 1),
+    ('GREAT_WAR_INFANTRY', POL, 19.94, 50.06, ['DRILL_1'], 15, 1), ('RIFLEMAN', POL, 18.95, 51.65, [], 5, 1), ('GREAT_WAR_INFANTRY', POL, 24.03, 49.84, ['DRILL_1'], 15, 1), ('CAVALRY', POL, 24.03, 49.84, ['MOBILITY'], 10, 1),
     ('RIFLEMAN', POL, 22.57, 51.25, [], 5, 1), ('CAVALRY', POL, 25.28, 54.69, [], 5, 1), ('RIFLEMAN', POL, 23.16, 53.13, [], 5, 1), ('RIFLEMAN', POL, 23.7, 52.1, [], 5, 1), ('ARTILLERY', POL, 24.03, 49.84, [], 5, 1),
     ('WORKER', POL, 21.01, 52.23, [], 0, 2), ('WORKER', POL, 24.03, 49.84, [], 0, 1),
+    # --- the Ottoman Empire: the Third Army in the Caucasus and garrisons in eastern Anatolia (Nuri Pasha's Army of Islam marches on Baku off the map)
+    ('GREAT_WAR_INFANTRY', TUR, 41.27, 39.90, ['DRILL_1'], 15, 2), ('ARTILLERY', TUR, 41.27, 39.90, [], 5, 1), ('CAVALRY', TUR, 41.27, 39.90, [], 5, 1),
+    ('GREAT_WAR_INFANTRY', TUR, 43.10, 40.61, ['DRILL_1'], 15, 1), ('GREAT_WAR_INFANTRY', TUR, 41.64, 41.64, [], 10, 1), ('RIFLEMAN', TUR, 39.72, 41.00, [], 5, 1),
+    ('RIFLEMAN', TUR, 37.02, 39.75, [], 5, 1), ('GREAT_WAR_INFANTRY', TUR, 28.98, 41.01, [], 10, 1), ('RIFLEMAN', TUR, 32.85, 39.93, [], 5, 1),
+    ('WORKER', TUR, 41.27, 39.90, [], 0, 1),
     # --- barbarians: Makhno's anarchists, the Basmachi of Fergana, Dagestani murids, Semirechye bands
     ('CAVALRY', BARB, 36.4, 47.5, ['MOBILITY'], 15, 2), ('RIFLEMAN', BARB, 36.1, 47.75, ['SHOCK_1'], 10, 2), ('CAVALRY', BARB, 71.5, 40.2, ['MOBILITY'], 10, 2), ('RIFLEMAN', BARB, 72.0, 40.6, [], 5, 1),
     ('RIFLEMAN', BARB, 46.6, 42.5, ['DRILL_1'], 10, 2), ('CAVALRY', BARB, 78.5, 44.5, [], 5, 1), ('CAVALRY', BARB, 60.0, 50.0, [], 5, 1),
@@ -665,8 +724,7 @@ DEPOSITS = {RED: {'HORSE': [(40.5, 54.5), (43.0, 52.0), (47.0, 52.5)], 'COAL': [
             SOUTH: {'HORSE': [(41.0, 47.0), (39.5, 46.0)], 'COAL': [(40.0, 48.5)], 'OIL': [(40.0, 44.8)]},
             SIB: {'HORSE': [(57.0, 53.0), (70.0, 54.5)], 'COAL': [(86.0, 55.5)], 'OIL': [(52.5, 48.5)]},
             NORTH: {'HORSE': [(41.0, 64.0)], 'COAL': [(33.5, 68.5)], 'OIL': [(40.0, 65.0)]},
-            UKR: {'HORSE': [(33.0, 49.5), (31.0, 47.5)], 'COAL': [(38.0, 48.3)], 'OIL': [(34.5, 45.0)]},
-            POL: {'HORSE': [(22.0, 52.5), (20.5, 51.0)], 'COAL': [(19.3, 50.4)], 'OIL': [(23.5, 49.4)]}}
+            UKR: {'HORSE': [(33.0, 49.5), (31.0, 47.5)], 'COAL': [(38.0, 48.3)], 'OIL': [(34.5, 45.0)]}}
 AMOUNT = {'OIL': 4, 'COAL': 6, 'HORSE': 4, 'IRON': 4}
 def res_name(x, y): return RESOURCES[resource[y, x]].split('_', 1)[1] if resource[y, x] != NONE else None
 def improve_strategic(x, y):
@@ -688,7 +746,7 @@ def supply_of(pl):
             r = res_name(x, y)
             if r in STRATEGIC and owner[y, x] == pl and is_land[y, x] and elev[y, x] != 2: sup[r] += int(resamt[y, x])
     return sup
-for pl in range(NP):
+for pl in WAR_SIDES:   # the neutrals keep what the map gives them
     sup = supply_of(pl)
     for r in ('HORSE', 'COAL', 'OIL'):
         cands = list(DEPOSITS.get(pl, {}).get(r, []))
@@ -727,9 +785,10 @@ PLAYER_POLICIES = {
     NORTH: TRAD + HONOR[:3] + ['POLICY_FORTIFIED_BORDERS', 'POLICY_MOBILIZATION'],
     UKR: TRAD + HONOR[:3],
     POL: TRAD + HONOR[:4],
+    TUR: TRAD[:3] + HONOR[:2],
 }
 POLICIES = sorted({p for v in PLAYER_POLICIES.values() for p in v})
-VICTORIES = []   # no stock victory: ui/Russia1918_Events.lua declares the winner (every original capital and, while Siberia lives, Irkutsk too)
+VICTORIES = []   # no stock victory: ui/Russia1918_Events.lua declares the winner (the original capitals of the five war sides and Irkutsk; Poland and the Ottomans do not count)
 GAMEOPTIONS = ['GAMEOPTION_RAGING_BARBARIANS', 'GAMEOPTION_NO_GOODY_HUTS', 'GAMEOPTION_NO_LEAGUES', 'GAMEOPTION_NO_RELIGION', 'GAMEOPTION_NO_HAPPINESS',
                'GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_DISABLE_START_BIAS', 'GAMEOPTION_NO_SCIENCE', 'GAMEOPTION_POLICY_SAVING']
 
@@ -739,7 +798,11 @@ city_data = city_records(CITIES, city_buildings, BID)
 contact = contact_pairs(P, CS)
 war = [(RED, SOUTH), (RED, SIB), (RED, NORTH)]
 white_peace = [(SOUTH, SIB), (SOUTH, NORTH), (SIB, NORTH)]
-rel = relbits(contact, T) + relbits(war, T) + relbits(war + white_peace, T) + relbits(white_peace, T) + relbits([], T)
+# Poland and the Ottoman Empire at locked peace with every other major and every city-state: nobody can declare war on them, nor they on
+# anybody; trade, open borders and embassies stay open to them (a locked peace blocks only war). The events lift it only if one of them
+# comes to hold the original capital of a war side (CheckNeutrals in ui/Russia1918_Events.lua).
+neutral_peace = sorted({(min(a, b), max(a, b)) for a in NEUTRALS for b in range(T) if b != a})
+rel = relbits(contact, T) + relbits(war, T) + relbits(war + white_peace + neutral_peace, T) + relbits(white_peace, T) + relbits([], T)
 influence = bytes(P * 64 * 4)
 visibility = b'\xff' * ((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
@@ -749,7 +812,7 @@ plot_data = plot_records(W, H, city_at, tile_units, owner, improvement, route)
 # ============================================================== write map
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_QUICK', year=1918,
           description=('1 June 1918. The Russian Civil War from East Prussia to Irkutsk at ~%d km per hex: the RSFSR against the Don and Volunteer armies, the Czechoslovak Legion and Siberia, '
-                       'the Allied north, with the Ukrainian State and Poland as players and the border states as city-states. One turn is one week. Whoever holds every capital and Irkutsk wins.' % int(round(HW))),
+                       'the Allied north and the Ukrainian State; Poland and the Ottoman Empire neutral at locked peace, the border states as city-states. One turn is one week. Whoever holds the capitals of the five war sides and Irkutsk wins.' % int(round(HW))),
           terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
           improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
@@ -767,21 +830,23 @@ for fn in UI_FILES:
     if os.path.exists(src): shutil.copy(src, os.path.join(OUT_DIR, fn))
     else: print('  !! missing ui file', fn)
 WONDERS_OFF = [l.strip() for l in open(f'{XMLDIR}/WORLD_WONDERS.txt') if l.strip()]
-PCOL = {'RED': ('#FFD700', '#B00000'), 'SOUTH': ('#1F4E9A', '#F2F2F2'), 'SIB': ('#FFFFFF', '#2E7D32'), 'NORTH': ('#FFFFFF', '#0B3D91'), 'UKR': ('#FFD500', '#005BBB'), 'POL': ('#FFFFFF', '#DC143C')}
+PCOL = {'RED': ('#FFD700', '#B00000'), 'SOUTH': ('#1F4E9A', '#F2F2F2'), 'SIB': ('#FFFFFF', '#2E7D32'), 'NORTH': ('#FFFFFF', '#0B3D91'), 'UKR': ('#FFD500', '#005BBB'), 'POL': ('#FFFFFF', '#DC143C'),
+        'TUR': ('#FFFFFF', '#B5531C')}
 MCOL = ['PLAYERCOLOR_MINOR_LIGHT_BLUE', 'PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE', 'PLAYERCOLOR_MINOR_GRAY', 'PLAYERCOLOR_MINOR_DARK_LEMON',
-        'PLAYERCOLOR_MINOR_PEACH', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN', 'PLAYERCOLOR_MINOR_PURPLE', 'PLAYERCOLOR_MINOR_WHITE', 'PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_PEACH']
-open(os.path.join(OUT_DIR, 'Russia1918_Rules.xml'), 'w').write(rules_xml('Russia 1918: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; border states as city-states; faction colours.', 1918, 'RUS1918', PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF))
+        'PLAYERCOLOR_MINOR_PEACH', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN', 'PLAYERCOLOR_MINOR_PURPLE', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_PEACH']
+open(os.path.join(OUT_DIR, 'Russia1918_Rules.xml'), 'w').write(rules_xml('Russia 1918: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; Poland and the Ottoman Empire neutral majors, border states as city-states; faction colours.', 1918, 'RUS1918', PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF))
 # --- leader art: static diplomacy scenes, portrait atlas, faction emblem atlases, Dawn of Man images (built by art/build_art.py)
 LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Lenin'), ('LEADER_BISMARCK', 'CIVILIZATION_GERMANY', 'Denikin'), ('LEADER_POCATELLO', 'CIVILIZATION_SHOSHONE', 'Kolchak'),
-              ('LEADER_ELIZABETH', 'CIVILIZATION_ENGLAND', 'Yudenich'), ('LEADER_SELASSIE', 'CIVILIZATION_ETHIOPIA', 'Skoropadsky'), ('LEADER_CASIMIR', 'CIVILIZATION_POLAND', 'Pilsudski')]
+              ('LEADER_ELIZABETH', 'CIVILIZATION_ENGLAND', 'Yudenich'), ('LEADER_SELASSIE', 'CIVILIZATION_ETHIOPIA', 'Skoropadsky'), ('LEADER_CASIMIR', 'CIVILIZATION_POLAND', 'Pilsudski'),
+              ('LEADER_SULEIMAN', 'CIVILIZATION_OTTOMAN', 'Mehmed')]
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'RUS1918', 'Russia 1918', 'Russia1918_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Russia1918', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="5">
+<Mod id="5e2a9d1c-1918-4c7b-8a3f-9d4b6e0c2f17" version="6">
   <Properties>
     <Name>Russia 1918</Name>
-    <Teaser>The Russian Civil War from 1 June 1918: Reds, the White South, Siberia, the Allied North, Ukraine and Poland on a {W}x{H} map from East Prussia to Irkutsk.</Teaser>
-    <Description>Russia, Ukraine, Belarus, Poland, the Baltic, the Caucasus, Central Asia and Siberia to Lake Baikal as of 1 June 1918. The RSFSR (Russia) is at permanent war with the Don and Volunteer armies (Germany donor), the Czechoslovak Legion and Siberia (Shoshone) and the Allied Northern Region (England); the Ukrainian State (Ethiopia) and Poland (Poland) decide for themselves; Finland, the Baltic states, Romania, the Caucasus republics, the Ottomans, Persia, Bukhara and Khiva are city-states; Makhno, the Basmachi and the Greens are raging barbarians. One turn is one week; dated events bring the Allied landings, Kolchak, the Red cavalry, the Polish army and the German withdrawal. Whoever holds every original capital and Irkutsk wins; when Siberia loses Omsk its capital moves to Irkutsk. Crimea starts with the White South. Start it from the Mods menu via the scenario button.</Description>
+    <Teaser>The Russian Civil War from 1 June 1918: Reds, the White South, Siberia, the Allied North and Ukraine on a {W}x{H} map from East Prussia to Irkutsk, with Poland and the Ottoman Empire neutral.</Teaser>
+    <Description>Russia, Ukraine, Belarus, Poland, the Baltic, the Caucasus, Turkestan to Samarkand and Siberia to Lake Baikal as of 1 June 1918. The RSFSR (Russia) is at permanent war with the Don and Volunteer armies (Germany donor), the Czechoslovak Legion and Siberia (Shoshone) and the Allied Northern Region (England); the Ukrainian State (Ethiopia) starts neutral and decides for itself. Poland (Pilsudski) and the Ottoman Empire (Sultan Mehmed V, with Erzurum, Trebizond, Kars and Batum) are neutral AI players at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders. Finland, the Baltic states, Romania, the Caucasus republics, Bukhara and Khiva are city-states; Makhno, the Basmachi and the Greens are raging barbarians. One turn is one week; dated events bring the Allied landings, Kolchak, the Red cavalry and the German withdrawal. Whoever holds the original capitals of the five war sides and Irkutsk wins; when Siberia loses Omsk its capital moves to Irkutsk. Crimea starts with the White South. Start it from the Mods menu via the scenario button.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Civ5MapImage</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -815,7 +880,7 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   <EntryPoints>
     <EntryPoint type="Custom" file="Russia1918LoadScreen.xml">
       <Name>Russia 1918</Name>
-      <Description>June 1918: Reds, Whites, the Allied North, Ukraine and Poland. Choose your side and difficulty.</Description>
+      <Description>June 1918: Reds, Whites, the Allied North and Ukraine. Choose your side and difficulty.</Description>
     </EntryPoint>
     <EntryPoint type="InGameUIAddin" file="Russia1918_Production.xml">
       <Name>Russia 1918 setup</Name>
@@ -834,7 +899,7 @@ open(os.path.join(OUT_DIR, 'Russia1918.modinfo'), 'w').write(MODINFO)
 S = 8
 preview = HexPreview(W, H, S, (10, 30, 70)); img, d = preview.img, preview.draw
 TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (170, 170, 150), SNOW: (240, 240, 240), COAST: (70, 140, 210), OCEAN: (20, 60, 130)}
-OCOL = {RED: (210, 30, 30), SOUTH: (240, 240, 240), SIB: (40, 150, 70), NORTH: (30, 60, 170), UKR: (230, 200, 30), POL: (220, 90, 160), BARB: (0, 0, 0)}
+OCOL = {RED: (210, 30, 30), SOUTH: (240, 240, 240), SIB: (40, 150, 70), NORTH: (30, 60, 170), UKR: (230, 200, 30), POL: (220, 90, 160), TUR: (200, 100, 40), BARB: (0, 0, 0)}
 pcenter, pcorners = preview.pcenter, preview.pcorners
 for y in range(H):
     for x in range(W):

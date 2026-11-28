@@ -53,8 +53,8 @@ local kEvents = {
 	{ year = 206, month = 3, side = "CAO", id = "CAO_HUGUAN", kill = { { side = "YUAN", city = "Jinyang", radius = 5, n = 1 } }, units = { { type = W, city = { "Zhangzi", "Ye" }, n = 1, name = "Army of Bing" }, { type = C, city = { "Zhangzi", "Ye" }, n = 1, name = "Army of Bing" } } },
 	{ year = 206, month = 6, side = "SUN", id = "SUN_SHANYUE", clearbarbs = { city = { "Wanling", "Jian'an" }, radius = 5 }, units = { { type = S, city = "Wanling", n = 2, name = "Shanyue Levies" } } },
 	-- 207
-	{ year = 207, month = 8, side = "CAO", id = "CAO_BAILANG", warcs = { "WUHUAN" }, units = { { type = H, city = { "Ji", "Feiru" }, n = 2, name = "Expedition to Liucheng" } } },
-	{ year = 207, month = 9, side = "CAO", id = "CAO_LIAODONG", cs = { key = "LIAODONG", amount = 50 } },
+	{ year = 207, month = 8, side = "CAO", id = "CAO_BAILANG", clearbarbs = { city = { "Dai", "Ji" }, radius = 5 }, units = { { type = H, city = { "Ji", "Feiru" }, n = 2, name = "Expedition to Liucheng" } } },
+	{ year = 207, month = 9, side = "CAO", id = "CAO_LIAODONG", kill = { { side = "YUAN", city = "Ji", radius = 6, n = 2 } } },
 	{ year = 207, month = 9, side = "LIUBIAO", id = "JING_ZHUGE", units = { { type = GG, city = "Xiangyang", n = 1, name = "Zhuge Liang" } } },
 	-- 208
 	{ year = 208, month = 1, side = "SUN", id = "SUN_HUANGZU", units = { { type = W, city = "Chaisang", n = 2, name = "Gan Ning's Men" }, { type = T, city = "Chaisang", n = 1, name = "Lü Meng's Squadron", naval = true } },
@@ -71,7 +71,7 @@ local kEvents = {
 	-- 209-210
 	{ year = 209, month = 6, side = "SUN", id = "SUN_JIANGLING", units = { { type = S, city = { "Baqiu", "Chaisang" }, n = 1, name = "Zhou Yu's Army" }, { type = C, city = { "Baqiu", "Chaisang" }, n = 1, name = "Zhou Yu's Army" } } },
 	{ year = 210, month = 6, side = "SUN", id = "SUN_ZHOUYU", remove = { names = { "Zhou Yu" }, n = 1 }, units = { { type = GG, city = { "Baqiu", "Chaisang" }, n = 1, name = "Lu Su" } } },
-	{ year = 210, month = 8, side = "SUN", id = "SUN_BUZHI", cs = { key = "JIAOZHOU", amount = 60 } },
+	{ year = 210, month = 8, side = "SUN", id = "SUN_BUZHI", gold = 100 },
 	-- 211
 	{ year = 211, month = 7, side = "MA", id = "MA_TONGGUAN", war = { "CAO" }, units = { { type = H, city = "Mei", n = 3, name = "Ma Chao's Horse" } }, cswar = { cs = "HANSUI", against = "CAO" },
 		also = { { side = "CAO", units = { { type = S, city = { "Huayin", "Chang'an" }, n = 2, name = "Army of the Pass" }, { type = C, city = { "Huayin", "Chang'an" }, n = 1, name = "Army of the Pass" } } } } },
@@ -112,10 +112,10 @@ local kEvents = {
 	{ year = 221, month = 8, side = "SUN", id = "SUN_KING_WU", ally = { "CAO" } },
 	{ year = 222, month = 6, side = "SUN", id = "SUN_YILING", hurt = { { side = "LIUZHANG", city = "Yiling", radius = 5, damage = 60, n = 8 } }, units = { { type = GG, city = { "Yiling", "Baqiu", "Chaisang" }, n = 1, name = "Lu Xun" } } },
 	{ year = 222, month = 9, side = "CAO", id = "CAO_DONGKOU", war = { "SUN" }, units = { { type = S, city = { "Shouchun", "Wan" }, n = 2, name = "Army of Wei" }, { type = C, city = { "Shouchun", "Wan" }, n = 1, name = "Army of Wei" } } },
-	{ year = 223, month = 4, side = "LIUZHANG", id = "YI_BAIDI", remove = { names = { "Liu Bei" }, n = 1 }, ally = { "SUN" }, cswar = { cs = "NANZHONG", against = "LIUZHANG" } },
+	{ year = 223, month = 4, side = "LIUZHANG", id = "YI_BAIDI", remove = { names = { "Liu Bei" }, n = 1 }, ally = { "SUN" }, barbs = { { type = S, city = "Bodao", n = 2, name = "Nanzhong Rebels" }, { type = A, city = "Bodao", n = 1, name = "Nanzhong Rebels" } } },
 	-- 225-234
-	{ year = 225, month = 3, side = "LIUZHANG", id = "YI_NANZHONG", cspeace = { cs = "NANZHONG", amount = 60 }, units = { { type = S, city = { "Qiongdu", "Bodao" }, n = 2, name = "Army of the South" } } },
-	{ year = 226, month = 6, side = "SUN", id = "SUN_SHIXIE", warcs = { "JIAOZHOU" }, units = { { type = S, city = { "Gan", "Luling" }, n = 2, name = "Lü Dai's Army" } } },
+	{ year = 225, month = 3, side = "LIUZHANG", id = "YI_NANZHONG", clearbarbs = { city = "Bodao", radius = 6 }, gold = 100, units = { { type = S, city = "Bodao", n = 2, name = "Army of the South" } } },
+	{ year = 226, month = 6, side = "SUN", id = "SUN_SHIXIE", gold = 150 },
 	{ year = 228, month = 1, side = "CAO", id = "CAO_XINCHENG", units = { { type = GG, city = "Wan", n = 1, name = "Sima Yi" } } },
 	{ year = 228, month = 3, side = "LIUZHANG", id = "YI_JIETING", units = { { type = S, city = { "Jiameng", "Langzhong" }, n = 2, name = "Northern Expedition" }, { type = B, city = { "Jiameng", "Langzhong" }, n = 1, name = "Northern Expedition" } } },
 	{ year = 228, month = 8, side = "SUN", id = "SUN_SHITING", hurt = { { side = "CAO", city = "Wancheng", radius = 4, damage = 50, n = 4 } }, xp = { city = "Wancheng", radius = 4, amount = 10 } },
@@ -125,7 +125,7 @@ local kEvents = {
 	{ year = 234, month = 8, side = "LIUZHANG", id = "YI_WUZHANG", remove = { names = { "Zhuge Liang" }, n = 1 } },
 	-- 238-280
 	{ year = 238, month = 6, side = "CAO", id = "CAO_HIMIKO", gold = 100 },
-	{ year = 238, month = 8, side = "CAO", id = "CAO_XIANGPING", warcs = { "LIAODONG" }, units = { { type = S, city = { "Ji", "Feiru" }, n = 2, name = "Sima Yi's Army" }, { type = C, city = { "Ji", "Feiru" }, n = 1, name = "Sima Yi's Army" } } },
+	{ year = 238, month = 8, side = "CAO", id = "CAO_XIANGPING", units = { { type = S, city = { "Ji", "Feiru" }, n = 2, name = "Sima Yi's Army" }, { type = C, city = { "Ji", "Feiru" }, n = 1, name = "Sima Yi's Army" } } },
 	{ year = 244, month = 3, side = "LIUZHANG", id = "YI_XINGSHI", hurt = { { side = "CAO", city = { "Nanzheng", "Jiameng" }, radius = 4, damage = 40, n = 6 } } },
 	{ year = 249, month = 1, side = "CAO", id = "CAO_GAOPING", policy = 1 },
 	{ year = 252, month = 4, side = "SUN", id = "SUN_QUAN_DIES", units = { { type = S, city = { "Jianye", "Moling" }, n = 2, name = "Army of Dongxing" } } },

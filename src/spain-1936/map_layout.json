@@ -212,11 +212,6 @@
 "y": 38,
 "owner": 0
 },
-"Baena": {
-"x": 46,
-"y": 33,
-"owner": 0
-},
 "Gijon": {
 "x": 38,
 "y": 102,
@@ -309,12 +304,12 @@
 },
 "Ceuta": {
 "x": 37,
-"y": 13,
+"y": 11,
 "owner": 1
 },
 "Tetuan": {
-"x": 37,
-"y": 9,
+"x": 36,
+"y": 7,
 "owner": 1
 },
 "Melilla": {
@@ -324,11 +319,6 @@
 },
 "Larache": {
 "x": 30,
-"y": 5,
-"owner": 1
-},
-"Xauen": {
-"x": 37,
 "y": 5,
 "owner": 1
 },
@@ -477,6 +467,11 @@
 "y": 55,
 "owner": 2
 },
+"La Coruna": {
+"x": 16,
+"y": 100,
+"owner": 2
+},
 "El Ferrol": {
 "x": 19,
 "y": 102,
@@ -497,6 +492,11 @@
 "y": 89,
 "owner": 2
 },
+"Pontevedra": {
+"x": 14,
+"y": 92,
+"owner": 2
+},
 "Vigo": {
 "x": 14,
 "y": 88,
@@ -508,7 +508,7 @@
 "owner": 2
 },
 "Oviedo": {
-"x": 36,
+"x": 35,
 "y": 100,
 "owner": 2
 },
@@ -567,16 +567,6 @@
 "y": 80,
 "owner": 3
 },
-"Seo de Urgel": {
-"x": 90,
-"y": 88,
-"owner": 3
-},
-"Puigcerda": {
-"x": 93,
-"y": 89,
-"owner": 3
-},
 "Gerona": {
 "x": 100,
 "y": 85,
@@ -588,8 +578,8 @@
 "owner": 3
 },
 "Gandesa": {
-"x": 82,
-"y": 73,
+"x": 83,
+"y": 74,
 "owner": 3
 },
 "Bilbao": {
@@ -598,7 +588,7 @@
 "owner": 4
 },
 "Guernica": {
-"x": 59,
+"x": 60,
 "y": 99,
 "owner": 4
 },
@@ -612,9 +602,14 @@
 "y": 75,
 "owner": 5
 },
+"Alcaniz": {
+"x": 78,
+"y": 71,
+"owner": 5
+},
 "Fraga": {
-"x": 82,
-"y": 78,
+"x": 80,
+"y": 79,
 "owner": 5
 },
 "Barbastro": {
@@ -629,168 +624,163 @@
 },
 "Mora de Rubielos": {
 "x": 74,
-"y": 64,
+"y": 63,
 "owner": 5
-},
-"Alcorisa": {
-"x": 76,
-"y": 71,
-"owner": 5
-},
-"Lisbon": {
-"x": 9,
-"y": 48,
-"owner": 32
-},
-"Gibraltar": {
-"x": 37,
-"y": 16,
-"owner": 33
-},
-"Tangier": {
-"x": 34,
-"y": 12,
-"owner": 34
-},
-"Andorra la Vella": {
-"x": 90,
-"y": 91,
-"owner": 35
-},
-"Perpignan": {
-"x": 100,
-"y": 93,
-"owner": 36
-},
-"Oran": {
-"x": 76,
-"y": 10,
-"owner": 37
-},
-"Oporto": {
-"x": 14,
-"y": 75,
-"owner": 32
-},
-"Coimbra": {
-"x": 15,
-"y": 64,
-"owner": 32
-},
-"Evora": {
-"x": 18,
-"y": 45,
-"owner": 32
-},
-"Faro": {
-"x": 17,
-"y": 27,
-"owner": 32
-},
-"Braga": {
-"x": 16,
-"y": 80,
-"owner": 32
-},
-"Guarda": {
-"x": 24,
-"y": 68,
-"owner": 32
-},
-"Santarem": {
-"x": 12,
-"y": 53,
-"owner": 32
-},
-"Viseu": {
-"x": 19,
-"y": 69,
-"owner": 32
-},
-"Braganca": {
-"x": 29,
-"y": 82,
-"owner": 32
-},
-"Beja": {
-"x": 18,
-"y": 39,
-"owner": 32
-},
-"Castelo Branco": {
-"x": 22,
-"y": 59,
-"owner": 32
 },
 "Toulouse": {
 "x": 89,
 "y": 103,
-"owner": 36
+"owner": 6
+},
+"Perpignan": {
+"x": 100,
+"y": 93,
+"owner": 6
 },
 "Bayonne": {
 "x": 68,
 "y": 101,
-"owner": 36
+"owner": 6
 },
 "Pau": {
 "x": 76,
 "y": 99,
-"owner": 36
+"owner": 6
 },
 "Carcassonne": {
 "x": 96,
 "y": 99,
-"owner": 36
+"owner": 6
 },
 "Narbonne": {
 "x": 101,
 "y": 99,
-"owner": 36
+"owner": 6
 },
 "Foix": {
 "x": 91,
 "y": 96,
-"owner": 36
+"owner": 6
 },
 "Mont-de-Marsan": {
 "x": 75,
 "y": 106,
-"owner": 36
+"owner": 6
+},
+"Oran": {
+"x": 76,
+"y": 10,
+"owner": 6
 },
 "Algiers": {
 "x": 106,
 "y": 24,
-"owner": 37
+"owner": 6
 },
 "Tlemcen": {
 "x": 70,
 "y": 1,
-"owner": 37
+"owner": 6
 },
 "Sidi Bel Abbes": {
 "x": 76,
 "y": 5,
-"owner": 37
+"owner": 6
 },
 "Mostaganem": {
 "x": 81,
 "y": 13,
-"owner": 37
+"owner": 6
 },
 "Orleansville": {
 "x": 92,
 "y": 16,
-"owner": 37
+"owner": 6
 },
 "Ouezzane": {
 "x": 35,
 "y": 0,
-"owner": 37
+"owner": 6
 },
 "Nemours": {
 "x": 66,
 "y": 3,
-"owner": 37
+"owner": 6
+},
+"Lisbon": {
+"x": 9,
+"y": 48,
+"owner": 7
+},
+"Oporto": {
+"x": 14,
+"y": 75,
+"owner": 7
+},
+"Coimbra": {
+"x": 15,
+"y": 64,
+"owner": 7
+},
+"Evora": {
+"x": 18,
+"y": 45,
+"owner": 7
+},
+"Faro": {
+"x": 17,
+"y": 27,
+"owner": 7
+},
+"Braga": {
+"x": 16,
+"y": 80,
+"owner": 7
+},
+"Guarda": {
+"x": 24,
+"y": 68,
+"owner": 7
+},
+"Santarem": {
+"x": 12,
+"y": 53,
+"owner": 7
+},
+"Viseu": {
+"x": 19,
+"y": 69,
+"owner": 7
+},
+"Braganca": {
+"x": 29,
+"y": 82,
+"owner": 7
+},
+"Beja": {
+"x": 18,
+"y": 39,
+"owner": 7
+},
+"Castelo Branco": {
+"x": 22,
+"y": 59,
+"owner": 7
+},
+"Gibraltar": {
+"x": 37,
+"y": 16,
+"owner": 32
+},
+"Tangier": {
+"x": 34,
+"y": 12,
+"owner": 33
+},
+"Andorra la Vella": {
+"x": 90,
+"y": 91,
+"owner": 34
 }
 }
 }

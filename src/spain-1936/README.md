@@ -2,11 +2,12 @@
 
 ![Map preview](Spain1936_preview.png)
 
-*Generator preview: Republic purple, Nationalists red, Army of the North white, Catalonia yellow, Basque Country green, CNT-FAI black, city-states grey;
-black triangles are fugitive (barbarian) units, white dots cities, magenta dots capitals, dark dots railways.*
+*Generator preview: Republic purple, Nationalists red, Army of the North white, Catalonia yellow, Basque Country green, CNT-FAI black, France blue, Portugal dark green, city-states grey;
+black triangles are fugitive (barbarian) units, white dots cities, magenta dots the majors' capitals, dark dots railways.*
 
 The Spanish Civil War from **25 July 1936**, one week after the rising, **one turn = one week**, Quick speed, on a 120 x 110 hex map
-(about 11 km per hex) from Cape Finisterre to Menorca and from the Landes to the Rif. Domination victory only, no turn limit; once the Republican sides have lost every capital, the permanent peace between the two Nationalist armies ends.
+(about 11 km per hex) from Cape Finisterre to Menorca and from the Landes to the Rif. No turn limit: the side that holds the original capitals of all six war sides
+wins; once the Republican sides have lost every capital, the permanent peace between the two Nationalist armies ends.
 
 ## Sides
 
@@ -31,13 +32,24 @@ event units stay the stock types the events name):
 | Basque Country | Gudaris (Great War Infantry, Drill I + Cover I, 340 production) | Iron Ring (Castle, +10 defence, +50 HP) |
 | CNT-FAI | Confederal Militia (Great War Infantry, 46 strength, March, 240 production) | Collective (Workshop, +1 food, upkeep 1) |
 
-City-states (6): Portugal (Lisbon and twelve towns), British Gibraltar, the Tangier International Zone, Andorra, France (Perpignan, Toulouse and the Pyrenean
-departments) and French North Africa (Oran, Algiers and French Morocco's northern edge). Fugitives in the sierras of the Nationalist zone are raging
-barbarians; land more than five hexes from a city belongs to nobody and breeds them.
+Neutral powers (AI only; the load screen offers the six war sides): France (Leon Blum; France donor) with Toulouse as capital, Perpignan, the Pyrenean
+departments, Algeria and French Morocco's northern edge (16 cities), and Portugal (Salazar; Portugal donor) with Lisbon and twelve towns. They are at locked
+peace with every side and city-state from the start: nobody can declare war on them and they declare war on nobody, no event or Lua code lifts that lock,
+and their capitals do not count for victory. Trade, deals and open borders with them stay open. Their donors' traits stay (theming bonuses in the capital,
+gold from resource diversity in trade routes: nothing that matters here); their unique units are unhooked, so they build the stock ones. Toulouse is the
+capital because it is the largest town of metropolitan France on the map and the seat of the south-west; Algiers is larger but was a colonial capital,
+and Perpignan, the old city-state capital, sits on the border. City-states (3): British Gibraltar, the Tangier International Zone, Andorra. Fugitives in
+the sierras of the Nationalist zone are raging barbarians; land more than five hexes from a city (six for the neutrals and the city-states) belongs to
+nobody and breeds them.
 
 Relations: the two Nationalist armies are at permanent war with the four Republican sides and at permanent peace with each other, with open borders and
 a declared friendship. The four Republican sides start at peace with open borders, but their peace is not locked: the May Days of 1937 set Catalonia and
-the CNT-FAI fighting for a week, and nothing stops the AI or the player from starting a Republican civil war of their own.
+the CNT-FAI fighting for a week, and nothing stops the AI or the player from starting a Republican civil war of their own. France and Portugal are at
+locked peace with everybody.
+
+Victory: the stock domination victory is off (it would need Toulouse and Lisbon too). `ui/Spain1936_Events.lua` checks every turn and declares the
+winner (`Game.SetWinner`, domination) as soon as one team holds the original capitals of all six war sides, its own included; a capital held by a
+neutral, a city-state or the fugitives blocks it.
 
 ## Rules
 
@@ -46,10 +58,16 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
   the battleships Jaime I and Espana, destroyers, submarines and gunboats; German, Italian and Soviet aircraft and tanks arrive by event.
 - Nobody builds Settlers or Archaeologists, and no Great Scientists are born (`tools/scenario_rules.py`); a tech that arrives anyway is taken back.
 - No world wonders, no religion, no happiness, no leagues, raging barbarians, policy saving on. Every side's city and unit art is European.
-- 158 cities with their 1930 census populations: the 246 towns of the list are thinned so that no two cities stand closer than three hexes, and no two
-  cities of one side closer than four unless both are capitals or event cities; the more important town is kept and the other merges its population
-  into the nearest kept city of its side (Irun into San Sebastian, La Coruna into El Ferrol, the naval base, Pontevedra into Vigo, Alcaniz into Caspe, Algeciras beside
-  British Gibraltar into Arcos). The generator asserts the rule on the final city plots.
+- 156 cities with their 1930 census populations: the 246 towns of the list are thinned so that no two cities stand closer than four hexes,
+  whatever their sides (three free hexes between any two); the more important town is kept and the other merges its population into the
+  nearest kept city of its side (Irun into San Sebastian, with no room left between it and the French border; Algeciras beside British
+  Gibraltar into Arcos). A capital, KEEP or event town that would merge moves one or two hexes instead, to the nearest hex that keeps the
+  rule: Ceuta and Tetuan two hexes south, Pontevedra two north, Alcaniz two south and Fraga two west (around Caspe), La Coruna a hex
+  south-west (four from El Ferrol), Gandesa a hex north-east, Oviedo a hex west, Guernica a hex east, Mora de Rubielos a hex south.
+  The generator asserts the rule on the final city plots. No city is walled in by mountains: after the railways have cut
+  their way, a town that does not reach the main open land of its landmass gets a pass of hills (`mountain_passes` in `tools/scenario_map.py`): one
+  hex for Motril. The roads from Lerida up the Segre to Seo de Urgel and from there through Andorra and over the Envalira pass to Foix are
+  kept open as hills, so Seo de Urgel and Andorra are reached from the Spanish side; Puigcerda, which only France could reach, is left out.
   The control lines of late July 1936 are drawn inside the provinces (the Cordoba front, Menorca, eastern Aragon, northern Alava, the Somosierra).
   The 1936 railway network (Norte, MZA, Andaluces and the Basque and Catalan lines) is drawn line by line; strategic resources are balanced so that every
   side can fuel the aircraft and tanks its events bring.
@@ -66,21 +84,21 @@ the CNT-FAI fighting for a week, and nothing stops the AI or the player from sta
 ## Files
 
 - `gen_spain1936.py`: map, scenario and mod wrapper (regions from Natural Earth admin-1 mapped to the July 1936 zones with polygon overrides along the
-  front, ETOPO relief, Koppen climate, rivers, cities, railways, units, strategic balance, city-states, `.modinfo`). Hex sampling is cached in
+  front, ETOPO relief, Koppen climate, rivers, cities, railways, units, strategic balance, the neutrals and the city-states, mountain passes, `.modinfo`). Hex sampling is cached in
   `data/cache/`; set `ES_NOCACHE=1` to redo it. The large water bodies of Natural Earth in Iberia are post-war reservoirs, so the map has no lakes.
-- `text/build_text.py`, `text/ru.py`, `text/events_text.py`, `text/uniques.py`: EN + RU text for leaders, dialogue, city-states, events, the calendar
+- `text/build_text.py`, `text/ru.py`, `text/events_text.py`, `text/uniques.py`: EN + RU text for leaders, dialogue, the city lists of France and Portugal, city-states, events, the calendar
   and the unique units and buildings; `build_text.py` also writes `ui/Spain1936_Uniques.sql`.
 - `art/build_art.py`, `art/src/`: portrait and emblem sources with credits, ImageMagick build (output DDS is not committed; the copies in `mod/` are).
 - `ui/Spain1936LoadScreen.lua/.xml`: scenario entry with side and difficulty choice; `ui/Spain1936_Production.lua`: the turn-1 swap of the placed stock buildings for each side's own, production queues (each side's own unit of the queued class), unit names,
   friendships, calendar; `ui/Spain1936_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 4)` into the Civilization V `MODS` folder.
+Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 5)` into the Civilization V `MODS` folder.
 
 ## Art
 
-Leader portraits (Azana, Franco, Mola, Companys, Aguirre, Durruti) and side emblems (the arms of the Second Republic, the red-yellow-red flag, the
-Cross of Burgundy of the requetes, the Senyera, the Ikurrina, the CNT-FAI flag) come from Wikimedia Commons: public domain or CC0, except the Aguirre portrait,
+Leader portraits (Azana, Franco, Mola, Companys, Aguirre, Durruti, Blum, Salazar) and side emblems (the arms of the Second Republic, the red-yellow-red
+flag, the Cross of Burgundy of the requetes, the Senyera, the Ikurrina, the CNT-FAI flag, the flags of France and Portugal) come from Wikimedia Commons: public domain or CC0, except the Aguirre portrait,
 the Republican arms and the Ikurrina (CC BY-SA, attributed); file names, authors, sources and licences are in `art/src/CREDITS.txt`. `art/build_art.py` makes the round portraits in Civ-style rings, the emblem discs,
 the white glyphs, the static diplomacy scenes and the Dawn of Man images with ImageMagick. The leaders are historical figures; their dialogue is invented.
 
@@ -93,7 +111,7 @@ the white glyphs, the static diplomacy scenes and the Dawn of Man images with Im
 - The Basque government formed only on 7 October 1936; Biscay and Gipuzkoa are its side from the start. San Sebastian, with Irun, is Basque until taken.
 - The Canary Islands, Nationalist from the first day and 1,100 km from Cadiz, are left out; so is Spanish West Africa.
 - Toledo is a Nationalist city in the Republican zone, standing for the Alcazar; Oviedo is a Nationalist city in Asturias, standing for Aranda's garrison.
-- Portugal, France and French North Africa hold several towns each so that the borders are not empty; Portugal's real help to the Nationalists, and
-  the transit of arms through France, are not modelled beyond the non-intervention event.
+- France and Portugal are neutral players so that the borders are not empty and can be traded with; Portugal's real help to the Nationalists, and
+  the transit of arms through France, are not modelled beyond the non-intervention event and what the AI trades.
 - Event texts are neutral and state what the event changes in the game. Repression behind both lines, a central fact of the war, is not turned
   into a game mechanic.
