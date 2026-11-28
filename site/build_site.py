@@ -319,6 +319,21 @@ def world_map(entries):
     masses = sorted((p for f in feats["land"] for p in polygons(f["geometry"])), key=km2, reverse=True)
     area = np.array([0.0] + [km2(p) for p in masses])
     ids = raster(masses, list(range(1, len(masses) + 1)))
+    # Natural Earth cuts land at 180°: the two halves (Chukotka and the rest of Siberia) are one mass again, or the strait
+    # rule below would open a sea between them now that the map's seam lies in the Bering Strait
+    edge = {}
+    for m, poly in enumerate(masses, 1):
+        ring = np.asarray(poly[0], float)
+        on = ring[np.abs(ring[:, 0]) > 179.99]
+        if len(on):
+            edge[m] = (np.sign(on[0, 0]), on[:, 1].min(), on[:, 1].max())
+    same = np.arange(len(masses) + 1)
+    for a, (sa, lo_a, hi_a) in edge.items():
+        for b, (sb, lo_b, hi_b) in edge.items():
+            if a < b and sa != sb and lo_a <= hi_b and lo_b <= hi_a and same[b] == b:
+                same[b] = same[a]
+                area[same[a]] += area[b]
+    ids = same[ids]
     joined = set()
     for lon, lat in MAP_JOIN.values():
         jx, jy = to_svg(lon, lat)
