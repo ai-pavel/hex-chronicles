@@ -447,8 +447,9 @@ def world_map(entries):
         label = "; ".join(f'{by_slug[s]["title"]}' + (" (coming soon)" if by_slug[s].get("soon") else "") for s in key)
         attrs = f'class="zone {status}" data-mods="{" ".join(key)}" aria-label="{html.escape(label)}"'
         shape = f'<path d="{path(groups[key])}"/>'
-        # a click opens the scenario the hexes are coloured for, never a bigger one behind it
-        if status == "released":
+        # a click opens the scenario the hexes are coloured for, never a bigger one behind it (a coming-soon one only when it
+        # has a preview page)
+        if status == "released" or by_slug[key[0]].get("preview"):
             parts.append(f'<a href="mods/{key[0]}/" {attrs}>{shape}</a>')
         else:
             parts.append(f'<g tabindex="0" role="img" {attrs}>{shape}</g>')

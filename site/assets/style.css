@@ -67,6 +67,7 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .hexmap .land { fill: var(--map-land); }
 .hexmap .released { fill: var(--accent); cursor: pointer; }
 .hexmap .soon { fill: var(--soon); cursor: help; }
+.hexmap a.soon { cursor: pointer; }
 .hexmap .zone { outline: none; transition: filter .15s ease; }
 .hexmap .zone.hot { filter: brightness(1.25) saturate(1.1); }
 .hexmap .zone:focus-visible path { stroke: var(--text); stroke-width: 2.5; }

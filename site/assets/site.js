@@ -90,7 +90,7 @@ if (box) {
 }
 
 // The world map on the index page: hovering (or tapping, or focusing) a lit region shows every scenario that covers it;
-// a click opens the released one. On touch the first tap shows the tooltip and a second tap on the same region opens it.
+// a click opens its page (a released one, or a coming-soon one with a preview page). On touch the first tap shows the tooltip and a second tap on the same region opens it.
 const map = document.querySelector(".hexmap");
 if (map) {
   const frame = map.parentElement;
