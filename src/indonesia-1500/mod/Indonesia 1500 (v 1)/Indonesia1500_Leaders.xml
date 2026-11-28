@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesia 1500: generated leader art wired in (Firaxis Civil War technique): static scenes, portrait atlas, civ symbols, Dawn of Man images. -->
+<GameData>
+  <IconTextureAtlases>
+    <Row><Atlas>IDN1500_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>IDN1500_Leaders256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_Leaders128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_Leaders64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>256</IconSize><Filename>IDN1500_CivColor256.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_CivColor128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>80</IconSize><Filename>IDN1500_CivColor80.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_CivColor64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>45</IconSize><Filename>IDN1500_CivColor45.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_COLOR_ATLAS</Atlas><IconSize>32</IconSize><Filename>IDN1500_CivColor32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_CivWhite128.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_CivWhite64.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>IDN1500_CivWhite48.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>IDN1500_CivWhite32.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>IDN1500_CivWhite24.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_CIV_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>IDN1500_CivWhite16.dds</Filename><IconsPerRow>8</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Leaders>
+    <Update><Where Type="LEADER_GAJAH_MADA" /><Set ArtDefineTag="IDN1500_MAJAPAHIT_Scene.xml" PortraitIndex="0" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_HARUN_AL_RASHID" /><Set ArtDefineTag="IDN1500_DEMAK_Scene.xml" PortraitIndex="1" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_PACHACUTI" /><Set ArtDefineTag="IDN1500_SUNDA_Scene.xml" PortraitIndex="2" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_ENRICO_DANDOLO" /><Set ArtDefineTag="IDN1500_MALACCA_Scene.xml" PortraitIndex="3" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_SULEIMAN" /><Set ArtDefineTag="IDN1500_ACEH_Scene.xml" PortraitIndex="4" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_HARALD" /><Set ArtDefineTag="IDN1500_BRUNEI_Scene.xml" PortraitIndex="5" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_CATHERINE" /><Set ArtDefineTag="IDN1500_LUWU_Scene.xml" PortraitIndex="6" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_KAMEHAMEHA" /><Set ArtDefineTag="IDN1500_TERNATE_Scene.xml" PortraitIndex="7" IconAtlas="IDN1500_LEADER_ATLAS" /></Update>
+  </Leaders>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_INDONESIA" /><Set PortraitIndex="0" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_MAJAPAHIT.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_ARABIA" /><Set PortraitIndex="1" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_DEMAK.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_INCA" /><Set PortraitIndex="2" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_SUNDA.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_VENICE" /><Set PortraitIndex="3" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_MALACCA.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_OTTOMAN" /><Set PortraitIndex="4" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_ACEH.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_DENMARK" /><Set PortraitIndex="5" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_BRUNEI.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_RUSSIA" /><Set PortraitIndex="6" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_LUWU.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_POLYNESIA" /><Set PortraitIndex="7" IconAtlas="IDN1500_CIV_COLOR_ATLAS" AlphaIconAtlas="IDN1500_CIV_ALPHA_ATLAS" DawnOfManImage="IDN1500_DOM_TERNATE.dds" /></Update>
+  </Civilizations>
+  <IconTextureAtlases>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>256</IconSize><Filename>IDN1500_Units256.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_Units128.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>80</IconSize><Filename>IDN1500_Units80.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_Units64.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>45</IconSize><Filename>IDN1500_Units45.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_ATLAS</Atlas><IconSize>32</IconSize><Filename>IDN1500_Units32.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>IDN1500_UnitFlags32.dds</Filename><IconsPerRow>9</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_BUILDING_ATLAS</Atlas><IconSize>256</IconSize><Filename>IDN1500_Buildings256.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_BUILDING_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_Buildings128.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_BUILDING_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_Buildings64.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_BUILDING_ATLAS</Atlas><IconSize>45</IconSize><Filename>IDN1500_Buildings45.dds</Filename><IconsPerRow>7</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Units>
+    <Update><Where Type="UNIT_KRIS_SWORDSMAN" /><Set PortraitIndex="0" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="0" /></Update>
+    <Update><Where Type="UNIT_IDN1500_JONG" /><Set PortraitIndex="1" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="1" /></Update>
+    <Update><Where Type="UNIT_IDN1500_KUJANG" /><Set PortraitIndex="2" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="2" /></Update>
+    <Update><Where Type="UNIT_VENETIAN_GALLEASS" /><Set PortraitIndex="3" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="3" /></Update>
+    <Update><Where Type="UNIT_VENETIAN_MERCHANT" /><Set PortraitIndex="4" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="4" /></Update>
+    <Update><Where Type="UNIT_IDN1500_GAJAH" /><Set PortraitIndex="5" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="5" /></Update>
+    <Update><Where Type="UNIT_DANISH_BERSERKER" /><Set PortraitIndex="6" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="6" /></Update>
+    <Update><Where Type="UNIT_IDN1500_TOWARANI" /><Set PortraitIndex="7" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="7" /></Update>
+    <Update><Where Type="UNIT_IDN1500_KORAKORA" /><Set PortraitIndex="8" IconAtlas="IDN1500_UNIT_ATLAS" UnitFlagAtlas="IDN1500_UNIT_FLAG_ATLAS" UnitFlagIconOffset="8" /></Update>
+  </Units>
+  <Buildings>
+    <Update><Where Type="BUILDING_IDN1500_MASJID" /><Set PortraitIndex="0" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_PARIT" /><Set PortraitIndex="1" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_GUDANG" /><Set PortraitIndex="2" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_KUTA" /><Set PortraitIndex="3" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_KAMPONG" /><Set PortraitIndex="4" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_PANRE" /><Set PortraitIndex="5" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_IDN1500_DUSUN" /><Set PortraitIndex="6" IconAtlas="IDN1500_BUILDING_ATLAS" /></Update>
+  </Buildings>
+  <IconTextureAtlases>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>128</IconSize><Filename>IDN1500_Religions128.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>80</IconSize><Filename>IDN1500_Religions80.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>64</IconSize><Filename>IDN1500_Religions64.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>48</IconSize><Filename>IDN1500_Religions48.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>32</IconSize><Filename>IDN1500_Religions32.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>24</IconSize><Filename>IDN1500_Religions24.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>IDN1500_RELIGION_ATLAS</Atlas><IconSize>16</IconSize><Filename>IDN1500_Religions16.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Religions>
+    <Update><Where Type="RELIGION_BUDDHISM" /><Set PortraitIndex="0" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_CHRISTIANITY" /><Set PortraitIndex="1" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_CONFUCIANISM" /><Set PortraitIndex="2" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_HINDUISM" /><Set PortraitIndex="3" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_ISLAM" /><Set PortraitIndex="4" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_JUDAISM" /><Set PortraitIndex="5" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_SHINTO" /><Set PortraitIndex="6" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_SIKHISM" /><Set PortraitIndex="7" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_TAOISM" /><Set PortraitIndex="8" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_TENGRIISM" /><Set PortraitIndex="9" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_ZOROASTRIANISM" /><Set PortraitIndex="10" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_ORTHODOXY" /><Set PortraitIndex="11" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+    <Update><Where Type="RELIGION_PROTESTANTISM" /><Set PortraitIndex="12" IconAtlas="IDN1500_RELIGION_ATLAS" /></Update>
+  </Religions>
+</GameData>

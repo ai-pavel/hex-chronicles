@@ -1,0 +1,193 @@
+{
+ "W": 160,
+ "H": 80,
+ "cities": {
+  "Daha": {
+   "x": 62,
+   "y": 13,
+   "owner": 0
+  },
+  "Tuban": {
+   "x": 63,
+   "y": 18,
+   "owner": 0
+  },
+  "Demak": {
+   "x": 58,
+   "y": 18,
+   "owner": 1
+  },
+  "Cirebon": {
+   "x": 50,
+   "y": 19,
+   "owner": 1
+  },
+  "Pakuan": {
+   "x": 45,
+   "y": 19,
+   "owner": 2
+  },
+  "Banten": {
+   "x": 42,
+   "y": 22,
+   "owner": 2
+  },
+  "Malacca": {
+   "x": 27,
+   "y": 57,
+   "owner": 3
+  },
+  "Banda Aceh": {
+   "x": 1,
+   "y": 71,
+   "owner": 4
+  },
+  "Brunei": {
+   "x": 74,
+   "y": 68,
+   "owner": 5
+  },
+  "Malangke": {
+   "x": 93,
+   "y": 35,
+   "owner": 6
+  },
+  "Ternate": {
+   "x": 120,
+   "y": 51,
+   "owner": 7
+  },
+  "Pasai": {
+   "x": 8,
+   "y": 69,
+   "owner": 32
+  },
+  "Kota Kedah": {
+   "x": 20,
+   "y": 74,
+   "owner": 33
+  },
+  "Patani": {
+   "x": 23,
+   "y": 76,
+   "owner": 34
+  },
+  "Pekan": {
+   "x": 31,
+   "y": 62,
+   "owner": 35
+  },
+  "Pagaruyung": {
+   "x": 22,
+   "y": 46,
+   "owner": 36
+  },
+  "Jambi": {
+   "x": 32,
+   "y": 41,
+   "owner": 37
+  },
+  "Palembang": {
+   "x": 36,
+   "y": 35,
+   "owner": 38
+  },
+  "Negara Daha": {
+   "x": 75,
+   "y": 36,
+   "owner": 39
+  },
+  "Kutai Lama": {
+   "x": 83,
+   "y": 45,
+   "owner": 40
+  },
+  "Jolo": {
+   "x": 97,
+   "y": 73,
+   "owner": 41
+  },
+  "Somba Opu": {
+   "x": 91,
+   "y": 25,
+   "owner": 42
+  },
+  "Watampone": {
+   "x": 94,
+   "y": 28,
+   "owner": 43
+  },
+  "Blambangan": {
+   "x": 72,
+   "y": 12,
+   "owner": 44
+  },
+  "Gelgel": {
+   "x": 75,
+   "y": 11,
+   "owner": 45
+  },
+  "Bima": {
+   "x": 89,
+   "y": 11,
+   "owner": 46
+  },
+  "Laran": {
+   "x": 111,
+   "y": 7,
+   "owner": 47
+  },
+  "Bacan": {
+   "x": 120,
+   "y": 45,
+   "owner": 48
+  },
+  "Banda Neira": {
+   "x": 130,
+   "y": 28,
+   "owner": 49
+  }
+ },
+ "wonders": {
+  "Krakatau": [
+   39,
+   22
+  ],
+  "Bromo": [
+   67,
+   14
+  ],
+  "Dieng": [
+   55,
+   17
+  ],
+  "Lake Toba": [
+   14,
+   59
+  ],
+  "Kelimutu": [
+   100,
+   10
+  ],
+  "Puncak Jaya": [
+   157,
+   30
+  ],
+  "Gunung Agung": [
+   76,
+   12
+  ],
+  "Rinjani": [
+   80,
+   12
+  ],
+  "Gunung Ledang": [
+   28,
+   57
+  ],
+  "Kinabalu": [
+   80,
+   73
+  ]
+ }
+}
