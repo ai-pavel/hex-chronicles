@@ -11,7 +11,7 @@ import json, os, re, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/'
-FIELDS = ('subscriptions', 'lifetime_subscriptions', 'favorited', 'lifetime_favorited', 'views', 'time_created')
+FIELDS = ('subscriptions', 'lifetime_subscriptions', 'favorited', 'lifetime_favorited', 'views', 'time_created', 'time_updated')
 
 
 def workshop_id(url):

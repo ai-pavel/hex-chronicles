@@ -649,16 +649,39 @@ def source_section(site):
             f'</section>\n')
 
 
-def stats_section(mods):
-    """The Stats section of the index page: the Steam Workshop figures of every released mod and the totals, fetched at build time
-    (tools/steam_stats.py). Left out if Steam cannot be reached."""
-    sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools"))
+import steam_stats  # noqa: E402
+
+STEAM_ROWS = None   # the Workshop figures, fetched once per build (steam_data)
+
+
+def steam_data(mods):
+    """Fetch the Workshop figures of the mods once (tools/steam_stats.py) and give each mod on the Workshop its exact release and update
+    times (Unix seconds, for the sort of the scenario list; the changelog has dates only, and several mods came out the same day).
+    Without Steam the changelog dates stay."""
+    global STEAM_ROWS
+    for mod in mods:                                        # changelog dates as Unix seconds (noon UTC), the format of the Steam times
+        for k in ("first_release", "updated"):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", mod.get(k) or ""):
+                mod[k] = str(int(datetime.datetime.strptime(mod[k] + " 12", "%Y-%m-%d %H").replace(tzinfo=datetime.timezone.utc).timestamp()))
     try:
-        import steam_stats
-        rows = steam_stats.stats(mods)
+        STEAM_ROWS = steam_stats.stats(mods)
     except Exception as e:                                  # offline or Steam down: the page goes out without the section
-        print(f"stats: Steam not reached ({e}); no Stats section")
-        return ""
+        print(f"stats: Steam not reached ({e}); changelog dates and no Stats section")
+        STEAM_ROWS = []
+        return
+    by_slug = {slug: v for _, slug, v in STEAM_ROWS}
+    for mod in mods:
+        v = by_slug.get(mod["slug"])
+        if v:
+            mod["first_release"] = str(v["time_created"])
+            mod["updated"] = str(max(v["time_updated"], v["time_created"]))
+
+
+def stats_section(mods):
+    """The Stats section of the index page: the Steam Workshop figures of every released mod and the totals (steam_data). Left out if
+    Steam cannot be reached."""
+    rows = STEAM_ROWS or []
     if not rows:
         return ""
     keys = ("subscriptions", "lifetime_subscriptions", "favorited", "views")
@@ -946,6 +969,7 @@ def not_found_page(site):
 def build(config):
     site = config["site"]
     mods = [load_mod(entry) for entry in config["mods"]]
+    steam_data(mods)
 
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
