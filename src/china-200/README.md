@@ -114,8 +114,8 @@ Jiangdong at war from 221 and allied from 223, Hanzhong allied with the Han Cour
   friendships and city-state ties, calendar); `ui/China200_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py pick && python3 art/build_art.py && python3 text/build_text.py && python3 gen_china200.py`, then copy
-`mod/China 200 (v 2)` into the Civilization V `MODS` folder.
+Rebuild: `python3 tools/build.py china-200` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images). After choosing other art
+variants, run `python3 art/build_art.py pick` first.
 
 ## Art
 

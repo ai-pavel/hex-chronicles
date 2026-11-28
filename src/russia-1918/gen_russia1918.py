@@ -356,7 +356,7 @@ CITIES = [
 for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES): CITIES.append((name, lo, la, 32 + i, popk, 'cap'))
 CITIES.append(('Kovno', 23.90, 54.90, 32 + CSIDX['LITHUANIA'], 90, ''))   # Lithuania's second town, 2 hexes from Vilna: it merges into the capital
 # Thin the city list: at ~47 km per hex the European provinces would put towns two hexes apart. The rule, with no exceptions:
-# no two cities closer than 3 hexes; two cities of one side at least 4 apart unless both are key towns (capitals or KEEP), then 3.
+# no two cities closer than 4 hexes, whatever their sides (three free hexes between any two).
 # Towns are taken in order of importance (side capitals, city-state capitals, KEEP towns, IMPORTANT towns, the rest, each by
 # population); a town that breaks the rule joins the nearest kept city of its owner (population added), or is dropped if none is near.
 MIN_SPACING = 4          # between cities of the same side

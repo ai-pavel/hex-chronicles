@@ -6,6 +6,12 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 ## 1. Build and check
 
 ```
+python3 tools/build.py arcanum-1885 --screens   # all of the below in one go, log in dist/logs/arcanum-1885.log
+```
+
+or step by step:
+
+```
 python3 src/arcanum-1885/gen_arcanum1885.py         # only if the map changed (parses art/arcanum_map_source.png; needs SciPy)
 python3 src/arcanum-1885/text/build_text.py         # only if the text or rules changed
 python3 src/arcanum-1885/ui/build_policy_screen.py  # only with the game installed (reads its Brave New World UI files)

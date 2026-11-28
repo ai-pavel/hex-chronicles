@@ -50,7 +50,8 @@ flowchart TD
         GEN[gen_MOD.py] --> MOD[mod/<br/>.Civ5Map, .modinfo, art, UI]
     end
 
-    MOD --> CHECK[tools/city_spacing.py]
+    BUILD[tools/build.py: art, text, gen,<br/>Lua check, spacing, pack, install] -.-> permod
+    MOD --> CHECK[tools/city_spacing.py<br/>4 hexes between any two cities]
     CHECK -->|tools/pack_civ5mod.py| DIST[dist/*.civ5mod]
     DIST -->|"site/build_site.py --deploy"| SITE[hex-chronicles.gitlab.io]
     MOD -->|ModBuddy, Windows| STEAM[Steam Workshop]

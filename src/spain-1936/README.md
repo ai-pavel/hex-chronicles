@@ -93,7 +93,7 @@ neutral, a city-state or the fugitives blocks it.
   friendships, calendar; `ui/Spain1936_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_spain1936.py`, then copy `mod/Spain 1936 (v 5)` into the Civilization V `MODS` folder.
+Rebuild: `python3 tools/build.py spain-1936` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).
 
 ## Art
 

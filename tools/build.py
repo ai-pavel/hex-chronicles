@@ -9,7 +9,7 @@
             --no-install  do not copy the mod into MODS
 
 Steps, each run only when the scenario has it: art/build_art.py, text/build_text.py, gen_*.py (the map, which also copies
-ui/ and the art into mod/ and writes the .modinfo), build_mod.py (Arcanum), luac -p on ui/*.lua, tools/city_spacing.py
+ui/ and the art into mod/ and writes the .modinfo), ui/build_policy_screen.py and build_mod.py (Arcanum), luac -p on ui/*.lua, tools/city_spacing.py
 --check, tools/pack_civ5mod.py (dist/<Title> (v N).civ5mod), publish/make_screens.py, and the copy of mod/<Title> (v N) into
 MODS (older versions of the same mod there are removed). The output of every step goes to dist/logs/<scenario>.log; when a
 step fails its last lines are shown and the build stops.
@@ -43,6 +43,8 @@ def steps(slug, art, screens, install):
         out.append(('text', [PY, 'text/build_text.py']))
     for gen in sorted(glob.glob(os.path.join(src, 'gen_*.py'))):
         out.append(('map', [PY, os.path.basename(gen)]))
+    if os.path.exists(os.path.join(src, 'ui', 'build_policy_screen.py')):      # Arcanum: its policy screen, from the installed game's UI files
+        out.append(('policy', [PY, 'ui/build_policy_screen.py']))
     if os.path.exists(os.path.join(src, 'build_mod.py')):
         out.append(('mod', [PY, 'build_mod.py', '--no-install']))
     lua = sorted(glob.glob(os.path.join(src, 'ui', '*.lua')))

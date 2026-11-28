@@ -6,6 +6,12 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 ## 1. Build and check
 
 ```
+python3 tools/build.py china-200 --screens   # all of the below in one go, log in dist/logs/china-200.log
+```
+
+or step by step:
+
+```
 python3 src/china-200/art/build_art.py pick         # only if the chosen variants changed: art/gen -> art/src
 python3 src/china-200/art/build_art.py              # the 40 DDS textures into art/out and the pieces into art/tmp and art/cut
 python3 src/china-200/text/build_text.py            # only if the text, events or uniques changed

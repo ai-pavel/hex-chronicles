@@ -6,6 +6,12 @@ Everything a release needs, in order. The texts at the bottom are ready to paste
 ## 1. Build and check
 
 ```
+python3 tools/build.py indonesia-1500 --screens   # all of the below in one go, log in dist/logs/indonesia-1500.log
+```
+
+or step by step:
+
+```
 python3 src/indonesia-1500/art/build_art.py            # the DDS textures into art/out (not committed)
 python3 src/indonesia-1500/text/build_text.py          # only if the text or rules changed
 python3 src/indonesia-1500/gen_indonesia1500.py        # only if the map changed (needs data/, see the root README)

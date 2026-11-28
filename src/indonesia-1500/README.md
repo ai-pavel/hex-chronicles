@@ -108,4 +108,4 @@ button: choose a side and a difficulty.
 - `ui/Indonesia1500LoadScreen.lua/.xml`: scenario entry with side and difficulty choice.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: generated art, its build and the processed pieces.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_indonesia1500.py`.
+Rebuild: `python3 tools/build.py indonesia-1500` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).

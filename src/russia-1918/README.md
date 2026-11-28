@@ -100,7 +100,7 @@ capitals of the five war sides, its own included, and Irkutsk; a capital held by
 - `ui/Russia1918LoadScreen.lua/.xml`: scenario entry with side and difficulty choice; `ui/Russia1918_Production.lua`: production queues (each side's own unit of the queued class), unit names,
   White friendship, calendar; `ui/Russia1918_Events.lua`: dated events.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_russia1918.py`, then copy `mod/Russia 1918 (v 6)` into the Civilization V `MODS` folder.
+Rebuild: `python3 tools/build.py russia-1918` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).
 
 ## Art
 

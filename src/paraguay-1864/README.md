@@ -98,8 +98,7 @@ was Lopez's last camp: once Paraguay has lost Asuncion and still holds it, Parag
   the placed stock buildings for each side's own, production queues, unit names, friendships, calendar; `ui/Paraguay1864_Events.lua`: dated events.
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
-Rebuild: `python3 art/build_art.py && python3 text/build_text.py && python3 gen_paraguay1864.py`, then copy `mod/Paraguay 1864 (v 3)` into the
-Civilization V `MODS` folder.
+Rebuild: `python3 tools/build.py paraguay-1864` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).
 
 ## Art
 

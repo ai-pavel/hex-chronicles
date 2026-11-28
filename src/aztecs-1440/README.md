@@ -26,6 +26,6 @@ This stage holds the map alone; sides, cities, units and events come next.
 
 From the repository root, with the inputs in `data/` (`tools/fetch_data.py`, which exports `etopo_mx.tif`):
 
-    python3 src/aztecs-1440/gen_aztecs1440.py
+    python3 tools/build.py aztecs-1440      # the map and the city spacing check
 
 The per-hex samples are cached in `data/cache/aztecs1440_sample_148x114.pkl`; set `A1440_NOCACHE=1` to resample.
