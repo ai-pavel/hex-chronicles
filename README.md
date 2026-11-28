@@ -15,18 +15,18 @@ Each mod's README covers its sides, map, events and build details.
 
 | # | Mod | Type | Start Date | One turn | Status |
 |---|---|---|---|---|---|
-| 1 | [China 200](src/china-200/) | Campaign | 200 (Three Kingdoms) | 1 year | ✅ Released |
-| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 1250 | 2 years | ✅ Released |
-| 3 | [Canarias 1400](src/canarias-1400/) | Sandbox | 1400 | 1 year | ✅ Released |
-| 4 | [Aztecs 1440](src/aztecs-1440/) | Campaign | 1440 | 1 year | ⏳ In Progress |
-| 5 | [Indonesia 1500](src/indonesia-1500/) | Sandbox | 1500 | 1 year | ✅ Released |
-| 6 | [Hawaii 1778](src/hawaii-1778/) | Sandbox | 1778 | 1 year | ✅ Released |
-| 7 | [Paraguay 1864](src/paraguay-1864/) | Campaign | 13 December 1864 | 2 weeks | ✅ Released |
-| 8 | [Arcanum 1885](src/arcanum-1885/) | Sandbox | 1 January 1885 | 1 year | ✅ Released |
-| 9 | [South Africa 1899](src/south-africa-1899/) | Campaign | 11 October 1899 | 1 week | ⏳ In Progress |
-| 10 | [Russia 1918](src/russia-1918/) | Campaign | 1 June 1918 | 1 week | ✅ Released |
-| 11 | [Spain 1936](src/spain-1936/) | Campaign | 25 July 1936 | 1 week | ✅ Released |
-| 12 | [Yugoslavia 1991](src/yugoslavia-1991/) | Campaign | 25 June 1991 | 1 week | ⏳ In Progress |
+| 1 | [China 200](src/china-200/) | Campaign | 200 AD | 1 year | ✅ Released |
+| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 1250 AD | 2 years | ✅ Released |
+| 3 | [Canarias 1400](src/canarias-1400/) | Sandbox | 1400 AD | 1 year | ✅ Released |
+| 4 | [Aztecs 1440](src/aztecs-1440/) | Campaign | 1440 AD | 1 year | ⏳ In Progress |
+| 5 | [Indonesia 1500](src/indonesia-1500/) | Sandbox | 1500 AD | 1 year | ✅ Released |
+| 6 | [Hawaii 1778](src/hawaii-1778/) | Sandbox | 1778 AD | 1 year | ✅ Released |
+| 7 | [Paraguay 1864](src/paraguay-1864/) | Campaign | 13 Dec 1864 | 2 weeks | ✅ Released |
+| 8 | [Arcanum 1885](src/arcanum-1885/) | Sandbox | 1 Jan 1885 | 1 year | ✅ Released |
+| 9 | [South Africa 1899](src/south-africa-1899/) | Campaign | 11 Oct 1899 | 1 week | ⏳ In Progress |
+| 10 | [Russia 1918](src/russia-1918/) | Campaign | 1 Jun 1918 | 1 week | ✅ Released |
+| 11 | [Spain 1936](src/spain-1936/) | Campaign | 25 Jul 1936 | 1 week | ✅ Released |
+| 12 | [Yugoslavia 1991](src/yugoslavia-1991/) | Campaign | 25 Jun 1991 | 1 week | ⏳ In Progress |
 
 ## Pipeline
 
