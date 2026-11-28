@@ -9,6 +9,7 @@
   "mods": [
     {
       "slug": "indonesia-1500",
+      "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847249086",
       "period": "1500 · one turn = one year",
       "teaser": "The archipelago a decade before the first European ships: Majapahit, Demak, Sunda, Malacca, Aceh, Brunei, Luwu and Ternate, eighteen city-states, the spice islands.",
       "map": {"countries": ["IDN", "TLS", "BRN", "MYS", "SGP"],
