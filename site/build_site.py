@@ -214,6 +214,9 @@ MAP_SEA = {
     "the Gulf of California": [(-114.6, 31.2), (-112.5, 28.5), (-110.0, 25.0), (-108.5, 23.0)],
     "the Aegean": [(25.6, 39.6), (25.8, 38.9), (26.4, 37.5)],     # the islets off Asia Minor would join Greece to Turkey
     "Korea Strait": [(126.55, 33.4), (126.4, 34.8)],    # Jeju and the south-west corner bent Korea into the Yellow Sea
+    # the strip of Greenland's north-west coast along the map's top edge: the projection stretches it into a long tail
+    "Greenland's north-west": [(-71.5, 77.95), (-61.7, 77.95)],
+    "Greenland's north-west, second row": [(-71.0, 76.72), (-62.6, 76.72)],
 }
 # Land hexes moved by hand, (row, col) -> (row, col), where the shapes matter more than the exact coast: the map is a game
 # board, not an atlas. Applied after MAP_SEA; a moved hex keeps its land mass and leaves sea behind.
