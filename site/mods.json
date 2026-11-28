@@ -72,6 +72,14 @@
   ],
   "soon": [
     {
+      "slug": "south-africa-1899",
+      "title": "South Africa 1899",
+      "period": "11 October 1899 · one turn = one week",
+      "teaser": "The Second Boer War: the Transvaal and the Orange Free State against the Cape and Natal, the sieges of Ladysmith, Kimberley and Mafeking, the railways of the veld.",
+      "preview": "SouthAfrica1899_preview.png",
+      "map": {"countries": ["ZAF", "LSO", "SWZ"], "box": [16.4, -35, 33.2, -22]}
+    },
+    {
       "slug": "aztecs-1440",
       "title": "Aztecs 1440",
       "period": "1440 · one turn = one year",
