@@ -74,14 +74,18 @@
     {
       "slug": "aztecs-1440",
       "title": "Aztecs 1440",
-      "period": "The Aztec expansion, from Moctezuma I to the eve of Cortés",
+      "period": "1440 · one turn = one year",
+      "teaser": "The Aztec expansion from Moctezuma I to the eve of Cortés: Tenochtitlan on the lakes of the Valley of Mexico and the conquests across central and southern Mexico.",
+      "preview": "Aztecs1440_preview.png",
       "map": {"regions": [["MEX", "Distrito Federal"], ["MEX", "México"], ["MEX", "Hidalgo"], ["MEX", "Morelos"], ["MEX", "Puebla"], ["MEX", "Tlaxcala"], ["MEX", "Veracruz"], ["MEX", "Guerrero"], ["MEX", "Oaxaca"], ["MEX", "Michoacán"], ["MEX", "Querétaro"], ["MEX", "Chiapas"]],
               "box": [-104, 14.5, -91.5, 22.5]}
     },
     {
       "slug": "yugoslavia-1991",
       "title": "Yugoslavia 1991",
-      "period": "The Yugoslav Wars, from 1991",
+      "period": "25 June 1991 · one turn = one week",
+      "teaser": "The Yugoslav Wars from the declarations of independence: the Dinaric Alps, the Pannonian plain and the Adriatic coast, war to the last capital.",
+      "preview": "Yugoslavia1991_preview.png",
       "map": {"countries": ["SVN", "HRV", "BIH", "SRB", "MNE", "MKD", "KOS"]}
     }
   ]

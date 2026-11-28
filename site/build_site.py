@@ -110,8 +110,16 @@ def parse_description(bbcode):
             lines = lines[1:]
             if not lines:
                 continue
-        para = inline(" ".join(lines))
-        (sections[-1][1] if sections else lead).append(para)
+        # a changelog entry ("v3 (2026-11-01): ...") starts a paragraph of its own even without a blank line before it
+        paras = [[]]
+        for line in lines:
+            if paras[-1] and re.match(r"v\d+ \(\d{4}-\d{2}-\d{2}\)", line):
+                paras.append([])
+            paras[-1].append(line)
+        for para in paras:
+            # the version and date of a changelog entry in bold
+            html_para = re.sub(r"^(v\d+ \(\d{4}-\d{2}-\d{2}\))", r"<b>\1</b>", inline(" ".join(para)))
+            (sections[-1][1] if sections else lead).append(html_para)
     if not title:
         raise SystemExit("description without [h1] title")
     return title, lead, sections
@@ -560,7 +568,8 @@ gtag('config', '{ga}');
 def map_section(mods, soon, svg):
     by_name = lambda m: m["title"].casefold()
     released = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in sorted(mods, key=by_name) if m.get("map") or m.get("inset"))
-    coming = ", ".join(html.escape(m["title"]) for m in sorted(soon, key=by_name))
+    coming = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' if m.get("preview") else html.escape(m["title"])
+                       for m in sorted(soon, key=by_name))
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
 <h2 id="map-title">Map</h2>
@@ -627,7 +636,7 @@ def sort_year(mod):
     return int(m.group()) if m else 0
 
 
-def index_page(site, mods, worldmap=""):
+def index_page(site, mods, worldmap="", previews=()):
     # newest update first, the default sort (site.js re-sorts by update, release or historical date, or name, either way)
     mods = sorted(sorted(mods, key=lambda m: m["title"].casefold()), key=lambda m: m["updated"], reverse=True)
     cards = []
@@ -639,6 +648,16 @@ def index_page(site, mods, worldmap=""):
       <h3>{html.escape(mod["title"])}</h3>
       <p class="period">{html.escape(mod["period"])}</p>
       <p>{html.escape(mod["teaser"])}</p>
+    </div>
+  </a>""")
+    for mod in sorted(previews, key=lambda m: m["title"].casefold()):
+        cards.append(f"""  <a class="card soon" href="mods/{mod["slug"]}/" data-soon="1" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
+    <img src="mods/{mod["slug"]}/cover-640.jpg" width="640" height="640" alt="{html.escape(mod["title"])} map" loading="lazy">
+    <div class="card-body">
+      <h3>{html.escape(mod["title"])}</h3>
+      <p class="period">{html.escape(mod["period"])}</p>
+      <p>{html.escape(mod.get("teaser", ""))}</p>
+      <p class="soon-tag">Coming soon</p>
     </div>
   </a>""")
     # the same mods as a compact list, which the view switch shows instead of the cards (site.js; the cards without JS)
@@ -658,6 +677,19 @@ def index_page(site, mods, worldmap=""):
     <div class="mod-row-actions">
       <a class="button primary" href="mods/{slug}/{mod["zip_name"]}" download data-track="download" data-mod="{slug}">Download .zip<span>v{mod["version"]} · {human_size(mod["zip_size"])}</span></a>
       {steam}
+    </div>
+  </li>""")
+    for mod in sorted(previews, key=lambda m: m["title"].casefold()):
+        slug, title = mod["slug"], html.escape(mod["title"])
+        rows.append(f"""  <li class="mod-row soon" data-soon="1" data-name="{html.escape(mod["title"].casefold())}" data-year="{sort_year(mod)}" data-released="" data-updated="">
+    <a class="thumb" href="mods/{slug}/" tabindex="-1" aria-hidden="true"><img src="mods/{slug}/cover-192.jpg" width="192" height="192" alt="" loading="lazy"></a>
+    <div class="mod-row-text">
+      <h3><a href="mods/{slug}/">{title}</a></h3>
+      <p class="period">{html.escape(mod["period"])}</p>
+      <p class="teaser">{html.escape(mod.get("teaser", ""))}</p>
+    </div>
+    <div class="mod-row-actions">
+      <span class="button primary disabled" aria-disabled="true">Coming soon</span>
     </div>
   </li>""")
     body = f"""<section class="hero">
@@ -765,6 +797,41 @@ def mod_page(site, mod, zip_size, shots):
                 depth=2, canonical=f"mods/{slug}/", image=f"mods/{slug}/cover.jpg")
 
 
+def preview_page(site, mod):
+    """The page of a scenario not out yet: its generated map, the period, the teaser and a Coming soon button in place of the
+    downloads."""
+    teaser = f'<p>{html.escape(mod["teaser"])}</p>' if mod.get("teaser") else ""
+    body = f"""<nav class="crumbs"><a href="../../">All mods</a></nav>
+<article class="mod">
+  <div class="mod-head">
+    <img class="cover" src="cover.jpg" width="1024" height="1024" alt="{html.escape(mod["title"])} map">
+    <div class="mod-intro">
+      <h1>{html.escape(mod["title"])}</h1>
+      <p class="period">{html.escape(mod["period"])}</p>
+      {teaser}
+      <p>Coming soon. The map is generated; the sides, cities and events are in the making.</p>
+      <div class="actions">
+        <span class="button primary disabled big" aria-disabled="true">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</article>
+"""
+    return page(site, title=f'{mod["title"]}: Civilization V scenario mod, coming soon', description=mod.get("teaser") or mod["period"],
+                body=body, depth=2, canonical=f'mods/{mod["slug"]}/', image=f'mods/{mod["slug"]}/cover.jpg')
+
+
+def square_cover(src, dest, width, quality=86):
+    """The map preview padded to a square with the colour of its corner (the sea), so it fits the cover slots."""
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        side = max(im.size)
+        sq = Image.new("RGB", (side, side), im.getpixel((0, 0)))
+        sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+        sq = sq.resize((width, width), Image.LANCZOS)
+        sq.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
+
+
 def not_found_page(site):
     body = """<section class="hero">
   <h1>Lost in the fog of war</h1>
@@ -804,11 +871,22 @@ def build(config):
         print(f'{mod["title"]}: v{mod["version"]}, {len(shots)} images, {mod["zip_name"]} {human_size(zip_size)}')
 
     soon = [dict(entry, soon=True) for entry in config.get("soon", [])]
+    # a coming-soon mod with a generated map ("preview": the PNG in src/<slug>/) gets a card and a page of its own
+    previews = [mod for mod in soon if mod.get("preview") and (ROOT / "src" / mod["slug"] / mod["preview"]).exists()]
+    for mod in soon:
+        if mod.get("preview") and mod not in previews: mod.pop("preview"); print(f'{mod["title"]}: no map preview yet, no page')
+    for mod in previews:
+        dest = PUBLIC / "mods" / mod["slug"]; dest.mkdir(parents=True)
+        src = ROOT / "src" / mod["slug"] / mod["preview"]
+        for name, width in (("cover.jpg", 1024), ("cover-640.jpg", 640), ("cover-192.jpg", 192)):
+            square_cover(src, dest / name, width)
+        (dest / "index.html").write_text(preview_page(site, mod), encoding="utf-8")
+        print(f'{mod["title"]}: coming soon, map preview {mod["preview"]}')
     svg = world_map([mod for mod in mods if mod.get("map") or mod.get("inset")] + soon)
-    (PUBLIC / "index.html").write_text(index_page(site, mods, map_section(mods, soon, svg)), encoding="utf-8")
+    (PUBLIC / "index.html").write_text(index_page(site, mods, map_section(mods, soon, svg), previews), encoding="utf-8")
     (PUBLIC / "404.html").write_text(not_found_page(site), encoding="utf-8")
     (PUBLIC / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {site["url"]}sitemap.xml\n')
-    urls = [site["url"]] + [f'{site["url"]}mods/{m["slug"]}/' for m in mods]
+    urls = [site["url"]] + [f'{site["url"]}mods/{m["slug"]}/' for m in mods + previews]
     (PUBLIC / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
