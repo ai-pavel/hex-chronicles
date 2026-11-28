@@ -13,8 +13,8 @@
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847345296",
       "period": "200 AD · one turn = one year",
       "teaser": "The Three Kingdoms on the eve of Guandu: Cao Cao, Yuan Shao, Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, the Imperial Court at Xu, eighty dated events to 280.",
-      "map": {"countries": ["VNM"], "regions": [["CHN", "Beijing"], ["CHN", "Tianjin"], ["CHN", "Hebei"], ["CHN", "Shanxi"], ["CHN", "Shandong"], ["CHN", "Henan"], ["CHN", "Jiangsu"], ["CHN", "Shanghai"], ["CHN", "Anhui"], ["CHN", "Zhejiang"], ["CHN", "Jiangxi"], ["CHN", "Fujian"], ["CHN", "Hubei"], ["CHN", "Hunan"], ["CHN", "Guangdong"], ["CHN", "Guangxi"], ["CHN", "Sichuan"], ["CHN", "Chongqing"], ["CHN", "Guizhou"], ["CHN", "Yunnan"], ["CHN", "Shaanxi"], ["CHN", "Gansu"], ["CHN", "Ningxia"], ["CHN", "Liaoning"]],
-              "box": [94, 17, 126, 42.6]}
+      "map": {"regions": [["CHN", "Beijing"], ["CHN", "Tianjin"], ["CHN", "Hebei"], ["CHN", "Shanxi"], ["CHN", "Shandong"], ["CHN", "Henan"], ["CHN", "Jiangsu"], ["CHN", "Shanghai"], ["CHN", "Anhui"], ["CHN", "Zhejiang"], ["CHN", "Jiangxi"], ["CHN", "Fujian"], ["CHN", "Hubei"], ["CHN", "Hunan"], ["CHN", "Guangdong"], ["CHN", "Guangxi"], ["CHN", "Sichuan"], ["CHN", "Chongqing"], ["CHN", "Guizhou"], ["CHN", "Shaanxi"], ["CHN", "Gansu"], ["CHN", "Ningxia"]],
+              "box": [102, 24.4, 124.3, 40.8]}
     },
     {
       "slug": "paraguay-1864",
@@ -31,7 +31,8 @@
       "teaser": "The archipelago a decade before the first European ships: Majapahit, Demak, Sunda, Malacca, Aceh, Brunei, Luwu and Ternate, eighteen city-states, the spice islands.",
       "map": {"countries": ["IDN", "TLS", "BRN", "MYS", "SGP"],
               "regions": [["THA", "Pattani"], ["THA", "Yala"], ["THA", "Narathiwat"], ["THA", "Songkhla"], ["THA", "Satun"], ["PHL", "Sulu"], ["PHL", "Tawi-Tawi"]],
-              "box": [94.8, -11.3, 138, 7.4], "islands": true, "apart": true}
+              "box": [94.8, -11.3, 138, 7.4], "islands": true, "apart": true,
+              "points": [[108.1, 3.9], [130.9, -0.25]]}
     },
     {
       "slug": "spain-1936",
@@ -45,8 +46,8 @@
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3822536953",
       "period": "1 June 1918 · one turn = one week",
       "teaser": "The Russian Civil War from East Prussia to Irkutsk: Reds, three White governments and Ukraine, with Poland and the Ottoman Empire neutral, eleven border city-states and thirty-three dated events.",
-      "map": {"countries": ["RUS", "BLR", "UKR", "MDA", "POL", "LTU", "LVA", "EST", "FIN", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"],
-              "regions": [["RUS", "Crimea"], ["RUS", "Sevastopol"]], "box": [18, 37.5, 106, 70.5]}
+      "map": {"countries": ["RUS", "BLR", "UKR", "MDA", "POL", "LTU", "LVA", "EST", "FIN", "GEO", "ARM", "AZE", "KAZ", "UZB", "KGZ"],
+              "regions": [["RUS", "Crimea"], ["RUS", "Sevastopol"]], "box": [18, 39.3, 106, 70.5]}
     },
     {
       "slug": "hawaii-1778",
