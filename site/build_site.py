@@ -211,17 +211,18 @@ MAP_SEA = {
     "the Persian Gulf and Hormuz": [(48.5, 29.7), (50.5, 27.5), (52.5, 26.3), (55.0, 26.2), (56.4, 26.4), (57.5, 25.3)],
     "the Gulf of California": [(-114.6, 31.2), (-112.5, 28.5), (-110.0, 25.0), (-108.5, 23.0)],
     "the Aegean": [(25.6, 39.6), (25.8, 38.9), (26.4, 37.5)],     # the islets off Asia Minor would join Greece to Turkey
+    "Korea Strait": [(126.55, 33.4), (126.4, 34.8)],    # Jeju and the south-west corner bent Korea into the Yellow Sea
 }
 # Land hexes moved by hand, (row, col) -> (row, col), where the shapes matter more than the exact coast: the map is a game
 # board, not an atlas. Applied after MAP_SEA; a moved hex keeps its land mass and leaves sea behind.
 MAP_MOVE = {
-    # the Gargano touched Dalmatia across an Adriatic one hex wide: it becomes the toe of Calabria, so Italy reads as a boot
-    "Italy": [((34, 103), (36, 103))],
+    # the Gargano touched Dalmatia across an Adriatic one hex wide: it becomes the toe of Calabria, south-west of the heel of
+    # Apulia, so Italy reads as a boot
+    "Italy": [((34, 103), (36, 102))],
     # Sicily half a hex south-east: a row clear of the new toe, and Cape Bon (Tunisia) stays a hex away
     "Sicily": [((37, 102), (38, 103)), ((37, 101), (38, 102))],
-    # the Philippines a column east, so that Mindanao and Palawan stand clear of the lit Sulu and Borneo of Indonesia 1500
-    "Philippines": [((56, 161), (56, 162)), ((56, 160), (56, 161)), ((57, 160), (57, 161)), ((54, 160), (54, 161)),
-                    ((53, 158), (53, 159)), ((52, 158), (52, 159)), ((51, 158), (51, 159)), ((55, 157), (55, 158))],
+    # the Philippines two rows north and three columns east, under Korea, halfway between China and the lit Indonesia 1500
+    "Philippines": [((r, c), (r - 2, c + 3)) for r, c in [(57, 160), (56, 161), (56, 160), (55, 157), (54, 160), (53, 158), (52, 158), (51, 158)]],
 }
 
 # Land too thin for any hex that the shape of a coast needs: (row, column) hexes turned to land of the neighbouring mass
