@@ -74,7 +74,7 @@ Nacional and Ciudadela. The donor civilizations' own units and buildings are gon
 [b]The map[/b]
 About 20 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Parana and the Paraguay up to
 Corumba, the upper Parana up to Encarnacion and the Uruguay up to Sao Borja are water one hex wide, joined to the Rio de la Plata:
-steamers and ironclads can reach Humaita, Asuncion and Corumba, and an army crosses a river by embarking. 99 towns with estimated
+steamers and ironclads can reach Humaita, Asuncion and Corumba, and an army crosses a river by embarking. 86 towns with estimated
 populations, the Paraguayan railway to Paraguari, the marshes of the Pantanal, the Ibera and the Neembucu, the dry forest of the
 Chaco and the campos of the Banda Oriental and Rio Grande.
 

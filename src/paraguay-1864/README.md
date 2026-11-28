@@ -57,11 +57,12 @@ original capital of Paraguay and the Blancos, the locked peace among them is lif
   sea and to Porto Alegre. Each channel follows the hexes its Natural Earth river line crosses (the cheapest path through them between
   waypoints). Ships reach Humaita, Asuncion, Concepcion, Corumba, Corrientes, Uruguaiana and Salto; an army crosses a river by embarking.
   River towns stand on their own bank (a bank tag in the city list keeps Asuncion east of the Paraguay and Corumba west of it).
-- 99 cities from a list of 175 towns: no two cities closer than three hexes (60 km). At 20 km per hex the 4-hex rule of the other mods
-  within a side would leave the Paraguayan heartland almost empty, so 3 holds within a side too. The more important town is kept and the
-  other merges its population into the nearest kept city of its side (Luque, Villeta and Villa Occidental into Asuncion, Piribebuy and the
-  Cordillera towns into Paraguari, Pilar into Humaita, Parana into Santa Fe, Concepcion del Uruguay into Gualeguaychu, Pelotas into Rio
-  Grande). The generator asserts the rule on the final city plots. Populations are estimates (Paraguay's of 1864 is disputed: from about
+- 86 cities from a list of 175 towns, under the rule of every historical map: no two cities closer than three hexes (60 km), and two
+  cities of one side at least four apart unless both are key towns (capitals and the towns the events name), then three. The more
+  important town is kept and the other merges its population into the nearest kept city of its side (Luque, Villeta and Villa Occidental
+  into Asuncion, Piribebuy and the Cordillera towns into Paraguari, Pilar into Humaita, Parana into Santa Fe, Concepcion del Uruguay
+  into Gualeguaychu, Pelotas into Rio Grande); a town the events name is never merged away. The generator asserts the rule on the
+  final city plots. Populations are estimates (Paraguay's of 1864 is disputed: from about
   300,000 to 450,000).
 - The railways of December 1864: the Ferrocarril Central of Paraguay from Asuncion to Paraguari, and the Ferrocarril Oeste of Buenos Aires
   towards Lujan. Strategic resources are balanced so that every side can keep its horses and its steamers, and Brazil its event ironclads.
