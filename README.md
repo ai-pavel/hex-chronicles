@@ -16,7 +16,7 @@ Each mod's README covers its sides, map, events and build details.
 | # | Mod | Type | Start Date | One turn | Status |
 |---|---|---|---|---|---|
 | 1 | [China 200](src/china-200/) | Campaign | 200 (the Three Kingdoms) | 1 year | ✅ Released |
-| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 1250 | 2 years | ⏳ In Progress |
+| 2 | [Greenland 1250](src/greenland-1250/) | Sandbox | 1250 | 2 years | ✅ Released |
 | 3 | [Canarias 1400](src/canarias-1400/) | Sandbox | 1400 | 1 year | ✅ Released |
 | 4 | [Aztecs 1440](src/aztecs-1440/) | Campaign | 1440 | 1 year | ⏳ In Progress |
 | 5 | [Indonesia 1500](src/indonesia-1500/) | Sandbox | 1500 | 1 year | ✅ Released |
