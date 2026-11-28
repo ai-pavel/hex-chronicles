@@ -28,7 +28,7 @@ XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml')
 CACHE = os.environ.get('HEX_CACHE', os.path.join(DATA, 'cache'))                    # hex sampling cache
 MOD_NAME = 'China 200'
 PREFIX = 'C200'
-OUT_DIR = os.path.join(HERE, 'mod', 'China 200 (v 1)')
+OUT_DIR = os.path.join(HERE, 'mod', 'China 200 (v 2)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'China200.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'China200_preview.png')
@@ -926,7 +926,7 @@ if f'{PREFIX}_Units256.dds' in art_files:
     open(os.path.join(OUT_DIR, 'China200_Leaders.xml'), 'w').write(lx)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'China200', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="1">
+<Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="2">
   <Properties>
     <Name>China 200</Name>
     <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a {W}x{H} map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>

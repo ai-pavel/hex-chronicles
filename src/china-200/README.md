@@ -115,7 +115,7 @@ Jiangdong at war from 221 and allied from 223, Hanzhong allied with the Han Cour
 - `publish/`: the Workshop cover, the page images (`make_screens.py`) and the publishing guide with the page text.
 
 Rebuild: `python3 art/build_art.py pick && python3 art/build_art.py && python3 text/build_text.py && python3 gen_china200.py`, then copy
-`mod/China 200 (v 1)` into the Civilization V `MODS` folder.
+`mod/China 200 (v 2)` into the Civilization V `MODS` folder.
 
 ## Art
 
