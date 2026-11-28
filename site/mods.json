@@ -64,6 +64,13 @@
   ],
   "soon": [
     {
+      "slug": "america-1775",
+      "title": "America 1775",
+      "period": "The American Revolutionary War, from Lexington and Concord",
+      "map": {"regions": [["USA", "Maine"], ["USA", "New Hampshire"], ["USA", "Vermont"], ["USA", "Massachusetts"], ["USA", "Rhode Island"], ["USA", "Connecticut"], ["USA", "New York"], ["USA", "New Jersey"], ["USA", "Pennsylvania"], ["USA", "Delaware"], ["USA", "Maryland"], ["USA", "District of Columbia"], ["USA", "Virginia"], ["USA", "West Virginia"], ["USA", "North Carolina"], ["USA", "South Carolina"], ["USA", "Georgia"], ["CAN", "Québec"], ["CAN", "Nova Scotia"], ["CAN", "New Brunswick"]],
+              "box": [-85, 30.3, -63.5, 47.5]}
+    },
+    {
       "slug": "china-200",
       "title": "China 200",
       "period": "The Three Kingdoms: the warlords on the eve of Guandu, 200 AD",

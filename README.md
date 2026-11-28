@@ -14,12 +14,13 @@ Each mod's README covers its sides, map, events and build details.
 | 1 | 🇨🇳 [China 200](src/china-200/) | 200 (the Three Kingdoms) | 1 year | Planning |
 | 2 | 🇮🇨 [Canarias 1400](src/canarias-1400/) | 1400 | 1 year | Released |
 | 3 | 🇮🇩 [Indonesia 1500](src/indonesia-1500/) | 1500 | 1 year | Released |
-| 4 | [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year | Released |
-| 5 | 🇵🇾 [Paraguay 1864](src/paraguay-1864/) | 13 December 1864 | 2 weeks | Released |
-| 6 | [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year | Released |
-| 7 | 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week | Released |
-| 8 | 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week | Released |
-| 9 | [Yugoslavia 1991](src/yugoslavia-1991/) | 25 June 1991 | 1 week | Planning |
+| 4 | 🇺🇸 [America 1775](src/america-1775/) | 19 April 1775 | – | Planning |
+| 5 | [Hawaii 1778](src/hawaii-1778/) | 1778 | 1 year | Released |
+| 6 | 🇵🇾 [Paraguay 1864](src/paraguay-1864/) | 13 December 1864 | 2 weeks | Released |
+| 7 | [Arcanum 1885](src/arcanum-1885/) | 1885 (fantasy) | 1 year | Released |
+| 8 | 🇷🇺 [Russia 1918](src/russia-1918/) | 1 June 1918 | 1 week | Released |
+| 9 | 🇪🇸 [Spain 1936](src/spain-1936/) | 25 July 1936 | 1 week | Released |
+| 10 | [Yugoslavia 1991](src/yugoslavia-1991/) | 25 June 1991 | 1 week | Planning |
 
 ## Pipeline
 
