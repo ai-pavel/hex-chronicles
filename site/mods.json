@@ -12,7 +12,7 @@
       "slug": "china-200",
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847345296",
       "period": "200 AD · one turn = one year",
-      "teaser": "The Three Kingdoms on the eve of Guandu: Cao Cao, Yuan Shao, Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, the Imperial Court at Xu, eighty-four dated events to 280.",
+      "teaser": "The Three Kingdoms on the eve of Guandu: Cao Cao, Yuan Shao, Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, the Imperial Court at Xu, eighty dated events to 280.",
       "map": {"countries": ["VNM"], "regions": [["CHN", "Beijing"], ["CHN", "Tianjin"], ["CHN", "Hebei"], ["CHN", "Shanxi"], ["CHN", "Shandong"], ["CHN", "Henan"], ["CHN", "Jiangsu"], ["CHN", "Shanghai"], ["CHN", "Anhui"], ["CHN", "Zhejiang"], ["CHN", "Jiangxi"], ["CHN", "Fujian"], ["CHN", "Hubei"], ["CHN", "Hunan"], ["CHN", "Guangdong"], ["CHN", "Guangxi"], ["CHN", "Sichuan"], ["CHN", "Chongqing"], ["CHN", "Guizhou"], ["CHN", "Yunnan"], ["CHN", "Shaanxi"], ["CHN", "Gansu"], ["CHN", "Ningxia"], ["CHN", "Liaoning"]],
               "box": [94, 17, 126, 42.6]}
     },

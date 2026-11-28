@@ -10,7 +10,7 @@ China in **Jian'an 5 (200 AD)**, on the eve of Guandu, **one turn = one year**, 
 from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang: the frame stands two or three hexes beyond the outermost towns of the
 seven sides, and in the east takes in the Bohai, Shandong and the Yellow Sea and stops at the mouth of the Yalu, west of Korea. Liaodong, the
 Wuhuan of Liaoxi, the Hexi corridor, Nanzhong and Jiaozhou lie off the map. Domination victory only, no turn limit; dated events run from
-Guandu to the fall of Wu in 280.
+Guandu to 280; no event ends a side: the map decides who falls.
 
 ## Sides
 
@@ -92,11 +92,12 @@ Jiangdong at war from 221 and allied from 223, Hanzhong allied with the Han Cour
   Guanzhong, Qing and Ji, two fifths to four fifths for the south and Yi, which had taken in refugees, and the full figure or more on the thinly
   registered frontier. No city starts above population 12.
 - Land more than four hexes from a town belongs to nobody: the edge of the Tibetan plateau, the Ordos, the hills of Zangke south of Bodao.
-- Yearly events (see `ui/China200_Events.lua`): 84 dated and 7 recurring levies, 71 of them up to Zhuge Liang's death in 234. An event of the
+- Yearly events (see `ui/China200_Events.lua`): 80 dated and 7 recurring levies, 69 of them up to Zhuge Liang's death in 234. An event of the
   winter months (the 10th to 12th lunar months) arrives at the start of the next year's turn. Units spawn in the first named city the side holds,
   otherwise in its city nearest the named one, otherwise in its capital; ships only in a coastal city. A few events need a city in given hands
   (Hefei, Ye, Xu for Wuchao, Changsha, Moling) and lapse otherwise. No event gives or takes a city: where history changed a city's master
-  (Liu Cong's surrender of Xiangyang, the loan of Jing, Chengdu in 214, the fall of Shu and of Wu), the event moves units and changes wars.
+  (the loan of Jing, Chengdu in 214), the event moves units and changes wars. No event announces a side's surrender or fall (Liu Cong's
+  Jing in 208, Zhang Lu in 215, Shu in 263, Wu in 280): those are decided on the map.
   Event texts are neutral and say what the event changes in the game.
 
 ## Files
