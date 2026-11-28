@@ -2,7 +2,7 @@
 """Measure the distances between the cities of built scenario maps (the hex distance between the city plots).
 
   python3 tools/city_spacing.py                       every src/*/mod/*/*.Civ5Map
-  python3 tools/city_spacing.py src/china-1928        the maps under the given folders (a mod, a mod/ folder, the game's MODS)
+  python3 tools/city_spacing.py src/russia-1918       the maps under the given folders (a mod, a mod/ folder, the game's MODS)
   python3 tools/city_spacing.py -v ...                also list the pairs closer than 4 hexes
   python3 tools/city_spacing.py --check ...           exit 1 when two cities stand closer than 3 hexes
 
@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARD_MIN = 3        # between any two cities
 SIDE_MIN = 4        # between two cities of one side, unless both are key towns
 CITY_REC = 136
-EXCEPTIONS = {('China 1928', frozenset({'Hong Kong', 'Macau'}))}   # kept on purpose: two colonies about 60 km apart
+EXCEPTIONS = set()   # (map name, frozenset of two city names) kept closer on purpose
 
 
 def hexdist(a, b):

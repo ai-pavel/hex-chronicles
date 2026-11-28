@@ -45,10 +45,11 @@
   ],
   "soon": [
     {
-      "slug": "china-1928",
-      "title": "China 1928",
-      "period": "10 October 1928 · one turn = one week",
-      "map": {"countries": ["CHN", "HKG", "MAC"], "box": [98.5, 15, 136, 54]}
+      "slug": "china-200",
+      "title": "China 200",
+      "period": "The Three Kingdoms: the warlords on the eve of Guandu, 200 AD",
+      "map": {"countries": ["VNM"], "regions": [["CHN", "Beijing"], ["CHN", "Tianjin"], ["CHN", "Hebei"], ["CHN", "Shanxi"], ["CHN", "Shandong"], ["CHN", "Henan"], ["CHN", "Jiangsu"], ["CHN", "Shanghai"], ["CHN", "Anhui"], ["CHN", "Zhejiang"], ["CHN", "Jiangxi"], ["CHN", "Fujian"], ["CHN", "Hubei"], ["CHN", "Hunan"], ["CHN", "Guangdong"], ["CHN", "Guangxi"], ["CHN", "Sichuan"], ["CHN", "Chongqing"], ["CHN", "Guizhou"], ["CHN", "Yunnan"], ["CHN", "Shaanxi"], ["CHN", "Gansu"], ["CHN", "Ningxia"], ["CHN", "Liaoning"]],
+              "box": [94, 17, 126, 42.6]}
     },
     {
       "slug": "paraguay-1864",
