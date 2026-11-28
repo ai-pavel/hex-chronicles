@@ -78,7 +78,7 @@
       "period": "1250 · one turn = two years",
       "teaser": "The Thule cross Smith Sound and push the Dorset out of Greenland: the peoples of the ice-free coast and the fjords under the inland ice, as the Little Ice Age sets in.",
       "preview": "Greenland1250_preview.png",
-      "map": {"countries": ["GRL"], "box": [-75, 59.5, -10, 84]}
+      "map": {"countries": ["GRL"], "box": [-66, 59.5, -10, 84]}
     },
     {
       "slug": "south-africa-1899",
