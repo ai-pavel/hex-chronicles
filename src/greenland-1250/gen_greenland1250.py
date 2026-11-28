@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Greenland 1250: Civilization V scenario map of Greenland when the Thule people crossed Smith Sound from Ellesmere Island and spread
-along its coasts at the expense of the Late Dorset. The scenario runs to 1721; one turn = two years.
+"""Greenland 1250: Civilization V (Brave New World) scenario of Greenland when the Thule people, the ancestors of the Inuit, had crossed
+Smith Sound from Ellesmere Island and spread along its coasts at the expense of the Late Dorset. A sandbox from 1250 to 1721
+(Hans Egede lands); one turn = two years.
 
-This first stage builds the terrain only: a .Civ5Map with no players and the preview PNG.
+Four Thule peoples on donor civilizations, each with a founded capital and Settlers: Avanersuaq (Shoshone), Disko Bay (Polynesia),
+the West Coast (Inca), the South-East (Carthage); three city-states: the Late Dorset (Tuniit) of Inglefield Land and of the
+north-east, the Inuit of Scoresby Sund. Nobody has met anybody and nothing of the map is revealed. Ancient era, research capped at
+its end without Bronze Working; pantheons only; five waves of the Little Ice Age (ui/Greenland1250_Climate.lua, data written here).
+
 Region: all of Greenland, from Cape Farewell (59.8 N) to Peary Land (83.6 N) and from Smith Sound to Northeast Greenland (11 W), with the
 east shore of Ellesmere Island across Nares Strait. 57 hexes wide (about 27.5 km per hex, 114 rows: the north-south span sets the scale).
 The inland ice is a wall of snow mountains; the ice-free strip of the coast and the fjords is tundra and snow; drift ice lies on the
@@ -10,15 +15,16 @@ Arctic Ocean, the north of Nares Strait, the middle of Baffin Bay and along the 
 Data: Natural Earth 10m (land, lakes), NOAA ETOPO 2022 relief (bedrock under the ice), Koppen-Geiger climate (EF, the ice cap class, marks
 the inland ice).
 """
-import heapq, json, os, sys
+import heapq, json, os, shutil, struct, sys
 from collections import deque
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from hexgrid import HexPreview, rnd  # noqa: E402
-from civ5map import read_map, tile_bytes, write_map  # noqa: E402
-from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, plot_records,  # noqa: E402
+from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
+from civ5map import bitset, cfix, md5, pow2, read_map, relbits, team_records, tile_bytes, write_map  # noqa: E402
+from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples,  # noqa: E402
                           NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN,
-                          ICE, MARSH)
+                          ICE, MARSH, RID, mountain_passes, unit_records, leader_art)
+from island_map import place_huts, plot_records  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
@@ -237,39 +243,386 @@ assert hex_ll(-53.5, 69.8) not in landmass_of(hex_ll(-46.0, 70.0)), 'Disko Islan
 coast_land = is_land & (sea_dist == 1)
 assert not (coast_land & (elev == 2)).any()
 
+# ============================================================== scenario: four Thule sides, three city-states
+# Slot order = the load screen's order. Each side starts with a founded capital (population 2, Palace), a Warrior in it with a
+# Settler, a scout (Avanersuaq: its dog sledge) and a Worker on a land hex next to it, and Avanersuaq and the South-East, the two
+# harsh coasts, a second Settler on another hex. The capitals stand at the historical centres of the Thule groups.
+PREFIX = 'GL1250'; MOD_ID = '3f8a2d61-1250-4e7b-b5c9-6d0e1a4c9f27'
+PLAYERS = [
+    dict(key='AVANERSUAQ', civ='CIVILIZATION_SHOSHONE', leader='Aqqaluk', name='Avanersuaq', capital=('Uummannaq', -68.80, 76.55), settlers=2, scout='GL1250_QIMUSSEQ'),
+    dict(key='DISKO', civ='CIVILIZATION_POLYNESIA', leader='Malik', name='Disko Bay', capital=('Sermermiut', -51.10, 69.20), settlers=1, scout='SCOUT'),
+    dict(key='WEST', civ='CIVILIZATION_INCA', leader='Nukappiaq', name='The West Coast', capital=('Nuuk', -51.72, 64.18), settlers=1, scout='SCOUT'),
+    dict(key='SOUTHEAST', civ='CIVILIZATION_CARTHAGE', leader='Kunuk', name='The South-East', capital=('Ammassalik', -37.60, 65.62), settlers=2, scout='SCOUT'),
+]
+DONOR_LEADER = {'AVANERSUAQ': 'LEADER_POCATELLO', 'DISKO': 'LEADER_KAMEHAMEHA', 'WEST': 'LEADER_PACHACUTI', 'SOUTHEAST': 'LEADER_DIDO'}
+# the Late Dorset (Tuniit in Inuit tradition) of Inglefield Land, on the Thule route from Ellesmere, and of the north-east coast;
+# the Inuit of Scoresby Sund
+CITY_STATES = [('INGLEFIELD', 'MINOR_TRAIT_CULTURED', ('Inuarfissuaq', -70.5, 78.7)), ('NORTHEAST', 'MINOR_TRAIT_MILITARISTIC', ('Tuniit', -19.5, 76.8)),
+               ('SCORESBY', 'MINOR_TRAIT_MARITIME', ('Ittoqqortoormiit', -21.97, 70.48))]
+CITY_STATES = [(k, f'MINOR_CIV_{PREFIX}_{k}', trait, site) for k, trait, site in CITY_STATES]
+NP, NCS = len(PLAYERS), len(CITY_STATES)
+MIN_CITY_DIST = 4   # tools/city_spacing.py: at least 4 hexes between any two cities
+
+def open_water(x, y): return not is_land[y, x] and feature[y, x] != ICE and wonder[y, x] == NONE
+def coastal(x, y): return any(open_water(a, b) for a, b in neighbors(x, y))
+
+# ---- natural wonders: the Ilulissat icefjord (the Great Barrier Reef, the one water wonder) on the icefjord hex, the hot springs
+# of Uunartoq island (Old Faithful) on the nearest open land
+WID = {w.split('_', 1)[1]: i for i, w in enumerate(WONDERS)}
+wonder_tiles = {}
+(ix, iy), = ICEFJORD
+wonder[iy, ix] = WID['REEF']; feature[iy, ix] = NONE; terrain[iy, ix] = COAST; wonder_tiles['Ilulissat Icefjord'] = (ix, iy)
+t = find_tile(-45.33, 60.52, lambda x, y: is_land[y, x] and not is_sheet[y, x] and elev[y, x] < 2, 3)
+wonder[t[1], t[0]] = WID['GEYSER']; feature[t[1], t[0]] = NONE; terrain[t[1], t[0]] = TUNDRA; elev[t[1], t[0]] = 0; wonder_tiles['Uunartoq'] = t
+
+# ---- cities: the nearest open, coastal land hex to the real site, at least MIN_CITY_DIST hexes from every other city
+cities = []   # (name, owner, (x, y), population)
+def place_city(name, lon, lat):
+    taken = [c[2] for c in cities]
+    def ok(x, y, need_coast):
+        if not is_land[y, x] or is_sheet[y, x] or elev[y, x] == 2 or wonder[y, x] != NONE: return False
+        if any(hexdist((x, y), u) < MIN_CITY_DIST for u in taken): return False
+        return coastal(x, y) or not need_coast
+    for need_coast, radius in ((True, 2), (True, 4), (False, 4)):
+        t = find_tile(lon, lat, lambda x, y: ok(x, y, need_coast), radius)
+        if t: return t
+    raise SystemExit('no tile for ' + name)
+for i, p in enumerate(PLAYERS):
+    name, lo, la = p['capital']; cities.append((name, i, place_city(name, lo, la), 2))
+for i, (key, mtype, trait, (name, lo, la)) in enumerate(CITY_STATES): cities.append((name, 32 + i, place_city(name, lo, la), 2))
+city_at = {c[2]: k for k, c in enumerate(cities)}
+capitals = [c[2] for c in cities if c[1] < 32]; cs_tiles = [c[2] for c in cities if c[1] >= 32]
+for name, pl, (x, y), pop in cities:
+    feature[y, x] = NONE
+    if terrain[y, x] == SNOW: terrain[y, x] = TUNDRA
+assert all(coastal(*t) for t in capitals), 'a capital without open sea next to it'
+# every city reaches the open land of its landmass without crossing mountains; a pass would have to cut the inland ice, which must
+# stay closed, so none may be dug
+passes = mountain_passes(geo, is_land, elev, [(c[0], c[2]) for c in cities])
+assert not passes, f'mountain passes needed: {passes}'
+owner = np.full((H, W), NONE, np.uint8)
+def ring(t, r): return [(x, y) for y in range(max(0, t[1] - r - 1), min(H, t[1] + r + 2)) for x in range(max(0, t[0] - r - 1), min(W, t[0] + r + 2)) if hexdist(t, (x, y)) == r]
+for r in (0, 1, 2):   # the ring next to each city first; Avanersuaq (the Great Expanse of its donor) also holds the second ring
+    for name, pl, t, pop in cities:
+        if r == 2 and pl != 0: continue
+        for x, y in ring(t, r):
+            if owner[y, x] == NONE and not is_sheet[y, x]: owner[y, x] = pl
+print('  capitals:', {p['key']: t for p, t in zip(PLAYERS, capitals)}, 'city-states:', {c[0]: c[2] for c in cities if c[1] >= 32})
+
+# ============================================================== resources
+# Renamed stock resources (text/build_text.py): Crab = seals, Pearls = narwhal, Ivory = walrus ivory, Marble = soapstone, Deer =
+# caribou, Sheep = musk oxen. Whales and fish stay. Iron only as the meteorite iron of Cape York.
+def put(res, lon, lat, amt=1, radius=3, water=False):
+    def ok(x, y):
+        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: return False
+        if water: return open_water(x, y) and terrain[y, x] == COAST
+        return is_land[y, x] and not is_sheet[y, x] and elev[y, x] < 2 and terrain[y, x] == TUNDRA
+    t = find_tile(lon, lat, ok, radius)
+    if t is None: raise SystemExit(f'no tile for {res} at {lon}, {lat}')
+    resource[t[1], t[0]] = RID[res]; resamt[t[1], t[0]] = amt; return t
+# the Cape York meteorites (Ahnighito, the Woman, the Dog, Agpalilik) at Savissivik and Meteorite Island: the iron of the Inuit
+iron_tiles = [put('IRON', lo, la, 2, 3) for lo, la in [(-64.95, 76.13), (-65.9, 76.02), (-66.9, 76.15)]]
+assert len(set(iron_tiles)) == 3 and all(owner[y, x] in (0, NONE) for x, y in iron_tiles)
+HAND = [  # (resource, lon, lat, water)
+    # narwhal: Inglefield Bredning, Smith Sound, Melville Bay, the Uummannaq fjord, Scoresby Sund
+    ('PEARLS', -67.5, 77.4, True), ('PEARLS', -72.5, 77.9, True), ('PEARLS', -62.0, 75.6, True), ('PEARLS', -52.8, 70.8, True), ('PEARLS', -24.5, 70.6, True),
+    # whales: the bowheads of Disko Bay and the North Water, humpbacks and minkes off the west coast, Ammassalik and Scoresby Sund
+    ('WHALE', -52.6, 68.9, True), ('WHALE', -53.8, 68.5, True), ('WHALE', -71.0, 77.0, True), ('WHALE', -54.2, 66.9, True), ('WHALE', -52.6, 64.0, True),
+    ('WHALE', -49.9, 62.0, True), ('WHALE', -37.0, 65.3, True), ('WHALE', -21.6, 70.2, True), ('WHALE', -57.0, 72.8, True),
+    # walrus haul-outs: Smith Sound, Cape York, Disko Island, the north-east coast, north of Scoresby Sund
+    ('IVORY', -70.5, 77.6, False), ('IVORY', -67.6, 76.3, False), ('IVORY', -53.6, 69.5, False), ('IVORY', -19.5, 77.4, False), ('IVORY', -22.4, 72.4, False),
+    ('IVORY', -55.8, 72.6, False),
+    # soapstone: the Nuuk fjords (Ameralik), Maniitsoq, the Uummannaq fjord, Ammassalik
+    ('MARBLE', -50.9, 64.3, False), ('MARBLE', -52.6, 65.4, False), ('MARBLE', -52.0, 70.6, False), ('MARBLE', -37.0, 65.9, False),
+    # caribou herds: Kangerlussuaq, the Nuuk fjords, Paamiut, the Sisimiut uplands
+    ('DEER', -50.6, 67.0, False), ('DEER', -51.2, 66.6, False), ('DEER', -50.3, 64.6, False), ('DEER', -48.8, 62.2, False), ('DEER', -52.8, 66.9, False),
+    # musk oxen: Peary Land, the north-east coast, Inglefield Land
+    ('SHEEP', -30.0, 82.6, False), ('SHEEP', -24.0, 81.8, False), ('SHEEP', -21.0, 74.6, False), ('SHEEP', -23.0, 72.9, False), ('SHEEP', -66.0, 78.9, False),
+]
+for res, lo, la, water in HAND: put(res, lo, la, 1, 3, water)
+# scattered: seals (more to the north) and fish (cod and capelin, most in the south-west) on the coast, caribou on the western
+# tundra, musk oxen in the north and north-east
+for y in range(H):
+    for x in range(W):
+        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: continue
+        lo, la = lonlat(x, y); r = rnd(x, y, 'scatter')
+        if not is_land[y, x]:
+            if terrain[y, x] != COAST or feature[y, x] == ICE or not any(is_land[b, a] for a, b in neighbors(x, y)): continue
+            pseal = 0.06 + 0.09 * min(1.0, max(0.0, (la - 66) / 10)); pfish = 0.08 if (la < 67 and lo < -44) else 0.03
+            if r < pseal: resource[y, x] = RID['CRAB']; resamt[y, x] = 1
+            elif r < pseal + pfish: resource[y, x] = RID['FISH']; resamt[y, x] = 1
+        elif not is_sheet[y, x] and elev[y, x] < 2 and terrain[y, x] == TUNDRA:
+            if lo < -45 and 61 < la < 71 and r < 0.035: resource[y, x] = RID['DEER']; resamt[y, x] = 1
+            elif ((la >= 74 and lo > -45) or la >= 80.5) and r < 0.05: resource[y, x] = RID['SHEEP']; resamt[y, x] = 1
+RES_COUNT = {r.split('_', 1)[1]: int((resource == i).sum()) for i, r in enumerate(RESOURCES) if (resource == i).any()}
+print('  resources:', RES_COUNT)
+for p, cap in zip(PLAYERS, capitals):   # every side has a luxury within reach of its capital
+    lux = {RESOURCES[resource[y, x]] for y in range(H) for x in range(W) if resource[y, x] in (RID['CRAB'], RID['WHALE'], RID['PEARLS'], RID['IVORY'], RID['MARBLE']) and hexdist(cap, (x, y)) <= 5}
+    assert lux, p['key']
+
+# ============================================================== the Little Ice Age: five waves (ui/Greenland1250_Climate.lua)
+# Computed here, applied by the Lua at the start of the wave's turn: 1300, 1350, 1450, 1550, 1650 (one turn = two years from 1250).
+#   snow: a share of the open tundra of the north (from 72 N) and of the east coast turns to snow, the northernmost first;
+#   sea ice: the pack of Baffin Bay moves half a degree south each wave (not into the North Water, not next to the shore), and the
+#            drift ice of the East Greenland Current grows one band of hexes out from the east coast (from wave 3 also round Cape
+#            Farewell into the far south-west);
+#   game: a share of the seals, walrus and whales north of 72 N (73 N on the west coast) disappears.
+# Never: ice on a hex next to land (so every coastal city keeps the water along its shore), on Scoresby Sund, on a resource or a
+# wonder; snow on a city, a resource or a wonder. The Lua also skips a hex that holds a unit, a city or an improvement at the time.
+WAVES = [1300, 1350, 1450, 1550, 1650]
+SNOW_SHARE = [0.07, 0.07, 0.09, 0.09, 0.08]      # of the candidate tundra; 40% by 1650 (the medium setting)
+LOSS_CUM = [0.12, 0.24, 0.38, 0.50, 0.60]        # of the northern seals, walrus and whales; 60% by 1650
+def east_side(lo, la): return (lo > -44 and la >= 60.5) or (la < 60.5 and lo > -43.5)
+def in_scoresby(lo, la): return SCORESBY[0] <= lo <= SCORESBY[1] and SCORESBY[2] <= la <= SCORESBY[3]
+cands = []
+for y in range(H):
+    for x in range(W):
+        if not is_land[y, x] or is_sheet[y, x] or terrain[y, x] != TUNDRA or resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: continue
+        lo, la = lonlat(x, y)
+        if sea_dist[y, x] <= 3 and (la >= 72 or east_side(lo, la)):
+            cands.append(((la - 60) / 25 + 0.35 * rnd(x, y, 'lia-snow'), (x, y)))
+cands = [t for _, t in sorted(cands, reverse=True)]
+snow_waves = []; k0 = 0
+for share in SNOW_SHARE:
+    k1 = k0 + round(share * len(cands)); snow_waves.append(cands[k0:k1]); k0 = k1
+iced = feature == ICE
+def width(x, y, la): return 6 if la >= 70 else 4 if la >= 65 else 3
+ice_waves = []
+for k in range(1, 6):
+    band = []
+    for y in range(H):
+        for x in range(W):
+            if is_land[y, x] or iced[y, x] or wonder[y, x] != NONE or resource[y, x] != NONE: continue
+            d = shore_dist[y, x]; lo, la = lonlat(x, y)
+            if d <= 1 or in_scoresby(lo, la): continue
+            if lo < -56 and la < 75.5 and la >= 72.0 - 0.5 * k + 0.3 * rnd(x, y, 'lia-pack') and d >= (4 if k <= 2 else 3): band.append((x, y))
+            elif east_side(lo, la) and d <= width(x, y, la) + k: band.append((x, y))
+            elif k >= 3 and la < 61.2 and -44 - 0.8 * (k - 2) <= lo <= -43.5 and d >= 3: band.append((x, y))
+    for x, y in band: iced[y, x] = True
+    ice_waves.append(band)
+north_game = []
+for y in range(H):
+    for x in range(W):
+        if resource[y, x] in (RID['CRAB'], RID['IVORY'], RID['WHALE']):
+            lo, la = lonlat(x, y)
+            if la >= (72 if east_side(lo, la) else 73): north_game.append(((la - 72) / 12 + 0.5 * rnd(x, y, 'lia-game'), (x, y)))
+north_game = [t for _, t in sorted(north_game, reverse=True)]
+loss_waves = []; k0 = 0
+for cum in LOSS_CUM:
+    k1 = round(cum * len(north_game)); loss_waves.append(north_game[k0:k1]); k0 = k1
+for k, yr in enumerate(WAVES):
+    print(f'  Little Ice Age {yr}: snow {len(snow_waves[k])}, sea ice {len(ice_waves[k])}, game lost {len(loss_waves[k])}')
+CLIMATE = dict(snow=[len(w) for w in snow_waves], ice=[len(w) for w in ice_waves], loss=[len(w) for w in loss_waves], tundra=len(cands), game=len(north_game))
+# the data block of the Lua
+def flat(ts): return ', '.join(f'{x},{y}' for x, y in ts)
+lua_block = ['-- @@DATA BEGIN (written by gen_greenland1250.py; do not edit by hand)', 'local kWaves = {']
+for k, yr in enumerate(WAVES):
+    lua_block += [f'\t{{ year = {yr},', f'\t\tsnow = {{ {flat(snow_waves[k])} }},', f'\t\tice = {{ {flat(ice_waves[k])} }},', f'\t\tloss = {{ {flat(loss_waves[k])} }} }},']
+lua_block += ['}', '-- @@DATA END']
+CLIMATE_LUA = os.path.join(HERE, 'ui', 'Greenland1250_Climate.lua')
+if os.path.exists(CLIMATE_LUA):
+    src_lua = open(CLIMATE_LUA, encoding='utf-8').read()
+    a, b = src_lua.index('-- @@DATA BEGIN'), src_lua.index('-- @@DATA END') + len('-- @@DATA END')
+    open(CLIMATE_LUA, 'w', encoding='utf-8').write(src_lua[:a] + '\n'.join(lua_block) + src_lua[b:])
+
+# ============================================================== units, ancient ruins
+UNITS = ['UNIT_SETTLER', 'UNIT_WORKER', 'UNIT_WARRIOR', 'UNIT_SCOUT', 'UNIT_GL1250_QIMUSSEQ']
+UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}; CIVIL = {'SETTLER', 'WORKER'}
+units = []
+def add(tp, pl, t): units.append(dict(type=tp, owner=pl, x=t[0], y=t[1], promos=[]))
+def free_land(t):
+    """The open land hexes next to t without a city or a unit, nearest the coast first."""
+    return [nb for nb in sorted(neighbors(*t), key=lambda n: (sea_dist[n[1], n[0]], n)) if is_land[nb[1], nb[0]] and not is_sheet[nb[1], nb[0]] and elev[nb[1], nb[0]] < 2
+            and wonder[nb[1], nb[0]] == NONE and nb not in city_at and all((u['x'], u['y']) != nb for u in units)]
+for i, p in enumerate(PLAYERS):
+    cap = capitals[i]; add('WARRIOR', i, cap); add('SETTLER', i, cap)
+    side = free_land(cap); assert len(side) >= p['settlers'], p['key']
+    add(p['scout'], i, side[0]); add('WORKER', i, side[0])
+    if p['settlers'] == 2: add('SETTLER', i, side[1])
+for i, t in enumerate(cs_tiles): add('WARRIOR', 32 + i, t)
+from collections import Counter  # noqa: E402
+stack = Counter(((u['x'], u['y']), u['type'] in CIVIL) for u in units)
+assert all(n == 1 for n in stack.values()), [k for k, n in stack.items() if n > 1]   # one military and one civilian unit per tile at most
+IMPROVEMENTS = ['IMPROVEMENT_GOODY_HUT']
+improvement = place_huts(geo, is_land & ~is_sheet, elev, wonder, resource, owner, [c[2] for c in cities], IMPROVEMENTS)
+
 # ============================================================== write map
-# Terrain only: no players, units or cities (the form of the stock maps without scenario data: empty unit and city tables, one empty plot
-# record per tile).
-empty = np.full((H, W), NONE, np.uint8)
-write_map(OUT_MAP, width=W, height=H, players=0, city_states=0, name=MOD_NAME, world_size='WORLDSIZE_LARGE', speed='GAMESPEED_STANDARD', year=1250,
-          description=('1250: Greenland and the Ellesmere shore at ~%d km per hex, from Cape Farewell to Peary Land and from Smith Sound to '
-                       'Scoresby Sund. The inland ice is impassable; life is on the coast and in the fjords. One turn is two years.' % int(round(HW))),
+TECHS = ['TECH_AGRICULTURE']   # everyone's free tech anyway; the list must not be empty
+BUILDINGS = ['BUILDING_PALACE']; BID = {b: i for i, b in enumerate(BUILDINGS)}
+POLICIES = ['POLICY_TRADITION']
+VICTORIES = ['VICTORY_DOMINATION', 'VICTORY_TIME']   # conquest of the three other capitals, or the best score at the turn limit (1722)
+GAMEOPTIONS = ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES']
+T = NP + NCS
+unit_data, tile_units = unit_records(units, UID, [], CIVIL, set(), city_at)
+ccap = pow2(len(cities) + 1); crec = bytearray()
+for i in range(ccap):
+    if i < len(cities):
+        name, pl, t, pop = cities[i]
+        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset(['BUILDING_PALACE'] if pl < 32 else [], BID, 64)
+    else: crec += bytes(136)
+city_data = struct.pack('<I', len(cities)) + bytes(crec)
+# nobody knows anybody: no contact, war, peace or other relation between any two teams (majors and city-states alike), no influence,
+# and nothing of the map revealed (the five relation matrices and the visibility block all zero)
+rel = relbits([], T) * 5
+influence = bytes(NP * 64 * 4)
+visibility = bytes((W * H * T + 7) // 8)
+team_data = team_records(T, TECHS)
+player_data = b''
+for i, p in enumerate(PLAYERS):
+    player_data += bitset([], {n: k for k, n in enumerate(POLICIES)}, 32)
+    player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(f"PLAYERCOLOR_{PREFIX}_{p['key']}", 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_PRINCE', 64)
+    player_data += struct.pack('<IIIIBB2s', 0, 0, capitals[i][0], capitals[i][1], i, 1, b'\0\0')
+for i, (key, mtype, trait, site) in enumerate(CITY_STATES):
+    player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
+    player_data += struct.pack('<IIIIBB2s', 0, 0, cs_tiles[i][0], cs_tiles[i][1], NP + i, 0, b'\0\0')
+plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
+write_map(OUT_MAP, width=W, height=H, players=NP, city_states=NCS, name=MOD_NAME, world_size='WORLDSIZE_SMALL', speed='GAMESPEED_STANDARD', year=1250,
+          description=('Greenland from 1250 to 1721 at ~%d km per hex, from Cape Farewell to Peary Land: four Thule peoples (Avanersuaq, Disko Bay, the West Coast, '
+                       'the South-East) and three city-states on the ice-free coast; the inland ice is impassable. Ancient era, research on, pantheons only, '
+                       'five waves of the Little Ice Age. One turn is two years. Domination or the best score in 1722.' % int(round(HW))),
           terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
-          improvements=[], units=[], techs=[], policies=[], buildings=[], promotions=[], unit_data=b'', city_data=b'',
-          victories=['VICTORY_DOMINATION'], options=[], scenario=plot_records(W, H, {}, {}, empty, empty, empty))
-m = read_map(OUT_MAP); assert (m['width'], m['height'], m['players']) == (W, H, 0) and len(m['scenario']) == W * H * 8
-print('wrote', OUT_MAP, os.path.getsize(OUT_MAP), 'bytes')
-land_n = int(is_land.sum()); free = is_land & ~is_sheet
+          improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=[],
+          unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
+          scenario=rel + influence + visibility + team_data + player_data + plot_data)
+m = read_map(OUT_MAP); assert (m['width'], m['height'], m['players'], m['city_count'], m['unit_count']) == (W, H, NP, len(cities), len(units))
+assert m['scenario'][:len(rel) + len(influence) + len(visibility)].count(0) == len(rel) + len(influence) + len(visibility)   # no contact, nothing seen
+print('wrote', OUT_MAP, os.path.getsize(OUT_MAP), 'bytes;', len(cities), 'cities,', len(units), 'units')
+land_n = int(is_land.sum()); free = is_land & ~is_sheet; coast_land = is_land & (sea_dist == 1)
 print(f'grid {W}x{H}, {HW:.1f} km per hex; land {land_n} ({land_n/(W*H):.1%}): inland ice {int(is_sheet.sum())}, ice-free {int(free.sum())} '
       f'(on the shore {int(coast_land.sum())}); mountains of the ice-free ranges {int((free & (elev==2)).sum())} hills {int((elev==1).sum())} '
       f'tundra {int(((terrain==TUNDRA)&free).sum())} snow {int(((terrain==SNOW)&free).sum())} grass {int(((terrain==GRASS)&is_land).sum())} '
-      f'marsh {int((feature==MARSH).sum())}; lake {int(is_lake.sum())}; sea ice {int((feature==ICE).sum())}')
+      f'marsh {int((feature==MARSH).sum())}; sea ice {int((feature==ICE).sum())}')
+json.dump(dict(W=W, H=H, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1])) for c in cities}, wonders={k: list(v) for k, v in wonder_tiles.items()},
+               resources=RES_COUNT, climate=CLIMATE), open(os.path.join(HERE, 'map_layout.json'), 'w'), indent=1)
 
-# ============================================================== preview
+# ============================================================== previews
 S = 12
-preview = HexPreview(W, H, S, (10, 30, 70)); img, d = preview.img, preview.draw
 TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (150, 140, 110), SNOW: (225, 230, 235), COAST: (70, 140, 210), OCEAN: (20, 60, 130)}
-pcenter, pcorners = preview.pcenter, preview.pcorners
+SIDE_COL = [(214, 60, 50), (40, 160, 200), (70, 160, 70), (230, 170, 40)]
+def base_preview():
+    preview = HexPreview(W, H, S, (10, 30, 70)); d = preview.draw
+    for y in range(H):
+        for x in range(W):
+            col = TCOL[terrain[y, x]]
+            if is_sheet[y, x]: col = (200, 222, 240)
+            if feature[y, x] == ICE: col = (235, 245, 255) if terrain[y, x] == OCEAN else (205, 225, 245)
+            if feature[y, x] == MARSH: col = (80, 150, 130)
+            o = int(owner[y, x])
+            if o < NP and is_land[y, x]: col = tuple(int(c * 0.55 + k * 0.45) for c, k in zip(col, SIDE_COL[o]))
+            d.polygon(preview.pcorners(x, y), fill=col)
+            cx, cy = preview.pcenter(x, y)
+            if is_sheet[y, x]: continue
+            if elev[y, x] == 2: d.polygon([(cx - 3, cy + 2), (cx, cy - 3), (cx + 3, cy + 2)], fill=(70, 60, 60))
+            elif elev[y, x] == 1: d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], outline=(90, 60, 40))
+    return preview
+def draw_places(preview, label=True):
+    d = preview.draw
+    for name, t in wonder_tiles.items():
+        cx, cy = preview.pcenter(*t); d.rectangle([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 0, 255), outline=(0, 0, 0))
+    for name, pl, t, pop in cities:
+        cx, cy = preview.pcenter(*t)
+        if pl < 32: d.rectangle([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 215, 0), outline=(0, 0, 0))
+        else: d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 255, 255), outline=(0, 0, 0))
+        if label: d.text((cx + 8, cy - 7), name, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
+preview = base_preview(); d = preview.draw
 for y in range(H):
     for x in range(W):
-        col = TCOL[terrain[y, x]]
-        if is_sheet[y, x]: col = (200, 222, 240)
-        if feature[y, x] == ICE: col = (235, 245, 255) if terrain[y, x] == OCEAN or (x, y) in ICEFJORD else (205, 225, 245)
-        if feature[y, x] == MARSH: col = (80, 150, 130)
-        d.polygon(pcorners(x, y), fill=col)
-        cx, cy = pcenter(x, y)
-        if is_sheet[y, x]: continue
-        if elev[y, x] == 2: d.polygon([(cx - 3, cy + 2), (cx, cy - 3), (cx + 3, cy + 2)], fill=(70, 60, 60))
-        elif elev[y, x] == 1: d.ellipse([cx - 1, cy - 1, cx + 1, cy + 1], outline=(90, 60, 40))
-img.save(OUT_PNG); print('wrote', OUT_PNG, img.size)
+        if resource[y, x] != NONE:
+            cx, cy = preview.pcenter(x, y); col = (120, 70, 40) if resource[y, x] == RID['IRON'] else (255, 255, 255)
+            d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=col)
+        elif improvement[y, x] != NONE:
+            cx, cy = preview.pcenter(x, y); d.rectangle([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], fill=(200, 120, 40))
+draw_places(preview)
+preview.img.save(OUT_PNG); print('wrote', OUT_PNG, preview.img.size)
+# the Little Ice Age: the snow and the sea ice of each wave, darker for the later waves; crosses where game disappears
+WAVE_SNOW = [(250, 250, 255), (235, 235, 250), (215, 215, 240), (190, 190, 225), (165, 165, 210)]
+WAVE_ICE = [(190, 235, 250), (160, 215, 245), (130, 195, 240), (100, 170, 230), (75, 145, 220)]
+preview = base_preview(); d = preview.draw
+for k in range(5):
+    for x, y in snow_waves[k]: d.polygon(preview.pcorners(x, y), fill=WAVE_SNOW[k], outline=(120, 120, 150))
+    for x, y in ice_waves[k]: d.polygon(preview.pcorners(x, y), fill=WAVE_ICE[k], outline=(60, 110, 170))
+    for x, y in loss_waves[k]:
+        cx, cy = preview.pcenter(x, y); d.line([cx - 4, cy - 4, cx + 4, cy + 4], fill=(200, 30, 30), width=2); d.line([cx - 4, cy + 4, cx + 4, cy - 4], fill=(200, 30, 30), width=2)
+draw_places(preview, label=False)
+preview.img.save(os.path.join(HERE, 'Greenland1250_climate.png')); print('wrote Greenland1250_climate.png')
+
+# ============================================================== mod wrapper
+UI_FILES = ['Greenland1250LoadScreen.lua', 'Greenland1250LoadScreen.xml', 'Greenland1250_Climate.lua', 'Greenland1250_Climate.xml',
+            'Greenland1250_Rules.xml', 'Greenland1250_Uniques.sql', 'Greenland1250_Text.xml']
+missing = [fn for fn in UI_FILES if not os.path.exists(os.path.join(HERE, 'ui', fn))]
+if missing: print('  !! ui files missing, mod wrapper skipped:', missing); sys.exit(0)
+for fn in os.listdir(OUT_DIR):   # start from the map alone: no file of an older build is left behind
+    if fn != os.path.basename(OUT_MAP): os.remove(os.path.join(OUT_DIR, fn))
+for fn in UI_FILES: shutil.copy(os.path.join(HERE, 'ui', fn), os.path.join(OUT_DIR, fn))
+LEADER_ART = [(DONOR_LEADER[p['key']], p['civ'], p['key']) for p in PLAYERS]
+art_files, scene_files = leader_art(HERE, OUT_DIR, PREFIX, MOD_NAME, 'Greenland1250_Leaders.xml', LEADER_ART)
+if f'{PREFIX}_Units256.dds' in art_files:
+    # the unique unit and building icons (tools/scenario_map.leader_art writes only the leader art; these rows follow China 200)
+    sys.path.insert(0, os.path.join(HERE, 'text')); import uniques
+    nu, nb = len(uniques.UNITS), len(uniques.BUILDINGS)
+    lx = open(os.path.join(OUT_DIR, 'Greenland1250_Leaders.xml')).read().replace('</GameData>\n', '')
+    lx += '  <IconTextureAtlases>\n'
+    for size in (256, 128, 80, 64, 45, 32): lx += f'    <Row><Atlas>{PREFIX}_UNIT_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{PREFIX}_Units{size}.dds</Filename><IconsPerRow>{nu}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>\n'
+    lx += f'    <Row><Atlas>{PREFIX}_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>{PREFIX}_UnitFlags32.dds</Filename><IconsPerRow>{nu}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>\n'
+    for size in (256, 128, 64, 45): lx += f'    <Row><Atlas>{PREFIX}_BUILDING_ATLAS</Atlas><IconSize>{size}</IconSize><Filename>{PREFIX}_Buildings{size}.dds</Filename><IconsPerRow>{nb}</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>\n'
+    lx += '  </IconTextureAtlases>\n  <Units>\n'
+    for i, u in enumerate(uniques.UNITS): lx += f'    <Update><Where Type="UNIT_{PREFIX}_{u["key"]}" /><Set PortraitIndex="{i}" IconAtlas="{PREFIX}_UNIT_ATLAS" UnitFlagAtlas="{PREFIX}_UNIT_FLAG_ATLAS" UnitFlagIconOffset="{i}" /></Update>\n'
+    lx += '  </Units>\n  <Buildings>\n'
+    for i, b in enumerate(uniques.BUILDINGS): lx += f'    <Update><Where Type="BUILDING_{PREFIX}_{b["key"]}" /><Set PortraitIndex="{i}" IconAtlas="{PREFIX}_BUILDING_ATLAS" /></Update>\n'
+    lx += '  </Buildings>\n</GameData>\n'
+    open(os.path.join(OUT_DIR, 'Greenland1250_Leaders.xml'), 'w').write(lx)
+FILES = [(os.path.basename(OUT_MAP), 1)] + [(fn, 0) for fn in UI_FILES]
+if art_files: FILES += [('Greenland1250_Leaders.xml', 0)] + [(f, 1) for f in scene_files] + [(f, 1) for f in art_files]
+FILES_XML = '\n'.join(f'    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="{imp}">{fn}</File>' for fn, imp in FILES)
+LEADERS_DB = '      <UpdateDatabase>Greenland1250_Leaders.xml</UpdateDatabase>\n' if art_files else ''
+MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
+<Mod id="{MOD_ID}" version="1">
+  <Properties>
+    <Name>Greenland 1250</Name>
+    <Teaser>Greenland from 1250 to 1721: four Thule peoples on the ice-free coast, pantheons, the Little Ice Age. One turn is two years.</Teaser>
+    <Description>Greenland when the Thule people, the ancestors of the Inuit, had crossed Smith Sound and spread along its coasts, on a {W}x{H} hex map (about 27 km per hex) built from NOAA ETOPO 2022 relief and the Koppen-Geiger climate: the inland ice is an impassable wall, life is on the coast and in the fjords. Four Thule peoples start with a camp and Settlers: Avanersuaq in the far north-west with the iron of the Cape York meteorites and its dog sledges, Disko Bay of the whalers and kayaks, the West Coast of the caribou fjords and the qaggiq feast house, and the South-East of Ammassalik with its umiaks. The Late Dorset (the Tuniit of Inuit tradition) of Inglefield Land and of the north-east and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start. Ancient era with research, no bronze and no iron working; faith and pantheons but no founded religions; seals, walrus ivory, narwhal, whales, caribou, musk oxen and soapstone; the Ilulissat icefjord and the hot springs of Uunartoq. Five waves of the Little Ice Age (1300 to 1650) bring snow to the northern and eastern tundra, push the sea ice south and drive the game from the north. One turn = two years; domination or the best score in 1722. Start it from Mods, Single Player, Scenarios.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>{1 if art_files else 0}</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+{FILES_XML}
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>Greenland1250_Rules.xml</UpdateDatabase>
+      <UpdateDatabase>Greenland1250_Uniques.sql</UpdateDatabase>
+{LEADERS_DB}      <UpdateDatabase>Greenland1250_Text.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="Greenland1250LoadScreen.xml">
+      <Name>Greenland 1250</Name>
+      <Description>Four Thule peoples on the coasts of Greenland, 1250 to 1721. Choose your people and difficulty.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Greenland1250_Climate.xml">
+      <Name>Greenland 1250 climate</Name>
+      <Description>The five waves of the Little Ice Age, 1300 to 1650.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>
+'''
+open(os.path.join(OUT_DIR, 'Greenland1250.modinfo'), 'w').write(MODINFO)
+print('wrote modinfo,', len(FILES), 'files')

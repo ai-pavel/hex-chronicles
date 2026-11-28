@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Greenland 1250: static leader scenes, portrait atlas, faction emblems and Dawn of Man images (Firaxis Civil War technique). -->
+<GameData>
+  <IconTextureAtlases>
+    <Row><Atlas>GL1250_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>GL1250_Leaders256.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>GL1250_Leaders128.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>GL1250_Leaders64.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>256</IconSize><Filename>GL1250_CivColor256.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>128</IconSize><Filename>GL1250_CivColor128.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>80</IconSize><Filename>GL1250_CivColor80.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>64</IconSize><Filename>GL1250_CivColor64.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>45</IconSize><Filename>GL1250_CivColor45.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_COLOR_ATLAS</Atlas><IconSize>32</IconSize><Filename>GL1250_CivColor32.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>GL1250_CivWhite128.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>GL1250_CivWhite64.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>GL1250_CivWhite48.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>GL1250_CivWhite32.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>GL1250_CivWhite24.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_CIV_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>GL1250_CivWhite16.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Leaders>
+    <Update><Where Type="LEADER_POCATELLO" /><Set ArtDefineTag="GL1250_AVANERSUAQ_Scene.xml" PortraitIndex="0" IconAtlas="GL1250_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_KAMEHAMEHA" /><Set ArtDefineTag="GL1250_DISKO_Scene.xml" PortraitIndex="1" IconAtlas="GL1250_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_PACHACUTI" /><Set ArtDefineTag="GL1250_WEST_Scene.xml" PortraitIndex="2" IconAtlas="GL1250_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_DIDO" /><Set ArtDefineTag="GL1250_SOUTHEAST_Scene.xml" PortraitIndex="3" IconAtlas="GL1250_LEADER_ATLAS" /></Update>
+  </Leaders>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_SHOSHONE" /><Set PortraitIndex="0" IconAtlas="GL1250_CIV_COLOR_ATLAS" AlphaIconAtlas="GL1250_CIV_ALPHA_ATLAS" DawnOfManImage="GL1250_DOM_AVANERSUAQ.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_POLYNESIA" /><Set PortraitIndex="1" IconAtlas="GL1250_CIV_COLOR_ATLAS" AlphaIconAtlas="GL1250_CIV_ALPHA_ATLAS" DawnOfManImage="GL1250_DOM_DISKO.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_INCA" /><Set PortraitIndex="2" IconAtlas="GL1250_CIV_COLOR_ATLAS" AlphaIconAtlas="GL1250_CIV_ALPHA_ATLAS" DawnOfManImage="GL1250_DOM_WEST.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_CARTHAGE" /><Set PortraitIndex="3" IconAtlas="GL1250_CIV_COLOR_ATLAS" AlphaIconAtlas="GL1250_CIV_ALPHA_ATLAS" DawnOfManImage="GL1250_DOM_SOUTHEAST.dds" /></Update>
+  </Civilizations>
+  <IconTextureAtlases>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>256</IconSize><Filename>GL1250_Units256.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>128</IconSize><Filename>GL1250_Units128.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>80</IconSize><Filename>GL1250_Units80.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>64</IconSize><Filename>GL1250_Units64.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>45</IconSize><Filename>GL1250_Units45.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_ATLAS</Atlas><IconSize>32</IconSize><Filename>GL1250_Units32.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>GL1250_UnitFlags32.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_BUILDING_ATLAS</Atlas><IconSize>256</IconSize><Filename>GL1250_Buildings256.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_BUILDING_ATLAS</Atlas><IconSize>128</IconSize><Filename>GL1250_Buildings128.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_BUILDING_ATLAS</Atlas><IconSize>64</IconSize><Filename>GL1250_Buildings64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>GL1250_BUILDING_ATLAS</Atlas><IconSize>45</IconSize><Filename>GL1250_Buildings45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Units>
+    <Update><Where Type="UNIT_GL1250_QIMUSSEQ" /><Set PortraitIndex="0" IconAtlas="GL1250_UNIT_ATLAS" UnitFlagAtlas="GL1250_UNIT_FLAG_ATLAS" UnitFlagIconOffset="0" /></Update>
+    <Update><Where Type="UNIT_GL1250_QAJAQ" /><Set PortraitIndex="1" IconAtlas="GL1250_UNIT_ATLAS" UnitFlagAtlas="GL1250_UNIT_FLAG_ATLAS" UnitFlagIconOffset="1" /></Update>
+    <Update><Where Type="UNIT_GL1250_UMIAQ" /><Set PortraitIndex="2" IconAtlas="GL1250_UNIT_ATLAS" UnitFlagAtlas="GL1250_UNIT_FLAG_ATLAS" UnitFlagIconOffset="2" /></Update>
+  </Units>
+  <Buildings>
+    <Update><Where Type="BUILDING_GL1250_QAGGIQ" /><Set PortraitIndex="0" IconAtlas="GL1250_BUILDING_ATLAS" /></Update>
+  </Buildings>
+</GameData>

@@ -1,0 +1,87 @@
+{
+ "W": 57,
+ "H": 114,
+ "cities": {
+  "Uummannaq": {
+   "x": 2,
+   "y": 86,
+   "owner": 0
+  },
+  "Sermermiut": {
+   "x": 12,
+   "y": 45,
+   "owner": 1
+  },
+  "Nuuk": {
+   "x": 8,
+   "y": 24,
+   "owner": 2
+  },
+  "Ammassalik": {
+   "x": 32,
+   "y": 28,
+   "owner": 3
+  },
+  "Inuarfissuaq": {
+   "x": 5,
+   "y": 96,
+   "owner": 32
+  },
+  "Tuniit": {
+   "x": 47,
+   "y": 84,
+   "owner": 33
+  },
+  "Ittoqqortoormiit": {
+   "x": 51,
+   "y": 55,
+   "owner": 34
+  }
+ },
+ "wonders": {
+  "Ilulissat Icefjord": [
+   13,
+   46
+  ],
+  "Uunartoq": [
+   17,
+   5
+  ]
+ },
+ "resources": {
+  "IRON": 3,
+  "SHEEP": 14,
+  "DEER": 18,
+  "FISH": 16,
+  "WHALE": 9,
+  "PEARLS": 5,
+  "MARBLE": 4,
+  "IVORY": 6,
+  "CRAB": 47
+ },
+ "climate": {
+  "snow": [
+   37,
+   37,
+   48,
+   48,
+   43
+  ],
+  "ice": [
+   83,
+   115,
+   129,
+   101,
+   99
+  ],
+  "loss": [
+   4,
+   5,
+   5,
+   4,
+   4
+  ],
+  "tundra": 533,
+  "game": 37
+ }
+}
