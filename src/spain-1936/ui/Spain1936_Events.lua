@@ -5,8 +5,11 @@
 -- side's city nearest the first named one, else its capital; barbarians take any city), remove units by name, declare war
 -- ("war"), make peace ("peace"), act for a second side ("also"), require a city to be held by given sides ("onlyif"), and
 -- always shows a popup. Once the Republican sides have lost every capital, the Nationalist alliance ends (kAllianceEnd).
+-- France and Portugal are neutral majors (AI only) at locked peace with everybody: no event declares war on them or lifts their
+-- locks, and their capitals do not count for victory. The team that holds the original capitals of all six war sides wins (CheckVictory).
 ----------------------------------------------------------------
-local kSideCiv = { REP = "CIVILIZATION_RUSSIA", NAT = "CIVILIZATION_ZULU", NORTH = "CIVILIZATION_GERMANY", CAT = "CIVILIZATION_SHOSHONE", EUZ = "CIVILIZATION_ETHIOPIA", CNT = "CIVILIZATION_AZTEC" }
+local kSideCiv = { REP = "CIVILIZATION_RUSSIA", NAT = "CIVILIZATION_ZULU", NORTH = "CIVILIZATION_GERMANY", CAT = "CIVILIZATION_SHOSHONE", EUZ = "CIVILIZATION_ETHIOPIA", CNT = "CIVILIZATION_AZTEC",
+	FRA = "CIVILIZATION_FRANCE", POR = "CIVILIZATION_PORTUGAL" }
 local DAYS_PER_TURN = 7
 
 local function DaysFromCivil(y, m, d)
@@ -32,7 +35,7 @@ local kEvents = {
 	{ date = "1936-08-01", side = "NAT", id = "NAT_AIRLIFT", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Seville", n = 2, promos = LEGION, name = "Spanish Legion" }, { type = "UNIT_RIFLEMAN", city = "Seville", n = 1, promos = REGULARES, name = "Regulares" }, { type = "UNIT_WWI_BOMBER", city = "Seville", n = 1, name = "Ju 52" } } },
 	{ date = "1936-08-05", side = "NAT", id = "NAT_CONVOY", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Cadiz", n = 1, promos = LEGION, name = "Spanish Legion" }, { type = "UNIT_RIFLEMAN", city = "Cadiz", n = 2, promos = REGULARES, name = "Regulares" }, { type = "UNIT_ARTILLERY", city = "Cadiz", n = 1, name = "Field Battery" } } },
 	{ date = "1936-09-27", side = "NAT", id = "NAT_ALCAZAR", gold = 300, units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = { "Toledo", "Talavera" }, n = 2, promos = LEGION, name = "Spanish Legion" }, { type = "UNIT_RIFLEMAN", city = { "Toledo", "Talavera" }, n = 1, promos = REGULARES, name = "Regulares" } } },
-	{ date = "1936-10-01", side = "NAT", id = "NAT_GENERALISIMO", gold = 1000, units = { { type = "UNIT_GREAT_GENERAL", city = "Seville", n = 1, name = "Franco's Headquarters" } }, also = { side = "NORTH", gold = 500 } },
+	{ date = "1936-10-01", side = "NAT", id = "NAT_GENERALISIMO", gold = 1000, units = { { type = "UNIT_GREAT_GENERAL", city = "Seville", n = 1, name = "Francos Headquarters" } }, also = { side = "NORTH", gold = 500 } },
 	{ date = "1936-11-07", side = "NAT", id = "NAT_CONDOR", units = { { type = "UNIT_WWI_BOMBER", city = "Seville", n = 2, name = "Ju 52 (Condor Legion)" }, { type = "UNIT_TRIPLANE", city = "Seville", n = 2, name = "He 51 (Condor Legion)" }, { type = "UNIT_WWI_TANK", city = "Seville", n = 1, name = "Panzer I (Condor Legion)" }, { type = "UNIT_ANTI_AIRCRAFT_GUN", city = "Seville", n = 1, name = "88 mm Flak (Condor Legion)" } } },
 	{ date = "1936-12-23", side = "NAT", id = "NAT_CTV", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Cadiz", n = 3, name = "Italian Blackshirts" }, { type = "UNIT_WWI_TANK", city = "Cadiz", n = 1, name = "CV-33 Tankettes" }, { type = "UNIT_TRIPLANE", city = "Cadiz", n = 1, name = "CR.32 (Aviazione Legionaria)" } } },
 	{ date = "1937-03-08", side = "NAT", id = "NAT_GUADALAJARA", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = { "Siguenza", "Soria", "Calatayud" }, n = 3, name = "CTV Division" }, { type = "UNIT_WWI_TANK", city = { "Siguenza", "Soria", "Calatayud" }, n = 1, name = "CV-33 Tankettes" } } },
@@ -67,7 +70,7 @@ local kEvents = {
 	{ date = "1939-03-05", side = "REP", id = "REP_CASADO", gold = -500, also = { side = "BARB", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = "Madrid", n = 2, name = "Units loyal to Negrin" } } } },
 	-- Catalonia
 	{ date = "1936-08-07", side = "CAT", id = "CAT_INDUSTRY", gold = 500, units = { { type = "UNIT_ARTILLERY", city = "Barcelona", n = 1, name = "Field Battery" }, { type = "UNIT_MACHINE_GUN", city = "Barcelona", n = 1, name = "Machine-gun Company" } } },
-	{ date = "1936-08-16", side = "CAT", id = "CAT_MALLORCA", units = { { type = "UNIT_RIFLEMAN", city = { "Mahon", "Barcelona" }, n = 2, name = "Bayo's Expedition" }, { type = "UNIT_GREAT_WAR_INFANTRY", city = { "Mahon", "Barcelona" }, n = 1, name = "Bayo's Expedition" } } },
+	{ date = "1936-08-16", side = "CAT", id = "CAT_MALLORCA", units = { { type = "UNIT_RIFLEMAN", city = { "Mahon", "Barcelona" }, n = 2, name = "Bayos Expedition" }, { type = "UNIT_GREAT_WAR_INFANTRY", city = { "Mahon", "Barcelona" }, n = 1, name = "Bayos Expedition" } } },
 	{ date = "1937-05-03", side = "CAT", id = "CAT_MAYDAYS", war = { "CNT" }, also = { side = "REP", units = { { type = "UNIT_GREAT_WAR_INFANTRY", city = { "Barcelona", "Tarragona" }, n = 2, promos = GUARD, name = "Assault Guards" } } } },
 	{ date = "1937-05-08", side = "CAT", id = "CAT_MAYDAYS_END", gold = -300, peace = { "CNT" }, also = { side = "REP", gold = 300 } },
 	{ date = "1939-01-28", side = "CAT", id = "CAT_RETIRADA" },
@@ -208,7 +211,7 @@ local function Apply(ev)
 end
 
 ----------------------------------------------------------------
--- The two Nationalist armies start at permanent peace, so a domination victory, which needs every original capital, was out
+-- The two Nationalist armies start at permanent peace, so the victory, which needs every original capital of the six war sides, was out
 -- of their reach. Once the camp holds every original capital of the foes, the permanent peace is lifted: either army may
 -- then declare war on the other, and the war for the last capital decides the game.
 local kAllianceEnd = { id = "NAT_ALLIANCE_END", camp = { "NAT", "NORTH" }, foes = { "REP", "CAT", "EUZ", "CNT" } }
@@ -247,12 +250,72 @@ local function EndAlliance(rule)
 	return members[1].side
 end
 
-----------------------------------------------------------------
-local function Key(id, turn) return string.format("ESP1936_EVT_%s_%d", id, turn) end
+-- Victory: the stock domination victory is off (the map lists no victory), because it would need the capitals of France and
+-- Portugal too, which nobody can take. The team that holds the original capitals of all six war sides, its own included, wins.
+local kWarSides = { "REP", "NAT", "NORTH", "CAT", "EUZ", "CNT" }
+local function CheckVictory()
+	local sides = {}; local nSides = 0
+	for _, side in ipairs(kWarSides) do
+		local p = FindPlayerEver(side)
+		if p then sides[p:GetID()] = true; nSides = nSides + 1 end
+	end
+	if nSides < #kWarSides then return end   -- a side not found: never declare a winner by mistake
+	local team, held = nil, 0
+	for i = 0, GameDefines.MAX_CIV_PLAYERS do
+		local p = Players[i]
+		if p and p:IsAlive() then
+			for city in p:Cities() do
+				if city:IsOriginalCapital() and sides[city:GetOriginalOwner()] then
+					if not sides[i] then return end              -- a capital held by a neutral, a city-state or the fugitives
+					if team and team ~= p:GetTeam() then return end
+					team = p:GetTeam(); held = held + 1
+				end
+			end
+		end
+	end
+	local okW, winner = pcall(function() return Game.GetWinner() end)
+	if team and held == nSides and not (okW and winner and winner ~= -1) then
+		Game.SetWinner(team, GameInfo.Victories["VICTORY_DOMINATION"].ID)
+	end
+end
+
 local function AlreadyFired(key) local ok, v = pcall(function() return Modding.OpenSaveData().GetValue(key) end); return ok and v ~= nil end
 local function MarkFired(key) pcall(function() Modding.OpenSaveData().SetValue(key, 1) end) end
+-- A neutral power that comes to hold an original capital of a war side (a deal can hand one over) would make the victory
+-- unreachable, since nobody can fight it. Its permanent peace with the war sides is then lifted for good: they may declare war
+-- on it and take the capital back.
+local kNeutrals = { "FRA", "POR" }
+local function CheckNeutrals()
+	local sides = {}
+	for _, side in ipairs(kWarSides) do local p = FindPlayerEver(side); if p then sides[p:GetID()] = p end end
+	for _, n in ipairs(kNeutrals) do
+		local pN = FindPlayer(n)
+		local key = "ESP1936_NEUTRAL_AT_WAR_" .. n
+		if pN and not AlreadyFired(key) then
+			local holds = false
+			for city in pN:Cities() do
+				if city:IsOriginalCapital() and sides[city:GetOriginalOwner()] then holds = true; break end
+			end
+			if holds then
+				MarkFired(key)
+				for _, p in pairs(sides) do
+					if p:IsAlive() then
+						Teams[pN:GetTeam()]:SetPermanentWarPeace(p:GetTeam(), false)
+						Teams[p:GetTeam()]:SetPermanentWarPeace(pN:GetTeam(), false)
+					end
+				end
+				pcall(Apply, { side = n, id = "NEUTRAL_AT_WAR", date = "" })
+			end
+		end
+	end
+end
+
+----------------------------------------------------------------
+local function Key(id, turn) return string.format("ESP1936_EVT_%s_%d", id, turn) end
 local function ProcessTurn()
 	local turn = Game.GetGameTurn()
+	if turn > 0 then local okN, errN = pcall(CheckNeutrals); if not okN then print("Spain 1936 neutral check failed: " .. tostring(errN)) end end
+	if turn > 0 then local okWin, err = pcall(CheckVictory); if not okWin then print("Spain 1936 victory check failed: " .. tostring(err)) end end
 	local endKey = "ESP1936_EVT_" .. kAllianceEnd.id
 	if turn > 0 and not AlreadyFired(endKey) and FoesBeaten(kAllianceEnd) then
 		MarkFired(endKey)

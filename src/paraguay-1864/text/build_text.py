@@ -101,7 +101,8 @@ EXTRA_EN.update({f'TXT_KEY_PAR1864_MONTH_{i + 1}': m for i, m in enumerate(MONTH
 MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
 def emit(lang, FF, EXTRA):
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    # the game font draws an apostrophe as a double mark, so the texts go into the game without apostrophes
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text.replace(chr(39), "").replace(chr(8217), ""), quote=False).replace(chr(34), "&quot;")}" />')
     for k, f in FF.items():
         c = F[k]['civ']; prefix = F[k]['prefix']; leader_key = F[k]['leader_key']; trait_key = F[k]['trait_key']
         rep(leader_key, f['leader']); rep(leader_key + '_PEDIA', f['pedia'])

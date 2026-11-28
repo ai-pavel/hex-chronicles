@@ -28,12 +28,12 @@ local ALLIED = { "ARG", "COL" }                  -- Brazilian troops may muster 
 local kEvents = {
 	-- Paraguay
 	{ date = "1864-12-13", side = "PAR", id = "PAR_WAR", units = { { type = "UNIT_FRIGATE", city = "Concepcion", n = 1, name = "Marques de Olinda" } } },
-	{ date = "1864-12-27", side = "PAR", id = "PAR_COIMBRA", units = { { type = "UNIT_CANNON", city = { "Fuerte Olimpo", "Concepcion" }, n = 1, name = "Barrios's Column" } } },
-	{ date = "1864-12-29", side = "PAR", id = "PAR_DOURADOS", units = { { type = "UNIT_LANCER", city = { "Fuerte Bella Vista", "Concepcion" }, n = 2, name = "Resquin's Column" } } },
+	{ date = "1864-12-27", side = "PAR", id = "PAR_COIMBRA", units = { { type = "UNIT_CANNON", city = { "Fuerte Olimpo", "Concepcion" }, n = 1, name = "Barrioss Column" } } },
+	{ date = "1864-12-29", side = "PAR", id = "PAR_DOURADOS", units = { { type = "UNIT_LANCER", city = { "Fuerte Bella Vista", "Concepcion" }, n = 2, name = "Resquins Column" } } },
 	{ date = "1865-01-12", side = "PAR", id = "PAR_CORUMBA", onlyif = { city = { "Corumba", "Forte de Coimbra", "Albuquerque", "Miranda", "Dourados", "Nioaque" }, held = { "PAR" } }, gold = 300 },
 	{ date = "1865-03-18", side = "PAR", id = "PAR_WAR_ARG", war = { "ARG" } },
-	{ date = "1865-04-13", side = "PAR", id = "PAR_CORRIENTES", units = { { type = "UNIT_MUSKETMAN", city = "Humaita", n = 4, name = "Robles's Army" }, { type = "UNIT_LANCER", city = "Humaita", n = 2, name = "Robles's Army" }, { type = "UNIT_CANNON", city = "Humaita", n = 1, name = "Robles's Army" }, { type = "UNIT_FRIGATE", city = "Humaita", n = 1, name = "25 de Mayo" } } },
-	{ date = "1865-06-10", side = "PAR", id = "PAR_ESTIGARRIBIA", units = { { type = "UNIT_MUSKETMAN", city = "Encarnacion", n = 3, name = "Estigarribia's Column" }, { type = "UNIT_LANCER", city = "Encarnacion", n = 2, name = "Estigarribia's Column" }, { type = "UNIT_CANNON", city = "Encarnacion", n = 1, name = "Estigarribia's Column" } } },
+	{ date = "1865-04-13", side = "PAR", id = "PAR_CORRIENTES", units = { { type = "UNIT_MUSKETMAN", city = "Humaita", n = 4, name = "Robless Army" }, { type = "UNIT_LANCER", city = "Humaita", n = 2, name = "Robless Army" }, { type = "UNIT_CANNON", city = "Humaita", n = 1, name = "Robless Army" }, { type = "UNIT_FRIGATE", city = "Humaita", n = 1, name = "25 de Mayo" } } },
+	{ date = "1865-06-10", side = "PAR", id = "PAR_ESTIGARRIBIA", units = { { type = "UNIT_MUSKETMAN", city = "Encarnacion", n = 3, name = "Estigarribias Column" }, { type = "UNIT_LANCER", city = "Encarnacion", n = 2, name = "Estigarribias Column" }, { type = "UNIT_CANNON", city = "Encarnacion", n = 1, name = "Estigarribias Column" } } },
 	{ date = "1865-10-03", side = "PAR", id = "PAR_EVACUATION", units = { { type = "UNIT_MUSKETMAN", city = { "Humaita", "Asuncion" }, n = 2, name = "Veterans of Corrientes" } } },
 	{ date = "1866-05-24", side = "PAR", id = "PAR_TUYUTI", gold = -300 },
 	{ date = "1866-09-22", side = "PAR", id = "PAR_CURUPAYTY", onlyif = { city = "Humaita", held = { "PAR" } }, units = { { type = "UNIT_CANNON", city = "Humaita", n = 2, name = "Curupayty Battery" } }, also = { { side = "ARG", gold = -300 } } },
@@ -61,14 +61,14 @@ local kEvents = {
 	{ date = "1867-11-02", side = "BRA", id = "BRA_TAYI", units = { { type = "UNIT_RIFLEMAN", city = { "Humaita", "Corrientes" }, allies = ALLIED, n = 2, name = "3rd Army Corps" }, { type = "UNIT_CANNON", city = { "Humaita", "Corrientes" }, allies = ALLIED, n = 1, name = "3rd Army Corps" } } },
 	{ date = "1868-02-19", side = "BRA", id = "BRA_HUMAITA_PASSED", units = { { type = "UNIT_IRONCLAD", city = { "Humaita", "Corrientes", "Buenos Aires" }, allies = ALLIED, n = 1, name = "Para" }, { type = "UNIT_IRONCLAD", city = { "Humaita", "Corrientes", "Buenos Aires" }, allies = ALLIED, n = 1, name = "Alagoas" }, { type = "UNIT_IRONCLAD", city = { "Humaita", "Corrientes", "Buenos Aires" }, allies = ALLIED, n = 1, name = "Rio Grande" } } },
 	{ date = "1868-07-25", side = "BRA", id = "BRA_HUMAITA_FALLS", onlyif = { city = "Humaita", held = { "BRA", "ARG", "COL" } }, gold = 500 },
-	{ date = "1868-12-06", side = "BRA", id = "BRA_DEZEMBRADA", units = { { type = "UNIT_RIFLEMAN", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 4, name = "Caxias's Army" }, { type = "UNIT_CAVALRY", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 2, name = "Caxias's Army" }, { type = "UNIT_CANNON", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 1, name = "Caxias's Army" } } },
+	{ date = "1868-12-06", side = "BRA", id = "BRA_DEZEMBRADA", units = { { type = "UNIT_RIFLEMAN", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 4, name = "Caxiass Army" }, { type = "UNIT_CAVALRY", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 2, name = "Caxiass Army" }, { type = "UNIT_CANNON", city = { "Asuncion", "Villa Franca", "Humaita", "Corrientes" }, allies = ALLIED, n = 1, name = "Caxiass Army" } } },
 	{ date = "1869-01-05", side = "BRA", id = "BRA_ASUNCION", onlyif = { city = "Asuncion", held = { "BRA", "ARG", "COL" } }, gold = 500 },
 	{ date = "1869-04-16", side = "BRA", id = "BRA_COUNT_EU", units = { { type = "UNIT_GREAT_GENERAL", city = { "Asuncion", "Humaita", "Corrientes" }, allies = ALLIED, n = 1, name = "Count of Eu" } } },
-	{ date = "1869-08-12", side = "BRA", id = "BRA_CORDILLERA", units = { { type = "UNIT_RIFLEMAN", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 3, name = "Count of Eu's Army" }, { type = "UNIT_CAVALRY", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 1, name = "Count of Eu's Army" } } },
+	{ date = "1869-08-12", side = "BRA", id = "BRA_CORDILLERA", units = { { type = "UNIT_RIFLEMAN", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 3, name = "Count of Eus Army" }, { type = "UNIT_CAVALRY", city = { "Paraguari", "Asuncion", "Humaita" }, allies = ALLIED, n = 1, name = "Count of Eus Army" } } },
 	-- Argentina
 	{ date = "1865-04-16", side = "ARG", id = "ARG_MOBILIZATION", gold = 500, units = { { type = "UNIT_RIFLEMAN", city = "Buenos Aires", n = 3, name = "National Guard" }, { type = "UNIT_RIFLEMAN", city = "Rosario", n = 1, name = "National Guard" } } },
 	{ date = "1865-05-01", side = "ARG", id = "ARG_ALLIANCE", gold = 500, war = { "PAR", "BLA" }, ally = { "BRA", "COL" }, also = { { side = "COL", war = { "PAR" } } } },
-	{ date = "1865-05-25", side = "ARG", id = "ARG_PAUNERO", units = { { type = "UNIT_RIFLEMAN", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 2, name = "Paunero's Division" }, { type = "UNIT_LANCER", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 1, name = "Paunero's Division" } } },
+	{ date = "1865-05-25", side = "ARG", id = "ARG_PAUNERO", units = { { type = "UNIT_RIFLEMAN", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 2, name = "Pauneros Division" }, { type = "UNIT_LANCER", city = { "Corrientes", "Goya", "Esquina", "Santa Fe" }, n = 1, name = "Pauneros Division" } } },
 	{ date = "1865-07-03", side = "ARG", id = "ARG_BASUALDO", remove = { types = { "UNIT_LANCER" }, n = 2 } },
 	{ date = "1865-11-08", side = "ARG", id = "ARG_TOLEDO", gold = -200, remove = { types = { "UNIT_LANCER" }, n = 1 } },
 	{ date = "1866-11-09", side = "ARG", id = "ARG_MONTONERAS", gold = -300, remove = { types = { "UNIT_RIFLEMAN" }, n = 2 } },
@@ -76,10 +76,10 @@ local kEvents = {
 	-- the Colorados
 	{ date = "1865-01-02", side = "COL", id = "COL_PAYSANDU", onlyif = { city = "Paysandu", held = { "COL", "BRA" } }, gold = 200, also = { { side = "BLA", gold = -200 } } },
 	{ date = "1865-08-17", side = "COL", id = "COL_YATAY", units = { { type = "UNIT_LANCER", city = { "Salto", "Florida" }, n = 2, name = "Division Oriental" }, { type = "UNIT_MUSKETMAN", city = { "Salto", "Florida" }, n = 1, name = "Division Oriental" } },
-		also = { { side = "ARG", units = { { type = "UNIT_RIFLEMAN", city = { "Monte Caseros", "Paiubre", "Gualeguaychu" }, n = 1, name = "Paunero's Division" } } } } },
+		also = { { side = "ARG", units = { { type = "UNIT_RIFLEMAN", city = { "Monte Caseros", "Paiubre", "Gualeguaychu" }, n = 1, name = "Pauneros Division" } } } } },
 	{ date = "1868-02-19", side = "COL", id = "COL_FLORES", gold = -300, remove = { types = { "UNIT_GREAT_GENERAL" }, n = 1 } },
 	-- the Blancos
-	{ date = "1865-01-27", side = "BLA", id = "BLA_JAGUARAO", units = { { type = "UNIT_LANCER", city = { "Minas", "Rocha", "Maldonado" }, n = 2, name = "Munoz's Vanguard" } } },
+	{ date = "1865-01-27", side = "BLA", id = "BLA_JAGUARAO", units = { { type = "UNIT_LANCER", city = { "Minas", "Rocha", "Maldonado" }, n = 2, name = "Munozs Vanguard" } } },
 	{ date = "1865-02-20", side = "BLA", id = "BLA_DEFIANCE", gold = 300, units = { { type = "UNIT_MUSKETMAN", city = "Montevideo", n = 2, name = "Guardia Nacional" } } },
 }
 local kRecurring = {

@@ -12,13 +12,15 @@ LEADERS = [
     ('Companys', 'companys.jpg', (800, 30, 130),   ('#FCDD09', '#DA121A'), 'emb_cat.png',   '#FCDD09'),
     ('Aguirre',  'aguirre.jpg',  (230, 4, 8),      ('#D52B1E', '#00843D'), 'emb_euz.png',   '#00843D'),
     ('Durruti',  'durruti.jpg',  (640, 130, 90),   ('#E30613', '#141414'), 'emb_cnt.png',   '#141414'),
+    ('Blum',     'blum.jpg',     (420, 76, 40),    ('#0055A4', '#EF4135'), 'emb_fra.png',   '#1F4FA8'),
+    ('Salazar',  'salazar.jpg',  (480, 30, 20),    ('#006600', '#FF0000'), 'emb_por.png',   '#004D2C'),
 ]
-# Franco's photo is the only colour one: shown in grey like the other five, so the leader screens match
-GREY = {'franco.jpg'}
+# Franco's and Salazar's photos are in colour (Salazar's in sepia): shown in grey like the others, so the leader screens match
+GREY = {'franco.jpg', 'salazar.jpg'}
 for img in sorted(GREY): M(os.path.join(SRC, img), '-colorspace', 'Gray', '-colorspace', 'sRGB', os.path.join(TMP, 'grey_' + img))
 def photo(img): return os.path.join(TMP, 'grey_' + img) if img in GREY else os.path.join(SRC, img)
 # white glyphs for the unit flags and the alpha atlas: flags are drawn as simple shapes, the Republican arms as a silhouette
-GLYPH = {'Franco': 'bands', 'Mola': 'saltire', 'Companys': 'bars', 'Aguirre': 'ikurrina', 'Durruti': 'diagonal'}
+GLYPH = {'Franco': 'bands', 'Mola': 'saltire', 'Companys': 'bars', 'Aguirre': 'ikurrina', 'Durruti': 'diagonal', 'Blum': 'tricolour', 'Salazar': 'portugal'}
 def glyph(leader, raw, wht):
     mode = GLYPH.get(leader[0])
     if mode == 'bands':      # the red-yellow-red flag: a broad middle band between two thin ones
@@ -31,6 +33,11 @@ def glyph(leader, raw, wht):
         M('-size', '512x512', 'xc:none', '-stroke', 'white', '-strokewidth', '44', '-draw', 'line 80,120 432,392', '-draw', 'line 432,120 80,392', '-strokewidth', '60', '-draw', 'line 256,90 256,422', '-draw', 'line 70,256 442,256', wht)
     elif mode == 'diagonal':   # the red-and-black flag of the CNT-FAI: its black half
         M('-size', '512x512', 'xc:none', '-fill', 'white', '-draw', 'polygon 86,110 426,110 426,402', wht)
+    elif mode == 'tricolour':  # the French tricolour: its two outer bands
+        M('-size', '512x512', 'xc:none', '-fill', 'white', '-draw', 'rectangle 76,130 186,382', '-draw', 'rectangle 326,130 436,382', wht)
+    elif mode == 'portugal':   # the armillary sphere of the flag of Portugal: a ring with its band and its tilted circles
+        M('-size', '512x512', 'xc:none', '-fill', 'none', '-stroke', 'white', '-strokewidth', '30', '-draw', 'circle 256,256 256,90', '-strokewidth', '22',
+          '-draw', 'ellipse 256,256 166,52 0,360', '-draw', 'line 256,90 256,422', '-draw', 'ellipse 256,256 52,166 0,360', wht)
     return mode is not None
 
 build(HERE, 'ESP1936', LEADERS, glyph, photo=photo)

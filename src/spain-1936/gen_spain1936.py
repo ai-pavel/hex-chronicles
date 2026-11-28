@@ -7,17 +7,18 @@ from the first day and 1,100 km from Cadiz, are left out.
 Data: Natural Earth 10m (land, rivers, first-level regions), NOAA ETOPO 2022 relief, Koppen-Geiger climate.
 Factions (25 July 1936): the Republic (Russia donor), Franco's Army of Africa and the South (Zulu), Mola's Army of the North
 (Germany), the Generalitat of Catalonia (Shoshone), the Basque Country (Ethiopia), the CNT-FAI columns in Aragon (Aztec);
-Portugal, Gibraltar, Tangier, Andorra, France and French North Africa as city-states; fugitives in the sierras as raging
-barbarians. One turn = one week; Quick speed; domination only, no timed victories.
+France with French North Africa (France) and Portugal (Portugal) as neutral majors at locked peace with everybody; Gibraltar,
+Tangier and Andorra as city-states; fugitives in the sierras as raging barbarians. One turn = one week; Quick speed; the
+scenario's Lua declares the winner (every original capital of the six war sides), no timed victories.
 """
-import json, os, shutil, sys
+import json, os, re, shutil, sys
 from collections import Counter, deque
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from hexgrid import HexPreview, hexdist, rnd  # noqa: E402
 from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
 from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples, trace_rivers, river_test, own_coastal_water, civ_pop,  # noqa: E402
-                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files,
+                          Railways, unit_records, city_records, contact_pairs, player_records, plot_records, rules_xml, leader_art, modinfo_files, mountain_passes, thin_cities,
                           draw_rivers, draw_units, draw_cities, NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, RID,
                           GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, MARSH, FLOOD, FOREST)
 
@@ -25,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Spain 1936'
-OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 4)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 5)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Spain1936.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Spain1936_preview.png')
@@ -46,33 +47,24 @@ PLAYERS = [
     dict(key='CAT', civ='CIVILIZATION_SHOSHONE', leader='Lluis Companys', name='Catalonia', color='PLAYERCOLOR_ESP1936_CAT', gold=1500),
     dict(key='EUZ', civ='CIVILIZATION_ETHIOPIA', leader='Jose Antonio Aguirre', name='Euzkadi', color='PLAYERCOLOR_ESP1936_EUZ', gold=800),
     dict(key='CNT', civ='CIVILIZATION_AZTEC', leader='Buenaventura Durruti', name='CNT-FAI', color='PLAYERCOLOR_ESP1936_CNT', gold=600),
+    # the two neighbours, AI only (the load screen offers the six war sides), at locked peace with everybody
+    dict(key='FRA', civ='CIVILIZATION_FRANCE', leader='Leon Blum', name='France', color='PLAYERCOLOR_ESP1936_FRA', gold=1000),
+    dict(key='POR', civ='CIVILIZATION_PORTUGAL', leader='Antonio de Oliveira Salazar', name='Portugal', color='PLAYERCOLOR_ESP1936_POR', gold=800),
 ]
 PIDX = {p['key']: i for i, p in enumerate(PLAYERS)}
-REP, NAT, NORTH, CAT, EUZ, CNT = range(6)
+REP, NAT, NORTH, CAT, EUZ, CNT, FRA, POR = range(8)
 NP = len(PLAYERS)
 NATS = {NAT, NORTH}; REPS = {REP, CAT, EUZ, CNT}
+WAR_SIDES = sorted(NATS | REPS); NEUTRALS = [FRA, POR]
 BARB = 96
 # City-states: (key, EN name of the capital, type, trait, lon, lat, population in thousands)
 CITY_STATES = [
-    ('PORTUGAL', 'Lisbon', 'MINOR_CIV_ESP1936_PORTUGAL', 'MINOR_TRAIT_MILITARISTIC', -9.14, 38.72, 594),
     ('GIBRALTAR', 'Gibraltar', 'MINOR_CIV_ESP1936_GIBRALTAR', 'MINOR_TRAIT_MARITIME', -5.35, 36.14, 17),
     ('TANGIER', 'Tangier', 'MINOR_CIV_ESP1936_TANGIER', 'MINOR_TRAIT_MERCANTILE', -5.81, 35.77, 60),
     ('ANDORRA', 'Andorra la Vella', 'MINOR_CIV_ESP1936_ANDORRA', 'MINOR_TRAIT_CULTURED', 1.52, 42.51, 5),
-    ('FRANCE', 'Perpignan', 'MINOR_CIV_ESP1936_FRANCE', 'MINOR_TRAIT_CULTURED', 2.90, 42.70, 73),
-    ('NAFRICA', 'Oran', 'MINOR_CIV_ESP1936_NAFRICA', 'MINOR_TRAIT_MERCANTILE', -0.64, 35.70, 160),
 ]
 NCS = len(CITY_STATES)
 CSIDX = {c[0]: i for i, c in enumerate(CITY_STATES)}
-# further towns of the city-states (the larger neighbours hold more than one city, so their land is not empty)
-CS_TOWNS = [
-    ('Oporto', -8.61, 41.15, 'PORTUGAL', 232), ('Coimbra', -8.43, 40.21, 'PORTUGAL', 27), ('Evora', -7.91, 38.57, 'PORTUGAL', 22), ('Faro', -7.93, 37.02, 'PORTUGAL', 13),
-    ('Braga', -8.42, 41.55, 'PORTUGAL', 25), ('Guarda', -7.27, 40.54, 'PORTUGAL', 10), ('Elvas', -7.16, 38.88, 'PORTUGAL', 12), ('Santarem', -8.69, 39.24, 'PORTUGAL', 12),
-    ('Viseu', -7.91, 40.66, 'PORTUGAL', 10), ('Braganca', -6.76, 41.81, 'PORTUGAL', 6), ('Beja', -7.86, 38.02, 'PORTUGAL', 12), ('Castelo Branco', -7.49, 39.82, 'PORTUGAL', 12),
-    ('Toulouse', 1.44, 43.60, 'FRANCE', 195), ('Bayonne', -1.47, 43.49, 'FRANCE', 30), ('Pau', -0.37, 43.30, 'FRANCE', 38), ('Tarbes', 0.08, 43.23, 'FRANCE', 30),
-    ('Carcassonne', 2.35, 43.21, 'FRANCE', 32), ('Narbonne', 3.00, 43.18, 'FRANCE', 30), ('Foix', 1.61, 42.97, 'FRANCE', 7), ('Mont-de-Marsan', -0.50, 43.89, 'FRANCE', 14),
-    ('Algiers', 3.06, 36.75, 'NAFRICA', 257), ('Tlemcen', -1.32, 34.88, 'NAFRICA', 40), ('Sidi Bel Abbes', -0.63, 35.19, 'NAFRICA', 45), ('Mostaganem', 0.09, 35.93, 'NAFRICA', 35),
-    ('Orleansville', 1.33, 36.16, 'NAFRICA', 12), ('Blida', 2.83, 36.47, 'NAFRICA', 30), ('Ouezzane', -5.58, 34.80, 'NAFRICA', 15), ('Nemours', -1.86, 35.10, 'NAFRICA', 8),
-]
 # Natural Earth first-level regions -> faction holding them on 25 July 1936 (the provinces split by the front are drawn below).
 R_NORTH = ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra', 'León', 'Zamora', 'Salamanca', 'Valladolid', 'Palencia', 'Burgos', 'Soria', 'Segovia', 'Ávila', 'Cáceres',
            'Navarre', 'Araba / Álava', 'La Rioja', 'Zaragoza', 'Huesca', 'Teruel']
@@ -84,20 +76,21 @@ R_EUZ = ['Biscay', 'Gipuzkoa']
 REGION_OF = {}
 for lst, key in ((R_NORTH, 'NORTH'), (R_NAT, 'NAT'), (R_REP, 'REP'), (R_CAT, 'CAT'), (R_EUZ, 'EUZ')):
     for n in lst: REGION_OF[n] = key
-CS_ADMIN = {'Portugal': 'PORTUGAL', 'Gibraltar': 'GIBRALTAR', 'Andorra': 'ANDORRA', 'France': 'FRANCE', 'Algeria': 'NAFRICA', 'Morocco': 'NAFRICA'}
+# the neighbours: Portugal; France with Algeria and French Morocco (the French protectorate; the Spanish zone is drawn below)
+ADMIN = {'Portugal': 'POR', 'France': 'FRA', 'Algeria': 'FRA', 'Morocco': 'FRA', 'Gibraltar': 'GIBRALTAR', 'Andorra': 'ANDORRA'}
+def code(k): return 1 + PIDX[k] if k in PIDX else 100 + CSIDX[k]
 def faction_code(f):
     p = f['properties']; adm = p.get('admin'); nm = p.get('name_en') or p.get('name')
     if adm == 'Spain':
-        if nm in REGION_OF: return 1 + PIDX[REGION_OF[nm]]
+        if nm in REGION_OF: return code(REGION_OF[nm])
         return None   # the Canaries
-    if adm in CS_ADMIN: return 100 + CSIDX[CS_ADMIN[adm]]
+    if adm in ADMIN: return code(ADMIN[adm])
     return None
-def code(k): return 1 + PIDX[k] if k in PIDX else 100 + CSIDX[k]
 # The front of late July 1936 inside the provinces, as (polygon lon/lat, new holder, only over these holders or None).
 OVERRIDES = [
     # the Spanish protectorate in Morocco (the rest of Morocco is French) and the international zone of Tangier
     ([(-6.7, 36.3), (-2.30, 36.3), (-2.30, 35.10), (-2.70, 34.95), (-3.30, 34.90), (-3.90, 34.88), (-4.40, 34.83), (-4.90, 34.88), (-5.30, 34.92), (-5.70, 34.96),
-      (-6.00, 34.98), (-6.40, 35.00), (-6.7, 35.0)], 'NAT', ['NAFRICA']),
+      (-6.00, 34.98), (-6.40, 35.00), (-6.7, 35.0)], 'NAT', ['FRA']),
     ([(-6.1, 35.98), (-5.63, 35.98), (-5.63, 35.64), (-5.85, 35.57), (-6.1, 35.62)], 'TANGIER', ['NAT']),
     # Cordoba: the city and the campina south-west of it rose, the Pedroches, the Guadiato and the east stayed Republican
     ([(-5.70, 38.80), (-4.15, 38.80), (-4.15, 37.25), (-4.50, 37.25), (-4.55, 37.80), (-4.72, 37.97), (-5.70, 37.97)], 'REP', ['NAT']),
@@ -318,7 +311,7 @@ CITIES = [
     ('Mataro', 2.44, 41.54, CAT, 27, 'port'), ('Manresa', 1.83, 41.73, CAT, 32, ''), ('Vic', 2.25, 41.93, CAT, 13, ''), ('Igualada', 1.62, 41.58, CAT, 16, ''),
     ('Vilanova', 1.73, 41.22, CAT, 18, 'port'), ('Tarragona', 1.25, 41.12, CAT, 32, 'port'), ('Reus', 1.11, 41.16, CAT, 34, ''), ('Tortosa', 0.52, 40.81, CAT, 36, ''),
     ('Lerida', 0.62, 41.62, CAT, 39, 'base'), ('Cervera', 1.27, 41.67, CAT, 5, ''), ('Balaguer', 0.81, 41.79, CAT, 6, ''), ('Seo de Urgel', 1.46, 42.36, CAT, 4, ''),
-    ('Puigcerda', 1.93, 42.43, CAT, 4, ''), ('Gerona', 2.82, 41.98, CAT, 22, ''), ('Figueras', 2.96, 42.27, CAT, 15, ''), ('Olot', 2.49, 42.18, CAT, 13, ''),
+    ('Gerona', 2.82, 41.98, CAT, 22, ''), ('Figueras', 2.96, 42.27, CAT, 15, ''), ('Olot', 2.49, 42.18, CAT, 13, ''),
     ('Palamos', 3.13, 41.85, CAT, 5, 'port'), ('Tremp', 0.90, 42.17, CAT, 5, ''), ('Gandesa', 0.44, 41.05, CAT, 3, ''), ('Mora de Ebro', 0.64, 41.09, CAT, 3, ''), ('Falset', 0.82, 41.15, CAT, 3, ''),
     # --- the Basque Country (Biscay, Gipuzkoa)
     ('Bilbao', -2.93, 43.26, EUZ, 162, 'cap base port'), ('Guernica', -2.68, 43.32, EUZ, 5, ''), ('Durango', -2.63, 43.17, EUZ, 10, ''), ('Bermeo', -2.72, 43.42, EUZ, 10, 'port'),
@@ -328,37 +321,54 @@ CITIES = [
     ('Caspe', -0.04, 41.23, CNT, 9, 'cap'), ('Alcaniz', -0.13, 41.05, CNT, 9, ''), ('Fraga', 0.35, 41.52, CNT, 7, ''), ('Barbastro', 0.13, 42.04, CNT, 8, ''),
     ('Monzon', 0.19, 41.91, CNT, 7, ''), ('Bujaraloz', -0.15, 41.50, CNT, 2, ''), ('Sarinena', -0.16, 41.79, CNT, 4, ''), ('Ainsa', 0.14, 42.42, CNT, 1, ''),
     ('Mora de Rubielos', -0.75, 40.25, CNT, 3, ''), ('Alcorisa', -0.38, 40.89, CNT, 4, ''), ('Valderrobres', 0.16, 40.88, CNT, 2, ''), ('Graus', 0.34, 42.19, CNT, 3, ''),
+    # --- France: the Pyrenean departments with Toulouse, the largest French city on the map, as capital; Algeria and the northern edge of French Morocco
+    ('Toulouse', 1.44, 43.60, FRA, 195, 'cap'), ('Perpignan', 2.90, 42.70, FRA, 73, ''), ('Bayonne', -1.47, 43.49, FRA, 30, 'port'), ('Pau', -0.37, 43.30, FRA, 38, ''),
+    ('Tarbes', 0.08, 43.23, FRA, 30, ''), ('Carcassonne', 2.35, 43.21, FRA, 32, ''), ('Narbonne', 3.00, 43.18, FRA, 30, ''), ('Foix', 1.61, 42.97, FRA, 7, ''),
+    ('Mont-de-Marsan', -0.50, 43.89, FRA, 14, ''), ('Oran', -0.64, 35.70, FRA, 160, 'port'), ('Algiers', 3.06, 36.75, FRA, 257, 'port'), ('Tlemcen', -1.32, 34.88, FRA, 40, ''),
+    ('Sidi Bel Abbes', -0.63, 35.19, FRA, 45, ''), ('Mostaganem', 0.09, 35.93, FRA, 35, 'port'), ('Orleansville', 1.33, 36.16, FRA, 12, ''), ('Blida', 2.83, 36.47, FRA, 30, ''),
+    ('Ouezzane', -5.58, 34.80, FRA, 15, ''), ('Nemours', -1.86, 35.10, FRA, 8, 'port'),
+    # --- Portugal
+    ('Lisbon', -9.14, 38.72, POR, 594, 'cap port'), ('Oporto', -8.61, 41.15, POR, 232, 'port'), ('Coimbra', -8.43, 40.21, POR, 27, ''), ('Evora', -7.91, 38.57, POR, 22, ''),
+    ('Faro', -7.93, 37.02, POR, 13, 'port'), ('Braga', -8.42, 41.55, POR, 25, ''), ('Guarda', -7.27, 40.54, POR, 10, ''), ('Elvas', -7.16, 38.88, POR, 12, ''),
+    ('Santarem', -8.69, 39.24, POR, 12, ''), ('Viseu', -7.91, 40.66, POR, 10, ''), ('Braganca', -6.76, 41.81, POR, 6, ''), ('Beja', -7.86, 38.02, POR, 12, ''),
+    ('Castelo Branco', -7.49, 39.82, POR, 12, ''),
 ]
 for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES): CITIES.append((name, lo, la, 32 + i, popk, 'cap'))
-for name, lo, la, key, popk in CS_TOWNS: CITIES.append((name, lo, la, 32 + CSIDX[key], popk, ''))
 # Thin the city list: at ~11 km per hex the towns of the Meseta stand two or three hexes apart. The rule, with no exceptions:
-# no two cities closer than 3 hexes; two cities of one side at least 4 apart unless both are key towns (capitals or KEEP), then 3.
+# no two cities closer than 4 hexes, whatever their sides (three free hexes between any two).
 # Towns are taken in order of importance (side capitals, city-state capitals, KEEP towns, IMPORTANT towns, the rest, each by
-# population, PRIORITY first within a tier); a town that breaks the rule joins the nearest kept city of its owner (population added), or is dropped if none is near.
+# population, PRIORITY first within a tier); a town that breaks the rule joins the nearest kept city of its owner (population added), or is dropped if none is near;
+# a key town moves instead (tools/scenario_map.thin_cities).
 MIN_SPACING = 4          # between cities of the same side
-MIN_SPACING_KEY = 3      # between two key towns (capitals, KEEP) of the same side
-MIN_SPACING_FRONT = 3    # between cities of different sides, and the hard floor for any two cities
+MIN_SPACING_KEY = 4      # between two key towns (capitals, KEEP) of the same side
+MIN_SPACING_FRONT = 4    # between cities of different sides, and the hard floor for any two cities
 # every city the events name, plus the towns the history turns on
 KEEP = {'Madrid', 'Seville', 'Burgos', 'Barcelona', 'Bilbao', 'Caspe', 'Toledo', 'Oviedo', 'Granada', 'Cordoba', 'Cadiz', 'Algeciras', 'Ceuta', 'Tetuan', 'Melilla', 'Palma',
         'Valencia', 'Cartagena', 'Albacete', 'Guadalajara', 'Siguenza', 'Teruel', 'Zaragoza', 'Huesca', 'Pamplona', 'Vitoria', 'Valladolid', 'Salamanca', 'Caceres', 'Badajoz',
         'Malaga', 'Gijon', 'Santander', 'Leon', 'Guernica', 'San Sebastian', 'Irun', 'Lerida', 'Tortosa', 'Gerona', 'Alcaniz', 'Fraga', 'Barbastro', 'Mahon', 'Alicante',
         'El Ferrol', 'La Coruna', 'Gandesa', 'Belchite', 'Almeria', 'Jaen', 'Huelva', 'Merida', 'Talavera', 'Calamocha', 'Ciudad Real', 'Cuenca', 'Murcia', 'Tarragona', 'Castellon',
-        'Logrono', 'Soria', 'Segovia', 'Avila', 'Zamora', 'Palencia', 'Lugo', 'Orense', 'Vigo', 'Santiago', 'Pontevedra', 'Ibiza', 'Larache'}
+        'Logrono', 'Soria', 'Segovia', 'Avila', 'Zamora', 'Palencia', 'Lugo', 'Orense', 'Vigo', 'Santiago', 'Pontevedra', 'Ibiza', 'Larache',
+        'Perpignan', 'Oran'}   # the border crossing of the arms, the volunteers and La Retirada; the port of Oran
 IMPORTANT = ['Jerez', 'Lorca', 'Alcoy', 'Elche', 'Linares', 'Ubeda', 'Antequera', 'Ronda', 'Puertollano', 'Valdepenas', 'Sagunto', 'Requena', 'Hellin', 'Aranjuez', 'Alcala de Henares',
-             'Mieres', 'Aviles', 'Torrelavega', 'Reinosa', 'Eibar', 'Durango', 'Tolosa', 'Manresa', 'Reus', 'Figueras', 'Vic', 'Puigcerda', 'Monzon', 'Plasencia', 'Trujillo', 'Calatayud',
+             'Mieres', 'Aviles', 'Torrelavega', 'Reinosa', 'Eibar', 'Durango', 'Tolosa', 'Manresa', 'Reus', 'Figueras', 'Vic', 'Monzon', 'Plasencia', 'Trujillo', 'Calatayud',
              'Tudela', 'Jaca', 'Miranda de Ebro', 'Aranda de Duero', 'Medina del Campo', 'Astorga', 'Ponferrada', 'Ecija', 'Lucena', 'Pozoblanco', 'Penarroya', 'Don Benito', 'Zafra',
              'Baza', 'Guadix', 'Motril', 'Vinaroz', 'Alcazarquivir', 'Xauen', 'Villa Sanjurjo', 'Seo de Urgel', 'Sarinena', 'Mora de Rubielos', 'Daroca', 'Ejea', 'Montalban']
 IMP_RANK = {n: i for i, n in enumerate(IMPORTANT)}
 approx = {c[0]: hex_ll(c[1], c[2]) for c in CITIES}
+_lua = open(os.path.join(HERE, 'ui', 'Spain1936_Events.lua'), encoding='utf-8').read()
+EVENT_CITIES = set(re.findall(r'"([^"]+)"', ' '.join(re.findall(r'city = (\{[^}]*\}|"[^"]*")', _lua))))
+assert not EVENT_CITIES - set(approx), f'event towns missing from the city list: {sorted(EVENT_CITIES - set(approx))}'
 def tier(c): return (0 if c[3] < 32 else 1) if 'cap' in c[5] else 2 if c[0] in KEEP else 3 if c[0] in IMP_RANK else 4
-def is_key(c): return tier(c) <= 2
+def is_key(c): return tier(c) <= 2 or c[0] in EVENT_CITIES
 def spacing(a, b):
     """Minimum hex distance between two cities (records of CITIES) under the rule."""
     if a[3] != b[3]: return MIN_SPACING_FRONT
     return MIN_SPACING_KEY if is_key(a) and is_key(b) else MIN_SPACING
 def spacing_thin(a, b): return spacing(a, b) + (1 if a[3] == b[3] and tier(a) == 4 else 0)   # minor towns keep an extra hex of air
 # within its tier a town of PRIORITY goes before the bigger ones: on a conflict the town that mattered in 1936-39 stays, not today's
-PRIORITY = {'El Ferrol'}   # the navy's base of the north, its mutiny of July 1936, the yard that completed the Canarias and Baleares; La Coruna merges into it
+PRIORITY = {'El Ferrol', 'Guernica'}   # the navy's base of the north, its mutiny of July 1936, the yard that completed the Canarias and Baleares;
+# Guernica, the oak of the Basque oath and the town of the bombing, before San Sebastian (Irun, with no room left between San Sebastian
+# and the French border, joins San Sebastian)
 order = sorted(range(len(CITIES)), key=lambda i: (tier(CITIES[i]), CITIES[i][0] not in PRIORITY, -CITIES[i][4], CITIES[i][0]))
 kept = []; dropped = []; ABSORBED = {}
 land_id = {}   # connected land masses: a town merges into a city on its own shore if there is one (Algeciras not into Ceuta)
@@ -381,11 +391,19 @@ def absorb(i, h, pool, final=False):
     same = shore or same
     if not same: ABSORBED[name] = None; return   # dropped: no city of its side nearby
     ABSORBED[name] = CITIES[min(same, key=lambda j: (hexdist(h, pool[j]), j))][0]
-for i in order:
-    h = approx[CITIES[i][0]]
-    if h is None: continue
-    if all(hexdist(h, approx[CITIES[j][0]]) >= spacing_thin(CITIES[i], CITIES[j]) for j in kept): kept.append(i); continue
-    absorb(i, h, {j: approx[CITIES[j][0]] for j in kept})
+# a key town (capital, KEEP, event town) too close to a kept city moves up to 2 hexes, to the nearest hex that keeps the rule (land, not
+# mountain or snow, its own land mass, beside the water for a port, its own side's or nobody's if it can, never France, Portugal or a
+# city-state); with none, the non-key towns in its way give way
+def water_next(x, y): return any(not is_land[b, a] for a, b in neighbors(x, y))
+def fits(i, x, y):
+    return (is_land[y, x] and elev[y, x] != 2 and terrain[y, x] != SNOW and land_id.get((x, y)) == land_of(i)
+            and (owner[y, x] in (NONE, CITIES[i][3]) or (owner[y, x] < 32 and owner[y, x] not in NEUTRALS) or CITIES[i][3] >= 32)
+            and ('port' not in CITIES[i][5] or water_next(x, y)))
+def fits_own(i, x, y): return fits(i, x, y) and owner[y, x] in (NONE, CITIES[i][3])
+pos = {i: approx[c[0]] for i, c in enumerate(CITIES)}
+kept, MOVED, GAVE_WAY, LOST = thin_cities(geo, order, pos, lambda i, j: spacing_thin(CITIES[i], CITIES[j]), lambda i: is_key(CITIES[i]), absorb, [fits_own, fits],
+                                          movable=lambda j: 'cap' not in CITIES[j][5])
+for i in MOVED: approx[CITIES[i][0]] = pos[i]
 # Place the kept cities in the same order, each on the nearest fitting hex to its real position (radius 1, then 2, then 3 with any
 # terrain); the rule is checked against the cities already placed, so it holds on the final plots. A city that finds no hex merges;
 # such towns join the nearest placed city of their owner.
@@ -393,6 +411,7 @@ city_tile_of = {}
 def friendly(o, pl): return o == NONE or o == pl
 for i in kept:
     name, lo, la, pl, popk, tags = CITIES[i]
+    if i in MOVED: lo, la = lonlat(*MOVED[i][1])   # a key town moved off its real hex to keep the rule
     def spaced(x, y, i=i): return all(hexdist((x, y), t) >= spacing(CITIES[i], CITIES[j]) for j, t in city_tile_of.items())
     def ok(x, y): return is_land[y, x] and elev[y, x] != 2 and terrain[y, x] != SNOW and spaced(x, y)
     t = find_tile(lo, la, lambda x, y, pl=pl: ok(x, y) and friendly(owner[y, x], pl), 1)
@@ -412,6 +431,11 @@ extra = Counter()
 for name, tgt in ABSORBED.items():
     if tgt: extra[tgt] += next(c[4] for c in CITIES if c[0] == name)
 dropped_key = sorted(n for n in ABSORBED if is_key(next(c for c in CITIES if c[0] == n)))
+print('  key towns moved to keep the rule:', ', '.join(f'{CITIES[i][0]} {MOVED[i][0]}->{city_tile_of.get(i)} ({hexdist(MOVED[i][0], city_tile_of[i]) if i in city_tile_of else "-"} hex)' for i in MOVED) or 'none',
+      '; gave way to a key town:', ', '.join(f'{CITIES[i][0]} -> {ABSORBED.get(CITIES[i][0])}' for i in GAVE_WAY) or 'none')
+for i, c in LOST: print('  !! key town with no room, merged:', CITIES[i][0], '->', ABSORBED.get(CITIES[i][0]), '; in its way:', ', '.join(CITIES[j][0] for j in c))
+lost_events = sorted(n for n in EVENT_CITIES if n in ABSORBED)
+assert not lost_events, f'event towns merged away: {[(n, ABSORBED[n]) for n in lost_events]}'
 idx = sorted(city_tile_of)
 city_tiles = [city_tile_of[i] for i in idx]
 CITIES = [(c[0], c[1], c[2], c[3], c[4] + (extra[c[0]] if c[3] < 32 else 0), c[5]) for c in (CITIES[i] for i in idx)]
@@ -425,14 +449,14 @@ bad = [g for g in gaps if g[0] < g[1]]
 assert not bad, f'cities too close: {bad}'
 print(f'  city spacing (at least {MIN_SPACING_FRONT} between any two, {MIN_SPACING} within a side unless both are key towns): min {min(g[0] for g in gaps)} hexes overall,',
       f'{min(g[0] for g in gaps if g[2])} within a side, {min(g[0] for g in gaps if g[1] == MIN_SPACING)} between towns of a side that are not both key')
-# land farther than 5 hexes from one of its owner's cities (6 for a city-state) is nobody's: the sierras between the towns breed fugitives
+# land farther than 5 hexes from one of its owner's cities (6 for a city-state or a neutral neighbour) is nobody's: the sierras between the towns breed fugitives
 near = {}
 for ci, t in enumerate(city_tiles): near.setdefault(CITIES[ci][3], []).append(t)
 for y in range(H):
     for x in range(W):
         o = owner[y, x]
         if o == NONE or (x, y) in city_at: continue
-        lim = 6 if o >= 32 else 5
+        lim = 6 if o >= 32 or o in NEUTRALS else 5
         if min((hexdist((x, y), t) for t in near.get(int(o), [])), default=99) > lim: owner[y, x] = NONE
 # coastal water: nearest land owner within 2 hexes
 own_coastal_water(geo, is_land, terrain, owner)
@@ -517,9 +541,9 @@ RAIL = [
     ('Madrid', 'Alcala de Henares'), ('Alcala de Henares', 'Guadalajara'), ('Guadalajara', 'Siguenza'), ('Siguenza', 'Calatayud'), ('Calatayud', 'Zaragoza'), ('Zaragoza', 'Sarinena'), ('Sarinena', 'Monzon'),
     ('Monzon', 'Lerida'), ('Monzon', 'Barbastro'), ('Lerida', 'Cervera'), ('Cervera', 'Manresa'), ('Manresa', 'Terrassa'), ('Terrassa', 'Barcelona'), ('Sabadell', 'Barcelona'), ('Lerida', 'Reus'), ('Lerida', 'Balaguer'),
     ('Zaragoza', 'Belchite'), ('Belchite', 'Caspe'), ('Zaragoza', 'Caspe'), ('Caspe', 'Fraga'), ('Caspe', 'Mora de Ebro'), ('Mora de Ebro', 'Reus'), ('Reus', 'Tarragona'), ('Tarragona', 'Vilanova'), ('Vilanova', 'Barcelona'),
-    ('Caspe', 'Alcaniz'), ('Alcaniz', 'Alcorisa'), ('Lerida', 'Fraga'), ('Lerida', 'Tremp'), ('Barcelona', 'Badalona'), ('Badalona', 'Mataro'), ('Mataro', 'Gerona'), ('Barcelona', 'Vic'), ('Vic', 'Puigcerda'),
+    ('Caspe', 'Alcaniz'), ('Alcaniz', 'Alcorisa'), ('Lerida', 'Fraga'), ('Lerida', 'Tremp'), ('Barcelona', 'Badalona'), ('Badalona', 'Mataro'), ('Mataro', 'Gerona'), ('Barcelona', 'Vic'),
     ('Gerona', 'Figueras'), ('Figueras', 'Perpignan'), ('Gerona', 'Olot'), ('Gerona', 'Palamos'), ('Manresa', 'Igualada'), ('Tarragona', 'Tortosa'), ('Tortosa', 'Vinaroz'), ('Vinaroz', 'Castellon'),
-    ('Castellon', 'Sagunto'), ('Sagunto', 'Valencia'), ('Zaragoza', 'Huesca'), ('Huesca', 'Jaca'), ('Jaca', 'Pau'), ('Puigcerda', 'Toulouse'),
+    ('Castellon', 'Sagunto'), ('Sagunto', 'Valencia'), ('Zaragoza', 'Huesca'), ('Huesca', 'Jaca'), ('Jaca', 'Pau'),
     ('Calatayud', 'Daroca'), ('Daroca', 'Calamocha'), ('Calamocha', 'Teruel'), ('Teruel', 'Segorbe'), ('Segorbe', 'Sagunto'), ('Teruel', 'Mora de Rubielos'),
     # MZA south: Madrid - Aranjuez - Alcazar - Albacete - Murcia - Cartagena; Alicante; Valencia; Andalusia; Toledo; Cuenca
     ('Madrid', 'Aranjuez'), ('Aranjuez', 'Toledo'), ('Aranjuez', 'Ocana'), ('Ocana', 'Alcazar de San Juan'), ('Alcazar de San Juan', 'Villarrobledo'), ('Villarrobledo', 'Albacete'),
@@ -537,7 +561,7 @@ RAIL = [
     ('Palma', 'Inca'), ('Inca', 'Manacor'), ('Ceuta', 'Tetuan'), ('Tangier', 'Arcila'), ('Arcila', 'Alcazarquivir'), ('Alcazarquivir', 'Larache'), ('Melilla', 'Nador'),
     ('Lisbon', 'Santarem'), ('Santarem', 'Coimbra'), ('Coimbra', 'Oporto'), ('Oporto', 'Braga'), ('Coimbra', 'Viseu'), ('Coimbra', 'Guarda'), ('Santarem', 'Elvas'), ('Lisbon', 'Evora'), ('Evora', 'Elvas'),
     ('Evora', 'Beja'), ('Beja', 'Faro'), ('Santarem', 'Castelo Branco'), ('Bayonne', 'Pau'), ('Pau', 'Tarbes'), ('Tarbes', 'Toulouse'), ('Toulouse', 'Carcassonne'), ('Carcassonne', 'Narbonne'),
-    ('Narbonne', 'Perpignan'), ('Bayonne', 'Mont-de-Marsan'), ('Toulouse', 'Foix'), ('Foix', 'Puigcerda'), ('Oran', 'Sidi Bel Abbes'), ('Sidi Bel Abbes', 'Tlemcen'), ('Oran', 'Mostaganem'),
+    ('Narbonne', 'Perpignan'), ('Bayonne', 'Mont-de-Marsan'), ('Toulouse', 'Foix'), ('Oran', 'Sidi Bel Abbes'), ('Sidi Bel Abbes', 'Tlemcen'), ('Oran', 'Mostaganem'),
     ('Oran', 'Orleansville'), ('Orleansville', 'Blida'), ('Blida', 'Algiers'), ('Tlemcen', 'Nemours'),
 ]
 rail_pairs = set()
@@ -548,6 +572,27 @@ for a, b in RAIL:
     rail_pairs.add((a, b) if a < b else (b, a))
 for a, b in sorted(rail_pairs): rail(a, b)
 print(f'  {int((route != NONE).sum())} railroad tiles, {int((improvement != NONE).sum())} improvements')
+# the roads over the Pyrenees through Andorra (Seo de Urgel, Andorra la Vella, the Envalira pass, Ax, Foix) stays open as hills: the
+# one way from Catalonia into France away from the coast (Puigcerda, reachable only from the French side, is left out)
+def pass_line(points):
+    out = []
+    for (lo0, la0), (lo1, la1) in zip(points, points[1:]):
+        (x0, y0), (x1, y1) = proj(lo0, la0), proj(lo1, la1)
+        n = max(1, int(np.hypot(x1 - x0, y1 - y0) / (0.25 * HW)))
+        for i in range(n + 1):
+            h = geo.grid.hex_at(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)
+            if h and (not out or out[-1] != h): out.append(h)
+    return out
+# ... and the road down the Segre (Organya, Oliana, Ponts) that ties Seo de Urgel to Lerida on the Spanish side
+ANDORRA_ROAD = pass_line([(1.46, 42.36), (1.52, 42.51), (1.73, 42.54), (1.84, 42.72), (1.61, 42.97)]) + \
+               pass_line([(1.46, 42.36), (1.33, 42.21), (1.31, 42.07), (1.19, 41.92)])
+opened = 0
+for x, y in ANDORRA_ROAD:
+    if is_land[y, x] and elev[y, x] == 2: elev[y, x] = 1; opened += 1
+print(f'  the Andorra road: {len(ANDORRA_ROAD)} hexes, {opened} mountains made hills')
+# a city still walled in by mountains after the railways have cut their way (the Pyrenees, the Rif) gets a pass: the fewest mountain
+# hexes between it and the main open land of its landmass become hills
+PASSES = mountain_passes(geo, is_land, elev, [(c[0], city_tiles[ci]) for ci, c in enumerate(CITIES)])
 
 # ============================================================== units
 UNITS = ['UNIT_GREAT_WAR_INFANTRY', 'UNIT_RIFLEMAN', 'UNIT_CAVALRY', 'UNIT_ARTILLERY', 'UNIT_MACHINE_GUN', 'UNIT_TRIPLANE', 'UNIT_WWI_BOMBER', 'UNIT_WWI_TANK',
@@ -619,6 +664,11 @@ DEPLOY = [   # (type, owner, lon, lat, promotions, xp, count)
 # every city-state keeps a garrison and a worker in its capital, a garrison in its other towns
 for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES):
     DEPLOY.append(('GREAT_WAR_INFANTRY', 32 + i, lo, la, ['DRILL_1'], 10, 2 if popk >= 150 else 1)); DEPLOY.append(('WORKER', 32 + i, lo, la, [], 0, 1))
+# France and Portugal, neutral: garrisons on the border and in the ports, the Army of Africa's French counterpart in Oran and Algiers
+DEPLOY += [('GREAT_WAR_INFANTRY', FRA, 1.44, 43.60, ['DRILL_1'], 10, 2), ('GREAT_WAR_INFANTRY', FRA, 2.90, 42.70, ['DRILL_1'], 10, 1), ('GREAT_WAR_INFANTRY', FRA, -1.47, 43.49, ['DRILL_1'], 10, 1),
+           ('GREAT_WAR_INFANTRY', FRA, -0.64, 35.70, ['DRILL_1'], 10, 1), ('GREAT_WAR_INFANTRY', FRA, 3.06, 36.75, ['DRILL_1'], 10, 1), ('WORKER', FRA, 1.44, 43.60, [], 0, 1), ('WORKER', FRA, -0.64, 35.70, [], 0, 1),
+           ('GREAT_WAR_INFANTRY', POR, -9.14, 38.72, ['DRILL_1'], 10, 2), ('GREAT_WAR_INFANTRY', POR, -8.61, 41.15, ['DRILL_1'], 10, 1), ('GREAT_WAR_INFANTRY', POR, -7.16, 38.88, ['DRILL_1'], 10, 1),
+           ('WORKER', POR, -9.14, 38.72, [], 0, 1)]
 units = []
 land_occ = set(); naval_occ = set(); civ_occ = set(); air_count = Counter()
 def place_unit(tp, pl, lo, la, promos, xp):
@@ -686,7 +736,7 @@ def supply_of(pl):
             r = res_name(x, y)
             if r in STRATEGIC and owner[y, x] == pl and is_land[y, x] and elev[y, x] != 2: sup[r] += int(resamt[y, x])
     return sup
-for pl in range(NP):
+for pl in WAR_SIDES:   # the neutrals keep what the map gives them
     sup = supply_of(pl)
     for r in ('HORSE', 'COAL', 'OIL'):
         cands = list(DEPOSITS.get(pl, {}).get(r, []))
@@ -724,9 +774,11 @@ PLAYER_POLICIES = {
     CAT: LIBERTY[:5] + HONOR[:2],
     EUZ: TRAD[:4] + HONOR[:2],
     CNT: LIBERTY[:3] + HONOR[:3],
+    FRA: LIBERTY[:3],   # the Third Republic of the Popular Front
+    POR: TRAD[:3],      # the Estado Novo
 }
 POLICIES = sorted({p for v in PLAYER_POLICIES.values() for p in v})
-VICTORIES = ['VICTORY_DOMINATION']
+VICTORIES = []   # no stock victory: ui/Spain1936_Events.lua declares the winner (every original capital of the six war sides; France and Portugal do not count)
 GAMEOPTIONS = ['GAMEOPTION_RAGING_BARBARIANS', 'GAMEOPTION_NO_GOODY_HUTS', 'GAMEOPTION_NO_LEAGUES', 'GAMEOPTION_NO_RELIGION', 'GAMEOPTION_NO_HAPPINESS',
                'GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_DISABLE_START_BIAS', 'GAMEOPTION_NO_SCIENCE', 'GAMEOPTION_POLICY_SAVING']
 
@@ -737,9 +789,12 @@ contact = contact_pairs(P, CS)
 war = sorted((a, b) for a in sorted(NATS) for b in sorted(REPS))
 nat_peace = [(NAT, NORTH)]
 rep_pairs = [(a, b) for a in sorted(REPS) for b in sorted(REPS) if a < b]
+# France and Portugal at locked peace with every other major and every city-state: nobody can declare war on them, nor they on anybody;
+# trade, open borders and embassies stay open to them (a locked peace blocks only war)
+neutral_peace = sorted({(min(a, b), max(a, b)) for a in NEUTRALS for b in range(T) if b != a})
 # contact: all; war: every Nationalist against every Republican side, locked; the two Nationalist armies locked at peace with open borders;
 # the four Republican sides at peace with open borders but not locked: a May Days of their own stays possible
-rel = relbits(contact, T) + relbits(war, T) + relbits(war + nat_peace, T) + relbits(nat_peace + rep_pairs, T) + relbits([], T)
+rel = relbits(contact, T) + relbits(war, T) + relbits(war + nat_peace + neutral_peace, T) + relbits(nat_peace + rep_pairs, T) + relbits([], T)
 influence = bytes(P * 64 * 4)
 visibility = b'\xff' * ((W * H * T + 7) // 8)
 team_data = team_records(T, TECHS)
@@ -749,8 +804,8 @@ plot_data = plot_records(W, H, city_at, tile_units, owner, improvement, route)
 # ============================================================== write map
 write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_QUICK', year=1936,
           description=('25 July 1936. The Spanish Civil War from Galicia to Menorca and from the Pyrenees to the Rif at ~%d km per hex: the Republic, Catalonia, the Basque '
-                       'Country and the CNT-FAI against Franco\'s Army of Africa and Mola\'s Army of the North, with Portugal, Gibraltar, Tangier, Andorra and France as city-states. '
-                       'One turn is one week. Domination only.' % int(round(HW))),
+                       'Country and the CNT-FAI against Franco\'s Army of Africa and Mola\'s Army of the North; France and Portugal neutral at locked peace, Gibraltar, Tangier '
+                       'and Andorra as city-states. One turn is one week. Whoever holds every original capital of the six war sides wins.' % int(round(HW))),
           terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
           tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
           improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
@@ -769,20 +824,22 @@ for fn in UI_FILES:
     if os.path.exists(src): shutil.copy(src, os.path.join(OUT_DIR, fn))
     else: print('  !! missing ui file', fn)
 WONDERS_OFF = [l.strip() for l in open(f'{XMLDIR}/WORLD_WONDERS.txt') if l.strip()]
-PCOL = {'REP': ('#F1C40F', '#5B2A6E'), 'NAT': ('#F1BF00', '#AA151B'), 'NORTH': ('#C8102E', '#F2F2F2'), 'CAT': ('#DA121A', '#FCDD09'), 'EUZ': ('#FFFFFF', '#00843D'), 'CNT': ('#E30613', '#141414')}
-MCOL = ['PLAYERCOLOR_MINOR_LIGHT_GREEN', 'PLAYERCOLOR_MINOR_LIGHT_BLUE', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE', 'PLAYERCOLOR_MINOR_MIDDLE_CYAN', 'PLAYERCOLOR_MINOR_PEACH']
-open(os.path.join(OUT_DIR, 'Spain1936_Rules.xml'), 'w').write(rules_xml('Spain 1936: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; neighbours as city-states; faction colours; European city and unit art for every side.', 1936, 'ESP1936', PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF, civ_style='EUROPEAN'))
+PCOL = {'REP': ('#F1C40F', '#5B2A6E'), 'NAT': ('#F1BF00', '#AA151B'), 'NORTH': ('#C8102E', '#F2F2F2'), 'CAT': ('#DA121A', '#FCDD09'), 'EUZ': ('#FFFFFF', '#00843D'), 'CNT': ('#E30613', '#141414'),
+        'FRA': ('#FFFFFF', '#1F4FA8'), 'POR': ('#FF3B30', '#004D2C')}
+MCOL = ['PLAYERCOLOR_MINOR_LIGHT_BLUE', 'PLAYERCOLOR_MINOR_GOLDENROD', 'PLAYERCOLOR_MINOR_LIGHT_PURPLE']
+open(os.path.join(OUT_DIR, 'Spain1936_Rules.xml'), 'w').write(rules_xml('Spain 1936: no world wonders, no Manhattan Project, no Apollo Program; weekly calendar parked; France and Portugal neutral majors, three city-states; faction colours; European city and unit art for every side.', 1936, 'ESP1936', PCOL, PLAYERS, CITY_STATES, MCOL, WONDERS_OFF, civ_style='EUROPEAN'))
 # --- leader art: static diplomacy scenes, portrait atlas, faction emblem atlases, Dawn of Man images (built by art/build_art.py)
 LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Azana'), ('LEADER_SHAKA', 'CIVILIZATION_ZULU', 'Franco'), ('LEADER_BISMARCK', 'CIVILIZATION_GERMANY', 'Mola'),
-              ('LEADER_POCATELLO', 'CIVILIZATION_SHOSHONE', 'Companys'), ('LEADER_SELASSIE', 'CIVILIZATION_ETHIOPIA', 'Aguirre'), ('LEADER_MONTEZUMA', 'CIVILIZATION_AZTEC', 'Durruti')]
+              ('LEADER_POCATELLO', 'CIVILIZATION_SHOSHONE', 'Companys'), ('LEADER_SELASSIE', 'CIVILIZATION_ETHIOPIA', 'Aguirre'), ('LEADER_MONTEZUMA', 'CIVILIZATION_AZTEC', 'Durruti'),
+              ('LEADER_NAPOLEON', 'CIVILIZATION_FRANCE', 'Blum'), ('LEADER_MARIA_I', 'CIVILIZATION_PORTUGAL', 'Salazar')]
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'ESP1936', 'Spain 1936', 'Spain1936_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Spain1936', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="4">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="5">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a {W}x{H} map of Iberia, the Balearics and Spanish Morocco.</Teaser>
-    <Description>Spain, Portugal, the Balearics, Spanish Morocco and the French border as of 25 July 1936, one week after the rising. The Spanish Republic (Russia donor), the Generalitat of Catalonia (Shoshone), the Basque Country (Ethiopia) and the CNT-FAI columns in Aragon (Aztec) are at permanent war with Franco's Army of Africa and the South (Zulu) and Mola's Army of the North (Germany); the four Republican sides are allies who can still fall out. Portugal, Gibraltar, Tangier, Andorra, France and French North Africa are city-states; fugitives in the sierras are raging barbarians. One turn is one week; dated events bring the airlift, the International Brigades, Soviet aid, the Condor Legion and the Italian CTV, Guadalajara, Teruel, the Ebro and the Casado coup. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Description>Spain, Portugal, the Balearics, Spanish Morocco and the French border as of 25 July 1936, one week after the rising. The Spanish Republic (Russia donor), the Generalitat of Catalonia (Shoshone), the Basque Country (Ethiopia) and the CNT-FAI columns in Aragon (Aztec) are at permanent war with Franco's Army of Africa and the South (Zulu) and Mola's Army of the North (Germany); the four Republican sides are allies who can still fall out. France with French North Africa (Leon Blum) and Portugal (Salazar) are neutral AI players at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders. Gibraltar, Tangier and Andorra are city-states; fugitives in the sierras are raging barbarians. One turn is one week; dated events bring the airlift, the International Brigades, Soviet aid, the Condor Legion and the Italian CTV, Guadalajara, Teruel, the Ebro and the Casado coup. The leaders are historical figures; their dialogue is invented. Whoever holds every original capital of the six war sides wins. Start it from the Mods menu via the scenario button.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Civ5MapImage</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -835,7 +892,7 @@ open(os.path.join(OUT_DIR, 'Spain1936.modinfo'), 'w').write(MODINFO)
 S = 10
 preview = HexPreview(W, H, S, (10, 30, 70)); img, d = preview.img, preview.draw
 TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (170, 170, 150), SNOW: (240, 240, 240), COAST: (70, 140, 210), OCEAN: (20, 60, 130)}
-OCOL = {REP: (150, 60, 170), NAT: (200, 30, 40), NORTH: (235, 235, 235), CAT: (250, 215, 30), EUZ: (20, 150, 70), CNT: (25, 25, 25), BARB: (0, 0, 0)}
+OCOL = {REP: (150, 60, 170), NAT: (200, 30, 40), NORTH: (235, 235, 235), CAT: (250, 215, 30), EUZ: (20, 150, 70), CNT: (25, 25, 25), FRA: (60, 100, 200), POR: (0, 95, 60), BARB: (0, 0, 0)}
 pcenter, pcorners = preview.pcenter, preview.pcorners
 for y in range(H):
     for x in range(W):

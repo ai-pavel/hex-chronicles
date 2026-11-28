@@ -8,8 +8,8 @@
 "owner": 0
 },
 "Paraguari": {
-"x": 24,
-"y": 65,
+"x": 25,
+"y": 64,
 "owner": 0
 },
 "Villa Franca": {
@@ -19,7 +19,7 @@
 },
 "Humaita": {
 "x": 19,
-"y": 57,
+"y": 56,
 "owner": 0
 },
 "San Juan Bautista": {
@@ -42,9 +42,14 @@
 "y": 65,
 "owner": 0
 },
+"Piribebuy": {
+"x": 27,
+"y": 69,
+"owner": 0
+},
 "San Estanislao": {
-"x": 29,
-"y": 72,
+"x": 28,
+"y": 73,
 "owner": 0
 },
 "San Pedro": {
@@ -78,13 +83,13 @@
 "owner": 1
 },
 "Albuquerque": {
-"x": 24,
-"y": 105,
+"x": 23,
+"y": 103,
 "owner": 1
 },
 "Forte de Coimbra": {
-"x": 21,
-"y": 103,
+"x": 20,
+"y": 102,
 "owner": 1
 },
 "Miranda": {
@@ -99,7 +104,7 @@
 },
 "Dourados": {
 "x": 31,
-"y": 88,
+"y": 89,
 "owner": 1
 },
 "Coxim": {
@@ -137,9 +142,14 @@
 "y": 38,
 "owner": 1
 },
+"Pelotas": {
+"x": 49,
+"y": 28,
+"owner": 1
+},
 "Rio Grande": {
-"x": 48,
-"y": 25,
+"x": 49,
+"y": 24,
 "owner": 1
 },
 "Jaguarao": {
@@ -252,24 +262,14 @@
 "y": 7,
 "owner": 4
 },
-"San Jose": {
-"x": 27,
-"y": 11,
-"owner": 4
-},
 "Colonia": {
-"x": 23,
+"x": 24,
 "y": 10,
-"owner": 4
-},
-"Carmelo": {
-"x": 20,
-"y": 12,
 "owner": 4
 },
 "Mercedes": {
 "x": 20,
-"y": 17,
+"y": 16,
 "owner": 4
 },
 "Paysandu": {
@@ -278,7 +278,7 @@
 "owner": 4
 },
 "Minas": {
-"x": 34,
+"x": 33,
 "y": 10,
 "owner": 4
 },
@@ -359,6 +359,11 @@
 },
 "Santa Fe": {
 "x": 8,
+"y": 26,
+"owner": 2
+},
+"Parana": {
+"x": 11,
 "y": 27,
 "owner": 2
 },
@@ -373,18 +378,13 @@
 "owner": 2
 },
 "Gualeguaychu": {
-"x": 18,
-"y": 19,
+"x": 19,
+"y": 20,
 "owner": 2
 },
 "Villaguay": {
 "x": 17,
 "y": 26,
-"owner": 2
-},
-"Federacion": {
-"x": 21,
-"y": 32,
 "owner": 2
 },
 "La Paz": {
@@ -404,12 +404,12 @@
 },
 "Saladas": {
 "x": 18,
-"y": 49,
+"y": 48,
 "owner": 2
 },
 "Corrientes": {
 "x": 18,
-"y": 54,
+"y": 52,
 "owner": 2
 },
 "Ituzaingo": {

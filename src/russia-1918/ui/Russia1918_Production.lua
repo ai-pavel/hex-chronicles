@@ -2,7 +2,8 @@
 -- Russia 1918 turn-1 setup.
 --  * production: every city gets a 1918-era unit in its queue, the side's own unique where it has one of that class
 --  * unit names: the stock type stays, the unit carries its historical designation
---  * diplomacy: the three White governments are friends; everybody else dislikes the Reds
+--  * diplomacy: the three White governments are friends; the Reds and Ukraine dislike each other; Poland and the Ottoman Empire
+--    stay neutral (their peace with everybody is locked by the map, and nothing here touches it)
 --  * stance: the human player's units start fortified
 --  * calendar: one turn = one week from 1 June 1918, drawn over the top panel
 --  * research stays off: a tech that arrives anyway is taken back
@@ -14,6 +15,7 @@ local kQueues = {
 	CIVILIZATION_ENGLAND  = { "UNIT_GREAT_WAR_INFANTRY", "UNIT_ARTILLERY", "UNIT_RIFLEMAN", "UNIT_GATLINGGUN", "UNIT_GREAT_WAR_INFANTRY" },
 	CIVILIZATION_ETHIOPIA = { "UNIT_RIFLEMAN", "UNIT_GREAT_WAR_INFANTRY", "UNIT_LANCER", "UNIT_ARTILLERY", "UNIT_RIFLEMAN", "UNIT_GATLINGGUN" },
 	CIVILIZATION_POLAND   = { "UNIT_GREAT_WAR_INFANTRY", "UNIT_LANCER", "UNIT_RIFLEMAN", "UNIT_ARTILLERY", "UNIT_GREAT_WAR_INFANTRY", "UNIT_GATLINGGUN" },
+	CIVILIZATION_OTTOMAN  = { "UNIT_GREAT_WAR_INFANTRY", "UNIT_RIFLEMAN", "UNIT_ARTILLERY", "UNIT_LANCER", "UNIT_GATLINGGUN", "UNIT_WORKER" },
 }
 local kFallback = { "UNIT_RIFLEMAN", "UNIT_GREAT_WAR_INFANTRY", "UNIT_ARTILLERY", "UNIT_WORKER" }
 local function CivOf(pPlayer)
@@ -87,6 +89,9 @@ local kUnitNames = {
 		UNIT_GATLINGGUN = "Machine-gun Company", UNIT_IRONCLAD = "Black Sea Gunboat", UNIT_WORKER = "Labour Company", UNIT_CARAVAN = "Grain Train" },
 	CIVILIZATION_POLAND = { UNIT_GREAT_WAR_INFANTRY = "Legion Infantry", UNIT_RIFLEMAN = "POW Militia", UNIT_CAVALRY = "Uhlan Regiment", UNIT_LANCER = "Uhlan Regiment", UNIT_ARTILLERY = "Field Artillery Battery",
 		UNIT_GATLINGGUN = "Machine-gun Company", UNIT_TRIPLANE = "Kosciuszko Squadron", UNIT_WWI_TANK = "Renault FT", UNIT_WORKER = "Labour Company", UNIT_CARAVAN = "Supply Train" },
+	CIVILIZATION_OTTOMAN = { UNIT_GREAT_WAR_INFANTRY = "Third Army Division", UNIT_RIFLEMAN = "Gendarmerie Battalion", UNIT_CAVALRY = "Cavalry Regiment", UNIT_LANCER = "Cavalry Regiment",
+		UNIT_ARTILLERY = "Field Battery", UNIT_GATLINGGUN = "Machine-gun Company", UNIT_TRIPLANE = "Ottoman Air Squadron", UNIT_IRONCLAD = "Gunboat", UNIT_DESTROYER = "Destroyer",
+		UNIT_WORKER = "Labour Battalion", UNIT_CARAVAN = "Camel Train", UNIT_CARGO_SHIP = "Merchant Ship" },
 }
 -- special cases picked by promotion: German garrisons in Ukraine (Cover I) and the Czechoslovak Legion in Siberia (Drill I + Shock I)
 local function SpecialName(civType, unit, ut)
@@ -154,9 +159,9 @@ local function SetupStance()
 end
 local function SetupDiplomacy()
 	local red = FindPlayer("CIVILIZATION_RUSSIA"); local south = FindPlayer("CIVILIZATION_GERMANY"); local sib = FindPlayer("CIVILIZATION_SHOSHONE")
-	local north = FindPlayer("CIVILIZATION_ENGLAND"); local ukr = FindPlayer("CIVILIZATION_ETHIOPIA"); local pol = FindPlayer("CIVILIZATION_POLAND")
+	local north = FindPlayer("CIVILIZATION_ENGLAND"); local ukr = FindPlayer("CIVILIZATION_ETHIOPIA")
 	Friends(south, sib); Friends(south, north); Friends(sib, north)
-	Hostile(red, ukr); Hostile(red, pol)
+	Hostile(red, ukr)
 	print("Russia 1918: diplomacy applied")
 end
 

@@ -44,7 +44,7 @@
       "slug": "russia-1918",
       "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3822536953",
       "period": "1 June 1918 · one turn = one week",
-      "teaser": "The Russian Civil War from East Prussia to Irkutsk: Reds, three White governments, Ukraine and Poland, thirteen border city-states and thirty-six dated events.",
+      "teaser": "The Russian Civil War from East Prussia to Irkutsk: Reds, three White governments and Ukraine, with Poland and the Ottoman Empire neutral, eleven border city-states and thirty-three dated events.",
       "map": {"countries": ["RUS", "BLR", "UKR", "MDA", "POL", "LTU", "LVA", "EST", "FIN", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"],
               "regions": [["RUS", "Crimea"], ["RUS", "Sevastopol"]], "box": [18, 37.5, 106, 70.5]}
     },

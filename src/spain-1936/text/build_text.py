@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate Spain1936_Text.xml: Language_en_US + Language_RU_RU overrides for the six sides, the six city-states, the events and the calendar."""
+"""Generate Spain1936_Text.xml: Language_en_US + Language_RU_RU overrides for the six sides, the two neutral neighbours (France and Portugal),
+the three city-states, the events and the calendar; and Spain1936_Uniques.sql (the unique units and buildings, the scenario rules and the
+city lists of France and Portugal)."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES
+from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES, RU_CITY_LISTS
 import uniques
 from events_text import EVENTS
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import scenario_rules  # noqa: E402
@@ -163,17 +165,72 @@ F['CNT'] = dict(prefix='TXT_KEY_LEADER_MONTEZUMA_', leader_key='TXT_KEY_LEADER_M
         'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "The revolution pays nobody."],
         'TRADE_NEEDMORE': ["Not enough.", "Add something.", "More."],
     })
-CS_EN = {'PORTUGAL': ('Portugal', 'Lisbon'), 'GIBRALTAR': ('Gibraltar (British)', 'Gibraltar'), 'TANGIER': ('Tangier International Zone', 'Tangier'), 'ANDORRA': ('Andorra', 'Andorra la Vella'),
-         'FRANCE': ('France', 'Perpignan'), 'NAFRICA': ('French North Africa', 'Oran')}
+F['FRA'] = dict(prefix='TXT_KEY_LEADER_NAPOLEON_', leader_key='TXT_KEY_LEADER_NAPOLEON', civ='FRANCE', trait_key='TXT_KEY_TRAIT_ENHANCED_CULTURE',
+    leader='Leon Blum', civ_long='French Republic', civ_short='France', adj='French', trait_short='Non-Intervention',
+    trait='Museum and World Wonder theming bonuses are doubled in the capital. France stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side.',
+    dawn="Prime Minister Blum, your Popular Front government is seven weeks old. The Spanish Republic, a Popular Front like yours, has asked Paris for aircraft and guns, and you were inclined to send them; but the Radicals in your own cabinet, the right-wing press and the British government warn that intervention could split France and spread the war to Europe." + NL + "Keep France out of the war. Your border at Perpignan and Hendaye, and your ports in Algeria, are the gates through which arms, volunteers and refugees will pass, or not. Trade with whom you will; nobody can make you fight.",
+    pedia="Andre Leon Blum (1872-1950), a literary critic and jurist, led the French Socialist Party (SFIO) from the 1920s. After the Popular Front won the elections of May 1936 he became the first socialist and the first Jewish prime minister of France, in June 1936; his government brought in paid holidays and the forty-hour week." + NL + "In July 1936 he first meant to sell arms to the Spanish Republic, then, under pressure at home and from London, proposed the Non-Intervention Agreement of August 1936, while allowing some aid through a 'relaxed' non-intervention. He fell in June 1937 and led a second, brief government in March and April 1938. Tried by Vichy at Riom and held at Buchenwald and Dachau, he survived the war, headed a provisional government in the winter of 1946-1947, and died in 1950.",
+    lines={
+        'FIRSTGREETING': ["Leon Blum, President of the Council of the French Republic.", "Welcome. France wishes the Spanish people peace, and stays out of their war.", "The French government receives you. Let us speak as neighbours."],
+        'GREETING': ["Yes?", "What can France do for you?", "I am listening."],
+        'GOODBYE': ["Good day.", "Au revoir.", "Until the next time."],
+        'DECLAREWAR': ["France regrets it deeply.", "So be it, though France wanted none of this.", "Very well."],
+        'ATTACKED': ["You attack France? Europe will not forgive it.", "This is madness.", "France will defend itself.", "We will remember this."],
+        'DEFEATED': ["France has fallen before, and risen.", "Take what you will. The Republic endures.", "So it ends."],
+        'WINWAR': ["Peace, at last.", "France has defended itself. Now peace."],
+        'LOSEWAR': ["Peace. France wants nothing else.", "Agreed.", "Very well."],
+        'TRADE_YES': ["Agreed.", "Yes.", "Done."],
+        'TRADE_NO': ["No.", "France cannot accept that.", "Unacceptable."],
+        'TRADEREQUEST': ["A proposal from Paris.", "Consider this, as a neighbour.", "An offer."],
+        'DEMANDTRIBUTE': ["France asks for a contribution.", "Pay, and remain on good terms.", "You will provide this."],
+        'LETSHEARIT': ["Go on.", "I am listening.", "Speak."],
+        'AGREE_SHORT': ["Agreed.", "Yes.", "Very well."],
+        'DISAGREE_SHORT': ["No.", "Out of the question.", "Refused."],
+        'WARBLUFF': ["France does not answer threats.", "Careful.", "You would regret it."],
+        'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "France pays nobody."],
+        'TRADE_NEEDMORE': ["Not enough.", "Add something.", "More."],
+    })
+F['POR'] = dict(prefix='TXT_KEY_LEADER_MARIA_I_', leader_key='TXT_KEY_LEADER_MARIA_I', civ='PORTUGAL', trait_key='TXT_KEY_TRAIT_EXTRA_TRADE',
+    leader='Antonio de Oliveira Salazar', civ_long='Portuguese Republic', civ_short='Portugal', adj='Portuguese', trait_short='Estado Novo',
+    trait='Resource diversity grants twice as much [ICON_GOLD] Gold in Trade Routes. Portugal stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side.',
+    dawn="Doctor Salazar, across the border Spain is at war with itself. The generals who rose against the Popular Front are your natural friends, and a red Spain on your frontier would be a danger to the Estado Novo; but Britain, Portugal's oldest ally, wants the war contained, and Portugal is too small to take risks." + NL + "Keep Portugal out of the war. Your railways and your ports can serve whom you choose, and your volunteers may go where they wish; your army stays at home. Nobody can make you fight.",
+    pedia="Antonio de Oliveira Salazar (1889-1970), a professor of economics at Coimbra, became minister of finance of the military dictatorship in 1928 and President of the Council of Ministers in 1932. The constitution of 1933 made Portugal the Estado Novo, an authoritarian, Catholic and corporatist state that he ruled for thirty-six years." + NL + "In the Spanish war he favoured the Nationalists: supplies crossed Portugal, Republican refugees were turned back, and several thousand Portuguese volunteers, the Viriatos, fought for Franco, while Portugal sat on the Non-Intervention Committee. He recognised Franco's government in May 1938 and signed the Iberian Pact with him in March 1939. He kept Portugal neutral in the Second World War, was disabled by a stroke in 1968 and died in 1970.",
+    lines={
+        'FIRSTGREETING': ["Salazar, President of the Council of Ministers of the Portuguese Republic.", "Welcome to Lisbon. Portugal watches the war in Spain closely, and stays out of it.", "The Portuguese government receives you."],
+        'GREETING': ["Yes?", "Speak.", "What brings you to Lisbon?"],
+        'GOODBYE': ["Good day.", "Adeus.", "Until the next time."],
+        'DECLAREWAR': ["Portugal regrets it.", "So be it.", "Very well. Portugal will defend itself."],
+        'ATTACKED': ["You attack Portugal? Our ally in London will hear of it.", "This is a grave mistake.", "Portugal will defend itself.", "We will remember this."],
+        'DEFEATED': ["Portugal has lost before, and endured.", "Take what you will. Portugal remains.", "So it ends."],
+        'WINWAR': ["Order is restored.", "Peace, at last."],
+        'LOSEWAR': ["Peace. Portugal wants nothing else.", "Agreed.", "Very well."],
+        'TRADE_YES': ["Agreed.", "Yes.", "Done."],
+        'TRADE_NO': ["No.", "Portugal cannot accept that.", "Unacceptable."],
+        'TRADEREQUEST': ["A proposal from Lisbon.", "Consider this.", "An offer."],
+        'DEMANDTRIBUTE': ["Portugal asks for a contribution.", "Pay, and remain on good terms.", "You will provide this."],
+        'LETSHEARIT': ["Go on.", "I am listening.", "Speak."],
+        'AGREE_SHORT': ["Agreed.", "Yes.", "Very well."],
+        'DISAGREE_SHORT': ["No.", "Out of the question.", "Refused."],
+        'WARBLUFF': ["Portugal does not answer threats.", "Careful.", "You would regret it."],
+        'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "Portugal pays nobody."],
+        'TRADE_NEEDMORE': ["Not enough.", "Add something.", "More."],
+    })
+# the city lists of the two neutrals: their towns on the map (they found no new cities; the lists name what the game would)
+CITY_LISTS = {'FRA': ['Toulouse', 'Perpignan', 'Bayonne', 'Pau', 'Tarbes', 'Carcassonne', 'Narbonne', 'Foix', 'Mont-de-Marsan', 'Oran', 'Algiers', 'Tlemcen',
+                      'Sidi Bel Abbes', 'Mostaganem', 'Orleansville', 'Blida', 'Ouezzane', 'Nemours'],
+              'POR': ['Lisbon', 'Oporto', 'Coimbra', 'Evora', 'Faro', 'Braga', 'Guarda', 'Elvas', 'Santarem', 'Viseu', 'Braganca', 'Beja', 'Castelo Branco']}
+CS_EN = {'GIBRALTAR': ('Gibraltar (British)', 'Gibraltar'), 'TANGIER': ('Tangier International Zone', 'Tangier'), 'ANDORRA': ('Andorra', 'Andorra la Vella')}
 MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 EXTRA_EN = {'TXT_KEY_ESP1936_SIDE_REP': 'Spanish Republic', 'TXT_KEY_ESP1936_SIDE_NAT': 'Nationalists', 'TXT_KEY_ESP1936_SIDE_NORTH': 'Army of the North', 'TXT_KEY_ESP1936_SIDE_CAT': 'Catalonia',
             'TXT_KEY_ESP1936_SIDE_EUZ': 'Basque Country', 'TXT_KEY_ESP1936_SIDE_CNT': 'CNT-FAI', 'TXT_KEY_ESP1936_SIDE_BARB': 'Fugitives and insurgents',
+            'TXT_KEY_ESP1936_SIDE_FRA': 'France', 'TXT_KEY_ESP1936_SIDE_POR': 'Portugal',
             'TXT_KEY_ESP1936_WEEK': 'Week {1_Num}', 'TXT_KEY_ESP1936_WEEK_TT': 'Week {1_Num} of the Civil War, counted from 25 July 1936'}
 EXTRA_EN.update({f'TXT_KEY_ESP1936_MONTH_{i + 1}': m for i, m in enumerate(MONTHS_EN)})
 MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
-def emit(lang, FF, CS, EXTRA):
+def emit(lang, FF, CS, EXTRA, CITIES):
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    # the game font draws an apostrophe as a double mark, so the texts go into the game without apostrophes
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text.replace(chr(39), "").replace(chr(8217), ""), quote=False).replace(chr(34), "&quot;")}" />')
     for k, f in FF.items():
         c = F[k]['civ']; prefix = F[k]['prefix']; leader_key = F[k]['leader_key']; trait_key = F[k]['trait_key']
         rep(leader_key, f['leader']); rep(leader_key + '_PEDIA', f['pedia'])
@@ -187,6 +244,8 @@ def emit(lang, FF, CS, EXTRA):
             if parts[-1].isdigit(): base, n = parts[0], int(parts[1]) - 1
             else: n = {'_NEUTRAL': 0, '_HAPPY': 1, '_ANGRY': 2}.get(mood, 0)
             if base in f['lines']: lines = f['lines'][base]; rep(key, lines[n % len(lines)])
+    for k, names in CITIES.items():
+        for i, n in enumerate(names): rep(f'TXT_KEY_CITY_NAME_ESP1936_{k}_{i}', n)
     for key, (state, city) in CS.items():
         rep(f'TXT_KEY_CITYSTATE_ESP1936_{key}', state); rep(f'TXT_KEY_CITY_ESP1936_{key}', city)
     for eid, (t_en, x_en, t_ru, x_ru) in EVENTS.items():
@@ -199,11 +258,16 @@ def emit(lang, FF, CS, EXTRA):
         rep(f'TXT_KEY_{t}', name); rep(f'TXT_KEY_{t}_HELP', help_); rep(f'TXT_KEY_{t}_STRATEGY', strategy); rep(f'TXT_KEY_CIV5_ESP1936_{u["key"]}_TEXT', pedia)
     return rows
 if __name__ == '__main__':
-    rows_en = emit('en', F, CS_EN, EXTRA_EN); rows_ru = emit('ru', RU, RU_CS, RU_EXTRA)
+    assert all(len(RU_CITY_LISTS[k]) == len(v) for k, v in CITY_LISTS.items())
+    rows_en = emit('en', F, CS_EN, EXTRA_EN, CITY_LISTS); rows_ru = emit('ru', RU, RU_CS, RU_EXTRA, RU_CITY_LISTS)
     xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Spain 1936: leader, civilization, city-state and event text (EN + RU). -->\n<GameData>\n  <Language_en_US>\n' + '\n'.join(rows_en) +
            '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
     open(OUT, 'w', encoding='utf-8').write(xml)
     print('wrote', OUT, len(rows_en), 'EN +', len(rows_ru), 'RU rows')
     sql_out = os.path.join(HERE, '..', 'ui', 'Spain1936_Uniques.sql')
-    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql())
+    city_sql = ['', '-- the city lists of France and Portugal: their towns on the map']
+    for k, names in CITY_LISTS.items():
+        civ = 'CIVILIZATION_' + F[k]['civ']; city_sql.append(f"DELETE FROM Civilization_CityNames WHERE CivilizationType = '{civ}';")
+        city_sql += [f"INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('{civ}', 'TXT_KEY_CITY_NAME_ESP1936_{k}_{i}');" for i in range(len(names))]
+    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql() + '\n'.join(city_sql) + '\n')
     print('wrote', sql_out, len(uniques.UNITS), 'units +', len(uniques.BUILDINGS), 'buildings')

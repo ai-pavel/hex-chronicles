@@ -3,7 +3,8 @@
 --  * buildings: the stock buildings the map places become each side's own of the same class
 --  * production: every city gets a 1936-era unit in its queue
 --  * unit names: the stock type stays, the unit carries its historical designation
---  * diplomacy: the four Republican sides are friends, so are the two Nationalist armies
+--  * diplomacy: the four Republican sides are friends, so are the two Nationalist armies; France and Portugal stay neutral
+--    (their peace with everybody is locked by the map, and nothing here touches it)
 --  * stance: the human player's units start fortified
 --  * calendar: one turn = one week from 25 July 1936, drawn over the top panel
 --  * research stays off: a tech that arrives anyway is taken back
@@ -93,6 +94,13 @@ local kUnitNames = {
 		UNIT_IRONCLAD = "Armed Trawler", UNIT_DESTROYER = "Destroyer", UNIT_WORKER = "Iron Ring Workers", UNIT_CARAVAN = "Supply Lorries", UNIT_CARGO_SHIP = "Supply Ship" },
 	CIVILIZATION_AZTEC = { UNIT_GREAT_WAR_INFANTRY = "Confederal Division", UNIT_RIFLEMAN = "Confederal Column", UNIT_ARTILLERY = "Field Battery", UNIT_MACHINE_GUN = "Machine-gun Section",
 		UNIT_ANTI_AIRCRAFT_GUN = "Anti-aircraft Battery", UNIT_WWI_TANK = "Tiznao Armoured Lorry", UNIT_TRIPLANE = "Militia Air Squadron", UNIT_WORKER = "Collective Workers", UNIT_CARAVAN = "Supply Lorries" },
+	-- the neutrals
+	CIVILIZATION_FRANCE = { UNIT_GREAT_WAR_INFANTRY = "French Army", UNIT_RIFLEMAN = "Garde Mobile", UNIT_CAVALRY = "Spahis", UNIT_ARTILLERY = "Field Battery",
+		UNIT_MACHINE_GUN = "Machine-gun Company", UNIT_ANTI_AIRCRAFT_GUN = "Anti-aircraft Battery", UNIT_TRIPLANE = "Dewoitine D.510", UNIT_WWI_BOMBER = "Potez 540",
+		UNIT_WWI_TANK = "Renault R35", UNIT_DESTROYER = "Destroyer", UNIT_WORKER = "Engineers", UNIT_CARAVAN = "Supply Lorries", UNIT_CARGO_SHIP = "Merchant Ship" },
+	CIVILIZATION_PORTUGAL = { UNIT_GREAT_WAR_INFANTRY = "Portuguese Army", UNIT_RIFLEMAN = "Portuguese Legion", UNIT_CAVALRY = "Cavalry Regiment", UNIT_ARTILLERY = "Field Battery",
+		UNIT_MACHINE_GUN = "Machine-gun Company", UNIT_ANTI_AIRCRAFT_GUN = "Anti-aircraft Battery", UNIT_TRIPLANE = "Portuguese Air Squadron", UNIT_WWI_BOMBER = "Bomber Squadron",
+		UNIT_DESTROYER = "Vouga-class Destroyer", UNIT_WORKER = "Engineers", UNIT_CARAVAN = "Supply Lorries", UNIT_CARGO_SHIP = "Merchant Ship" },
 }
 -- special cases picked by promotion: the Spanish Legion (Drill I + Shock I), the Regulares and the requetes (Shock I), the Assault Guards
 -- and the besieged garrisons (Drill I + Cover I), the confederal columns (Shock I + March)
@@ -242,7 +250,7 @@ local function SetupBuildings()
 			end
 		end
 	end
-	print("Spain 1936: " .. n .. " buildings swapped for their owners' own")
+	print("Spain 1936: " .. n .. " buildings swapped for their owners own")
 end
 
 ----------------------------------------------------------------

@@ -1,7 +1,7 @@
 ----------------------------------------------------------------
 -- Spain 1936 scenario load screen
 -- Modelled on Firaxis' scenario load screens (Korea / Civil War):
--- picks the scenario map, locks the civ list to the six sides,
+-- picks the scenario map, locks the civ list to the six war sides (France and Portugal stay AI),
 -- lets the player choose a side and a difficulty, and starts the game.
 ----------------------------------------------------------------
 include( "IconSupport" );
@@ -221,7 +221,7 @@ function SetPlayerIndex(playerIndex)
 			Controls["B"..buttonNum]:SetHide(false);
 			Controls["BF"..buttonNum]:SetHide(false);
 		end
-		Controls.Quote:SetText( "Spain, 25 July 1936, one week after the rising. The Republic, Catalonia, the Basque Country and the anarchist columns against Franco's Army of Africa and Mola's Army of the North, with Portugal, Gibraltar, Tangier, Andorra, France and French North Africa as city-states and fugitives in the sierras. One turn is one week. Only domination ends the war." );
+		Controls.Quote:SetText( "Spain, 25 July 1936, one week after the rising. The Republic, Catalonia, the Basque Country and the anarchist columns against Francos Army of Africa and Molas Army of the North, with France and Portugal neutral, Gibraltar, Tangier and Andorra as city-states and fugitives in the sierras. One turn is one week. The side that holds every capital of the war wins." );
 	end
 	Controls.MainStack:CalculateSize();
 	Controls.MainStack:ReprocessAnchoring();

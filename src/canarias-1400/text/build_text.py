@@ -213,7 +213,8 @@ MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
 
 def emit(lang, FF, WONDERS, EXTRA):
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    # the game font draws an apostrophe as a double mark, so the texts go into the game without apostrophes
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text.replace(chr(39), "").replace(chr(8217), ""), quote=False).replace(chr(34), "&quot;")}" />')
     for k, f in FF.items():
         c = DONOR[k]['civ']; prefix = DONOR[k]['prefix']; leader_key = DONOR[k]['leader_key']; trait_key = DONOR[k]['trait_key']
         rep(leader_key, f['leader']); rep(leader_key + '_PEDIA', f['pedia'])

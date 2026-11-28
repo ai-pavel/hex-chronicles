@@ -68,18 +68,41 @@ The scripts look for the game in the default macOS Steam location. Otherwise set
 `CIV5_MODS` to its `MODS` folder. `HEX_DATA` and `HEX_XML` move `data/` and `data/xml/`. The hex-sampling caches in `data/cache/` are
 reset with `RU_NOCACHE` or `ES_NOCACHE`.
 
-### Commands
+### Build
+
+One script builds a scenario end to end and shows each step with its time:
 
 ```
-python3 tools/fetch_data.py && python3 tools/extract_game_xml.py   # inputs
-python3 tools/city_spacing.py --check                              # cities at least 3 hexes apart
-python3 tools/pack_civ5mod.py src/<mod>                            # -> dist/<Mod> (v N).civ5mod
+python3 tools/build.py russia-1918                # art, text, map, Lua check, city spacing, package, copy into MODS
+python3 tools/build.py spain-1936 russia-1918     # several in a row; `all` builds every scenario
+```
+
+```
+russia-1918: 7 steps (log: dist/logs/russia-1918.log)
+  [1/7] art        12.3s  ok
+  [2/7] text        0.1s  ok
+  [3/7] map         3.6s  ok
+  ...
+russia-1918: done in 20s
+```
+
+It runs only the steps a scenario has: `art/build_art.py`, `text/build_text.py`, the map generator `gen_*.py` (which also copies `ui/`
+and the art into `mod/` and writes the `.modinfo`), `luac -p` on `ui/*.lua`, `tools/city_spacing.py --check` (at least 4 hexes between
+any two cities), `tools/pack_civ5mod.py` (`dist/<Mod> (v N).civ5mod`), and the copy of `mod/<Mod> (v N)` into `MODS` (older versions of
+the mod there are removed). Options: `--no-art` skips the slow art step, `--screens` also redraws the publishing images
+(`publish/make_screens.py`), `--no-install` leaves `MODS` alone. Each step's output goes to `dist/logs/<mod>.log`; on a failure the
+build stops and shows the log's last lines.
+
+Other commands:
+
+```
+python3 tools/fetch_data.py && python3 tools/extract_game_xml.py   # inputs (data/, data/xml/)
 python3 site/build_site.py [--deploy]                              # -> site/out/public, GitLab Pages
 ```
 
 ### Install
 
-Copy `src/<mod>/mod/<Name> (v N)` into `MODS`:
+`tools/build.py` installs the mod it builds. By hand: copy `src/<mod>/mod/<Name> (v N)` into `MODS`:
 - macOS: `~/Library/Application Support/Sid Meier's Civilization 5/MODS/`
 - Windows: `Documents\My Games\Sid Meier's Civilization 5\MODS\`
 
@@ -94,7 +117,8 @@ are in `src/<mod>/publish/PUBLISH.md`. The site's mod list, map regions and Work
 
 - Set `LoggingEnabled`, `MessageLog` and `ValidateGameDatabase` to 1 in `config.ini`. The logs are then written to `Logs/` next to `MODS`.
 - Every new unit needs a `UnitGameplay2DScripts` row, or the game crashes when the unit is selected.
-- Keep maps at most 160 hexes wide. A 196 x 101 map crashed the game at start.
+- Keep maps at most 160 hexes wide. A 196 x 101 map crashed the game at start, and a 160 x 114 map (18,240 hexes) hung while loading;
+  160 x 104 and 121 x 86 load.
 - To remove techs, set the `Disable` column. Deleting rows breaks references.
 
 ## License

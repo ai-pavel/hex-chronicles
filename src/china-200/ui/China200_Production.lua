@@ -5,7 +5,7 @@
 --  * production: every city gets a Classical unit in its queue
 --  * unit names: the stock type stays, the unit carries a name of the period; the four leaders who led armies in 200 are their sides'
 --    Great Generals
---  * diplomacy: Yuan Shao and Liu Biao are friends; Han Sui is Ma Teng's ally, the Wuhuan and the Southern Xiongnu lean to Yuan Shao
+--  * diplomacy: Yuan Shao and Liu Biao are friends; Han Sui is Ma Teng's ally, the Southern Xiongnu lean to Yuan Shao
 --  * stance: the human player's units start fortified
 --  * calendar: one turn = one year from Jian'an 5 (200), drawn over the top panel
 --  * research stays off: a tech that arrives anyway is taken back
@@ -142,7 +142,6 @@ local function SetupDiplomacy()
 	local yuan = FindPlayer("CIVILIZATION_GREECE"); local biao = FindPlayer("CIVILIZATION_SIAM"); local ma = FindPlayer("CIVILIZATION_MONGOL")
 	Friends(yuan, biao)                 -- nominal allies against Cao Cao
 	CsFriend("HANSUI", ma, 60)          -- Han Sui and Ma Teng, reconciled by Zhong Yao
-	CsFriend("WUHUAN", yuan, 40)        -- Tadun, named shanyu by Yuan Shao
 	CsFriend("XIONGNU", yuan, 30)       -- Huchuquan, who will serve Gao Gan in 202
 	print("China 200: diplomacy applied")
 end

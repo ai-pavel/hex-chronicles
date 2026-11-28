@@ -44,7 +44,8 @@ WONDERS = [  # feature text key, EN, RU
  ('TXT_KEY_FEATURE_GEYSER', "Torg's Altar", 'Алтарь Торга')]
 def rows_for(lang):
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    # the game font draws an apostrophe as a double mark, so the texts go into the game without apostrophes
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text.replace(chr(39), "").replace(chr(8217), ""), quote=False).replace(chr(34), "&quot;")}" />')
     for civ, n in NATIONS.items():
         t = n[lang]
         rep(f'TXT_KEY_CIV_{civ}_DESC', t['long']); rep(f'TXT_KEY_CIV_{civ}_SHORT_DESC', t['name']); rep(f'TXT_KEY_CIV_{civ}_ADJECTIVE', t['adj'])

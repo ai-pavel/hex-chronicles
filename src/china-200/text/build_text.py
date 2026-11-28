@@ -121,9 +121,7 @@ F['ZHANG'] = dict(prefix='TXT_KEY_LEADER_SELASSIE_', leader_key='TXT_KEY_LEADER_
     })
 for f in F.values(): f['lines'] = dict(COMMON, **f['lines'])
 # the city-states: (state, capital) EN; RU_CS in ru.py
-CS = {'LIAODONG': ('Liaodong (Gongsun Du)', 'Xiangping'), 'WUHUAN': ('Wuhuan (Tadun)', 'Liucheng'), 'XIONGNU': ('Southern Xiongnu (Huchuquan)', 'Pingyang'),
-      'HANSUI': ('Han Sui', 'Jincheng'), 'SONGJIAN': ('Song Jian', 'Fuhan'), 'QIANG': ('Qiang of Huangzhong', 'Xiping'), 'HEXI': ('Hexi Commanderies', 'Guzang'),
-      'NANZHONG': ('Nanzhong (the Yong clan)', 'Dianchi'), 'JIAOZHOU': ('Jiaozhou (Shi Xie)', 'Luy Lau')}
+CS = {'XIONGNU': ('Southern Xiongnu (Huchuquan)', 'Pingyang'), 'HANSUI': ('Han Sui', 'Jincheng'), 'SONGJIAN': ('Song Jian', 'Fuhan')}
 EXTRA_EN = {'TXT_KEY_C200_SIDE_CAO': 'Han Court', 'TXT_KEY_C200_SIDE_YUAN': 'Hebei', 'TXT_KEY_C200_SIDE_SUN': 'Jiangdong', 'TXT_KEY_C200_SIDE_LIUBIAO': 'Jing',
             'TXT_KEY_C200_SIDE_LIUZHANG': 'Yi', 'TXT_KEY_C200_SIDE_MA': 'Xiliang', 'TXT_KEY_C200_SIDE_ZHANG': 'Hanzhong', 'TXT_KEY_C200_SIDE_BARB': 'Barbarians',
             'TXT_KEY_C200_DATE_JIANAN': "Jian'an {1_Num} ({2_Num})", 'TXT_KEY_C200_DATE': '{1_Num} AD',
@@ -133,7 +131,7 @@ MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
 def emit(lang, FF, EXTRA, CSN):
     DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=False).replace(chr(34), "&quot;")}" />')
     for k, f in FF.items():
         c = F[k]['civ']; prefix = F[k]['prefix']; leader_key = F[k]['leader_key']; trait_key = F[k]['trait_key']
         rep(leader_key, f['leader']); rep(leader_key + '_PEDIA', f['pedia'])

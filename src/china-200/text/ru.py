@@ -102,9 +102,7 @@ RU = {
    }),
 }
 for f in RU.values(): f['lines'] = dict(COMMON, **f['lines'])
-RU_CS = {'LIAODONG': ('Ляодун (Гунсунь Ду)', 'Сянпин'), 'WUHUAN': ('Ухуани (Тадунь)', 'Лючэн'), 'XIONGNU': ('Южные сюнну (Хучуцюань)', 'Пинъян'),
-         'HANSUI': ('Хань Суй', 'Цзиньчэн'), 'SONGJIAN': ('Сун Цзянь', 'Фухань'), 'QIANG': ('Цяны Хуанчжуна', 'Сипин'), 'HEXI': ('Округа Хэси', 'Гуцзан'),
-         'NANZHONG': ('Наньчжун (род Юн)', 'Дяньчи'), 'JIAOZHOU': ('Цзяочжоу (Ши Се)', 'Луилау')}
+RU_CS = {'XIONGNU': ('Южные сюнну (Хучуцюань)', 'Пинъян'), 'HANSUI': ('Хань Суй', 'Цзиньчэн'), 'SONGJIAN': ('Сун Цзянь', 'Фухань')}
 RU_EXTRA = {'TXT_KEY_C200_SIDE_CAO': 'Ханьский двор', 'TXT_KEY_C200_SIDE_YUAN': 'Хэбэй', 'TXT_KEY_C200_SIDE_SUN': 'Цзяндун', 'TXT_KEY_C200_SIDE_LIUBIAO': 'Цзин',
             'TXT_KEY_C200_SIDE_LIUZHANG': 'И', 'TXT_KEY_C200_SIDE_MA': 'Силян', 'TXT_KEY_C200_SIDE_ZHANG': 'Ханьчжун', 'TXT_KEY_C200_SIDE_BARB': 'Варвары',
             'TXT_KEY_C200_DATE_JIANAN': 'Цзяньань {1_Num} ({2_Num})', 'TXT_KEY_C200_DATE': '{1_Num} г.',

@@ -750,7 +750,9 @@ def index_page(site, mods, worldmap="", previews=()):
 """ if previews else "")
     body = f"""<section class="hero">
   <h1 class="visually-hidden">{html.escape(site["title"])}</h1>
-  <p>{html.escape(site["tagline"])}. Real geography, dated events and hand-built rules for Gods &amp; Kings and
+  <p>{html.escape(site["tagline"])}. Real geography (<a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>,
+  <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model" rel="noopener">NOAA ETOPO relief</a>,
+  <a href="https://koeppen-geiger.vu-wien.ac.at/" rel="noopener">Koppen-Geiger climate</a>), dated events and hand-built rules for Gods &amp; Kings and
   Brave New World. Download a mod here or subscribe on the Steam Workshop.</p>
 </section>
 {worldmap}<section class="scenarios" id="scenarios" aria-labelledby="scenarios-title">

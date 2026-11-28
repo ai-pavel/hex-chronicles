@@ -1,6 +1,6 @@
 # Spain 1936: the unique units and buildings of the six sides (replacing the donor civilizations' own: Impi and Ikanda, Cossack
-# and Krepost, Panzer and Hanse, Pathfinder and Comanche Riders, Mehal Sefari and Stele, Jaguar and Floating Gardens), with the
-# SQL that clones them from the stock rows at mod load, and their English text.  Russian text is RU_UNIQUES in ru.py.
+# and Krepost, Panzer and Hanse, Pathfinder and Comanche Riders, Mehal Sefari and Stele, Jaguar and Floating Gardens; the neutral France and Portugal lose the
+# Musketeer, the Foreign Legion and the Nau and build the stock units), with the SQL that clones them from the stock rows at mod load, and their English text.  Russian text is RU_UNIQUES in ru.py.
 # Each unit/building keeps the stock 3D model, icon and tech; only stats, promotions, yields and text change.
 # The event units stay the stock types the events name; only what a side builds itself is its unique.
 
@@ -61,9 +61,9 @@ BUILDINGS = [
          strategy='The Collective feeds and equips the columns at once, and costs half as much to keep. Build it in every Aragonese town.',
          pedia="In the summer of 1936 the land and workshops of hundreds of villages in Aragon were collectivised: money was abolished in some, the harvest was shared, and the produce went to the columns at the front. The Council of Aragon ran the region until August 1937, when the government dissolved it and broke up many of the collectives."),
 ]
-# the donor civilizations, whose own uniques are unhooked
+# the donor civilizations, whose own uniques are unhooked (France and Portugal, the neutrals, get none of their own)
 DONOR_CIVS = {'REP': 'CIVILIZATION_RUSSIA', 'NAT': 'CIVILIZATION_ZULU', 'NORTH': 'CIVILIZATION_GERMANY', 'CAT': 'CIVILIZATION_SHOSHONE',
-              'EUZ': 'CIVILIZATION_ETHIOPIA', 'CNT': 'CIVILIZATION_AZTEC'}
+              'EUZ': 'CIVILIZATION_ETHIOPIA', 'CNT': 'CIVILIZATION_AZTEC', 'FRA': 'CIVILIZATION_FRANCE', 'POR': 'CIVILIZATION_PORTUGAL'}
 UNIT_CHILD_TABLES = [('Unit_AITypes', 'UnitAIType'), ('Unit_Flavors', 'FlavorType, Flavor'), ('Unit_ClassUpgrades', 'UnitClassType'), ('Unit_FreePromotions', 'PromotionType'),
                      ('Unit_Builds', 'BuildType'), ('Unit_ResourceQuantityRequirements', 'ResourceType, Cost'),
                      ('UnitGameplay2DScripts', 'SelectionSound, FirstSelectionSound')]   # a unit without a 2D-scripts row crashes the game when selected

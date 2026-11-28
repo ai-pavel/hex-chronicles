@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate Russia1918_Text.xml (Language_en_US + Language_RU_RU overrides for the six factions, the thirteen city-states, the events and the
-unique units and buildings) and Russia1918_Uniques.sql (text/uniques.py)."""
+"""Generate Russia1918_Text.xml (Language_en_US + Language_RU_RU overrides for the five war sides, the two neutral powers (Poland and the
+Ottoman Empire), the eleven city-states, the events and the unique units and buildings) and Russia1918_Uniques.sql (text/uniques.py, the
+scenario rules and the Ottoman city list)."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES
+from ru import RU, RU_CS, RU_EXTRA, RU_UNIQUES, RU_CITY_LISTS
 import uniques
 from events_text import EVENTS
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import scenario_rules  # noqa: E402
@@ -141,8 +142,8 @@ F['UKR'] = dict(prefix='TXT_KEY_LEADER_SELASSIE_', leader_key='TXT_KEY_LEADER_SE
     })
 F['POL'] = dict(prefix='TXT_KEY_LEADER_CASIMIR_', leader_key='TXT_KEY_LEADER_CASIMIR', civ='POLAND', trait_key='TXT_KEY_TRAIT_SOLIDARITY',
     leader='Jozef Pilsudski', civ_long='Republic of Poland', civ_short='Poland', adj='Polish', trait_short='Miracle on the Vistula',
-    trait='Great Generals are earned 50% faster and give nearby units 15% more [ICON_STRENGTH] Combat Strength.',
-    dawn="Commandant Pilsudski, Poland does not yet exist; it will in November. Until then you have the Regency Council in Warsaw, the legion cadres and the certainty that the German occupation is ending and that neither Berlin nor Moscow will draw your borders for you." + NL + "Raise the army, hold Lwow, take Wilno and Minsk, decide how far east the border runs and whether to march with Petliura on Kiev, and when the Red Army turns west in the summer of 1920, hold Warsaw.",
+    trait='Great Generals are earned 50% faster and give nearby units 15% more [ICON_STRENGTH] Combat Strength. Poland stays out of the Russian war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side.',
+    dawn="Commandant Pilsudski, Poland does not yet exist; it will in November. Until then you have the Regency Council in Warsaw, the legion cadres and the certainty that the German occupation is ending and that neither Berlin nor Moscow will draw your borders for you." + NL + "Keep Poland out of the Russian war. Raise the army, build the state, trade with whom you will; nobody can force you to fight, and you will fight nobody.",
     pedia="Jozef Pilsudski (1867-1935), socialist conspirator, commander of the Polish Legions and prisoner of the Germans at Magdeburg, returned to Warsaw on 10 November 1918 and became head of state of the reborn republic the next day. He fought the Soviets from February 1919, took Kiev in May 1920, lost it in June and won the Battle of Warsaw in August." + NL + "The Peace of Riga of 1921 fixed the border he had fought for. He retired, returned by coup in 1926 and ruled Poland until his death.",
     lines={
         'FIRSTGREETING': ["Pilsudski. Poland is back on the map, and she intends to stay there.", "Welcome to Warsaw. Yesterday it was a German garrison town.", "The Republic of Poland receives you."],
@@ -164,21 +165,50 @@ F['POL'] = dict(prefix='TXT_KEY_LEADER_CASIMIR_', leader_key='TXT_KEY_LEADER_CAS
         'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "Poland pays nobody."],
         'TRADE_NEEDMORE': ["Not enough.", "Add something.", "More."],
     })
+F['TUR'] = dict(prefix='TXT_KEY_LEADER_SULEIMAN_', leader_key='TXT_KEY_LEADER_SULEIMAN', civ='OTTOMAN', trait_key='TXT_KEY_TRAIT_CONVERTS_SEA_BARBARIANS',
+    dawn_key='TXT_KEY_CIV5_DAWN_OTTOMANS_TEXT',
+    leader='Mehmed V Reshad', civ_long='Ottoman Empire', civ_short='Ottoman Empire', adj='Ottoman', trait_short='The Gains of Brest-Litovsk',
+    trait='All melee naval units can capture defeated ships, and naval unit maintenance costs a third. The Ottoman Empire stays out of the Russian war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side.',
+    dawn="Your Majesty, the treaty of Brest-Litovsk has given back Kars, Ardahan and Batum, lost to Russia in 1878, and the Third Army has taken them. Russia's Caucasus army has dissolved; Georgia, Armenia and Azerbaijan have declared themselves states, and Enver Pasha's Army of Islam is marching on Baku." + NL + "Keep the empire out of the Russian civil war. Hold the provinces of 1878 and eastern Anatolia, trade with whom you will; nobody can force you to fight, and you will fight nobody.",
+    pedia="Mehmed V Reshad (1844-1918), a son of Sultan Abdulmejid, spent thirty years in seclusion under his brother Abdulhamid II and came to the throne in April 1909, when the Young Turks deposed Abdulhamid. A constitutional sovereign with little power, he reigned while the Committee of Union and Progress, and from 1913 its triumvirate of Enver, Talat and Djemal Pasha, ruled; in November 1914 he proclaimed the holy war that took the empire into the World War on the side of Germany." + NL + "He died on 3 July 1918, a month after the treaties of Batum gave the empire Kars, Ardahan and Batum; his brother Mehmed VI Vahideddin followed him. On 30 October 1918 the empire signed the armistice of Mudros, and its troops left the Caucasus.",
+    lines={
+        'FIRSTGREETING': ["Mehmed Reshad, Sultan of the Ottomans, Caliph of the faithful.", "Welcome to the Sublime State. The empire watches the war in Russia, and stays out of it.", "The Sublime Porte receives you."],
+        'GREETING': ["Yes?", "Speak.", "What brings you to the Porte?"],
+        'GOODBYE': ["Go in peace.", "Farewell.", "Until the next time."],
+        'DECLAREWAR': ["The empire regrets it.", "So be it.", "Very well. The empire will defend itself."],
+        'ATTACKED': ["You attack the empire? Gallipoli was not so long ago.", "This is a grave mistake.", "The empire will defend itself.", "We will remember this."],
+        'DEFEATED': ["Empires fall. Ours has fallen slowly.", "Take what you will. The faith remains.", "So it ends."],
+        'WINWAR': ["The frontier is secure.", "Peace, at last."],
+        'LOSEWAR': ["Peace. The empire wants nothing else.", "Agreed.", "Very well."],
+        'TRADE_YES': ["Agreed.", "Yes.", "Done."],
+        'TRADE_NO': ["No.", "The empire cannot accept that.", "Unacceptable."],
+        'TRADEREQUEST': ["A proposal from the Porte.", "Consider this.", "An offer."],
+        'DEMANDTRIBUTE': ["The empire asks for a contribution.", "Pay, and remain on good terms.", "You will provide this."],
+        'LETSHEARIT': ["Go on.", "I am listening.", "Speak."],
+        'AGREE_SHORT': ["Agreed.", "Yes.", "Very well."],
+        'DISAGREE_SHORT': ["No.", "Out of the question.", "Refused."],
+        'WARBLUFF': ["The empire does not answer threats.", "Careful.", "You would regret it."],
+        'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "The empire pays nobody."],
+        'TRADE_NEEDMORE': ["Not enough.", "Add something.", "More."],
+    })
+# the Ottoman city list: its towns on the map (nobody founds a city; the list names what the game would otherwise take from Suleiman's)
+CITY_LISTS = {'TUR': ['Constantinople', 'Ankara', 'Samsun', 'Erzurum', 'Trebizond', 'Batum', 'Kars', 'Sivas', 'Ardahan', 'Erzincan']}
 CS_EN = {'FINLAND': ('Finland', 'Helsinki'), 'ESTONIA': ('Estonia', 'Reval'), 'LATVIA': ('Latvia', 'Riga'), 'LITHUANIA': ('Lithuania', 'Vilna'), 'GERMANY': ('Germany (Ober Ost)', 'Konigsberg'),
-         'ROMANIA': ('Romania', 'Kishinev'), 'GEORGIA': ('Georgia', 'Tiflis'), 'AZERBAIJAN': ('Azerbaijan', 'Baku'), 'ARMENIA': ('Armenia', 'Erivan'), 'OTTOMAN': ('Ottoman Empire', 'Kars'),
-         'PERSIA': ('Persia', 'Tabriz'), 'BUKHARA': ('Emirate of Bukhara', 'Bukhara'), 'KHIVA': ('Khanate of Khiva', 'Khiva')}
+         'ROMANIA': ('Romania', 'Kishinev'), 'GEORGIA': ('Georgia', 'Tiflis'), 'AZERBAIJAN': ('Azerbaijan', 'Baku'), 'ARMENIA': ('Armenia', 'Erivan'),
+         'BUKHARA': ('Emirate of Bukhara', 'Bukhara'), 'KHIVA': ('Khanate of Khiva', 'Khiva')}
 EXTRA_EN = {'TXT_KEY_RUS1918_SIDE_RED': 'Russian SFSR', 'TXT_KEY_RUS1918_SIDE_SOUTH': 'White South', 'TXT_KEY_RUS1918_SIDE_SIB': 'Siberia', 'TXT_KEY_RUS1918_SIDE_NORTH': 'Northern Region',
-            'TXT_KEY_RUS1918_SIDE_UKR': 'Ukrainian State', 'TXT_KEY_RUS1918_SIDE_POL': 'Poland', 'TXT_KEY_RUS1918_SIDE_BARB': 'Insurgents',
+            'TXT_KEY_RUS1918_SIDE_UKR': 'Ukrainian State', 'TXT_KEY_RUS1918_SIDE_POL': 'Poland', 'TXT_KEY_RUS1918_SIDE_TUR': 'Ottoman Empire', 'TXT_KEY_RUS1918_SIDE_BARB': 'Insurgents',
             'TXT_KEY_RUS1918_WEEK': 'Week {1_Num}', 'TXT_KEY_RUS1918_WEEK_TT': 'Week {1_Num} of the Civil War, counted from 1 June 1918'}
 MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
-def emit(lang, FF, CS, EXTRA):
+def emit(lang, FF, CS, EXTRA, CITIES):
     rows = []
-    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text, quote=True)}" />')
+    # the game font draws an apostrophe as a double mark, so the texts go into the game without apostrophes
+    def rep(tag, text): rows.append(f'    <Replace Tag="{tag}" Text="{html.escape(text.replace(chr(39), "").replace(chr(8217), ""), quote=False).replace(chr(34), "&quot;")}" />')
     for k, f in FF.items():
         c = F[k]['civ']; prefix = F[k]['prefix']; leader_key = F[k]['leader_key']; trait_key = F[k]['trait_key']
         rep(leader_key, f['leader']); rep(leader_key + '_PEDIA', f['pedia'])
         rep(f'TXT_KEY_CIV_{c}_DESC', f['civ_long']); rep(f'TXT_KEY_CIV_{c}_SHORT_DESC', f['civ_short']); rep(f'TXT_KEY_CIV_{c}_ADJECTIVE', f['adj'])
-        rep(f'TXT_KEY_CIV5_DAWN_{c}_TEXT', f['dawn']); rep(trait_key + '_SHORT', f['trait_short']); rep(trait_key, f['trait'])
+        rep(F[k].get('dawn_key', f'TXT_KEY_CIV5_DAWN_{c}_TEXT'), f['dawn']); rep(trait_key + '_SHORT', f['trait_short']); rep(trait_key, f['trait'])
         for key in KEYS(prefix):
             suf = key[len(prefix):]; base = suf; mood = ''
             for m in MOODS:
@@ -187,6 +217,8 @@ def emit(lang, FF, CS, EXTRA):
             if parts[-1].isdigit(): base, n = parts[0], int(parts[1]) - 1
             else: n = {'_NEUTRAL': 0, '_HAPPY': 1, '_ANGRY': 2}.get(mood, 0)
             if base in f['lines']: lines = f['lines'][base]; rep(key, lines[n % len(lines)])
+    for k, names in CITIES.items():
+        for i, n in enumerate(names): rep(f'TXT_KEY_CITY_NAME_RUS1918_{k}_{i}', n)
     for key, (state, city) in CS.items():
         rep(f'TXT_KEY_CITYSTATE_RUS1918_{key}', state); rep(f'TXT_KEY_CITY_RUS1918_{key}', city)
     for eid, (t_en, x_en, t_ru, x_ru) in EVENTS.items():
@@ -199,11 +231,16 @@ def emit(lang, FF, CS, EXTRA):
         rep(f'TXT_KEY_{t}', name); rep(f'TXT_KEY_{t}_HELP', help_); rep(f'TXT_KEY_{t}_STRATEGY', strategy); rep(f'TXT_KEY_CIV5_RUS1918_{u["key"]}_TEXT', pedia)
     return rows
 if __name__ == '__main__':
-    rows_en = emit('en', F, CS_EN, EXTRA_EN); rows_ru = emit('ru', RU, RU_CS, RU_EXTRA)
+    assert all(len(RU_CITY_LISTS[k]) == len(v) for k, v in CITY_LISTS.items())
+    rows_en = emit('en', F, CS_EN, EXTRA_EN, CITY_LISTS); rows_ru = emit('ru', RU, RU_CS, RU_EXTRA, RU_CITY_LISTS)
     xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Russia 1918: leader, civilization, city-state, event and unique unit text (EN + RU). -->\n<GameData>\n  <Language_en_US>\n' + '\n'.join(rows_en) +
            '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
     open(OUT, 'w', encoding='utf-8').write(xml)
     print('wrote', OUT, len(rows_en), 'EN +', len(rows_ru), 'RU rows')
     sql_out = os.path.join(HERE, '..', 'ui', 'Russia1918_Uniques.sql')
-    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql())
+    city_sql = ['', '-- the Ottoman city list: its towns on the map']
+    for k, names in CITY_LISTS.items():
+        civ = 'CIVILIZATION_' + F[k]['civ']; city_sql.append(f"DELETE FROM Civilization_CityNames WHERE CivilizationType = '{civ}';")
+        city_sql += [f"INSERT INTO Civilization_CityNames (CivilizationType, CityName) VALUES ('{civ}', 'TXT_KEY_CITY_NAME_RUS1918_{k}_{i}');" for i in range(len(names))]
+    open(sql_out, 'w', encoding='utf-8').write(uniques.sql() + scenario_rules.sql() + '\n'.join(city_sql) + '\n')
     print('wrote', sql_out, len(uniques.UNITS), 'units +', len(uniques.BUILDINGS), 'buildings')

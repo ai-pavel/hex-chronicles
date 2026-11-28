@@ -15,8 +15,8 @@ import glob, os, struct, sys
 from civ5map import read_map
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HARD_MIN = 3        # between any two cities
-SIDE_MIN = 4        # between two cities of one side, unless both are key towns
+HARD_MIN = 4        # between any two cities: three free hexes between them (Russia 1918 so far; the other maps follow)
+SIDE_MIN = 4        # between two cities of one side
 CITY_REC = 136
 EXCEPTIONS = set()   # (map name, frozenset of two city names) kept closer on purpose
 

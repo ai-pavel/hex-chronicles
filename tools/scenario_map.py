@@ -15,7 +15,7 @@ import glob, heapq, math, os, pickle, shutil, struct
 from collections import Counter, defaultdict, deque
 import numpy as np
 from PIL import Image, ImageDraw
-from hexgrid import HexGrid, across
+from hexgrid import HexGrid, across, hexdist
 from civ5map import bitset, cfix, md5, pow2
 
 R_EARTH = 6371.0
@@ -305,6 +305,124 @@ def own_coastal_water(geo, is_land, terrain, owner, exact_ties=True):
                     if is_land[nb[1], nb[0]] and owner[nb[1], nb[0]] != NONE: cnt[int(owner[nb[1], nb[0]])] += 3 - d
                     else: q.append((nb, d + 1))
             if cnt: owner[y, x] = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if exact_ties else cnt.most_common(1)[0][0]
+
+
+def mountain_passes(geo, is_land, elev, cities):
+    """A city walled in by mountains gets a pass: the fewest mountain hexes between it and the main open land (the largest
+    connected land that is not mountain) of its landmass become hills (elev 2 -> 1). cities: [(name, (x, y))]. Asserts that
+    afterwards every city on a landmass that holds the main open land reaches it over land that is not mountain (an island
+    keeps its own land). Returns [(name, [the hexes made hills])] for the cities that needed a pass."""
+    W, H, neighbors = geo.W, geo.H, geo.grid.neighbors
+    def open_land():
+        comp = {}; sizes = []
+        for y in range(H):
+            for x in range(W):
+                if is_land[y, x] and elev[y, x] != 2 and (x, y) not in comp:
+                    k = len(sizes); comp[(x, y)] = k; q = deque([(x, y)]); n = 0
+                    while q:
+                        u = q.popleft(); n += 1
+                        for v in neighbors(*u):
+                            if v not in comp and is_land[v[1], v[0]] and elev[v[1], v[0]] != 2: comp[v] = k; q.append(v)
+                    sizes.append(n)
+        return comp, max(range(len(sizes)), key=sizes.__getitem__)
+    comp, main = open_land(); passes = []
+    for name, t in cities:
+        if comp[t] == main: continue
+        dist = {t: 0}; prev = {}; pq = [(0, t)]; end = None
+        while pq:
+            d, u = heapq.heappop(pq)
+            if d > dist[u]: continue
+            if comp.get(u) == main: end = u; break
+            for v in neighbors(*u):
+                if not is_land[v[1], v[0]]: continue
+                nd = d + (1 if elev[v[1], v[0]] == 2 else 0)
+                if nd < dist.get(v, 1 << 30): dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
+        if end is None: continue   # an island: its own land is all it has
+        cut = []
+        while end != t:
+            if elev[end[1], end[0]] == 2: elev[end[1], end[0]] = 1; cut.append(end)
+            end = prev[end]
+        passes.append((name, cut))
+        print(f'  pass dug to {name}: {len(cut)} mountain hexes made hills')
+    comp, main = open_land(); landmass = {}
+    for name, t in cities:   # every city of the main landmass reaches the main open land
+        if t not in landmass:
+            seen = {t}; q = deque([t])
+            while q:
+                u = q.popleft()
+                for v in neighbors(*u):
+                    if v not in seen and is_land[v[1], v[0]]: seen.add(v); q.append(v)
+            for u in seen: landmass[u] = any(comp.get(w) == main for w in seen)
+    walled = [name for name, t in cities if landmass[t] and comp[t] != main]
+    assert not walled, f'cities walled in by mountains: {walled}'
+    return passes
+
+
+def thin_cities(geo, order, pos, need, is_key, absorb, fits, radius=2, movable=lambda j: True):
+    """Thin a city list under a spacing rule, moving a key town rather than losing it.
+
+    order: town indices, most important first. pos: {index: hex} of each town's real position (a moved town's entry is updated).
+    need(i, j): the least hex distance between towns i and j. is_key(i): a town that must not be merged away, true or a rank (a
+    town of a higher rank makes one of a lower rank give way: an event town before a KEEP town). absorb(i, h, pool):
+    merge or drop town i (pool: {index: hex} of the towns kept so far). fits(i, x, y): may town i stand on that hex (land, terrain,
+    bank, side, water for a port); a list of such predicates is tried in turn, the strictest first.
+    A town too close to a kept one is absorbed. A key town instead moves to the nearest hex within `radius` that fits and keeps the
+    rule, if it can without crowding a key town still to come (else without that care); with none, and a single key town in its way
+    that may move (movable(j): not a capital, say), both move (each at most `radius` from its real hex, the least total move, sparing
+    the key towns to come if they can); else the towns in its way give way (absorbed) if all rank below it (non-key towns, for a
+    plain true); if not, the town is reported as lost and absorbed.
+    Returns (kept, moved {index: (from hex, to hex)}, gave_way [index], lost [(index, [the kept towns in its way])]).
+    """
+    kept, moved, gave_way, lost, orig = [], {}, [], [], {}
+    fits = fits if isinstance(fits, (list, tuple)) else [fits]
+    center, neighbors = geo.grid.center, geo.grid.neighbors
+    def ring(h, r):
+        """The hexes within r of h, nearest first."""
+        seen = {h}; edge = [h]
+        for _ in range(r):
+            edge = [nb for t in edge for nb in neighbors(*t) if nb not in seen and not seen.add(nb)]
+        cx, cy = center(*h)
+        return sorted(seen, key=lambda t: (hexdist(h, t), (center(*t)[0] - cx) ** 2 + (center(*t)[1] - cy) ** 2, t))
+    for n, i in enumerate(order):
+        h = pos.get(i)
+        if h is None: continue
+        def clash(t, i=i): return [j for j in kept if hexdist(t, pos[j]) < need(i, j)]
+        if not clash(h): kept.append(i); continue
+        if is_key(i):
+            lo, la = geo.lonlat(*h)
+            later = [j for j in order[n + 1:] if is_key(j) and pos.get(j) is not None]
+            def clear(t, i=i): return all(hexdist(t, pos[j]) >= need(i, j) for j in later)
+            t = None
+            for f in fits:
+                for care in (True, False):
+                    t = geo.find_tile(lo, la, lambda x, y, i=i, f=f, care=care: f(i, x, y) and not clash((x, y)) and (not care or clear((x, y))), radius)
+                    if t is not None: break
+                if t is not None: break
+            if t is not None: moved[i] = (h, t); orig[i] = h; pos[i] = t; kept.append(i); continue
+            c = clash(h)
+            if len(c) == 1 and is_key(c[0]) and movable(c[0]):   # one key town in the way: move both, each within `radius` of its real hex
+                j = c[0]; hj = orig.get(j, pos[j]); others = [k for k in kept if k != j]; best = None
+                for f in fits:
+                    for t in ring(h, radius):
+                        if not f(i, *t) or any(hexdist(t, pos[k]) < need(i, k) for k in others): continue
+                        for tj in ring(hj, radius):
+                            if hexdist(t, tj) >= need(i, j) and f(j, *tj) and all(hexdist(tj, pos[k]) >= need(j, k) for k in others):
+                                score = ((not clear(t)) + (not all(hexdist(tj, pos[k]) >= need(j, k) for k in later)), hexdist(h, t) + hexdist(hj, tj))
+                                if best is None or score < best[0]: best = (score, t, tj)
+                    if best: break
+                if best:
+                    _, t, tj = best; orig.setdefault(j, hj); pos[j] = tj
+                    if tj != hj: moved[j] = (hj, tj)
+                    else: moved.pop(j, None)
+                    moved[i] = (h, t); pos[i] = t; kept.append(i); continue
+            if all(is_key(j) < is_key(i) for j in c):
+                for j in c: kept.remove(j); gave_way.append(j); moved.pop(j, None)
+                kept.append(i); pool = {k: pos[k] for k in kept}
+                for j in c: absorb(j, pos[j], pool)
+                continue
+            lost.append((i, c))
+        absorb(i, h, {j: pos[j] for j in kept})
+    return kept, moved, gave_way, lost
 
 
 def civ_pop(popk): return int(max(3, min(24, round(4.2 * math.log(popk * 1000) - 40))))
