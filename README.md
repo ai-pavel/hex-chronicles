@@ -1,6 +1,8 @@
 # 🏛️ HEX Chronicles
 
-[Mods](#mods) · [Pipeline](#pipeline) · [Requirements](#requirements) · [Build](#build) · [Install](#install) · [Publish](#publish) · [Debugging](#debugging) · [License](#license)
+<p align="center">
+  <a href="#mods">Mods</a> · <a href="#pipeline">Pipeline</a> · <a href="#requirements">Requirements</a> · <a href="#build">Build</a> · <a href="#install">Install</a> · <a href="#publish">Publish</a> · <a href="#debugging">Debugging</a> · <a href="#license">License</a>
+</p>
 
 Scenario mods for Civilization V (Brave New World), built by one shared Python pipeline from real geographic data ([Natural Earth](https://www.naturalearthdata.com/),
 [NOAA ETOPO relief](https://www.ncei.noaa.gov/products/etopo-global-relief-model), [Koppen-Geiger climate](https://koeppen-geiger.vu-wien.ac.at/)), hand-tuned orders of battle, dated events and English + Russian text.
@@ -55,8 +57,6 @@ flowchart TD
     MOD -->|copy| INSTALL[Civ V MODS folder]
 ```
 
-Order per mod: art, then text, then the generator. Arcanum goes generator, text, `ui/build_policy_screen.py`, `build_mod.py`. Canarias and
-Hawaii can first run `art/generate_art.py` (Together AI) and `art/build_art.py pick`.
 Everything in `src/*/mod/` is generated and committed complete, so a fresh clone installs without a build. With the versions below a full
 rebuild reproduces it byte for byte, as long as NOAA serves the same ETOPO export (a fresh download moved one Russia 1918 city by a hex).
 
