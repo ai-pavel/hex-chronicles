@@ -174,6 +174,7 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .button:hover { filter: brightness(1.1); }
 .button.disabled { opacity: .45; cursor: default; filter: none; }
 .button.big { padding: 18px 40px; font-size: 1.35rem; }
+.button.soon { cursor: default; filter: none; }
 .soon-tag { display: inline-block; margin-top: .7em !important; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px;
   color: var(--accent) !important; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 @media (max-width: 480px) { .button { flex: 1 1 100%; } }

@@ -227,7 +227,7 @@ const sortDir = document.getElementById("sort-dir");
 if (sortBy && sortDir) {
   const KEY = "hexchronicles.sort";
   const FIELDS = { updated: "updated", released: "released", year: "year", name: "name" };
-  const lists = [...document.querySelectorAll(".scenarios .grid, .scenarios .mod-list")];
+  const lists = [...document.querySelectorAll("#scenarios .grid, #scenarios .mod-list")];   // the released ones only
   const value = (el, field) => field === "year" ? Number(el.dataset.year) : (el.dataset[field] || "");
   const apply = (field, dir, save) => {
     if (!FIELDS[field]) field = "updated";
@@ -240,9 +240,6 @@ if (sortBy && sortDir) {
     for (const list of lists) {
       const items = [...list.children];
       items.sort((a, b) => {
-        // the coming-soon scenarios stay after the released ones, whatever the sort
-        const soon = (a.dataset.soon ? 1 : 0) - (b.dataset.soon ? 1 : 0);
-        if (soon) return soon;
         const x = value(a, field), y = value(b, field);
         const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
         return sign * c || a.dataset.name.localeCompare(b.dataset.name);
