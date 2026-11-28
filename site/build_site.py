@@ -437,9 +437,15 @@ def world_map(entries):
         print(f'map: {" + ".join(key)}: {len(groups[key])} hexes')
     # insets: a mod of a fictional world ("inset" in mods.json) gets its own small hex map, drawn from the land of its .Civ5Map,
     # in a frame in the empty ocean of the lower left corner (the south Pacific), clickable like a lit region
-    x_at, y_at = left + 24, bottom - 24
     for entry in [e for e in entries if e.get("inset")]:
-        frame, g = inset(entry, x_at, y_at)
+        frame, g, box = inset(entry, left + 1, bottom - 1)
+        # land hexes of the world map under the inset are left out (a few islets of the south Pacific)
+        bx0, by0, bx1, by1 = box
+        under = [i for i in np.flatnonzero(shown) if bx0 - 8 <= cx[i] <= bx1 + 8 and by0 - 9 <= cy[i] <= by1 + 9]
+        if under:
+            shown[under] = False
+            parts[0] = f'<path class="land" d="{path(np.flatnonzero(shown))}"/>'
+            print(f'map: {len(under)} land hexes under the {entry["slug"]} inset left out')
         parts.append(frame)
         status = "soon" if entry.get("soon") else "released"
         attrs = f'class="zone inset {status}" data-mods="{entry["slug"]}" aria-label="{html.escape(entry["title"])}"'
@@ -453,8 +459,8 @@ def world_map(entries):
 
 def inset(entry, x, y):
     """The frame and the land of an inset map: the mod's own .Civ5Map (src/<slug>/mod/*/*.Civ5Map, plot byte 5 is 4 on land)
-    reduced to entry["inset"]["columns"] hexes across, a hex land where most of the tiles under it are, drawn with its lower
-    left corner at (x, y) and scaled to entry["inset"]["width"] SVG units. Returns (frame markup, land markup)."""
+    reduced to entry["inset"]["columns"] hexes across, a hex land where most of the tiles under it are, drawn in hexes of the
+    world map's own size inside a frame whose lower left corner is (x, y). Returns (frame markup, land markup, frame box)."""
     spec = entry["inset"]
     path = sorted((ROOT / "src" / entry["slug"] / "mod").glob("*/*.Civ5Map"))[-1]
     sys.path.insert(0, str(ROOT / "tools"))
@@ -471,16 +477,16 @@ def inset(entry, x, y):
             if block.size and block.mean() >= 0.5:
                 hexes.append((14 * c + 7 * (r & 1) + 7, 12 * r + 8))
     inner_w, inner_h = 14 * cols + 7, 12 * (rows - 1) + 16
-    scale = spec.get("width", 150) / inner_w
-    pad = 14 / scale                                       # inner units
-    fw, fh = (inner_w + 2 * pad) * scale, (inner_h + 2 * pad + 34 / scale) * scale
+    scale = 1.0                                            # the same hexes as the world map
+    pad = 14
+    fw, fh = inner_w + 2 * pad, inner_h + 2 * pad + 34
     fx, fy = x, y - fh
     d = "".join(f"M{cx} {cy - 8}l7 4v8l-7 4-7-4v-8z" for cx, cy in hexes)
     frame = (f'<rect class="inset-frame" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="8"/>'
              f'<text class="inset-label" x="{fx + fw / 2:.1f}" y="{fy + fh - 12:.1f}" text-anchor="middle">{html.escape(entry["title"])}</text>')
     g = f'<g transform="translate({fx + pad * scale:.1f} {fy + pad * scale:.1f}) scale({scale:.4f})"><path d="{d}"/></g>'
     print(f'map: {entry["slug"]}: inset {cols} x {rows} hexes, {len(hexes)} land')
-    return frame, g
+    return frame, g, (fx, fy, fx + fw, fy + fh)
 
 
 # ---------------------------------------------------------------------------------------------------------- the pages
