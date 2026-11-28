@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="1">
+  <Properties>
+    <Name>Paraguay 1864</Name>
+    <Teaser>The War of the Triple Alliance from 13 December 1864: Paraguay and the Blancos against the Empire of Brazil, Argentina and Flores's Colorados on a 64x113 map from Corumba to Buenos Aires, with navigable rivers.</Teaser>
+    <Description>The Rio de la Plata, the Parana, the Paraguay and the Uruguay, Paraguay, the Banda Oriental, Rio Grande do Sul, the south of Mato Grosso and the Argentine Littoral as of 13 December 1864, the day Paraguay declared war on Brazil. Paraguay (Japan donor) is at war with the Empire of Brazil (England), which is at war, with Venancio Flores's Colorados (Mongolia), against the Blanco government of Montevideo (Ethiopia), Paraguay's friend. Argentina (Morocco) is neutral until the events of March and May 1865 bring it into the war and seal the Triple Alliance of Brazil, Argentina and the Colorados. The Parana and the Paraguay up to Corumba and the Uruguay up to Sao Borja are navigable water: steamers and ironclads can reach Humaita and Asuncion. The peoples of the Chaco are barbarians. One turn is two weeks; dated events bring the Mato Grosso campaign, the invasion of Corrientes and Rio Grande do Sul, Riachuelo, Uruguaiana, the ironclads, Tuyuti, Curupayty, Caxias, cholera, the fall of Humaita and the Dezembrada. No peace ends the war. The leaders are historical figures; their dialogue is invented. Domination victory only. Start it from the Mods menu via the scenario button.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>Natural Earth, NOAA ETOPO 2022, Koppen-Geiger, Civ5MapImage</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>1</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="9B7AFABB9EF1141F0C532CD2DFE2CCBA" import="1">Paraguay1864.Civ5Map</File>
+    <File md5="349F19B009EDD014C3AEE6D884335B9B" import="0">Paraguay1864_Rules.xml</File>
+    <File md5="5CB43EEE09DB25E2B8C82E77F135E5CF" import="0">Paraguay1864LoadScreen.lua</File>
+    <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Paraguay1864LoadScreen.xml</File>
+    <File md5="DD97BAE66DAF381065AD303BA3081C36" import="0">Paraguay1864_Production.lua</File>
+    <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Paraguay1864_Production.xml</File>
+    <File md5="0A36AD77EB1F14CD07C57AEDEEF1D8BF" import="0">Paraguay1864_Events.lua</File>
+    <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Paraguay1864_Events.xml</File>
+    <File md5="F3B7E513635892F29C153B2D83605B2D" import="0">Paraguay1864_Uniques.sql</File>
+    <File md5="07D2066B06D0379E45F6FA831B9DD0FB" import="0">Paraguay1864_Text.xml</File>
+    <File md5="FFD99A5BDDA25819444F9441F63EF504" import="0">Paraguay1864_Leaders.xml</File>
+    <File md5="AE27D868AF1D4430D46BE6768F2D7EBE" import="0">CREDITS.txt</File>
+    <File md5="C09D0825A197544CE0F0EE0EB34E4F7A" import="1">PAR1864_Lopez_Scene.xml</File>
+    <File md5="476214129804E764921B032DE8B4B3E0" import="1">PAR1864_Pedro_Scene.xml</File>
+    <File md5="A884DD190BDDBA0DBB3CAB22D0D696D3" import="1">PAR1864_Mitre_Scene.xml</File>
+    <File md5="7834C22804BC3A0A613C0000CC74C635" import="1">PAR1864_Flores_Scene.xml</File>
+    <File md5="FA3A69BA11392C2ADF0E68BA2C41468F" import="1">PAR1864_Aguirre_Scene.xml</File>
+    <File md5="B14A0692A9B94816EE9CB7CCD48041A2" import="1">PAR1864_CivColor128.dds</File>
+    <File md5="39CE500932CF3FD402C06F016B4B9E21" import="1">PAR1864_CivColor256.dds</File>
+    <File md5="6AB7684899B3A6FFB6902547DAA52789" import="1">PAR1864_CivColor32.dds</File>
+    <File md5="DFA823E8FA124DE734614A5C078BED55" import="1">PAR1864_CivColor45.dds</File>
+    <File md5="38922BD001C22C0694D4A2C2C2554423" import="1">PAR1864_CivColor64.dds</File>
+    <File md5="086542ECA354809E86A8458E792BE32A" import="1">PAR1864_CivColor80.dds</File>
+    <File md5="9C12438CF1A1F7BCE4F4E1CEA034317B" import="1">PAR1864_CivWhite128.dds</File>
+    <File md5="66BE8BEB3CB0E2E5FEAA24E3A094D23E" import="1">PAR1864_CivWhite16.dds</File>
+    <File md5="2F4E8246A0DF4CBA9723B2BDC824280F" import="1">PAR1864_CivWhite24.dds</File>
+    <File md5="D58C116DA64A1EEB1542A322B41E9C00" import="1">PAR1864_CivWhite32.dds</File>
+    <File md5="6C813A9BB8C1329ED7791CEF1134D36A" import="1">PAR1864_CivWhite48.dds</File>
+    <File md5="B75360D3219232781613D93D29FB599B" import="1">PAR1864_CivWhite64.dds</File>
+    <File md5="CE46555B27EE9C33F8BB254FD82ED9C8" import="1">PAR1864_DOM_Aguirre.dds</File>
+    <File md5="30587DFEB1CC330FC7D38E8A059FFF76" import="1">PAR1864_DOM_Flores.dds</File>
+    <File md5="9371F4B16D61662ADE0BCAD69DCE22F1" import="1">PAR1864_DOM_Lopez.dds</File>
+    <File md5="3C82D42998E6098EA96BDCE94A467ACD" import="1">PAR1864_DOM_Mitre.dds</File>
+    <File md5="D6635310F3FE73CA7B7CF9C5FE9B1008" import="1">PAR1864_DOM_Pedro.dds</File>
+    <File md5="6D2768583CD577D46D32F43C2FB0C2F2" import="1">PAR1864_Leaders128.dds</File>
+    <File md5="BC64CC4AE264F709DEFF1F8458D5E6E2" import="1">PAR1864_Leaders256.dds</File>
+    <File md5="8A6588D62DD18496C404451B547211F1" import="1">PAR1864_Leaders64.dds</File>
+    <File md5="D66E86783ACF21E6C8A1A0AFA9D8FD8D" import="1">PAR1864_Scene_Aguirre.dds</File>
+    <File md5="105C926C710E420A78A369DCE7F3D6D0" import="1">PAR1864_Scene_Flores.dds</File>
+    <File md5="67293FCCC4D16C7E7E36965BA96C5CC0" import="1">PAR1864_Scene_Lopez.dds</File>
+    <File md5="7101FFD498771E1FBBB0F1CA7AFC3253" import="1">PAR1864_Scene_Mitre.dds</File>
+    <File md5="625329BFDA82491DC6D6F6F3AAC94B39" import="1">PAR1864_Scene_Pedro.dds</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>Paraguay1864_Rules.xml</UpdateDatabase>
+      <UpdateDatabase>Paraguay1864_Uniques.sql</UpdateDatabase>
+      <UpdateDatabase>Paraguay1864_Leaders.xml</UpdateDatabase>
+      <UpdateDatabase>Paraguay1864_Text.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="Paraguay1864LoadScreen.xml">
+      <Name>Paraguay 1864</Name>
+      <Description>December 1864: Paraguay and the Blancos against Brazil, Argentina and the Colorados. Choose your side and difficulty.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Paraguay1864_Production.xml">
+      <Name>Paraguay 1864 setup</Name>
+      <Description>Production queues, unit names, friendships, fortnightly calendar.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Paraguay1864_Events.xml">
+      <Name>Paraguay 1864 events</Name>
+      <Description>Dated events of the War of the Triple Alliance, December 1864 to March 1870.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

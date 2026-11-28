@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paraguay 1864: static leader scenes, portrait atlas, faction emblems and Dawn of Man images (Firaxis Civil War technique). -->
+<GameData>
+  <IconTextureAtlases>
+    <Row><Atlas>PAR1864_LEADER_ATLAS</Atlas><IconSize>256</IconSize><Filename>PAR1864_Leaders256.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_LEADER_ATLAS</Atlas><IconSize>128</IconSize><Filename>PAR1864_Leaders128.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_LEADER_ATLAS</Atlas><IconSize>64</IconSize><Filename>PAR1864_Leaders64.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>256</IconSize><Filename>PAR1864_CivColor256.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>128</IconSize><Filename>PAR1864_CivColor128.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>80</IconSize><Filename>PAR1864_CivColor80.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>64</IconSize><Filename>PAR1864_CivColor64.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>45</IconSize><Filename>PAR1864_CivColor45.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_COLOR_ATLAS</Atlas><IconSize>32</IconSize><Filename>PAR1864_CivColor32.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>128</IconSize><Filename>PAR1864_CivWhite128.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>64</IconSize><Filename>PAR1864_CivWhite64.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>48</IconSize><Filename>PAR1864_CivWhite48.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>32</IconSize><Filename>PAR1864_CivWhite32.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>24</IconSize><Filename>PAR1864_CivWhite24.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>PAR1864_CIV_ALPHA_ATLAS</Atlas><IconSize>16</IconSize><Filename>PAR1864_CivWhite16.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+  </IconTextureAtlases>
+  <Leaders>
+    <Update><Where Type="LEADER_ODA_NOBUNAGA" /><Set ArtDefineTag="PAR1864_Lopez_Scene.xml" PortraitIndex="0" IconAtlas="PAR1864_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_ELIZABETH" /><Set ArtDefineTag="PAR1864_Pedro_Scene.xml" PortraitIndex="1" IconAtlas="PAR1864_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_AHMAD_ALMANSUR" /><Set ArtDefineTag="PAR1864_Mitre_Scene.xml" PortraitIndex="2" IconAtlas="PAR1864_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_GENGHIS_KHAN" /><Set ArtDefineTag="PAR1864_Flores_Scene.xml" PortraitIndex="3" IconAtlas="PAR1864_LEADER_ATLAS" /></Update>
+    <Update><Where Type="LEADER_SELASSIE" /><Set ArtDefineTag="PAR1864_Aguirre_Scene.xml" PortraitIndex="4" IconAtlas="PAR1864_LEADER_ATLAS" /></Update>
+  </Leaders>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_JAPAN" /><Set PortraitIndex="0" IconAtlas="PAR1864_CIV_COLOR_ATLAS" AlphaIconAtlas="PAR1864_CIV_ALPHA_ATLAS" DawnOfManImage="PAR1864_DOM_Lopez.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_ENGLAND" /><Set PortraitIndex="1" IconAtlas="PAR1864_CIV_COLOR_ATLAS" AlphaIconAtlas="PAR1864_CIV_ALPHA_ATLAS" DawnOfManImage="PAR1864_DOM_Pedro.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_MOROCCO" /><Set PortraitIndex="2" IconAtlas="PAR1864_CIV_COLOR_ATLAS" AlphaIconAtlas="PAR1864_CIV_ALPHA_ATLAS" DawnOfManImage="PAR1864_DOM_Mitre.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_MONGOL" /><Set PortraitIndex="3" IconAtlas="PAR1864_CIV_COLOR_ATLAS" AlphaIconAtlas="PAR1864_CIV_ALPHA_ATLAS" DawnOfManImage="PAR1864_DOM_Flores.dds" /></Update>
+    <Update><Where Type="CIVILIZATION_ETHIOPIA" /><Set PortraitIndex="4" IconAtlas="PAR1864_CIV_COLOR_ATLAS" AlphaIconAtlas="PAR1864_CIV_ALPHA_ATLAS" DawnOfManImage="PAR1864_DOM_Aguirre.dds" /></Update>
+  </Civilizations>
+</GameData>

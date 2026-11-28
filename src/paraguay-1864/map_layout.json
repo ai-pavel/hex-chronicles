@@ -1,0 +1,436 @@
+{
+"W": 64,
+"H": 113,
+"cities": {
+"Asuncion": {
+"x": 24,
+"y": 68,
+"owner": 0
+},
+"Paraguari": {
+"x": 24,
+"y": 65,
+"owner": 0
+},
+"Villa Franca": {
+"x": 22,
+"y": 62,
+"owner": 0
+},
+"Humaita": {
+"x": 19,
+"y": 57,
+"owner": 0
+},
+"San Juan Bautista": {
+"x": 25,
+"y": 59,
+"owner": 0
+},
+"Encarnacion": {
+"x": 32,
+"y": 56,
+"owner": 0
+},
+"Yuty": {
+"x": 30,
+"y": 60,
+"owner": 0
+},
+"Villa Rica": {
+"x": 28,
+"y": 65,
+"owner": 0
+},
+"San Estanislao": {
+"x": 29,
+"y": 72,
+"owner": 0
+},
+"San Pedro": {
+"x": 26,
+"y": 76,
+"owner": 0
+},
+"Curuguaty": {
+"x": 32,
+"y": 73,
+"owner": 0
+},
+"Concepcion": {
+"x": 24,
+"y": 81,
+"owner": 0
+},
+"Fuerte Bella Vista": {
+"x": 28,
+"y": 88,
+"owner": 0
+},
+"Fuerte Olimpo": {
+"x": 20,
+"y": 95,
+"owner": 0
+},
+"Corumba": {
+"x": 22,
+"y": 107,
+"owner": 1
+},
+"Albuquerque": {
+"x": 24,
+"y": 105,
+"owner": 1
+},
+"Forte de Coimbra": {
+"x": 21,
+"y": 103,
+"owner": 1
+},
+"Miranda": {
+"x": 29,
+"y": 100,
+"owner": 1
+},
+"Nioaque": {
+"x": 32,
+"y": 94,
+"owner": 1
+},
+"Dourados": {
+"x": 31,
+"y": 88,
+"owner": 1
+},
+"Coxim": {
+"x": 37,
+"y": 111,
+"owner": 1
+},
+"Santana do Paranaiba": {
+"x": 55,
+"y": 103,
+"owner": 1
+},
+"Guarapuava": {
+"x": 53,
+"y": 67,
+"owner": 1
+},
+"Palmas": {
+"x": 51,
+"y": 60,
+"owner": 1
+},
+"Ponta Grossa": {
+"x": 60,
+"y": 68,
+"owner": 1
+},
+"Lages": {
+"x": 58,
+"y": 51,
+"owner": 1
+},
+"Porto Alegre": {
+"x": 54,
+"y": 38,
+"owner": 1
+},
+"Rio Grande": {
+"x": 48,
+"y": 25,
+"owner": 1
+},
+"Jaguarao": {
+"x": 44,
+"y": 22,
+"owner": 1
+},
+"Santa Vitoria do Palmar": {
+"x": 43,
+"y": 16,
+"owner": 1
+},
+"Piratini": {
+"x": 44,
+"y": 29,
+"owner": 1
+},
+"Bage": {
+"x": 40,
+"y": 30,
+"owner": 1
+},
+"Dom Pedrito": {
+"x": 37,
+"y": 32,
+"owner": 1
+},
+"Santana do Livramento": {
+"x": 33,
+"y": 33,
+"owner": 1
+},
+"Cacapava": {
+"x": 42,
+"y": 35,
+"owner": 1
+},
+"Sao Gabriel": {
+"x": 39,
+"y": 36,
+"owner": 1
+},
+"Alegrete": {
+"x": 32,
+"y": 40,
+"owner": 1
+},
+"Uruguaiana": {
+"x": 26,
+"y": 39,
+"owner": 1
+},
+"Itaqui": {
+"x": 28,
+"y": 43,
+"owner": 1
+},
+"Sao Borja": {
+"x": 31,
+"y": 46,
+"owner": 1
+},
+"Sao Luiz Gonzaga": {
+"x": 36,
+"y": 48,
+"owner": 1
+},
+"Santo Angelo": {
+"x": 39,
+"y": 49,
+"owner": 1
+},
+"Cruz Alta": {
+"x": 42,
+"y": 47,
+"owner": 1
+},
+"Passo Fundo": {
+"x": 48,
+"y": 49,
+"owner": 1
+},
+"Vacaria": {
+"x": 55,
+"y": 47,
+"owner": 1
+},
+"Santa Maria": {
+"x": 41,
+"y": 40,
+"owner": 1
+},
+"Cachoeira": {
+"x": 46,
+"y": 38,
+"owner": 1
+},
+"Taquari": {
+"x": 50,
+"y": 39,
+"owner": 1
+},
+"Santo Antonio da Patrulha": {
+"x": 57,
+"y": 39,
+"owner": 1
+},
+"Montevideo": {
+"x": 30,
+"y": 7,
+"owner": 4
+},
+"San Jose": {
+"x": 27,
+"y": 11,
+"owner": 4
+},
+"Colonia": {
+"x": 23,
+"y": 10,
+"owner": 4
+},
+"Carmelo": {
+"x": 20,
+"y": 12,
+"owner": 4
+},
+"Mercedes": {
+"x": 20,
+"y": 17,
+"owner": 4
+},
+"Paysandu": {
+"x": 22,
+"y": 24,
+"owner": 4
+},
+"Minas": {
+"x": 34,
+"y": 10,
+"owner": 4
+},
+"Maldonado": {
+"x": 35,
+"y": 7,
+"owner": 4
+},
+"Rocha": {
+"x": 39,
+"y": 10,
+"owner": 4
+},
+"Salto": {
+"x": 22,
+"y": 29,
+"owner": 3
+},
+"San Eugenio del Cuareim": {
+"x": 28,
+"y": 35,
+"owner": 3
+},
+"Tacuarembo": {
+"x": 31,
+"y": 27,
+"owner": 3
+},
+"Melo": {
+"x": 39,
+"y": 23,
+"owner": 3
+},
+"Treinta y Tres": {
+"x": 38,
+"y": 17,
+"owner": 3
+},
+"Durazno": {
+"x": 28,
+"y": 17,
+"owner": 3
+},
+"Florida": {
+"x": 30,
+"y": 12,
+"owner": 3
+},
+"Buenos Aires": {
+"x": 19,
+"y": 9,
+"owner": 2
+},
+"Lujan": {
+"x": 16,
+"y": 8,
+"owner": 2
+},
+"Chivilcoy": {
+"x": 12,
+"y": 7,
+"owner": 2
+},
+"San Pedro de Buenos Aires": {
+"x": 14,
+"y": 12,
+"owner": 2
+},
+"Pergamino": {
+"x": 10,
+"y": 13,
+"owner": 2
+},
+"Rosario": {
+"x": 9,
+"y": 18,
+"owner": 2
+},
+"Santa Fe": {
+"x": 8,
+"y": 27,
+"owner": 2
+},
+"Nogoya": {
+"x": 13,
+"y": 23,
+"owner": 2
+},
+"Gualeguay": {
+"x": 15,
+"y": 16,
+"owner": 2
+},
+"Gualeguaychu": {
+"x": 18,
+"y": 19,
+"owner": 2
+},
+"Villaguay": {
+"x": 17,
+"y": 26,
+"owner": 2
+},
+"Federacion": {
+"x": 21,
+"y": 32,
+"owner": 2
+},
+"La Paz": {
+"x": 14,
+"y": 33,
+"owner": 2
+},
+"Esquina": {
+"x": 14,
+"y": 37,
+"owner": 2
+},
+"Goya": {
+"x": 15,
+"y": 43,
+"owner": 2
+},
+"Saladas": {
+"x": 18,
+"y": 49,
+"owner": 2
+},
+"Corrientes": {
+"x": 18,
+"y": 54,
+"owner": 2
+},
+"Ituzaingo": {
+"x": 27,
+"y": 53,
+"owner": 2
+},
+"Caa Cati": {
+"x": 23,
+"y": 52,
+"owner": 2
+},
+"Paiubre": {
+"x": 21,
+"y": 43,
+"owner": 2
+},
+"Monte Caseros": {
+"x": 22,
+"y": 37,
+"owner": 2
+}
+}
+}

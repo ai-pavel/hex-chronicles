@@ -1,0 +1,25 @@
+Paraguay 1864 - credits
+
+Author: cryptoboy2283
+
+Image sources (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:<name>; licences as recorded on the file pages on 2026-11-28).
+All public domain except the Colorado party flag (CC BY-SA 3.0), whose terms are met by the attribution below; the emblem disc and the
+textures made from it are shared under the same licence.
+
+lopez.jpg        "Francisco Solano Lopez Carrillo.jpg" - Domenico Parodi, January 1869 - public domain (PD-old)
+pedro.jpg        "Pedro II 1865 01.jpg" - Joaquim Jose Insley Pacheco (1830-1912), 13 April 1865 (from G. Ermakoff, Rio de Janeiro 1840-1900,
+                 uma cronica fotografica) - public domain (PD-old)
+mitre.jpg        "Bartolomé Mitre 01.jpg" - unknown photographer, c. 1890 - public domain (PD-AR-Photo)
+flores.jpg       "BrigadierGeneralVenancioFlores.jpg" - unknown engraver (Le Monde illustre), published 1890 or earlier - public domain (PD-old)
+aguirre.jpg      "Atanasio Aguirre.jpg" - unknown photographer, c. 1861 (from A. Palomeque, Asambleas legislativas del Uruguay, Barcelona 1915)
+                 - public domain (PD-Uruguay)
+emb_par.png      "Flag of Paraguay (1842–1954).svg" - Kaiser Torikka - public domain, rendered by Commons as PNG
+emb_bra.png      "Flag of Brazil (1870–1889).svg" - Tonyjeff, after earlier Commons files - public domain, rendered by Commons as PNG
+                 (the imperial flag, used here for the Empire of 1864)
+emb_arg.png      "Flag of Argentina.svg" - public domain (the flag of 1861), rendered by Commons as PNG
+emb_col.png      "Flag of Colorado Party (Uruguay).svg" - vectorised by Froztbyte - CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/),
+                 rendered by Commons as PNG
+emb_bla.png      "Flag of the National Party (Uruguay).svg" - UberHalogen - public domain (the white and sky-blue flag of the Defenders of the Laws)
+
+The leaders are historical figures; their in-game dialogue is invented. The white unit-flag glyphs (the star of the Paraguayan arms, the
+imperial lozenge, the Sun of May, the Colorado banner, the Blanco bars) are simple shapes drawn by art/build_art.py.
