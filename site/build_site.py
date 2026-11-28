@@ -593,6 +593,7 @@ gtag('config', '{ga}');
     <a href="{up}#scenarios">Released</a>
     <a href="{up}#upcoming">Upcoming</a>
     <a href="{up}#source">GitHub</a>
+    <a href="{up}#stats">Stats</a>
     <a href="{up}#support">Support</a>
   </nav>
 </header>
@@ -645,6 +646,40 @@ def source_section(site):
             f'The code and the data files are open under the MIT licence.</p>\n'
             f'<div class="support-links"><a class="button primary" href="{html.escape(url)}" rel="noopener">Source Code</a></div>\n'
             f'</section>\n')
+
+
+def stats_section(mods):
+    """The Stats section of the index page: the Steam Workshop figures of every released mod and the totals, fetched at build time
+    (tools/steam_stats.py). Left out if Steam cannot be reached."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import steam_stats
+        rows = steam_stats.stats(mods)
+    except Exception as e:                                  # offline or Steam down: the page goes out without the section
+        print(f"stats: Steam not reached ({e}); no Stats section")
+        return ""
+    if not rows:
+        return ""
+    keys = ("subscriptions", "lifetime_subscriptions", "favorited", "views")
+    total = {k: sum(r[2][k] for r in rows) for k in keys}
+    body = "\n".join(
+        f'    <tr><th scope="row"><a href="mods/{slug}/">{html.escape(title)}</a></th>' + "".join(f"<td>{v[k]:,}</td>" for k in keys) + "</tr>"
+        for title, slug, v in rows)
+    print(f"stats: {len(rows)} mods, {total['subscriptions']} subscribers")
+    return f"""<section class="stats-section" id="stats" aria-labelledby="stats-title">
+<div class="section-head"><h2 id="stats-title">Stats</h2></div>
+<p class="lead">Steam Workshop figures, updated with every release of the site.</p>
+<div class="stats-wrap">
+<table class="stats">
+  <thead><tr><th scope="col">Mod</th><th scope="col">Subscribers</th><th scope="col">All-time subscribers</th><th scope="col">Favourites</th><th scope="col">Page views</th></tr></thead>
+  <tbody>
+{body}
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th>{"".join(f"<td>{total[k]:,}</td>" for k in keys)}</tr></tfoot>
+</table>
+</div>
+</section>
+"""
 
 
 def support_section():
@@ -785,7 +820,7 @@ def index_page(site, mods, worldmap="", previews=()):
 {chr(10).join(rows)}
 </ul>
 </section>
-{upcoming}{source_section(site)}{support_section()}"""
+{upcoming}{source_section(site)}{stats_section(mods)}{support_section()}"""
     return page(site, title=f'{site["title"]}: Civilization V scenario mods', description=site["tagline"] + ".",
                 body=body, depth=0, canonical="", image=f'mods/{mods[0]["slug"]}/cover.jpg')
 

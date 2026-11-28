@@ -358,3 +358,14 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .hexmap .inset-frame { fill: none; stroke: var(--line); stroke-width: 2; }
 .source-section { padding-bottom: 36px; }
 .source-section .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 18px; }
+
+/* Stats: the Steam Workshop figures of every mod, a totals row at the foot */
+.stats-section { padding-bottom: 56px; }
+.stats-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table.stats { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.stats th, table.stats td { padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.stats thead th { text-align: right; color: var(--muted); font-weight: 600; font-size: .9rem; }
+table.stats thead th:first-child, table.stats tbody th, table.stats tfoot th { text-align: left; }
+table.stats td { text-align: right; }
+table.stats tbody th { font-weight: 400; }
+table.stats tfoot th, table.stats tfoot td { font-weight: 700; border-bottom: none; color: var(--accent); }
