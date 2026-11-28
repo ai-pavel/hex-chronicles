@@ -87,6 +87,7 @@ Other commands:
 ```
 python3 tools/fetch_data.py && python3 tools/extract_game_xml.py   # inputs (data/, data/xml/)
 python3 site/build_site.py [--deploy]                              # -> site/out/public, GitLab Pages
+python3 tools/steam_stats.py                                       # Steam Workshop subscribers, favourites, views
 ```
 
 ### Install
