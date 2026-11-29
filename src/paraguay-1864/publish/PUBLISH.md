@@ -62,63 +62,36 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 
 ```
 [h1]Paraguay 1864[/h1]
-The War of the Triple Alliance from 13 December 1864, the day Paraguay declared war on Brazil, one turn = two weeks. Five sides on
-a 64 x 113 map from Corumba to Buenos Aires and from the Chaco to the Atlantic, with navigable rivers, the towns and railways of 1864,
-and forty-five dated events that arrive on their historical fortnight whoever is playing.
+The War of the Triple Alliance from 13 December 1864, the day Paraguay declared war on Brazil, one turn = two weeks. Five sides on a 64 x 113 map from Corumba to Buenos Aires and from the Chaco to the Atlantic, with navigable rivers, the towns and railways of 1864, and forty-five dated events that arrive on their historical fortnight whoever is playing.
 
 [b]The sides[/b]
-Paraguay (Francisco Solano Lopez), at war with the Empire of Brazil (Pedro II), which is at war, with Venancio Flores's Colorados,
-against the Blanco government of Montevideo (Atanasio Aguirre), Paraguay's friend. Argentina (Bartolome Mitre) is neutral; in May
-1865 the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends. Nothing is locked: any side may declare war
-on any other or make peace at any time. Whoever holds Asuncion, Montevideo, Buenos Aires and Cerro Cora, Lopez's last refuge in the north, wins. The peoples of the Chaco are barbarians.
+Paraguay (Francisco Solano Lopez), at war with the Empire of Brazil (Pedro II), which is at war, with Venancio Flores's Colorados, against the Blanco government of Montevideo (Atanasio Aguirre), Paraguay's friend. Argentina (Bartolome Mitre) is neutral; in May 1865 the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends. Nothing is locked: any side may declare war on any other or make peace at any time. Whoever holds Asuncion, Montevideo, Buenos Aires and Cerro Cora, Lopez's last refuge in the north, wins. The peoples of the Chaco are barbarians.
 
 [b]Unique units and buildings[/b]
-Every side builds its own: Paraguay's chatas and casemate batteries, Brazil's Voluntarios da Patria and Naval Arsenal, Argentina's
-Line Battalions and the Customs House of Buenos Aires, the Colorados' Lanceros Orientales and Estancias, the Blancos' Guardia
-Nacional and Ciudadela. The donor civilizations' own units and buildings are gone.
+Every side builds its own: Paraguay's chatas and casemate batteries, Brazil's Voluntarios da Patria and Naval Arsenal, Argentina's Line Battalions and the Customs House of Buenos Aires, the Colorados' Lanceros Orientales and Estancias, the Blancos' Guardia Nacional and Ciudadela. The donor civilizations' own units and buildings are gone.
 
 [b]The map[/b]
-About 20 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Parana and the Paraguay up to
-Corumba, the upper Parana up to Encarnacion and the Uruguay up to Sao Borja are water one hex wide, joined to the Rio de la Plata:
-steamers and ironclads can reach Humaita, Asuncion and Corumba, and an army crosses a river by embarking. 86 towns with estimated
-populations, the Paraguayan railway to Paraguari, the cart roads between the towns, the marshes of the Pantanal, the Ibera and the Neembucu, the dry forest of the
-Chaco and the campos of the Banda Oriental and Rio Grande.
+About 20 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Parana and the Paraguay up to Corumba, the upper Parana up to Encarnacion and the Uruguay up to Sao Borja are water one hex wide, joined to the Rio de la Plata: steamers and ironclads can reach Humaita, Asuncion and Corumba, and an army crosses a river by embarking. 86 towns with estimated populations, the Paraguayan railway to Paraguari, the cart roads between the towns, the marshes of the Pantanal, the Ibera and the Neembucu, the dry forest of the Chaco and the campos of the Banda Oriental and Rio Grande.
 
 [b]The rules[/b]
-The techs of 1864, research off: Musketmen, Riflemen, Lancers, Cavalry, Cannon, steamers and, for Brazil by event, ironclads.
-No Settlers, no Archaeologists, no Great Scientists. No world wonders, no religion, no happiness, no leagues, no city-states. The
-top panel shows the real date. Domination victory only, no turn limit; once Paraguay and the Blancos have lost every capital, the
-alliance ends and the allies may fight each other for the last ones.
+The techs of 1864, research off: Musketmen, Riflemen, Lancers, Cavalry, Cannon, steamers and, for Brazil by event, ironclads. No Settlers, no Archaeologists, no Great Scientists. No world wonders, no religion, no happiness, no leagues, no city-states. The top panel shows the real date. Domination victory only, no turn limit; once Paraguay and the Blancos have lost every capital, the alliance ends and the allies may fight each other for the last ones.
 
 [b]The events[/b]
-The Marques de Olinda, Coimbra, Dourados and the south of Mato Grosso; war with Argentina, the invasion of Corrientes, Estigarribia
-in Rio Grande do Sul, Riachuelo, Yatay, the surrender of Uruguaiana before the Emperor; the Voluntarios da Patria, the siege of
-Montevideo, the raid on Jaguarao, the Treaty of the Triple Alliance, Basualdo and Toledo; the ironclads, Paso de la Patria, Tuyuti,
-Curuzu, Curupayty, Caxias, cholera, the retreat from Laguna, the montoneras, the passages of Curupayty and Humaita, the fall of
-Humaita, San Fernando, the Dezembrada, Asuncion, the Count of Eu, the Cordillera and Cerro Cora. Event texts are neutral and factual.
+The Marques de Olinda, Coimbra, Dourados and the south of Mato Grosso; war with Argentina, the invasion of Corrientes, Estigarribia in Rio Grande do Sul, Riachuelo, Yatay, the surrender of Uruguaiana before the Emperor; the Voluntarios da Patria, the siege of Montevideo, the raid on Jaguarao, the Treaty of the Triple Alliance, Basualdo and Toledo; the ironclads, Paso de la Patria, Tuyuti, Curuzu, Curupayty, Caxias, cholera, the retreat from Laguna, the montoneras, the passages of Curupayty and Humaita, the fall of Humaita, San Fernando, the Dezembrada, Asuncion, the Count of Eu, the Cordillera and Cerro Cora. Event texts are neutral and factual.
 
 [b]Requirements[/b]
-Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. English and Russian text.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone.
+Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. English and Russian text. Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone.
 
 [b]Known limits and simplifications[/b]
-The Blanco government does not hand Montevideo to Flores in February 1865 as it did; it fights on until conquered. Entre Rios is
-part of Argentina, its unreliability shown by the Basualdo and Toledo desertions. Bolivia is left out. At 20 km per hex many towns
-are merged into their neighbours. No multiplayer. The AI plays with the stock logic.
+The Blanco government does not hand Montevideo to Flores in February 1865 as it did; it fights on until conquered. Entre Rios is part of Argentina, its unreliability shown by the Basualdo and Toledo desertions. Bolivia is left out. At 20 km per hex many towns are merged into their neighbours. No multiplayer. The AI plays with the stock logic.
 
-Portraits and flags: Wikimedia Commons, public domain, except the flag of the Colorado party (Froztbyte, CC BY-SA 3.0). The leaders
-are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
+Portraits and flags: Wikimedia Commons, public domain, except the flag of the Colorado party (Froztbyte, CC BY-SA 3.0). The leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v3 (2026-11-28): nothing is locked: every side may make war or peace at any time, and no event declares a war (Paraguay's declaration on
-Argentina is gone; the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends). Victory: whoever holds
-Asuncion, Montevideo, Buenos Aires and Cerro Cora wins; Cerro Cora, Lopez's last refuge on the Aquidaban, is on the map, and Paraguay's
-capital moves there once Asuncion is lost. Cart roads of the 1860s join the towns; cities stand at least four hexes apart (Humaita keeps
-its hex, a few towns move); the texts carry no apostrophes. 45 dated events. Saved games of v2 do not carry over.
+v3 (2026-11-28): nothing is locked: every side may make war or peace at any time, and no event declares a war (Paraguay's declaration on Argentina is gone; the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends). Victory: whoever holds Asuncion, Montevideo, Buenos Aires and Cerro Cora wins; Cerro Cora, Lopez's last refuge on the Aquidaban, is on the map, and Paraguay's capital moves there once Asuncion is lost. Cart roads of the 1860s join the towns; cities stand at least four hexes apart (Humaita keeps its hex, a few towns move); the texts carry no apostrophes. 45 dated events. Saved games of v2 do not carry over.
 
 v2 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
 
-v1 (2026-11-28): first release. Five sides with their own unique units and buildings, navigable rivers, the railways of 1864,
-forty-seven dated events.
+v1 (2026-11-28): first release. Five sides with their own unique units and buildings, navigable rivers, the railways of 1864, forty-seven dated events.
 ```

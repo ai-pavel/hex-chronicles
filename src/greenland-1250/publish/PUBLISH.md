@@ -65,59 +65,31 @@ Uploads go only through ModBuddy (the free *Sid Meier's Civilization V SDK*, Win
 
 ```
 [h1]Greenland 1250[/h1]
-Greenland from 1250 to 1721. The Thule people, the ancestors of the Inuit, have crossed Smith Sound from the west and spread along the
-ice-free coasts with the dog sledge, the kayak and the umiak. A sandbox of four prehistoric peoples on the coast and in the fjords, the
-inland ice closed to all of them, and the Little Ice Age coming. One turn = two years.
+Greenland from 1250 to 1721. The Thule people, the ancestors of the Inuit, have crossed Smith Sound from the west and spread along the ice-free coasts with the dog sledge, the kayak and the umiak. A sandbox of four prehistoric peoples on the coast and in the fjords, the inland ice closed to all of them, and the Little Ice Age coming. One turn = two years.
 
 [b]The peoples[/b]
-Avanersuaq in the far north-west, by the North Water, with the iron of the Cape York meteorites and its dog sledges; Disko Bay of the
-whalers and the kayaks, at the Ilulissat icefjord; the West Coast of the caribou fjords from Sisimiut to Nuuk, with its feast house; the
-South-East of Ammassalik behind the drift ice, with its umiaks. Each starts from a Settler and a Warrior, and has its own ability, unique,
-city list, leader portrait, diplomacy scene and emblem. The Late Dorset, the Tuniit of Inuit tradition, of Inglefield Land and of the
-north-east, and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start, and nothing of the map is revealed.
+Avanersuaq in the far north-west, by the North Water, with the iron of the Cape York meteorites and its dog sledges; Disko Bay of the whalers and the kayaks, at the Ilulissat icefjord; the West Coast of the caribou fjords from Sisimiut to Nuuk, with its feast house; the South-East of Ammassalik behind the drift ice, with its umiaks. Each starts from a Settler and a Warrior, and has its own ability, unique, city list, leader portrait, diplomacy scene and emblem. The Late Dorset, the Tuniit of Inuit tradition, of Inglefield Land and of the north-east, and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start, and nothing of the map is revealed.
 
 [b]The map[/b]
-57 x 114 hexes, about 27 km per hex, from Cape Farewell to Peary Land, built from the NOAA ETOPO 2022 relief model and the Koppen-Geiger
-climate on a polar projection. The inland ice is an impassable wall but for three long trails
-of snow across it, the way to fall on a neighbour from behind; the coast is tundra and snow, with the grassy inner fjords of the
-far south. Seals, walrus ivory, narwhal, whales, fish, caribou, musk oxen and soapstone; the Ilulissat Icefjord and the Uunartoq Hot
-Springs as natural wonders.
+57 x 114 hexes, about 27 km per hex, from Cape Farewell to Peary Land, built from the NOAA ETOPO 2022 relief model and the Koppen-Geiger climate on a polar projection. The inland ice is an impassable wall but for three long trails of snow across it, the way to fall on a neighbour from behind; the coast is tundra and snow, with the grassy inner fjords of the far south. Seals, walrus ivory, narwhal, whales, fish, caribou, musk oxen and soapstone; the Ilulissat Icefjord and the Uunartoq Hot Springs as natural wonders.
 
 [b]The rules[/b]
-Ancient era with research, capped at its end, without bronze or iron working: the only iron is the meteorite iron of Cape York.
-Faith and pantheons (renamed for the Inuit world: Sedna, the helping spirits, hunting taboos) but no founded religions. Tradition,
-Liberty and Honor; Piety closed. Sailing lets land units take to the coast. Domination victory, or the best score when the game ends
-in 1722.
+Ancient era with research, capped at its end, without bronze or iron working: the only iron is the meteorite iron of Cape York. Faith and pantheons (renamed for the Inuit world: Sedna, the helping spirits, hunting taboos) but no founded religions. Tradition, Liberty and Honor; Piety closed. Sailing lets land units take to the coast. Domination victory, or the best score when the game ends in 1722.
 
 [b]Greenland 1250: Unbound[/b]
-A second scenario on the same map, with no historical limit: every era to the end of the tech tree, founded religions, coal, oil,
-aluminium and uranium off the inland ice, tourism, the World Congress, domination, science, culture and diplomatic victory, and no
-turn limit. Its calendar runs from 1250 to 2050 in 535 turns, five years a turn at first and half a year at the end, and goes on.
-The Little Ice Age comes all the same.
+A second scenario on the same map, with no historical limit: every era to the end of the tech tree, founded religions, coal, oil, aluminium and uranium off the inland ice, tourism, the World Congress, domination, science, culture and diplomatic victory, and no turn limit. Its calendar runs from 1250 to 2050 in 535 turns, five years a turn at first and half a year at the end, and goes on. The Little Ice Age comes all the same.
 
 [b]The Little Ice Age[/b]
-Five waves, in 1300, 1350, 1450, 1550 and 1650: snow covers the northern and eastern tundra, the pack ice of Baffin Bay and the drift ice
-of the east coast push south, and the seals, walrus and whales leave the north. The centre of life shifts to the south-west, as it did
-in history. The water along the shore never freezes, so no camp is cut off from the sea.
+Five waves, in 1300, 1350, 1450, 1550 and 1650: snow covers the northern and eastern tundra, the pack ice of Baffin Bay and the drift ice of the east coast push south, and the seals, walrus and whales leave the north. The centre of life shifts to the south-west, as it did in history. The water along the shore never freezes, so no camp is cut off from the sea.
 
 [b]Requirements[/b]
-Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and will clash with other
-scenario mods.
+Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and will clash with other scenario mods.
 
-Relief: NOAA ETOPO 2022 (public domain). All art is AI-generated with FLUX.2-dev; no portraits of Thule people exist, so the leaders,
-their names and their faces are invented. Unit and building art: Firaxis.
+Relief: NOAA ETOPO 2022 (public domain). All art is AI-generated with FLUX.2-dev; no portraits of Thule people exist, so the leaders, their names and their faces are invented. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v2 (2026-11-28): a second scenario, Greenland 1250: Unbound: no tech cap, founded religions, the World Congress, every victory but
-time and no turn limit, coal, oil, aluminium and uranium off the inland ice, its own calendar from 1250 to 2050; the Little Ice
-Age in both. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game
-speed, and its map uses the Small world without religion slots. Disko Bay's dead combat bonus near Moai is taken out and its
-trait text names the +1 sight of embarked units; the South-East has a less aggressive AI personality. Both scenarios now start as
-Canarias 1400 and Hawaii 1778 do: each people from a Settler and a Warrior at its historical seat (Uummannaq, Sermermiut, Nuuk,
-Ammassalik), with no founded camp, Worker, scout or second Settler; the city-states keep their camps.
+v2 (2026-11-28): a second scenario, Greenland 1250: Unbound: no tech cap, founded religions, the World Congress, every victory but time and no turn limit, coal, oil, aluminium and uranium off the inland ice, its own calendar from 1250 to 2050; the Little Ice Age in both. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed, and its map uses the Small world without religion slots. Disko Bay's dead combat bonus near Moai is taken out and its trait text names the +1 sight of embarked units; the South-East has a less aggressive AI personality. Both scenarios now start as Canarias 1400 and Hawaii 1778 do: each people from a Settler and a Warrior at its historical seat (Uummannaq, Sermermiut, Nuuk, Ammassalik), with no founded camp, Worker, scout or second Settler; the city-states keep their camps.
 
-v1 (2026-11-28): first release. Four Thule peoples with founded camps and Settlers, three city-states, no contact at the start, Ancient
-era without bronze or iron working, pantheons only, five waves of the Little Ice Age, generated leader art.
+v1 (2026-11-28): first release. Four Thule peoples with founded camps and Settlers, three city-states, no contact at the start, Ancient era without bronze or iron working, pantheons only, five waves of the Little Ice Age, generated leader art.
 ```

@@ -67,53 +67,29 @@ mod's id, files, the five `UpdateDatabase` actions in the modinfo's order, the t
 
 ```
 [h1]Hawaii 1778[/h1]
-The Hawaiian Islands on the eve of contact, the year Cook's ships anchored at Waimea. Five chiefdoms start from a Settler
-and a Warrior in the Ancient era at their historical seats; three lesser islands are city-states. Canoes and crossings come
-with Sailing and Optics. Unite the islands before the ships from outside do it for you.
+The Hawaiian Islands on the eve of contact, the year Cook's ships anchored at Waimea. Five chiefdoms start from a Settler and a Warrior in the Ancient era at their historical seats; three lesser islands are city-states. Canoes and crossings come with Sailing and Optics. Unite the islands before the ships from outside do it for you.
 
 [b]The chiefdoms[/b]
-The Big Island is split as it was in 1782: Kamehameha's Kona and Kohala against his cousin Keoua's Hilo, Puna and Kau.
-Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai hold the other islands; Molokai, Lanai and Niihau are
-city-states. Each chiefdom has its own ability, unique unit and unique building (for Kona the Heiau, the war god's temple), city list of ahupuaa and districts, leader
-portrait, diplomacy scene and emblem.
+The Big Island is split as it was in 1782: Kamehameha's Kona and Kohala against his cousin Keoua's Hilo, Puna and Kau. Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai hold the other islands; Molokai, Lanai and Niihau are city-states. Each chiefdom has its own ability, unique unit and unique building (for Kona the Heiau, the war god's temple), city list of ahupuaa and districts, leader portrait, diplomacy scene and emblem.
 
 [b]The map[/b]
-148 x 114 hexes, 4 km per hex, built from the NOAA ETOPO 2022 relief model: trade-wind rainforest to windward, dry lava
-coasts to leeward, snow on Mauna Kea. One natural wonder per island (Mauna Kea, Kilauea, Haleakala, Leahi, Waimea Canyon,
-Kalaupapa, Keahiakawelo). No iron and no horses: the islands had neither, so the Olohe is the only swordsman you will see.
+148 x 114 hexes, 4 km per hex, built from the NOAA ETOPO 2022 relief model: trade-wind rainforest to windward, dry lava coasts to leeward, snow on Mauna Kea. One natural wonder per island (Mauna Kea, Kilauea, Haleakala, Leahi, Waimea Canyon, Kalaupapa, Keahiakawelo). No iron and no horses: the islands had neither, so the Olohe is the only swordsman you will see.
 
 [b]Two scenarios[/b]
-[b]Hawaii 1778[/b]: stock Brave New World rules, one turn = one year from 1778, development capped at the Classical era (plus
-Guilds for trading posts), the Paradise Found policy tree in place of the nine stock branches, native cults in place of the
-world religions, domination victory only.
-[b]Hawaii 1778: Unbound[/b]: the same islands and chiefdoms with no historical limit: every era to the end of the tech tree,
-iron and horses, coal, oil, aluminium and uranium for every chiefdom, the nine stock policy branches and the ideologies,
-religions, tourism, the World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar
-reaches 2050 after 394 turns, one year a turn at first and half a year from 1928, and goes on.
+[b]Hawaii 1778[/b]: stock Brave New World rules, one turn = one year from 1778, development capped at the Classical era (plus Guilds for trading posts), the Paradise Found policy tree in place of the nine stock branches, native cults in place of the world religions, domination victory only.
+[b]Hawaii 1778: Unbound[/b]: the same islands and chiefdoms with no historical limit: every era to the end of the tech tree, iron and horses, coal, oil, aluminium and uranium for every chiefdom, the nine stock policy branches and the ideologies, religions, tourism, the World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar reaches 2050 after 394 turns, one year a turn at first and half a year from 1928, and goes on.
 
 [b]Requirements[/b]
-Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
-policies and will clash with other scenario mods (including Canarias 1400 from the same author).
+Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and policies and will clash with other scenario mods (including Canarias 1400 from the same author).
 
 [b]Known limits[/b]
 No events, no multiplayer. The AI plays the islands with the stock logic.
 
-Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; the leaders are imagined, no real person is
-depicted. Unit and building art: Firaxis.
+Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; the leaders are imagined, no real person is depicted. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World
-Congress, every victory but time and no turn limit, iron and horses (in the Unbound map only), coal, oil, aluminium and uranium
-on the map, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its limits moved from the
-database to a script that reads the scenario's game speed. In both scenarios: Polynesia's Moai is gone from the map (it belongs to
-the barbarians); Kona's combat bonus near it gives way to Amphibious melee and gunpowder units. Oahu loses Carthage's Forest
-Elephant and its mountain crossing after a Great General, and gets +1 gold from fishing boats instead. Hilo's culture from
-atolls (there are none) becomes faith from unimproved rainforest. Kona gets a unique building instead of the Moai, the Heiau (replaces the Shrine; land units
-trained in the city start with 10 experience). The Koa's promotion is the Haa War Dance, the Pohaku policy
-gives +3 culture in the capital, the Kii policy is now Noeau, and Kamehameha (more offence) and Kahahana (more defence) have AI
-personalities closer to history.
+v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World Congress, every victory but time and no turn limit, iron and horses (in the Unbound map only), coal, oil, aluminium and uranium on the map, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed. In both scenarios: Polynesia's Moai is gone from the map (it belongs to the barbarians); Kona's combat bonus near it gives way to Amphibious melee and gunpowder units. Oahu loses Carthage's Forest Elephant and its mountain crossing after a Great General, and gets +1 gold from fishing boats instead. Hilo's culture from atolls (there are none) becomes faith from unimproved rainforest. Kona gets a unique building instead of the Moai, the Heiau (replaces the Shrine; land units trained in the city start with 10 experience). The Koa's promotion is the Haa War Dance, the Pohaku policy gives +3 culture in the capital, the Kii policy is now Noeau, and Kamehameha (more offence) and Kahahana (more defence) have AI personalities closer to history.
 
 v1 (2026-10-18): first release. Five chiefdoms, three city-states, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```
