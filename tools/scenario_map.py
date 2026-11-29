@@ -519,18 +519,25 @@ def contact_pairs(P, CS):
     return majors + [(i, P + k) for i in range(P) for k in range(CS)]
 
 
-def player_records(PLAYERS, PLAYER_POLICIES, POLICIES, CITIES, city_tiles, CITY_STATES, cs_tiles):
-    """The player records: the majors (policies, names, gold, capital) then the city-states (capital at cs_tiles[i])."""
+def player_records(PLAYERS, PLAYER_POLICIES, POLICIES, CITIES, city_tiles, CITY_STATES, cs_tiles, teams=None):
+    """The player records: the majors (policies, names, gold, capital) then the city-states (capital at cs_tiles[i]).
+    teams: the team index of each major (default: its own index); majors that share an index form one game team (always at
+    peace, at war and peace together, shared vision), as Rome and Byzantium in Firaxis' Fall of Rome map. The indices must run
+    0, 1, ... without gaps; the city-states take the indices after them. The map keeps one team record and one row of the
+    relation matrices per player (write_map writes players + city-states teams); the indices left over stay unused."""
     P = len(PLAYERS); player_data = b''
+    if teams is None: teams = list(range(P))
+    assert len(teams) == P and sorted(set(teams)) == list(range(max(teams) + 1)), teams
+    cs_team0 = max(teams) + 1
     for i, p in enumerate(PLAYERS):
         cap = city_tiles[next(ci for ci, c in enumerate(CITIES) if c[3] == i and 'cap' in c[5])]
         player_data += bitset(PLAYER_POLICIES[i], {n: k for k, n in enumerate(POLICIES)}, 32)
         player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(p['color'], 64) + cfix('ERA_MODERN', 64) + cfix('HANDICAP_PRINCE', 64)
-        player_data += struct.pack('<IIIIBB2s', 0, p['gold'], cap[0], cap[1], i, 1, b'\0\0')
+        player_data += struct.pack('<IIIIBB2s', 0, p['gold'], cap[0], cap[1], teams[i], 1, b'\0\0')
     for i, (key, name, mtype, trait, lo, la, popk) in enumerate(CITY_STATES):
         t = cs_tiles[i]
         player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_MODERN', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
-        player_data += struct.pack('<IIIIBB2s', 0, 200, t[0], t[1], P + i, 0, b'\0\0')
+        player_data += struct.pack('<IIIIBB2s', 0, 200, t[0], t[1], cs_team0 + i, 0, b'\0\0')
     return player_data
 
 
