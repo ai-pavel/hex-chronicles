@@ -89,13 +89,13 @@ Portraits and flags: Wikimedia Commons, public domain, except the flag of the Co
 
 [b]Changelog[/b]
 
-v5 (2026-11-29): on the loading screen the leader stands at the left of the picture, clear of the text panel that used to cover half of the face. Saved games of v4 do not carry over.
+v5 (2026-11-29): the leader on the loading screen stands clear of the text panel. Saved games of v4 do not carry over.
 
-v4 (2026-11-29): the donor abilities that did nothing here are replaced. Paraguay loses the culture from atolls and fishing boats (there are no atolls and Paraguay has no sea resource) and its infantry moves double through forest and jungle instead; the Colorados lose the bonus against city-states (there are none) and their mounted units get Shock I instead, next to the +1 movement; Brazil has no extra spy, and its text now names the +2 movement for embarked land units as well as for ships. The Moroccan Kasbah is gone from Argentina. Pedro II plays a more offensive war (offence and military training 6). Saved games of v3 do not carry over.
+v4 (2026-11-29): donor abilities that did nothing here replaced (forest and jungle movement for Paraguay, Shock I for the Colorado horse); no Kasbah for Argentina; Pedro II plays a more offensive war. Saved games of v3 do not carry over.
 
-v3 (2026-11-28): nothing is locked: every side may make war or peace at any time, and no event declares a war (Paraguay's declaration on Argentina is gone; the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends). Victory: whoever holds Asuncion, Montevideo, Buenos Aires and Cerro Cora wins; Cerro Cora, Lopez's last refuge on the Aquidaban, is on the map, and Paraguay's capital moves there once Asuncion is lost. Cart roads of the 1860s join the towns; cities stand at least four hexes apart (Humaita keeps its hex, a few towns move); the texts carry no apostrophes. 45 dated events. Saved games of v2 do not carry over.
+v3 (2026-11-28): nothing is locked and no event declares war; victory needs Asuncion, Montevideo, Buenos Aires and Cerro Cora, where Paraguay's capital moves once Asuncion falls. Cart roads; cities at least four hexes apart; no apostrophes; 45 dated events. Saved games of v2 do not carry over.
 
-v2 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
+v2 (2026-11-28): the Piety branch is closed: no religion in the scenario.
 
 v1 (2026-11-28): first release. Five sides with their own unique units and buildings, navigable rivers, the railways of 1864, forty-seven dated events.
 ```
