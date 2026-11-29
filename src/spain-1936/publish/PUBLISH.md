@@ -92,15 +92,17 @@ Portraits and emblems: Wikimedia Commons, public domain or CC0, except the Aguir
 
 [b]Changelog[/b]
 
-v7 (2026-11-29): on the loading screen the leader stands at the left of the picture, clear of the text panel that used to cover half of the face. Saved games of v6 do not carry over.
+v7 (2026-11-29): the leader on the loading screen stands clear of the text panel. Saved games of v6 do not carry over.
 
-v6 (2026-11-29): the donor abilities that did nothing in 1936 are replaced. Franco's half-price upkeep applies to infantry and anti-aircraft units (it was for melee units, and there are none); Catalonia no longer has the territory bonus for founded cities (nobody founds cities) and its infantry and anti-aircraft units start with Drill I instead, next to the +15% in their own territory; France loses the capital theming bonus (no wonders or Great Works). Portugal can no longer build its Feitoria at Gibraltar or Tangier. Durruti is less eager to make war (war bias 5 instead of 8), so the CNT-FAI does not turn on its Republican allies at once. Saved games of v5 do not carry over.
+v6 (2026-11-29): donor abilities that did nothing in 1936 replaced (Franco's upkeep discount for infantry, Drill I for Catalonia); France loses its theming bonus, Portugal its Feitoria; Durruti is less eager for war. Saved games of v5 do not carry over.
 
-v5 (2026-11-28): France (Leon Blum, with Algeria and northern French Morocco, capital Toulouse) and Portugal (Salazar) are neutral AI players instead of city-states, at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders; Gibraltar, Tangier and Andorra stay city-states. The winner is whoever holds the original capitals of all six war sides (the capitals of France and Portugal do not count); if a deal hands France or Portugal such a capital, its locked peace with the war sides ends and they may take the capital back by war. No city is walled in by mountains any more: Puigcerda, reachable only from France, is gone; the road from Lerida up the Segre to Seo de Urgel, Andorra and over the Envalira pass to Foix is open, and Motril gets a one-hex pass. Cities stand at least four hexes apart (three free hexes between any two): Oviedo, Guernica, Gandesa, Fraga, Alcaniz, Ceuta and a few others move a hex or two, Irun joins San Sebastian and Algeciras joins Arcos. The texts carry no apostrophes (the game's font drew them as double marks). Saved games of v4 do not carry over.
+v5 (2026-11-28): France and Portugal are neutral AI players at locked peace (the lock ends if a deal hands them a war side's capital); victory needs the six war sides' capitals. No city walled in by mountains (Puigcerda gone, the Segre road to Andorra and Foix open); cities at least four hexes apart; no apostrophes in the texts. Saved games of v4 do not carry over.
 
-v4 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
+v4 (2026-11-28): the Piety branch is closed: no religion in the scenario.
 
-v3 (2026-11-28): nobody builds Settlers or Archaeologists, and no Great Scientists are born, so the AI spends its production on the war and no side gets ahead in techs; event troops arrive only in the side's own cities (an allied city no longer counts); once the Republic, Catalonia, the Basque Country and the CNT-FAI have lost their capitals, the permanent peace between Franco and Mola ends, so a Nationalist domination victory is possible. Same map; saved games of v2 do not carry over.
-v2 (2026-11-01): cities at least 3 hexes apart (4 within a side unless both are key towns), 158 cities instead of 162: Irun joins San Sebastian, La Coruna El Ferrol (the naval base), Pontevedra Vigo, Alcaniz Caspe, Algeciras Arcos (Gibraltar keeps its hex).
+v3 (2026-11-28): no Settlers, Archaeologists or Great Scientists; event troops arrive only in the side's own cities; the Franco-Mola peace ends once the other four capitals have fallen. Saved games of v2 do not carry over.
+
+v2 (2026-11-01): cities at least 3 hexes apart, 158 cities instead of 162.
+
 v1 (2026-10-31): first release. Six sides with their own unique units and buildings, six city-states, the 1936 railways, forty-eight dated events.
 ```

@@ -92,14 +92,17 @@ Portraits and emblems: Wikimedia Commons, public domain; the leaders are histori
 
 [b]Changelog[/b]
 
-v7 (2026-11-29): on the loading screen the leader stands at the left of the picture, clear of the text panel that used to cover half of the face. Saved games of v6 do not carry over.
+v7 (2026-11-29): the leader on the loading screen stands clear of the text panel. Saved games of v6 do not carry over.
 
-v6 (2026-11-28): Poland (Pilsudski) and the Ottoman Empire (Sultan Mehmed V, capital Constantinople, with Ankara, Samsun, Erzurum, Trebizond, Sivas and Batum) are neutral AI players at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders; the Ottoman city-state at Kars is gone. The load screen offers the five war sides; the Polish-Soviet war events are gone, the Kiev offensive of 1920 is Petliura's own, and Poland's independence, Blue Army and Greater Poland Army arrive as news. The winner is whoever holds the original capitals of the five war sides and Irkutsk (Warsaw and Constantinople do not count); if a deal hands Poland or the Ottomans such a city, its locked peace with the war sides ends and they may take the city back by war. The map is cropped to the theatre of war (121 x 86 hexes of about 47 km instead of 160 x 104, 117 cities, at least four hexes apart): Central Asia south of Samarkand, Persia (the Tabriz city-state is gone) and eastern Anatolia beyond Erzurum and Sivas are left out, and Warsaw and Lodz stand four hexes apart. Tiflis and Erivan stand on their own hexes; no city is walled in by mountains (Trebizond gets a pass). Crimea is wholly the White South's. Saved games of v5 do not carry over.
+v6 (2026-11-28): Poland and the Ottoman Empire (capital Constantinople) are neutral AI players at locked peace (the lock ends if a deal hands them a war side's capital); five war sides; victory needs their capitals and Irkutsk. The map is cropped to the theatre of war (121 x 86, 117 cities at least four hexes apart); no city walled in by mountains; Crimea is the White South's. Saved games of v5 do not carry over.
 
-v5 (2026-11-28): the Piety branch of social policies is closed: there is no religion in the scenario.
+v5 (2026-11-28): the Piety branch is closed: no religion in the scenario.
 
-v4 (2026-11-28): nobody builds Settlers or Archaeologists, and no Great Scientists are born, so the AI spends its production on the war and no side gets ahead in techs; event troops for a city the side has lost arrive in its nearest city, not the capital; Crimea (Sevastopol, Simferopol, Kerch) starts with the White South and hangs on Perekop as a peninsula, with the Kerch Strait open; when Siberia loses Omsk its capital moves to Irkutsk, and the winner must hold Irkutsk as well as every original capital; once the Reds have lost Moscow, the permanent peace among the White South, Siberia and the Northern Region ends, so a White domination victory is possible. Same map; saved games of v3 do not carry over.
-v3 (2026-11-01): cities at least 3 hexes apart (4 within a side unless both are key towns); 119 cities instead of 121: Rostov-on-Don joins Novocherkassk, Novorossiysk Ekaterinodar (the British tanks of 1919 now arrive there), Kovno Vilna; Brest-Litovsk and Grodno stand as Polish cities again (Bialystok joins Grodno), Taganrog stays in Novocherkassk, Mogilev in Smolensk. Vilna, where the Taryba declared independence, is Lithuania's capital instead of Kovno and no longer Polish. Saved games of v2 do not carry over.
-v2 (2026-10-31): a unique unit and building for every side instead of the donor civilizations' Cossacks, Panzers, Hussars, Ships of the Line and the rest; Poland's Solidarity, which never fired, is now the Miracle on the Vistula (Great Generals); Siberia's and the Northern Region's dead ability effects replaced (forest movement, city-state influence). Same map; saved games of v1 do not carry over.
+v4 (2026-11-28): no Settlers, Archaeologists or Great Scientists; event troops for a lost city arrive in the nearest one; Crimea starts with the White South; Siberia's capital moves to Irkutsk when Omsk falls; the White peace ends once the Reds lose Moscow. Saved games of v3 do not carry over.
+
+v3 (2026-11-01): cities at least 3 hexes apart, 119 cities instead of 121; Vilna is Lithuania's capital.
+
+v2 (2026-10-31): a unique unit and building for every side instead of the donors' own; dead ability effects replaced. Saved games of v1 do not carry over.
+
 v1 (2026-10-18): first release. Six sides, thirteen city-states, the 1918 railways, thirty-six dated events.
 ```
