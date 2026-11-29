@@ -17,7 +17,7 @@ python3 src/china-200/art/build_art.py              # the 40 DDS textures into a
 python3 src/china-200/text/build_text.py            # only if the text, events or uniques changed
 python3 src/china-200/gen_china200.py               # needs data/ and data/xml from an INSTALLED game (see the root README)
 python3 tools/city_spacing.py --check src/china-200 # no two cities closer than 4 hexes
-python3 tools/pack_civ5mod.py src/china-200         # checks every MD5, writes dist/China 200 (v 2).civ5mod (59 files, 14.5 MB unpacked)
+python3 tools/pack_civ5mod.py src/china-200         # checks every MD5, writes dist/China 200 (v 3).civ5mod (59 files, 14.5 MB unpacked)
 python3 src/china-200/publish/make_screens.py       # cover.jpg (1024x1024) and the ten 1920x1080 page images in publish/screens/
 ```
 
@@ -36,7 +36,7 @@ release, run `build_text.py` and the generator (it copies `ui/` into `mod/` and 
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/China 200 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/China 200 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `China 200`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -93,6 +93,8 @@ At 30 km per hex some commandery seats are represented by a neighbouring town, a
 Leader scenes: AI repaintings of public-domain portraits from Wikimedia Commons (Sancai Tuhui, Qing editions of the Sanguo yanyi); unit and building icons AI-generated. The leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v3 (2026-11-29): the donor abilities say what they do. Jiangdong has no extra spy (there are no spies in the Classical era), and its text now names the +2 movement for embarked land units as well as for ships; Jing gets +50% culture from friendly city-states, the only part of its bonus that can arrive (there are no maritime or religious city-states). The Inca Terrace Farm, which Yi can build on the hills of Sichuan, is now the Terraced Fields of Shu with its own text. Cao Cao plays for war as the aggressor of 200 (offence 8, military training 7, war bias 6), Sun Quan is more offensive and Liu Zhang more defensive. Saved games of v2 do not carry over.
 
 v2 (2026-11-28): the map is cropped to the theatre of the war (64 x 68 hexes of about 30 km): Buwei, Qiongdu, Korea and the city-states of Liaodong, the Wuhuan, the Qiang, Hexi, Nanzhong and Jiaozhou are gone, and the events that used them are reworked; roads run along the ten historical passes and between the commandery seats; cities stand at least four hexes apart (a few key towns move a hex); no event announces a side's surrender or fall any more (Liu Cong, Zhang Lu, Shu, Wu): the map decides. 80 dated events. Saved games of v1 do not carry over.
 

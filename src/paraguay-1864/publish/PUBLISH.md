@@ -15,7 +15,7 @@ or step by step:
 python3 src/paraguay-1864/art/build_art.py            # the 25 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/paraguay-1864/text/build_text.py          # only if the text or events changed
 python3 src/paraguay-1864/gen_paraguay1864.py         # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/paraguay-1864       # checks every MD5, writes dist/Paraguay 1864 (v 3).civ5mod (42 files, 9.3 MB unpacked)
+python3 tools/pack_civ5mod.py src/paraguay-1864       # checks every MD5, writes dist/Paraguay 1864 (v 4).civ5mod (42 files, 9.3 MB unpacked)
 python3 src/paraguay-1864/publish/make_screens.py     # cover.jpg (1024x1024) and the seven 1920x1080 page images in publish/screens/
 ```
 
@@ -35,7 +35,7 @@ text-only release, run `build_text.py`, copy `ui/` into `mod/` and refresh the M
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Paraguay 1864 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Paraguay 1864 (v 4).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Paraguay 1864`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -88,6 +88,8 @@ The Blanco government does not hand Montevideo to Flores in February 1865 as it 
 Portraits and flags: Wikimedia Commons, public domain, except the flag of the Colorado party (Froztbyte, CC BY-SA 3.0). The leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v4 (2026-11-29): the donor abilities that did nothing here are replaced. Paraguay loses the culture from atolls and fishing boats (there are no atolls and Paraguay has no sea resource) and its infantry moves double through forest and jungle instead; the Colorados lose the bonus against city-states (there are none) and their mounted units get Shock I instead, next to the +1 movement; Brazil has no extra spy, and its text now names the +2 movement for embarked land units as well as for ships. The Moroccan Kasbah is gone from Argentina. Pedro II plays a more offensive war (offence and military training 6). Saved games of v3 do not carry over.
 
 v3 (2026-11-28): nothing is locked: every side may make war or peace at any time, and no event declares a war (Paraguay's declaration on Argentina is gone; the Treaty of the Triple Alliance makes Brazil, Argentina and the Colorados friends). Victory: whoever holds Asuncion, Montevideo, Buenos Aires and Cerro Cora wins; Cerro Cora, Lopez's last refuge on the Aquidaban, is on the map, and Paraguay's capital moves there once Asuncion is lost. Cart roads of the 1860s join the towns; cities stand at least four hexes apart (Humaita keeps its hex, a few towns move); the texts carry no apostrophes. 45 dated events. Saved games of v2 do not carry over.
 

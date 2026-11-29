@@ -15,7 +15,7 @@ or step by step:
 python3 src/spain-1936/art/build_art.py            # the 31 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/spain-1936/text/build_text.py          # only if the text or events changed
 python3 src/spain-1936/gen_spain1936.py            # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 5).civ5mod (51 files, 14.9 MB unpacked)
+python3 tools/pack_civ5mod.py src/spain-1936       # checks every MD5, writes dist/Spain 1936 (v 6).civ5mod (51 files, 14.9 MB unpacked)
 python3 src/spain-1936/publish/make_screens.py     # cover.jpg (1024x1024) and the eight 1920x1080 page images in publish/screens/
 ```
 
@@ -34,7 +34,7 @@ the modinfo instead (the `filerow` lines in `gen_spain1936.py` show which files 
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Spain 1936 (v 5).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Spain 1936 (v 6).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Spain 1936`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -91,6 +91,8 @@ Franco and Mola are two players for the whole war (the commands merged on 1 Octo
 Portraits and emblems: Wikimedia Commons, public domain or CC0, except the Aguirre portrait (Jesus Elosegui / GureGipuzkoa, CC BY-SA 3.0), the arms of the Second Republic (Heralder, CC BY-SA 3.0) and the Ikurrina (Daniele Schirmo, CC BY-SA 2.5). The leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v6 (2026-11-29): the donor abilities that did nothing in 1936 are replaced. Franco's half-price upkeep applies to infantry and anti-aircraft units (it was for melee units, and there are none); Catalonia no longer has the territory bonus for founded cities (nobody founds cities) and its infantry and anti-aircraft units start with Drill I instead, next to the +15% in their own territory; France loses the capital theming bonus (no wonders or Great Works). Portugal can no longer build its Feitoria at Gibraltar or Tangier. Durruti is less eager to make war (war bias 5 instead of 8), so the CNT-FAI does not turn on its Republican allies at once. Saved games of v5 do not carry over.
 
 v5 (2026-11-28): France (Leon Blum, with Algeria and northern French Morocco, capital Toulouse) and Portugal (Salazar) are neutral AI players instead of city-states, at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders; Gibraltar, Tangier and Andorra stay city-states. The winner is whoever holds the original capitals of all six war sides (the capitals of France and Portugal do not count); if a deal hands France or Portugal such a capital, its locked peace with the war sides ends and they may take the capital back by war. No city is walled in by mountains any more: Puigcerda, reachable only from France, is gone; the road from Lerida up the Segre to Seo de Urgel, Andorra and over the Envalira pass to Foix is open, and Motril gets a one-hex pass. Cities stand at least four hexes apart (three free hexes between any two): Oviedo, Guernica, Gandesa, Fraga, Alcaniz, Ceuta and a few others move a hex or two, Irun joins San Sebastian and Algeciras joins Arcos. The texts carry no apostrophes (the game's font drew them as double marks). Saved games of v4 do not carry over.
 

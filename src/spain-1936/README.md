@@ -14,11 +14,18 @@ wins; once the Republican sides have lost every capital, the permanent peace bet
 | Side | Donor civ | Why | Capital | At start |
 |---|---|---|---|---|
 | Spanish Republic (Azana) | Russia | +1 production from strategic resources, double iron and horses: the arsenals and the industry | Madrid | New Castile, the Levante, eastern Andalusia, southern Extremadura, Asturias, Santander, Menorca; most of the fleet and the air force, few trained troops |
-| Nationalists (Franco) | Zulu | cheap melee units, faster promotions: the Legion and the Regulares | Seville | Seville, Cadiz and Cordoba, the Granada pocket, the Alcazar of Toledo, Mallorca and Ibiza, Spanish Morocco with the Army of Africa |
+| Nationalists (Franco) | Zulu | cheap infantry, faster promotions: the Legion and the Regulares | Seville | Seville, Cadiz and Cordoba, the Granada pocket, the Alcazar of Toledo, Mallorca and Ibiza, Spanish Morocco with the Army of Africa |
 | Army of the North (Mola) | Germany | cheap land units, captured barbarians join | Burgos | Old Castile and Leon, Galicia, Navarre, Alava, the Rioja, Caceres, western Aragon, Oviedo; the requetes and the Guadarrama columns |
-| Catalonia (Companys) | Shoshone | home-ground combat bonus | Barcelona | the four Catalan provinces; Assault Guards and the first militias |
+| Catalonia (Companys) | Shoshone | +15% in own territory, Drill I for infantry: the militias of the Aragon sierras | Barcelona | the four Catalan provinces; Assault Guards and the first militias |
 | Basque Country (Aguirre) | Ethiopia | +20% against larger sides | Bilbao | Biscay, Gipuzkoa and the Basque valleys of Alava |
 | CNT-FAI (Durruti) | Aztec | culture from kills | Caspe | eastern Aragon behind the Durruti, Ascaso and Ortiz columns |
+
+The abilities are the donors' own, with the parts that would do nothing in 1936 replaced (`RULES` in `text/uniques.py`): Franco's
+half-price upkeep is for gun units (infantry and anti-aircraft guns) instead of melee units, which nobody has; Catalonia's extra territory
+for founded cities (nobody founds cities) gives way to Drill I for its gun units, the Catalan columns having fought in the sierras of
+Aragon and held the Pyrenees (a +10% production bonus was the other candidate, but the War Industries Commission already stands for
+Catalan industry). Durruti (Montezuma) has war bias 5 instead of 8, so the CNT-FAI does not turn on the Republic at once; his offence 9
+against the Nationalists stays. Portugal's Feitoria and France's Chateau belong to the barbarians, who build nothing.
 
 Unique units and buildings (`text/uniques.py`, cloned from the stock rows by `ui/Spain1936_Uniques.sql`; the donors' own uniques are unhooked, and the
 event units stay the stock types the events name):
@@ -35,8 +42,8 @@ event units stay the stock types the events name):
 Neutral powers (AI only; the load screen offers the six war sides): France (Leon Blum; France donor) with Toulouse as capital, Perpignan, the Pyrenean
 departments, Algeria and French Morocco's northern edge (16 cities), and Portugal (Salazar; Portugal donor) with Lisbon and twelve towns. They are at locked
 peace with every side and city-state from the start: nobody can declare war on them and they declare war on nobody, no event or Lua code lifts that lock,
-and their capitals do not count for victory. Trade, deals and open borders with them stay open. Their donors' traits stay (theming bonuses in the capital,
-gold from resource diversity in trade routes: nothing that matters here); their unique units are unhooked, so they build the stock ones. Toulouse is the
+and their capitals do not count for victory. Trade, deals and open borders with them stay open. Portugal keeps its donor's trait (gold from resource
+diversity in trade routes: nothing that matters here) and France's theming bonus is switched off; their unique units are unhooked, so they build the stock ones. Toulouse is the
 capital because it is the largest town of metropolitan France on the map and the seat of the south-west; Algiers is larger but was a colonial capital,
 and Perpignan, the old city-state capital, sits on the border. City-states (3): British Gibraltar, the Tangier International Zone, Andorra. Fugitives in
 the sierras of the Nationalist zone are raging barbarians; land more than five hexes from a city (six for the neutrals and the city-states) belongs to

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="5">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="6">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a 120x110 map of Iberia, the Balearics and Spanish Morocco.</Teaser>
@@ -33,8 +33,8 @@
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Spain1936_Production.xml</File>
     <File md5="0E6C5EF758FCBBB1D69D178AA84B9237" import="0">Spain1936_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Spain1936_Events.xml</File>
-    <File md5="7BABD1AB86ACFFF1C9EC207338E182A9" import="0">Spain1936_Uniques.sql</File>
-    <File md5="241974B3F502EA95C486F6EEAD3393A8" import="0">Spain1936_Text.xml</File>
+    <File md5="1692E0D4D210504AE63BD8F59C6DF27B" import="0">Spain1936_Uniques.sql</File>
+    <File md5="D1279B83AC538F013E02833DBEF0BCD9" import="0">Spain1936_Text.xml</File>
     <File md5="5D0CB74DC852F9443E9AE3E513265514" import="0">Spain1936_Leaders.xml</File>
     <File md5="270E75BD67CF9B432D597E89B070424C" import="0">CREDITS.txt</File>
     <File md5="C647DE9E1B05945F466002408A8D7F35" import="1">ESP1936_Azana_Scene.xml</File>

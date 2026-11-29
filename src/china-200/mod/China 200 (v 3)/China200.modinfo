@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="2">
+<Mod id="7c1f4e92-0200-4b6d-9a35-2e8d61c0f4a7" version="3">
   <Properties>
     <Name>China 200</Name>
     <Teaser>China in 200 AD, on the eve of Guandu: Cao Cao and the Han emperor against Yuan Shao, with Sun Quan, Liu Biao, Liu Zhang, Ma Teng and Zhang Lu, on a 64x68 map with the Yangtze navigable. One turn is one year, to the fall of Wu in 280.</Teaser>
@@ -33,8 +33,8 @@
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">China200_Production.xml</File>
     <File md5="EAC94FD465740C97344FBC38246196E6" import="0">China200_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">China200_Events.xml</File>
-    <File md5="C055ED2CF364F1146C5356522926C530" import="0">China200_Uniques.sql</File>
-    <File md5="8F97092A96156642E0C361D75F6BA5C4" import="0">China200_Text.xml</File>
+    <File md5="DA0581F01434658356D704280D6C0AC9" import="0">China200_Uniques.sql</File>
+    <File md5="2F7D6C49CCE553E7A47E860BEB397EFC" import="0">China200_Text.xml</File>
     <File md5="47B6CB9702F21623F42767A4DBC1419E" import="0">China200_Leaders.xml</File>
     <File md5="5C906968B856867B8960382FBF5141DC" import="0">CREDITS.txt</File>
     <File md5="F7AF0DD72B11D63034066B4E19280307" import="1">C200_CAO_Scene.xml</File>

@@ -81,6 +81,25 @@ BUILDINGS = [
          strategy='Whoever holds Xu holds the Emperor, and with him the right to give orders in his name. Defend Xu, or take it.',
          pedia="In 196 Cao Cao brought Emperor Xian, the last emperor of the Han, from the ruins of Luoyang to Xu in Yingchuan, which became the capital of the empire. 'Holding the Son of Heaven to command the feudal lords' gave Cao Cao the authority of the throne: titles, appointments and campaigns were made in the Emperor's name. The court stayed at Xu until the emperor abdicated in favour of Cao Pi in the 10th month of 220."),
 ]
+# the Inca Terrace Farm stays with Yi (Inca) as the terraced fields of the Sichuan hills: its names and texts are replaced (Russian in
+# RU_TERRACE in ru.py); the stone terraces of its model stand for the banked fields of the basin
+TERRACE = dict(name='Terraced Fields of Shu', build='Construct [LINK=IMPROVEMENT_TERRACE_FARM]Terraced Fields of Shu[\\LINK]',
+    texts={'TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP': 'The Terraced Fields of Shu can only be built on hills and need no fresh water. +1 [ICON_FOOD] Food, and +1 [ICON_FOOD] Food for each adjacent mountain.',
+           'TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT': "The Sichuan basin is a floor of rich plain ringed by low red hills, and the hills were farmed as well as the plain. Their slopes were cut into level fields held up by banks of earth and stone, watered from ponds and springs and climbing in steps up the valley sides. Pottery models of fields and ponds from the Eastern Han tombs of Sichuan and Hanzhong show the care given to water and land in Shu; the word titian, ladder fields, was first written down only under the Song, a thousand years later."})
+# the donors' traits and AI personalities (the audit of the dead donor effects, v3)
+RULES = """
+-- Jiangdong (England): no spies in the Classical era; the +2 movement for ships and embarked land units is the ability.
+UPDATE Traits SET ExtraSpies = 0 WHERE Type = 'TRAIT_OCEAN_MOVEMENT';
+-- AI personalities: Cao Cao, the aggressor of 200, plays for war (stock Wu Zetian: offence 5, training 4, war 4); Sun Quan campaigned
+-- against Huang Zu (offence 3); Liu Zhang was a passive ruler behind his passes (offence 6, defence 5, war 5).
+UPDATE Leader_Flavors SET Flavor = 8 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND FlavorType = 'FLAVOR_MILITARY_TRAINING';
+UPDATE Leader_MajorCivApproachBiases SET Bias = 6 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 4 WHERE LeaderType = 'LEADER_PACHACUTI' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_PACHACUTI' AND FlavorType = 'FLAVOR_DEFENSE';
+UPDATE Leader_MajorCivApproachBiases SET Bias = 3 WHERE LeaderType = 'LEADER_PACHACUTI' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+"""
 # the donor civilizations, whose own uniques are unhooked
 DONOR_CIVS = {'CAO': 'CIVILIZATION_CHINA', 'YUAN': 'CIVILIZATION_GREECE', 'SUN': 'CIVILIZATION_ENGLAND', 'LIUBIAO': 'CIVILIZATION_SIAM',
               'LIUZHANG': 'CIVILIZATION_INCA', 'MA': 'CIVILIZATION_MONGOL', 'ZHANG': 'CIVILIZATION_ETHIOPIA'}
@@ -126,5 +145,5 @@ def sql():
     for civ in DONOR_CIVS.values(): out.append(f"DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = '{civ}';")
     for b in BUILDINGS:
         if b['side']: out.append(f"INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('{DONOR_CIVS[b['side']]}', '{b['cls']}', 'BUILDING_C200_{b['key']}');")
-    out.append("")
+    out.append(RULES)
     return '\n'.join(out)

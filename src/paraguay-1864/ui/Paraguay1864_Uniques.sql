@@ -164,6 +164,22 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_MONGOL', 'BUILDINGCLASS_STABLE', 'BUILDING_PAR1864_ESTANCIA');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_WALLS', 'BUILDING_PAR1864_CIUDADELA');
 
+-- Paraguay (Japan): no atolls on the map and no sea resource in Paraguay, so the culture from Atolls and Fishing Boats goes; the infantry
+-- moves double through the forests and jungles of the Chaco, the Neembucu and the Cordillera instead.
+DELETE FROM Trait_UnimprovedFeatureYieldChanges WHERE TraitType = 'TRAIT_FIGHT_WELL_DAMAGED';
+DELETE FROM Trait_ImprovementYieldChanges WHERE TraitType = 'TRAIT_FIGHT_WELL_DAMAGED';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_FIGHT_WELL_DAMAGED', 'UNITCOMBAT_GUN', 'PROMOTION_WOODSMAN');
+-- Brazil (England): no spies in this era; the +2 movement for ships and embarked land units is the ability.
+UPDATE Traits SET ExtraSpies = 0 WHERE Type = 'TRAIT_OCEAN_MOVEMENT';
+-- Colorados (Mongolia): there are no city-states; the gaucho lancers of the Cruzada charge in the open campo instead.
+UPDATE Traits SET CityStateCombatModifier = 0 WHERE Type = 'TRAIT_TERROR';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_TERROR', 'UNITCOMBAT_MOUNTED', 'PROMOTION_SHOCK_1');
+-- Argentina (Morocco): the Kasbah goes to the barbarians, who build nothing (it could never be built here, but its icon was on the load screen).
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_KASBAH';
+-- AI personality: Pedro II carried the land war to Humaita (stock Elizabeth: offence 3, training 5).
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_MILITARY_TRAINING';
+
 -- scenario rules (tools/scenario_rules.py): no Settlers or Archaeologists, no Great Scientists or free techs
 DELETE FROM Civilization_UnitClassOverrides WHERE UnitClassType IN ('UNITCLASS_SETTLER', 'UNITCLASS_ARCHAEOLOGIST');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_SETTLER', NULL FROM Civilizations;

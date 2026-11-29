@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Spain 1936'
-OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 5)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Spain 1936 (v 6)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Spain1936.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Spain1936_preview.png')
@@ -835,7 +835,7 @@ LEADER_ART = [('LEADER_CATHERINE', 'CIVILIZATION_RUSSIA', 'Azana'), ('LEADER_SHA
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'ESP1936', 'Spain 1936', 'Spain1936_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Spain1936', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="5">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="6">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a {W}x{H} map of Iberia, the Balearics and Spanish Morocco.</Teaser>

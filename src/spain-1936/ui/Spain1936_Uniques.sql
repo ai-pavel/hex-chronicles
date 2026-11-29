@@ -192,6 +192,19 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_CASTLE', 'BUILDING_ESP1936_CINTURON');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_AZTEC', 'BUILDINGCLASS_WORKSHOP', 'BUILDING_ESP1936_COLECTIVIDAD');
 
+-- Nationalists (Zulu): the Legion, the Regulares and every infantry here are gun units, not melee: the half-price upkeep moves to them.
+UPDATE Trait_MaintenanceModifierUnitCombats SET UnitCombatType = 'UNITCOMBAT_GUN' WHERE TraitType = 'TRAIT_BUFFALO_HORNS';
+-- Catalonia (Shoshone): nobody founds cities, so the founded-city territory goes; the Catalan columns, which fought in the sierras of
+-- Aragon (Huesca, Alcubierre) and held the Pyrenees, start with Drill I instead. The home-ground bonus (+15%) stays.
+UPDATE Traits SET ExtraFoundedCityTerritoryClaimRange = 0 WHERE Type = 'TRAIT_GREAT_EXPANSE';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_GREAT_EXPANSE', 'UNITCOMBAT_GUN', 'PROMOTION_DRILL_1');
+-- France (neutral): no wonders and no Great Works, so the capital theming bonus goes; the text keeps the neutrality only.
+UPDATE Traits SET CapitalThemingBonusModifier = 0 WHERE Type = 'TRAIT_ENHANCED_CULTURE';
+-- Portugal's Feitoria (legal in the coastal territory of Gibraltar and Tangier) and France's Chateau go to the barbarians, who build nothing.
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type IN ('IMPROVEMENT_FEITORIA', 'IMPROVEMENT_CHATEAU');
+-- AI personality: Durruti (Montezuma, war bias 8) should not turn on the Republican allies at once; offence 9 against the Nationalists stays.
+UPDATE Leader_MajorCivApproachBiases SET Bias = 5 WHERE LeaderType = 'LEADER_MONTEZUMA' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+
 -- scenario rules (tools/scenario_rules.py): no Settlers or Archaeologists, no Great Scientists or free techs
 DELETE FROM Civilization_UnitClassOverrides WHERE UnitClassType IN ('UNITCLASS_SETTLER', 'UNITCLASS_ARCHAEOLOGIST');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_SETTLER', NULL FROM Civilizations;

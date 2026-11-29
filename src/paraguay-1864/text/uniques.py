@@ -52,6 +52,24 @@ BUILDINGS = [
          strategy='The Ciudadela makes every Blanco town a place to be besieged, not stormed. Build it first in Montevideo and Paysandu.',
          pedia="The Ciudadela, the citadel of the Spanish walls of Montevideo, stood at the gate of the old city. The walls themselves had been pulled down from 1829, but the Blanco government ringed the city with new trenches and batteries in 1864, and Montevideo had already held out against a nine-year siege, the Guerra Grande of 1843-1851."),
 ]
+# the donors' traits, improvements and AI personalities (the audit of the dead donor effects, v4)
+RULES = """
+-- Paraguay (Japan): no atolls on the map and no sea resource in Paraguay, so the culture from Atolls and Fishing Boats goes; the infantry
+-- moves double through the forests and jungles of the Chaco, the Neembucu and the Cordillera instead.
+DELETE FROM Trait_UnimprovedFeatureYieldChanges WHERE TraitType = 'TRAIT_FIGHT_WELL_DAMAGED';
+DELETE FROM Trait_ImprovementYieldChanges WHERE TraitType = 'TRAIT_FIGHT_WELL_DAMAGED';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_FIGHT_WELL_DAMAGED', 'UNITCOMBAT_GUN', 'PROMOTION_WOODSMAN');
+-- Brazil (England): no spies in this era; the +2 movement for ships and embarked land units is the ability.
+UPDATE Traits SET ExtraSpies = 0 WHERE Type = 'TRAIT_OCEAN_MOVEMENT';
+-- Colorados (Mongolia): there are no city-states; the gaucho lancers of the Cruzada charge in the open campo instead.
+UPDATE Traits SET CityStateCombatModifier = 0 WHERE Type = 'TRAIT_TERROR';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_TERROR', 'UNITCOMBAT_MOUNTED', 'PROMOTION_SHOCK_1');
+-- Argentina (Morocco): the Kasbah goes to the barbarians, who build nothing (it could never be built here, but its icon was on the load screen).
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_KASBAH';
+-- AI personality: Pedro II carried the land war to Humaita (stock Elizabeth: offence 3, training 5).
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_MILITARY_TRAINING';
+"""
 # the donor civilizations, whose own uniques are unhooked
 DONOR_CIVS = {'PAR': 'CIVILIZATION_JAPAN', 'BRA': 'CIVILIZATION_ENGLAND', 'ARG': 'CIVILIZATION_MOROCCO', 'COL': 'CIVILIZATION_MONGOL', 'BLA': 'CIVILIZATION_ETHIOPIA'}
 UNIT_CHILD_TABLES = [('Unit_AITypes', 'UnitAIType'), ('Unit_Flavors', 'FlavorType, Flavor'), ('Unit_ClassUpgrades', 'UnitClassType'), ('Unit_FreePromotions', 'PromotionType'),
@@ -93,5 +111,5 @@ def sql():
     out.append("-- replace the donors' unique buildings")
     for civ in DONOR_CIVS.values(): out.append(f"DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = '{civ}';")
     for b in BUILDINGS: out.append(f"INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('{DONOR_CIVS[b['side']]}', '{b['cls']}', 'BUILDING_PAR1864_{b['key']}');")
-    out.append("")
+    out.append(RULES)
     return '\n'.join(out)

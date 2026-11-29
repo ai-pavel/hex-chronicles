@@ -61,6 +61,21 @@ BUILDINGS = [
          strategy='The Collective feeds and equips the columns at once, and costs half as much to keep. Build it in every Aragonese town.',
          pedia="In the summer of 1936 the land and workshops of hundreds of villages in Aragon were collectivised: money was abolished in some, the harvest was shared, and the produce went to the columns at the front. The Council of Aragon ran the region until August 1937, when the government dissolved it and broke up many of the collectives."),
 ]
+# the donors' traits, improvements and AI personalities (the audit of the dead donor effects, v6)
+RULES = """
+-- Nationalists (Zulu): the Legion, the Regulares and every infantry here are gun units, not melee: the half-price upkeep moves to them.
+UPDATE Trait_MaintenanceModifierUnitCombats SET UnitCombatType = 'UNITCOMBAT_GUN' WHERE TraitType = 'TRAIT_BUFFALO_HORNS';
+-- Catalonia (Shoshone): nobody founds cities, so the founded-city territory goes; the Catalan columns, which fought in the sierras of
+-- Aragon (Huesca, Alcubierre) and held the Pyrenees, start with Drill I instead. The home-ground bonus (+15%) stays.
+UPDATE Traits SET ExtraFoundedCityTerritoryClaimRange = 0 WHERE Type = 'TRAIT_GREAT_EXPANSE';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_GREAT_EXPANSE', 'UNITCOMBAT_GUN', 'PROMOTION_DRILL_1');
+-- France (neutral): no wonders and no Great Works, so the capital theming bonus goes; the text keeps the neutrality only.
+UPDATE Traits SET CapitalThemingBonusModifier = 0 WHERE Type = 'TRAIT_ENHANCED_CULTURE';
+-- Portugal's Feitoria (legal in the coastal territory of Gibraltar and Tangier) and France's Chateau go to the barbarians, who build nothing.
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type IN ('IMPROVEMENT_FEITORIA', 'IMPROVEMENT_CHATEAU');
+-- AI personality: Durruti (Montezuma, war bias 8) should not turn on the Republican allies at once; offence 9 against the Nationalists stays.
+UPDATE Leader_MajorCivApproachBiases SET Bias = 5 WHERE LeaderType = 'LEADER_MONTEZUMA' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+"""
 # the donor civilizations, whose own uniques are unhooked (France and Portugal, the neutrals, get none of their own)
 DONOR_CIVS = {'REP': 'CIVILIZATION_RUSSIA', 'NAT': 'CIVILIZATION_ZULU', 'NORTH': 'CIVILIZATION_GERMANY', 'CAT': 'CIVILIZATION_SHOSHONE',
               'EUZ': 'CIVILIZATION_ETHIOPIA', 'CNT': 'CIVILIZATION_AZTEC', 'FRA': 'CIVILIZATION_FRANCE', 'POR': 'CIVILIZATION_PORTUGAL'}
@@ -102,5 +117,5 @@ def sql():
     out.append("-- replace the donors' unique buildings")
     for civ in DONOR_CIVS.values(): out.append(f"DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = '{civ}';")
     for b in BUILDINGS: out.append(f"INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('{DONOR_CIVS[b['side']]}', '{b['cls']}', 'BUILDING_ESP1936_{b['key']}');")
-    out.append("")
+    out.append(RULES)
     return '\n'.join(out)
