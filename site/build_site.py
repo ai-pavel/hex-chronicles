@@ -556,7 +556,26 @@ def inset(entry, x, y):
 UPCOMING_LINK = '    <a href="{up}#upcoming">Upcoming</a>'   # the menu entry; empty when no scenario is upcoming (build)
 
 
-def page(site, *, title, description, body, depth, canonical, image=None):
+EXTERNAL_A = re.compile(r'<a ([^>]*?)href="(https?://[^"]+)"([^>]*)>')
+
+
+def external_in_new_tab(markup, own):
+    """Every link to another site opens in a new tab (target="_blank", with rel="noopener"); links to the site itself stay as they are."""
+    def fix(m):
+        before, url, after = m.groups()
+        attrs = before + after
+        if url.startswith(own) or "target=" in attrs:
+            return m.group(0)
+        rel = "" if "rel=" in attrs else ' rel="noopener"'
+        return f'<a {before}href="{url}"{after} target="_blank"{rel}>'
+    return EXTERNAL_A.sub(fix, markup)
+
+
+def page(site, **kw):
+    return external_in_new_tab(_page(site, **kw), site["url"])
+
+
+def _page(site, *, title, description, body, depth, canonical, image=None):
     up = "../" * depth
     ga = site["ga"]
     og_image = f'\n<meta property="og:image" content="{site["url"]}{image}">' if image else ""
