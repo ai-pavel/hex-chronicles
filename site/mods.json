@@ -78,15 +78,5 @@
       "inset": {"columns": 24}
     }
   ],
-  "soon": [
-    {
-      "slug": "yugoslavia-1991",
-      "title": "Yugoslavia 1991",
-      "period": "25 August 1991 · one turn = one week",
-      "teaser": "The Yugoslav wars from 25 August 1991: six sides in three teams, Slovenia, Albania and Macedonia neutral, and a victory over three blocs of capitals.",
-      "preview": "Yugoslavia1991_preview.png",
-      "full": true,
-      "map": {"countries": ["SVN", "HRV", "BIH", "SRB", "MNE", "MKD", "KOS"]}
-    }
-  ]
+  "soon": []
 }
