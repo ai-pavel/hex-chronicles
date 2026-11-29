@@ -3,8 +3,10 @@
 Eight islands, five chiefdoms and three lesser-chief islands as city-states, each major starting from a Settler and a Warrior in
 the Ancient era at its historical seat.  Real geography from
 NOAA ETOPO 2022 at 15 arc-seconds, trade-wind climate (jungle to windward, dry leeward coasts, snow on Mauna Kea and Mauna Loa),
-one natural wonder per island at its real site, no iron and no horses, stock rules, normal barbarians, Standard speed with one
-turn = one year from 1778, development capped at the Classical era.
+one natural wonder per island at its real site, no iron and no horses, stock rules, normal barbarians, one turn = one year from
+1778, development capped at the Classical era. Two scenarios in the mod (tools/unbound.py): the historical one and "Hawaii 1778:
+Unbound" with no historical limit; each has its own map file, the same map with its own header, and the map carries the late
+strategic resources (coal, oil, aluminium, uranium), hidden in the historical scenario.
 
 Factions (donor civ in brackets): Kona / Kamehameha (Polynesia), Hilo / Keoua (Japan), Maui / Kahekili (Zulu), Oahu / Kahahana (Carthage),
 Kauai / Kamakahelei (Ethiopia).  City-states: Molokai (religious), Lanai and Niihau (maritime).
@@ -13,7 +15,8 @@ import os, sys, json
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from hexgrid import hexdist, rnd  # noqa: E402
-from civ5map import relbits, team_records, tile_bytes, write_map  # noqa: E402
+from civ5map import md5, relbits, team_records, tile_bytes, write_map  # noqa: E402
+import unbound  # noqa: E402
 from scenario_map import etopo_sampler  # noqa: E402
 from island_map import (IslandMap, Resources, pick, place_huts, unit_records, city_records, player_records, plot_records, copy_files,  # noqa: E402
                         leader_art, modinfo_files, draw_preview, NONE, TERRAINS, FEATURES, WONDERS, GRASS, PLAINS, DESERT, TUNDRA, SNOW,
@@ -23,9 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Hawaii 1778'; MOD_ID = 'e7b3d1a5-1778-4c2e-9f40-8a6b2c5d7e91'
-OUT_DIR = os.path.join(HERE, 'mod', 'Hawaii 1778 (v 1)'); os.makedirs(OUT_DIR, exist_ok=True)
-SPEED = 'GAMESPEED_QUICK'   # Quick for play testing; the intended pace is GAMESPEED_STANDARD (one turn = one year either way)
-OUT_MAP = os.path.join(OUT_DIR, 'Hawaii1778.Civ5Map'); OUT_PNG = os.path.join(HERE, 'Hawaii1778_preview.png')
+OUT_DIR = os.path.join(HERE, 'mod', 'Hawaii 1778 (v 2)'); os.makedirs(OUT_DIR, exist_ok=True)
+# the two scenarios: map file, game speed (the mod's own, text/build_text.py), victories, options
+OUT_MAP = os.path.join(OUT_DIR, 'Hawaii1778.Civ5Map'); OUT_MAP_UNBOUND = os.path.join(OUT_DIR, 'Hawaii1778_Unbound.Civ5Map'); OUT_PNG = os.path.join(HERE, 'Hawaii1778_preview.png')
 
 # ============================================================== grid: equirectangular, ~3 km hexes
 # 160 hexes wide: a 196x101 version of this map (2.5 km hexes, 19,796 plots) crashed the game engine at game start; 160x83 runs.
@@ -183,8 +186,13 @@ TECHS = ['TECH_AGRICULTURE']    # everyone's free tech anyway; the list must not
 BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_WALLS']
 POLICIES = ['POLICY_TRADITION']
 IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
-VICTORIES = ['VICTORY_DOMINATION']    # no science (tech stops after the Classical era), no diplomacy (no World Congress without Printing Press), no culture (no tourism to speak of before the Renaissance); VICTORY_TIME is not listed either, so the game does not end at the turn limit
-GAMEOPTIONS = ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES']
+# historical: no science (tech stops after the Classical era), no diplomacy (no World Congress without Printing Press), no culture (no
+# tourism to speak of before the Renaissance); VICTORY_TIME is not listed either, so the game does not end at the turn limit.
+# Unbound: every victory, the World Congress on.
+HEADERS = [(OUT_MAP, 'GAMESPEED_HI1778_HISTORICAL', ['VICTORY_DOMINATION'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
+            'one turn = one year, development capped at the Classical era. Domination victory only.'),
+           (OUT_MAP_UNBOUND, 'GAMESPEED_HI1778_UNBOUND', unbound.ALL_VICTORIES, ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: from 1778 to 2050, every era, coal, oil, aluminium and uranium, every victory.')]
 P = NP; CS = len(CITY_STATES); T = P + CS
 unit_data, tile_units = unit_records(units, UID, city_at)
 city_data = city_records(CITY_STATES, BUILDINGS)
@@ -195,16 +203,30 @@ team_data = team_records(T, TECHS)
 player_data = player_records(PLAYERS, 'HI1778', starts, POLICIES, CITY_STATES, city_tiles)
 improvement = place_huts(geo, is_land, elev, wonder, resource, owner, starts + city_tiles, IMPROVEMENTS)
 plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
+# the late strategic resources, balanced per chiefdom like the early ones (the Big Island halved between Kona and Hilo), after the ruins
+# so that nothing placed before moves: coal on grass and plains hills, oil on the lava flats and offshore, aluminium on plains and desert
+# hills, uranium anywhere; a little on the islands of the city-states
+region = island.copy(); BIG = IKEY['HAWAII']; HILO_REGION = len(ISLANDS)
+for y in range(H):
+    for x in range(W):
+        if island[y, x] == BIG and hexdist((x, y), starts[1]) < hexdist((x, y), starts[0]): region[y, x] = HILO_REGION
+MAJOR_Q = dict(COAL=(2, 4), OIL=(1, 4), OIL_SEA=(1, 4), ALUMINUM=(2, 4), URANIUM=(1, 2))
+MID_Q = dict(COAL=(1, 4), OIL=(1, 3), OIL_SEA=(1, 4), ALUMINUM=(1, 4), URANIUM=(1, 2))
+LATE = {BIG: MAJOR_Q, HILO_REGION: MAJOR_Q, IKEY['MAUI']: MID_Q, IKEY['OAHU']: MID_Q, IKEY['KAUAI']: MID_Q,
+        IKEY['MOLOKAI']: dict(COAL=(1, 3), OIL_SEA=(1, 3)), IKEY['LANAI']: dict(ALUMINUM=(1, 3)), IKEY['NIIHAU']: dict(OIL_SEA=(1, 3)), IKEY['KAHOOLAWE']: dict(URANIUM=(1, 2))}
+late, late_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, starts + city_tiles, LATE, region=region, salt='late', clear=1)
+print('  late strategic resources (hidden in the historical scenario):', late, {('HILO' if r == HILO_REGION else ISLANDS[r][0]): v for r, v in late_by.items()})
 # no randomisation flags: resources and ruins are placed above
-write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_STANDARD', speed=SPEED, year=1778,
-          description=('The Hawaiian Islands in 1778, on the eve of contact: Hawaii, Maui, Oahu, Kauai, Molokai, Lanai, Niihau and Kahoolawe at 4 km per hex from NOAA ETOPO 2022 relief. '
-                       'Five chiefdoms start from a Settler in the Ancient era, three lesser islands are city-states, one natural wonder per island, '
-                       'no iron and no horses, normal barbarians, one turn = one year, development capped at the Classical era. Domination victory only.'),
-          terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
-          tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
-          improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
-          unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
-          scenario=rel + influence + visibility + team_data + player_data + plot_data)
+for path, speed, victories, options, rules in HEADERS:
+    write_map(path, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_STANDARD', speed=speed, year=1778,
+              description=('The Hawaiian Islands in 1778, on the eve of contact: Hawaii, Maui, Oahu, Kauai, Molokai, Lanai, Niihau and Kahoolawe at 4 km per hex from NOAA ETOPO 2022 relief. '
+                           'Five chiefdoms start from a Settler in the Ancient era, three lesser islands are city-states, one natural wonder per island, '
+                           'no iron and no horses, normal barbarians, ' + rules),
+              terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
+              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
+              improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
+              unit_data=unit_data, city_data=city_data, victories=victories, options=options,
+              scenario=rel + influence + visibility + team_data + player_data + plot_data)
 land_n = int(is_land.sum())
 print(f'wrote {OUT_MAP} {os.path.getsize(OUT_MAP)} bytes; land {land_n} ({land_n/(W*H):.1%}) mountains {int((elev==2).sum())} hills {int((elev==1).sum())} forest {int((feature==FOREST).sum())} coast {int((terrain==COAST).sum())}')
 json.dump(dict(starts=starts, city_tiles=city_tiles, wonders={k: list(v) for k, v in wonder_tiles.items()}, W=W, H=H), open(os.path.join(HERE, 'map_layout.json'), 'w'), indent=1)
@@ -213,18 +235,21 @@ json.dump(dict(starts=starts, city_tiles=city_tiles, wonders={k: list(v) for k, 
 draw_preview(OUT_PNG, geo, terrain, feature, elev, wonder, resource, PLAYERS, starts, wonder_tiles, CITY_STATES, city_tiles)
 
 # ============================================================== mod wrapper
-UI_FILES = ['Hawaii1778LoadScreen.lua', 'Hawaii1778LoadScreen.xml', 'Hawaii1778_Rules.xml', 'Hawaii1778_Uniques.sql', 'Hawaii1778_Policies.sql', 'Hawaii1778_Text.xml']
-VFS_FILES = ['SocialPolicyPopup.lua', 'SocialPolicyPopup.xml']   # the policy screen with the scenario branches (imported into the game's VFS)
+UI_FILES = ['Hawaii1778LoadScreen.lua', 'Hawaii1778LoadScreen.xml', 'Hawaii1778UnboundLoadScreen.lua', 'Hawaii1778UnboundLoadScreen.xml',
+            'Hawaii1778_Scenario.lua', 'Hawaii1778_Scenario.xml', 'Hawaii1778_Rules.xml', 'Hawaii1778_Uniques.sql', 'Hawaii1778_Policies.sql', 'Hawaii1778_Text.xml']
+VFS_FILES = ['SocialPolicyPopup.lua', 'SocialPolicyPopup.xml']   # the policy screen with both branch sets (imported into the game's VFS)
 art_files = copy_files(HERE, OUT_DIR, UI_FILES, VFS_FILES)
+ENTRY_IMAGES = unbound.entry_images(os.path.join(HERE, 'publish', 'cover.jpg'), OUT_DIR, 'HI1778', keep=81)   # the pictures of the two entries in Mods > Scenarios
 DONOR_LEADER = {'KONA': 'LEADER_KAMEHAMEHA', 'HILO': 'LEADER_ODA_NOBUNAGA', 'MAUI': 'LEADER_SHAKA', 'OAHU': 'LEADER_DIDO', 'KAUAI': 'LEADER_SELASSIE'}
 scene_files = leader_art(HERE, OUT_DIR, 'HI1778', 'Hawaii 1778', 'Hawaii1778_Leaders.xml', PLAYERS, DONOR_LEADER, art_files)
 files_xml, leaders_db = modinfo_files(OUT_DIR, 'Hawaii1778', UI_FILES, VFS_FILES, art_files, scene_files)
+files_xml += ''.join(f'\n    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="1">{fn}</File>' for fn in [os.path.basename(OUT_MAP_UNBOUND)] + ENTRY_IMAGES)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="{MOD_ID}" version="1">
+<Mod id="{MOD_ID}" version="2">
   <Properties>
     <Name>Hawaii 1778</Name>
-    <Teaser>The Hawaiian Islands on the eve of contact: five chiefdoms, three lesser islands, one natural wonder per island.</Teaser>
-    <Description>The Hawaiian Islands in 1778, on a {W}x{H} hex map (4 km per hex) built from NOAA ETOPO 2022 relief: trade-wind rainforest to windward, dry coasts to leeward, snow on Mauna Kea. Kamehameha's Kona and Keoua's Hilo share the Big Island; Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai each start from a Settler and a Warrior in the Ancient era; Molokai, Lanai and Niihau are city-states. One natural wonder per island (Mauna Kea, Kilauea, Haleakala, Leahi, Waimea Canyon, Kalaupapa, Keahiakawelo), no iron and no horses, stock rules, normal barbarians, Standard speed, one turn = one year, development capped at the Classical era, domination victory only. Start it from Mods, Single Player, Scenarios.</Description>
+    <Teaser>The Hawaiian Islands on the eve of contact: five chiefdoms, three lesser islands, one natural wonder per island. Two scenarios: historical and Unbound.</Teaser>
+    <Description>The Hawaiian Islands in 1778, on a {W}x{H} hex map (4 km per hex) built from NOAA ETOPO 2022 relief: trade-wind rainforest to windward, dry coasts to leeward, snow on Mauna Kea. Kamehameha's Kona and Keoua's Hilo share the Big Island; Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai each start from a Settler and a Warrior in the Ancient era; Molokai, Lanai and Niihau are city-states. One natural wonder per island (Mauna Kea, Kilauea, Haleakala, Leahi, Waimea Canyon, Kalaupapa, Keahiakawelo), no iron and no horses, normal barbarians. Two scenarios: Hawaii 1778, with stock rules, one turn = one year, development capped at the Classical era, the Paradise Found policies and domination victory only; and Hawaii 1778: Unbound, the same islands with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the stock policies and ideologies, religions, the World Congress and every victory, from 1778 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -238,6 +263,8 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
     <ReloadLeaderSystem>{1 if art_files else 0}</ReloadLeaderSystem>
     <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
     <ReloadUnitSystem>0</ReloadUnitSystem>
+    <Custom_Background_TXT_KEY_HI1778_TITLE>{ENTRY_IMAGES[0]}</Custom_Background_TXT_KEY_HI1778_TITLE>
+    <Custom_Background_TXT_KEY_HI1778_UNBOUND_TITLE>{ENTRY_IMAGES[1]}</Custom_Background_TXT_KEY_HI1778_UNBOUND_TITLE>
   </Properties>
   <Dependencies>
     <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
@@ -258,8 +285,16 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   </Actions>
   <EntryPoints>
     <EntryPoint type="Custom" file="Hawaii1778LoadScreen.xml">
-      <Name>Hawaii 1778</Name>
-      <Description>The Hawaiian Islands before contact. Choose your chiefdom and difficulty.</Description>
+      <Name>TXT_KEY_HI1778_TITLE</Name>
+      <Description>TXT_KEY_HI1778_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="Custom" file="Hawaii1778UnboundLoadScreen.xml">
+      <Name>TXT_KEY_HI1778_UNBOUND_TITLE</Name>
+      <Description>TXT_KEY_HI1778_UNBOUND_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Hawaii1778_Scenario.xml">
+      <Name>Hawaii 1778 rules</Name>
+      <Description>The limits of the historical scenario: the tech cap and the policy set.</Description>
     </EntryPoint>
   </EntryPoints>
 </Mod>

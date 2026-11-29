@@ -3,7 +3,7 @@
 <GameData>
   <Language_en_US>
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA" Text="Kamehameha" />
-    <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_PEDIA" Text="Kamehameha I (c. 1758-1819) was a chief of Kohala and Kona on the Big Island who, after the death of his uncle Kalaniopuu in 1782, fought his cousin Keoua for the island, defeated him in 1791, took Maui and Molokai in 1790 and 1794 and Oahu at the battle of Nuuanu in 1795. Kauai submitted by treaty in 1810, and the Kingdom of Hawaii was his.[NEWLINE][NEWLINE]He had met Cook&#x27;s ships in 1779 and used Western arms and advisers without surrendering the kapu system; his law of the splintered paddle protected non-combatants. The scenario starts in 1778 with the Big Island still divided." />
+    <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_PEDIA" Text="Kamehameha I (c. 1758-1819) was a chief of Kohala and Kona on the Big Island who, after the death of his uncle Kalaniopuu in 1782, fought his cousin Keoua for the island, defeated him in 1791, took Maui and Molokai in 1790 and 1794 and Oahu at the battle of Nuuanu in 1795. Kauai submitted by treaty in 1810, and the Kingdom of Hawaii was his.[NEWLINE][NEWLINE]He had met Cooks ships in 1779 and used Western arms and advisers without surrendering the kapu system; his law of the splintered paddle protected non-combatants. The scenario starts in 1778 with the Big Island still divided." />
     <Replace Tag="TXT_KEY_CIV_POLYNESIA_DESC" Text="The Chiefdom of Kona and Kohala" />
     <Replace Tag="TXT_KEY_CIV_POLYNESIA_SHORT_DESC" Text="Kona" />
     <Replace Tag="TXT_KEY_CIV_POLYNESIA_ADJECTIVE" Text="Kona" />
@@ -93,10 +93,10 @@
     <Replace Tag="TXT_KEY_CIV_JAPAN_DESC" Text="The Chiefdom of Hilo, Puna and Kau" />
     <Replace Tag="TXT_KEY_CIV_JAPAN_SHORT_DESC" Text="Hilo" />
     <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Hilo" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your father&#x27;s kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your fathers kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="Warriors of the Lua" />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight at full strength when damaged. +1 [ICON_CULTURE] Culture from Fishing Boats and +2 from Atolls." />
-    <Replace Tag="TXT_KEY_HI1778_BLURB_HILO" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your father&#x27;s kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
+    <Replace Tag="TXT_KEY_HI1778_BLURB_HILO" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your fathers kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_0" Text="Hilo" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_1" Text="Waiohinu" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_2" Text="Kalapana" />
@@ -116,7 +116,7 @@
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_5" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_6" Text="Good." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_7" Text="Agreed." />
-    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_1" Text="You attack Hilo? My father&#x27;s land does not fall to strangers." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_1" Text="You attack Hilo? My fathers land does not fall to strangers." />
     <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_2" Text="The warriors of Puna are coming. Count them." />
     <Replace Tag="TXT_KEY_LEADER_ODA_ATTACKED_3" Text="Treachery. Pele has seen it." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_1" Text="Then the lua masters will have work." />
@@ -124,7 +124,7 @@
     <Replace Tag="TXT_KEY_LEADER_ODA_DECLAREWAR_3" Text="So be it." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_1" Text="Hilo falls. Tell Kona it took him long enough." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_2" Text="You hold the east. The lava will hold you." />
-    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_3" Text="My father&#x27;s kingdom ends here." />
+    <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_3" Text="My fathers kingdom ends here." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DEFEATED_4" Text="Hilo falls. Tell Kona it took him long enough." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_ANGRY" Text="Tribute." />
     <Replace Tag="TXT_KEY_LEADER_ODA_DEMANDTRIBUTE_HAPPY" Text="Pay." />
@@ -182,7 +182,7 @@
     <Replace Tag="TXT_KEY_LEADER_ODA_WARBLUFF_5" Text="Careful." />
     <Replace Tag="TXT_KEY_LEADER_ODA_WINWAR_1" Text="The windward side is free." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA" Text="Kahekili" />
-    <Replace Tag="TXT_KEY_LEADER_SHAKA_PEDIA" Text="Kahekili II (c. 1737-1794) was king of Maui from 1766, the dominant ruler of the islands when Cook arrived. He conquered Oahu in 1783 after Kahahana, whom he had installed there, turned against him, ruled Maui, Molokai, Lanai and Oahu together and twice fought Kamehameha to a standstill.[NEWLINE][NEWLINE]He was said to be tattooed black on one side from head to foot, like the thunder god Kanehekili, and some traditions name him Kamehameha&#x27;s real father. His kingdom broke up after his death at Waikiki in 1794." />
+    <Replace Tag="TXT_KEY_LEADER_SHAKA_PEDIA" Text="Kahekili II (c. 1737-1794) was king of Maui from 1766, the dominant ruler of the islands when Cook arrived. He conquered Oahu in 1783 after Kahahana, whom he had installed there, turned against him, ruled Maui, Molokai, Lanai and Oahu together and twice fought Kamehameha to a standstill.[NEWLINE][NEWLINE]He was said to be tattooed black on one side from head to foot, like the thunder god Kanehekili, and some traditions name him Kamehamehas real father. His kingdom broke up after his death at Waikiki in 1794." />
     <Replace Tag="TXT_KEY_CIV_ZULU_DESC" Text="The Kingdom of Maui" />
     <Replace Tag="TXT_KEY_CIV_ZULU_SHORT_DESC" Text="Maui" />
     <Replace Tag="TXT_KEY_CIV_ZULU_ADJECTIVE" Text="Maui" />
@@ -273,10 +273,10 @@
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_DESC" Text="The Kingdom of Oahu" />
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_SHORT_DESC" Text="Oahu" />
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Oahu" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyone&#x27;s gift." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyones gift." />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Bays of the Gathering Place" />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="All coastal cities receive a free Harbor. Units may cross Mountains after the first Great General is earned, taking 50 HP damage if they end a turn on a Mountain." />
-    <Replace Tag="TXT_KEY_HI1778_BLURB_OAHU" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyone&#x27;s gift." />
+    <Replace Tag="TXT_KEY_HI1778_BLURB_OAHU" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyones gift." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_0" Text="Waikiki" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_1" Text="Kou" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_2" Text="Kailua" />
@@ -297,7 +297,7 @@
     <Replace Tag="TXT_KEY_LEADER_DIDO_ATTACKED_2" Text="The pali will hold you. It always has." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_ATTACKED_3" Text="Treachery. The priests warned me." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_DECLAREWAR_1" Text="Then the bays close to you." />
-    <Replace Tag="TXT_KEY_LEADER_DIDO_DECLAREWAR_2" Text="War. Oahu is nobody&#x27;s gift." />
+    <Replace Tag="TXT_KEY_LEADER_DIDO_DECLAREWAR_2" Text="War. Oahu is nobodys gift." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_DECLAREWAR_3" Text="So be it." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_DEFEATED_1" Text="Oahu falls. Everyone wants the gathering place; nobody keeps it." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_DEFEATED_2" Text="You hold the bays. The mountains are mine still." />
@@ -355,7 +355,7 @@
     <Replace Tag="TXT_KEY_LEADER_DIDO_WINWAR_1" Text="Oahu is free." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_WINWAR_2" Text="Go home." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE" Text="Kamakahelei" />
-    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Kamakahelei (c. 1730-1794) was the ruling chiefess of Kauai and Niihau when Cook&#x27;s ships anchored at Waimea in January 1778, the first Hawaiian ruler Europeans met; her husband Kaeokulani, a Maui chief, shared the rule and led the warriors. Their son Kaumualii was the last king of Kauai.[NEWLINE][NEWLINE]Kauai was the one island Kamehameha never conquered: his invasion fleet of 1796 was wrecked in the channel and the second, in 1804, was destroyed by an epidemic before it sailed. Kaumualii ceded the island by treaty in 1810." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Kamakahelei (c. 1730-1794) was the ruling chiefess of Kauai and Niihau when Cooks ships anchored at Waimea in January 1778, the first Hawaiian ruler Europeans met; her husband Kaeokulani, a Maui chief, shared the rule and led the warriors. Their son Kaumualii was the last king of Kauai.[NEWLINE][NEWLINE]Kauai was the one island Kamehameha never conquered: his invasion fleet of 1796 was wrecked in the channel and the second, in 1804, was destroyed by an epidemic before it sailed. Kaumualii ceded the island by treaty in 1810." />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="The Kingdom of Kauai and Niihau" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Kauai" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Kauai" />
@@ -449,6 +449,14 @@
     <Replace Tag="TXT_KEY_FEATURE_ULURU" Text="Keahiakawelo" />
     <Replace Tag="TXT_KEY_HI1778_TITLE" Text="Hawaii 1778" />
     <Replace Tag="TXT_KEY_HI1778_INTRO" Text="The Hawaiian Islands in 1778, the year the first ships appear. Five chiefdoms, three lesser islands, no iron and no horses. Build your island, learn the sea, cross the channels, unite the archipelago. Win by conquest." />
+    <Replace Tag="TXT_KEY_HI1778_DESC" Text="The Hawaiian Islands in 1778, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your chiefdom and difficulty." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_TITLE" Text="Hawaii 1778: Unbound" />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, 478 turns to 2050. Choose your chiefdom and difficulty." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, still no iron and no horses: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL" Text="Hawaii 1778" />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP" Text="The calendar of Hawaii 1778: one turn is one year from 1778." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND" Text="Hawaii 1778: Unbound" />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="The calendar of Hawaii 1778: Unbound, from 1778 to 2050: one year a turn at first, then half a year and a quarter." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Kane" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Ku" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Lono" />
@@ -500,8 +508,8 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Pohaku[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture from each improvement that already yields Culture." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_TEXT" Text="Pohaku" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR" Text="Honor" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one&#x27;s army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives +15 XP to all land combat units constructed from this point forward in the game." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_TEXT" Text="In the islands a chief&#x27;s standing rested on mana and on the warriors who followed him. Honor means an army trained from youth in the lua, led by the alii, healed by the kahuna, and fed by the poi that the war canoes carried across the channels." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of ones army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives +15 XP to all land combat units constructed from this point forward in the game." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_TEXT" Text="In the islands a chiefs standing rested on mana and on the warriors who followed him. Honor means an army trained from youth in the lua, led by the alii, healed by the kahuna, and fed by the poi that the war canoes carried across the channels." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_POI" Text="Poi" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_POI_HELP" Text="[COLOR_POSITIVE_TEXT]Poi[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for embarked units." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_POI_TEXT" Text="Poi" />
@@ -527,7 +535,7 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_HELP" Text="[COLOR_POSITIVE_TEXT]Makahiki[ENDCOLOR][NEWLINE]20% discount on all purchases of religious units and buildings with [ICON_PEACE] Faith." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_TEXT" Text="Makahiki" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THEOCRACY" Text="Luakini" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_THEOCRACY_HELP" Text="[COLOR_POSITIVE_TEXT]Luakini[ENDCOLOR][NEWLINE]Temples increase a city&#x27;s [ICON_GOLD] Gold output by 25%." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_THEOCRACY_HELP" Text="[COLOR_POSITIVE_TEXT]Luakini[ENDCOLOR][NEWLINE]Temples increase a citys [ICON_GOLD] Gold output by 25%." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THEOCRACY_TEXT" Text="Luakini" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_TOLERANCE" Text="Aumakua" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_TOLERANCE_HELP" Text="[COLOR_POSITIVE_TEXT]Aumakua[ENDCOLOR][NEWLINE]Cities with a majority religion also get the Pantheon belief bonus of the second most popular religion." />
@@ -563,7 +571,7 @@
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_THE_ARTS_TITLE" Text="{1_PlayerName:textkey} the Artful of {2_CivName:textkey}" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_HONOR" Text="Honor" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_HONOR_CAP" Text="HONOR" />
-    <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of one&#x27;s army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives +15 XP to all land combat units constructed from this point forward in the game." />
+    <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of ones army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives +15 XP to all land combat units constructed from this point forward in the game." />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_HONOR_TITLE" Text="{1_PlayerName:textkey} the Great of {2_CivName:textkey}" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_FAITH" Text="Akua" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_HI1778_FAITH_CAP" Text="AKUA" />
@@ -582,15 +590,15 @@
     <Replace Tag="TXT_KEY_UNIT_POLYNESIAN_MAORI_WARRIOR" Text="Koa" />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_HELP" Text="Ancient Era unit that strikes fear into nearby enemies, making them less effective in combat. Only Kona may build it. Replaces the Warrior." />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_STRATEGY" Text="The Koa works like a Great General in reverse: instead of strengthening friendly units it weakens the enemy units next to it. Build plenty early, the promotion stays with them as they are upgraded." />
-    <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_TEXT" Text="The koa were the professional warriors of the Hawaiian chiefs, trained from boyhood in lua and in the spear, the club and the sling, and named after the hard koa wood of their weapons and canoes. The koa of Kona and Kohala, led by Kamehameha&#x27;s uncles and by the twins Kamanawa and Kameeiamoku, won him the Big Island and then the whole archipelago." />
+    <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_TEXT" Text="The koa were the professional warriors of the Hawaiian chiefs, trained from boyhood in lua and in the spear, the club and the sling, and named after the hard koa wood of their weapons and canoes. The koa of Kona and Kohala, led by Kamehamehas uncles and by the twins Kamanawa and Kameeiamoku, won him the Big Island and then the whole archipelago." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_OLOHE" Text="Olohe" />
     <Replace Tag="TXT_KEY_UNIT_HI1778_OLOHE_HELP" Text="Hilo replacement for the Swordsman. Needs no [ICON_RES_IRON] Iron (there is none in the islands); 13 [ICON_STRENGTH] Combat Strength instead of 14." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_OLOHE_STRATEGY" Text="The Olohe is the only Swordsman-class unit that can be built in the islands: a strong Classical melee unit with no iron behind it, and the strongest foot soldier the islands will ever see." />
-    <Replace Tag="TXT_KEY_CIV5_HI1778_OLOHE_TEXT" Text="The olohe were the masters of lua, the Hawaiian art of bone-breaking hand-to-hand combat, and the champions who fought the single combats before a battle. Hilo, Puna and Kau were the strongholds of Keoua Kuahuula, Kamehameha&#x27;s cousin and rival for the Big Island from 1782 until his death at Puukohola in 1791." />
+    <Replace Tag="TXT_KEY_CIV5_HI1778_OLOHE_TEXT" Text="The olohe were the masters of lua, the Hawaiian art of bone-breaking hand-to-hand combat, and the champions who fought the single combats before a battle. Hilo, Puna and Kau were the strongholds of Keoua Kuahuula, Kamehamehas cousin and rival for the Big Island from 1782 until his death at Puukohola in 1791." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_POLOLU" Text="Pololu" />
     <Replace Tag="TXT_KEY_UNIT_HI1778_POLOLU_HELP" Text="Maui replacement for the Spearman. +1 [ICON_STRENGTH] Combat Strength and the Shock I promotion: +15% in open terrain." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_POLOLU_STRATEGY" Text="The Pololu is the Maui Spearman: stronger, and at its best on the open ground of the Maui lowlands and beaches where Kahekili met his enemies. With the cheap upkeep of the chiefdom, field them in numbers." />
-    <Replace Tag="TXT_KEY_CIV5_HI1778_POLOLU_TEXT" Text="The pololu was the long spear of the Hawaiian warrior, up to five metres of hard kauila wood, carried by the ranks that met a landing on the beach; the shorter ihe was thrown. Kahekili&#x27;s armies of Maui were the most feared in the islands and twice held the Big Island&#x27;s invasions on their beaches." />
+    <Replace Tag="TXT_KEY_CIV5_HI1778_POLOLU_TEXT" Text="The pololu was the long spear of the Hawaiian warrior, up to five metres of hard kauila wood, carried by the ranks that met a landing on the beach; the shorter ihe was thrown. Kahekilis armies of Maui were the most feared in the islands and twice held the Big Islands invasions on their beaches." />
     <Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME" Text="Peleleu" />
     <Replace Tag="TXT_KEY_UNIT_HELP_CARTHAGINIAN_QUINQUEREME" Text="Strong Ancient Era naval unit for melee attacks on ships and cities. Only Oahu may build it. Replaces the Trireme." />
     <Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME_STRATEGY" Text="The Peleleu is a stronger Trireme, in Combat Strength above all. Like the Trireme it is a melee unit that attacks ships and cities, and it cannot leave the coast." />
@@ -1071,6 +1079,14 @@
     <Replace Tag="TXT_KEY_FEATURE_ULURU" Text="Кеахиакавело" />
     <Replace Tag="TXT_KEY_HI1778_TITLE" Text="Гавайи 1778" />
     <Replace Tag="TXT_KEY_HI1778_INTRO" Text="Гавайские острова в 1778 году, в год появления первых кораблей. Пять вождеств, три малых острова, ни железа, ни лошадей. Обустрой свой остров, освой море, пересеки проливы, объедини архипелаг. Победа только завоеванием." />
+    <Replace Tag="TXT_KEY_HI1778_DESC" Text="Гавайские острова в 1778 году, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите вождество и сложность." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_TITLE" Text="Гавайи 1778: без границ" />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, 478 ходов до 2050 года. Выберите вождество и сложность." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, по-прежнему ни железа, ни лошадей: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL" Text="Гавайи 1778" />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP" Text="Календарь сценария «Гавайи 1778»: один ход равен одному году с 1778 года." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND" Text="Гавайи 1778: без границ" />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год: сначала год за ход, потом полгода и четверть года." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Кане" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Ку" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Лоно" />

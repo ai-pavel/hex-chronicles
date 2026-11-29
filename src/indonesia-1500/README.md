@@ -6,6 +6,12 @@ sultanates start in the **Medieval era with their cities already founded**; eigh
 stock social policies, normal barbarians, **one turn = one year from 1500**, development capped at the end of the Medieval era plus
 Astronomy (ocean crossing, the jong) and Gunpowder, domination victory only (no time victory, so the game does not end at the turn limit).
 
+The mod has two scenarios, two entries in Mods > Single Player > Scenarios: **Indonesia 1500**, the historical one described here, and
+**Indonesia 1500: Unbound**, the same archipelago with no historical limit (see [Unbound](#indonesia-1500-unbound)). In the historical
+scenario the tech cap is not in the database, which the two share: `ui/Indonesia1500_Scenario.lua` refuses the Renaissance and later
+techs but Astronomy and Gunpowder (`GameEvents.PlayerCanEverResearch`, `PlayerCanResearch`, `GoodyHutCanResearch`) in the historical
+scenario only. Quick costs, as before.
+
 ![Indonesia 1500 map preview](Indonesia1500_preview.png)
 
 *Generator preview: gold squares are the capitals of the eight majors, white circles the city-states, magenta squares the natural
@@ -50,7 +56,8 @@ Ali Mughayat Syah reigned from about 1514-1520, a decade or two after the start,
 | Ternate | **Kora-kora** (Galleass): +1 move, 25% cheaper | **Dusun Cengkeh** (Market): +1 gold from Spices and Citrus |
 
 The clones are SQL copies of stock rows (`text/uniques.py`, `ui/Indonesia1500_Uniques.sql`); the other donors' uniques are unhooked one
-by one, and Polynesia's Moai cannot be built.
+by one, and Polynesia's Moai cannot be built (it belongs to the barbarians, who build nothing, so Ternate does not get it in Unbound
+either).
 
 ### Religion
 
@@ -59,6 +66,25 @@ Sunda Wiwitan, Dewata SeuwaE, Aluk To Dolo, Mulajadi na Bolon, Ranying Hatalla, 
 play. Names and the large icons are replaced; the small inline symbol in text comes from the game's font and stays.
 
 ![Religion symbols](art/preview_religions.png)
+
+## Indonesia 1500: Unbound
+
+The second entry plays the same map, kingdoms, city-states, uniques and art with no historical limit:
+
+- every era to the end of the tech tree: no tech cap;
+- the World Congress, tourism and archaeology;
+- every victory: domination, science, culture, diplomacy and time (the best score in 2050);
+- coal, oil (on land and offshore), aluminium and uranium over the archipelago;
+- its own calendar, from 1500 to 2050 in 430 turns at Standard costs: three years a turn to 1650, two to 1850, one to 1970, half a
+  year to 2050.
+
+Malacca (Venice) still gets its Shahbandar with Guilds, as in the historical scenario: Optics is known at the start.
+
+How the two scenarios share one database: each load screen (`ui/Indonesia1500LoadScreen.lua`, `ui/Indonesia1500UnboundLoadScreen.lua`,
+written by `tools/unbound.py`) picks its own map file (`Indonesia1500.Civ5Map`, `Indonesia1500_Unbound.Civ5Map`: the same map, each
+header with its own victories, options and speed), a game speed of the mod's own (`GAMESPEED_IDN1500_HISTORICAL`: Quick costs, one year
+a turn as before; `GAMESPEED_IDN1500_UNBOUND`: Standard costs, the calendar above), the victories, the turn limit and the World Congress
+option. The game speed is kept in the save, and the scenario script reads it to tell the two apart.
 
 ## Map
 
@@ -79,7 +105,8 @@ Sulawesi, south-east Borneo and a little elsewhere; horses in Bima, Sumbawa, Sum
 coasts of Sumatra, Banten and Banjar and in Banda and Ambon; citrus on Ternate, Makian and Bacan; gold of the Minangkabau, Pahang, west
 Borneo, Banjar and Gorontalo; diamonds (gems), ivory, camphor (truffles), sandalwood (incense), sappanwood (dye), cotton, sugar, salt,
 pearls and whales; rice (wheat) and cattle on Java and Bali. Majapahit's donor trait still hands out the game's own Cloves, Pepper and
-Nutmeg in play.
+Nutmeg in play. Coal (14), oil (18, on land and offshore), aluminium (10) and uranium (6) come last, after the ruins, at seeded random
+spots of fitting terrain at least five hexes apart and never next to a city; hidden in the historical scenario.
 
 **Crossings.** The Sunda Shelf (the Java Sea, the Strait of Malacca, the Karimata Strait) is shallow coast. East of the Wallace line
 shallow sills run along the shortest crossing between neighbouring islands (Borneo to Sulawesi, Sulawesi to Maluku, Seram to Banda,
@@ -98,14 +125,15 @@ in `art/cut/`. No portraits of these rulers survive; the faces are imagined.
 
 ## Installing
 
-Copy `mod/Indonesia 1500 (v 2)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
-button: choose a side and a difficulty.
+Copy `mod/Indonesia 1500 (v 3)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
+button: choose Indonesia 1500 or Indonesia 1500: Unbound, a side and a difficulty.
 
 ## Files
 
 - `gen_indonesia1500.py`: map, cities, city-states, wonders, resources, ruins, scenario header and `.modinfo`. Inputs: `data/etopo_id.tif`, Natural Earth rivers and Koppen-Geiger from `tools/fetch_data.py`.
-- `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text and the database rows (city lists, city-states, colours, calendar, tech cap) and the SQL for the uniques.
-- `ui/Indonesia1500LoadScreen.lua/.xml`: scenario entry with side and difficulty choice.
+- `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text and the database rows (city lists, city-states, colours, start year) and the SQL for the uniques and the two game speeds.
+- `ui/Indonesia1500LoadScreen.lua/.xml`, `ui/Indonesia1500UnboundLoadScreen.lua/.xml`: the two scenario entries with side and difficulty choice (the Lua written by `text/build_text.py` through `tools/unbound.py`).
+- `ui/Indonesia1500_Scenario.lua/.xml`: the tech cap of the historical scenario, written by `text/build_text.py` through `tools/unbound.py`.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: generated art, its build and the processed pieces.
 
 Rebuild: `python3 tools/build.py indonesia-1500` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).

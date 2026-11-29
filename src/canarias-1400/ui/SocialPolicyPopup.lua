@@ -1,4 +1,5 @@
--- Canarias 1400: Brave New World social policy screen (tabs, ideologies, tenets) with the scenario branches instead of the nine stock ones.
+-- Canarias 1400: Brave New World social policy screen (tabs, ideologies, tenets) with two sets of branches: the scenario's own in the
+-- historical scenario, the nine stock ones in Unbound.
 -- Generated from the game's DLC/Expansion2 file by tools/build_policy_screen.py.
 
 -------------------------------------------------
@@ -11,17 +12,61 @@ include( "CommonBehaviors" );
 
 local m_PopupInfo = nil;
 
-local g_CeremonyPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.CeremonyPanel );
-local g_ArtsPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.ArtsPanel );
+local g_LibertyPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.LibertyPanel );
+local g_TraditionPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.TraditionPanel );
 local g_HonorPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.HonorPanel );
-local g_FaithPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.FaithPanel );
-local g_TradePipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.TradePanel );
+local g_PietyPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PietyPanel );
+local g_AestheticsPipeManager = InstanceManager:new ( "ConnectorPipe", "ConnectorImage", Controls.AestheticsPanel );
+local g_PatronagePipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PatronagePanel );
+local g_CommercePipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.CommercePanel );
+local g_ExplorationPipeManager = InstanceManager:new ( "ConnectorPipe", "ConnectorImage", Controls.ExplorationPanel );
+local g_RationalismPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.RationalismPanel );
 
-local g_CeremonyInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.CeremonyPanel );
-local g_ArtsInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.ArtsPanel );
+local g_LibertyInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.LibertyPanel );
+local g_TraditionInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.TraditionPanel );
 local g_HonorInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.HonorPanel );
-local g_FaithInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.FaithPanel );
-local g_TradeInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.TradePanel );
+local g_PietyInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PietyPanel );
+local g_AestheticsInstanceManager = InstanceManager:new ( "PolicyButton", "PolicyIcon", Controls.AestheticsPanel );
+local g_PatronageInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PatronagePanel );
+local g_CommerceInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.CommercePanel );
+local g_ExplorationInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.ExplorationPanel );
+local g_RationalismInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.RationalismPanel );
+
+local g_PfCeremonyPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PfCeremonyPanel );
+local g_PfArtsPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PfArtsPanel );
+local g_PfHonorPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PfHonorPanel );
+local g_PfFaithPipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PfFaithPanel );
+local g_PfTradePipeManager = InstanceManager:new( "ConnectorPipe", "ConnectorImage", Controls.PfTradePanel );
+
+local g_PfCeremonyInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PfCeremonyPanel );
+local g_PfArtsInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PfArtsPanel );
+local g_PfHonorInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PfHonorPanel );
+local g_PfFaithInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PfFaithPanel );
+local g_PfTradeInstanceManager = InstanceManager:new( "PolicyButton", "PolicyIcon", Controls.PfTradePanel );
+
+-- The two policy sets of the mod: the scenario's own branches in the historical scenario (told apart by its game speed, see
+-- tools/unbound.py), the nine stock branches and the ideologies in Unbound. g_BranchIDs: the branches of the running scenario;
+-- g_BranchSuffix: branch ID -> the suffix of its box controls (the stock ID for a stock box, S0..S4 for the scenario's).
+local g_HistoricalSpeed = GameInfoTypes["GAMESPEED_CAN1400_HISTORICAL"];
+local g_bHistorical = (g_HistoricalSpeed ~= nil) and (Game.GetGameSpeedType() == g_HistoricalSpeed);
+local g_StockBranches = { "POLICY_BRANCH_TRADITION", "POLICY_BRANCH_LIBERTY", "POLICY_BRANCH_HONOR", "POLICY_BRANCH_PIETY", "POLICY_BRANCH_AESTHETICS", "POLICY_BRANCH_PATRONAGE", "POLICY_BRANCH_COMMERCE", "POLICY_BRANCH_EXPLORATION", "POLICY_BRANCH_RATIONALISM" };
+local g_ScenarioBranches = { "POLICY_BRANCH_CAN1400_CEREMONY", "POLICY_BRANCH_CAN1400_THE_ARTS", "POLICY_BRANCH_CAN1400_HONOR", "POLICY_BRANCH_CAN1400_FAITH", "POLICY_BRANCH_CAN1400_TRADE" };
+local g_BranchIDs = {};
+local g_BranchSuffix = {};
+for k, sType in ipairs(g_StockBranches) do
+	local row = GameInfo.PolicyBranchTypes[sType];
+	if row ~= nil then
+		g_BranchSuffix[row.ID] = tostring(row.ID);
+		if not g_bHistorical then table.insert(g_BranchIDs, row.ID); end
+	end
+end
+for k, sType in ipairs(g_ScenarioBranches) do
+	local row = GameInfo.PolicyBranchTypes[sType];
+	if row ~= nil then
+		g_BranchSuffix[row.ID] = "S" .. tostring(k - 1);
+		if g_bHistorical then table.insert(g_BranchIDs, row.ID); end
+	end
+end
 
 local g_TenetInstanceManager = InstanceManager:new( "TenetChoice", "TenetButton", Controls.TenetStack );
 
@@ -288,13 +333,12 @@ function UpdateDisplay()
 		justLooking = false;
 	end
 	
-	-- Adjust Policy Branches
+	-- Adjust Policy Branches (the branches of the running scenario)
 	local i = 0;
 	local numUnlockedBranches = player:GetNumPolicyBranchesUnlocked();
---	if numUnlockedBranches > 0 then
-		local policyBranchInfo = GameInfo.PolicyBranchTypes[i];
-		while policyBranchInfo ~= nil and not policyBranchInfo.PurchaseByLevel do
-			local numString = tostring( i );
+		for _, i in ipairs(g_BranchIDs) do
+			local policyBranchInfo = GameInfo.PolicyBranchTypes[i];
+			local numString = g_BranchSuffix[i];
 			
 			local buttonName = "BranchButton"..numString;
 			local backName = "BranchBack"..numString;
@@ -421,9 +465,6 @@ function UpdateDisplay()
 				thisDisabledBox:SetHide(true);
 				thisLockedBox:SetHide(true);
 			end
-			
-			i = i + 1;
-			policyBranchInfo = GameInfo.PolicyBranchTypes[i];
 		end
 	--else
 		--local policyBranchInfo = GameInfo.PolicyBranchTypes[i];
@@ -873,16 +914,34 @@ ContextPtr:SetInputHandler( InputHandler );
 
 function GetPipe(branchType)
 	local controlTable = nil;
-	if branchType == "POLICY_BRANCH_CAN1400_CEREMONY" then
-		controlTable = g_CeremonyPipeManager:GetInstance();
-	elseif branchType == "POLICY_BRANCH_CAN1400_THE_ARTS" then
-		controlTable = g_ArtsPipeManager:GetInstance();
-	elseif branchType == "POLICY_BRANCH_CAN1400_HONOR" then
+	if branchType == "POLICY_BRANCH_TRADITION" then
+		controlTable = g_TraditionPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_LIBERTY" then
+		controlTable = g_LibertyPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_HONOR" then
 		controlTable = g_HonorPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_PIETY" then
+		controlTable = g_PietyPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_AESTHETICS" then
+		controlTable = g_AestheticsPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_PATRONAGE" then
+		controlTable = g_PatronagePipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_COMMERCE" then
+		controlTable = g_CommercePipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_EXPLORATION" then
+		controlTable = g_ExplorationPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_RATIONALISM" then
+		controlTable = g_RationalismPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_CAN1400_CEREMONY" then
+		controlTable = g_PfCeremonyPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_CAN1400_THE_ARTS" then
+		controlTable = g_PfArtsPipeManager:GetInstance();
+	elseif branchType == "POLICY_BRANCH_CAN1400_HONOR" then
+		controlTable = g_PfHonorPipeManager:GetInstance();
 	elseif branchType == "POLICY_BRANCH_CAN1400_FAITH" then
-		controlTable = g_FaithPipeManager:GetInstance();
+		controlTable = g_PfFaithPipeManager:GetInstance();
 	elseif branchType == "POLICY_BRANCH_CAN1400_TRADE" then
-		controlTable = g_TradePipeManager:GetInstance();
+		controlTable = g_PfTradePipeManager:GetInstance();
 	end
 	return controlTable;
 end
@@ -897,17 +956,18 @@ function Init()
 	Controls.InfoStack:SetHide(bDisablePolicies);
 	Controls.InfoStack2:SetHide(bDisablePolicies);
 	
-	-- Activate the Branch buttons
+	-- Activate the Branch buttons of both sets, and show the set of the running scenario
 	local i = 0;
-	local policyBranchInfo = GameInfo.PolicyBranchTypes[i];
-	while policyBranchInfo ~= nil and not policyBranchInfo.PurchaseByLevel do
-		local buttonName = "BranchButton"..tostring( i );
-		local thisButton = Controls[buttonName];
-		thisButton:SetVoid1( i ); -- indicates type
+	local policyBranchInfo = nil;
+	for iBranch, suffix in pairs(g_BranchSuffix) do
+		local thisButton = Controls["BranchButton" .. suffix];
+		thisButton:SetVoid1( iBranch ); -- indicates type
 		thisButton:RegisterCallback( Mouse.eLClick, PolicyBranchSelected );
-		i = i + 1;
-		policyBranchInfo = GameInfo.PolicyBranchTypes[i];
 	end
+	Controls.StockTopRow:SetHide(g_bHistorical);
+	Controls.StockBottomRow:SetHide(g_bHistorical);
+	Controls.ScenarioTopRow:SetHide(not g_bHistorical);
+	Controls.ScenarioBottomRow:SetHide(not g_bHistorical);
 
 	-- add the pipes
 	local policyPipes = {};
@@ -1144,17 +1204,34 @@ function Init()
 			local controlTable = nil;
 			
 			-- decide which panel it goes on
-			local branchType = iBranch;
-			if branchType == "POLICY_BRANCH_CAN1400_CEREMONY" then
-				controlTable = g_CeremonyInstanceManager:GetInstance();
-			elseif branchType == "POLICY_BRANCH_CAN1400_THE_ARTS" then
-				controlTable = g_ArtsInstanceManager:GetInstance();
-			elseif branchType == "POLICY_BRANCH_CAN1400_HONOR" then
+			if iBranch == "POLICY_BRANCH_TRADITION" then
+				controlTable = g_TraditionInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_LIBERTY" then
+				controlTable = g_LibertyInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_HONOR" then
 				controlTable = g_HonorInstanceManager:GetInstance();
-			elseif branchType == "POLICY_BRANCH_CAN1400_FAITH" then
-				controlTable = g_FaithInstanceManager:GetInstance();
-			elseif branchType == "POLICY_BRANCH_CAN1400_TRADE" then
-				controlTable = g_TradeInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_PIETY" then
+				controlTable = g_PietyInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_AESTHETICS" then
+				controlTable = g_AestheticsInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_PATRONAGE" then
+				controlTable = g_PatronageInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_COMMERCE" then
+				controlTable = g_CommerceInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_EXPLORATION" then
+				controlTable = g_ExplorationInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_RATIONALISM" then
+				controlTable = g_RationalismInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_CAN1400_CEREMONY" then
+				controlTable = g_PfCeremonyInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_CAN1400_THE_ARTS" then
+				controlTable = g_PfArtsInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_CAN1400_HONOR" then
+				controlTable = g_PfHonorInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_CAN1400_FAITH" then
+				controlTable = g_PfFaithInstanceManager:GetInstance();
+			elseif iBranch == "POLICY_BRANCH_CAN1400_TRADE" then
+				controlTable = g_PfTradeInstanceManager:GetInstance();
 			end
 			if (controlTable ~= nil) then
 				IconHookup( policyInfo.PortraitIndex, 64, policyInfo.IconAtlas, controlTable.PolicyImage );

@@ -67,29 +67,41 @@ INSERT INTO Building_SeaResourceYieldChanges (BuildingType, YieldType, Yield) SE
 INSERT INTO Building_YieldChanges (BuildingType, YieldType, Yield) VALUES ('BUILDING_GL1250_QAGGIQ', 'YIELD_FAITH', 1);
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_INCA', 'BUILDINGCLASS_MONUMENT', 'BUILDING_GL1250_QAGGIQ');
 
--- the donors' unique improvements to nobody (the barbarians build nothing); both also need Construction, beyond the cap
+-- the donors' unique improvements to nobody (the barbarians build nothing); both also need Construction, beyond the historical cap; Disko Bay and the West Coast build neither in Unbound either
 UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type IN ('IMPROVEMENT_MOAI', 'IMPROVEMENT_TERRACE_FARM');
 
--- ---- the rules of Greenland 1250
--- Research stays on, but only the Ancient era can be researched, without Bronze Working (no bronze, no iron working: the iron of
--- the Inuit was the meteorite iron of Cape York). The other techs stay in the tree but cannot be researched (the Disable column;
--- deleting rows breaks references).
-UPDATE Technologies SET Disable = 1 WHERE Era <> 'ERA_ANCIENT' OR Type = 'TECH_BRONZE_WORKING';
--- The Thule were boat people: Sailing (not the disabled Optics) lets land units embark onto the coast. Ocean needs Astronomy, which
--- nobody reaches; Disko Bay (the Polynesian trait) goes on the open sea from the start.
+-- ---- the rules of Greenland 1250, in both scenarios (the limits of the historical one are in ui/Greenland1250_Scenario.lua: research
+-- only in the Ancient era and without Bronze Working, no founded religion, Piety closed; and its world size has no religion slots)
+-- The Thule were boat people: Sailing (not Optics) lets land units embark onto the coast. Ocean needs Astronomy; Disko Bay (the
+-- Polynesian trait) goes on the open sea from the start.
 UPDATE Technologies SET AllowsEmbarking = 1 WHERE Type = 'TECH_SAILING';
--- The Lighthouse (+1 food on sea tiles) comes with Sailing instead of the disabled Optics: on this coast the sea feeds the camps.
+-- The Lighthouse (+1 food on sea tiles) comes with Sailing instead of Optics: on this coast the sea feeds the camps.
 UPDATE Buildings SET PrereqTech = 'TECH_SAILING' WHERE Type = 'BUILDING_LIGHTHOUSE';
--- The meteorite iron is seen and mined with Mining instead of the disabled Bronze Working.
+-- The meteorite iron is seen and mined with Mining instead of Bronze Working, which the historical scenario never reaches.
 UPDATE Resources SET TechReveal = 'TECH_MINING', TechCityTrade = 'TECH_MINING' WHERE Type = 'RESOURCE_IRON';
--- Pantheons only: faith accumulates and pantheons are founded as usual, but no religion can be founded (no religion slots on any map
--- size) and no Great Prophet is born from faith (the first one would need a million faith); the ancient ruin that grants the faith of
--- a Great Prophet is taken out.
-UPDATE Worlds SET MaxActiveReligions = 0;
-UPDATE Defines SET Value = 1000000 WHERE Name = 'RELIGION_MIN_FAITH_FIRST_PROPHET';
+-- The ancient ruin that grants the faith of a Great Prophet is taken out in both scenarios (the historical one has no prophets).
 DELETE FROM HandicapInfo_Goodies WHERE GoodyType = 'GOODY_PROPHET_FAITH';
--- Tradition, Liberty and Honor open; Piety closed (an era nobody reaches); the later branches need eras beyond the tech cap.
-UPDATE PolicyBranchTypes SET EraPrereq = 'ERA_FUTURE' WHERE Type = 'POLICY_BRANCH_PIETY';
 -- Carthage's trait lets units cross mountains after a Great General: the inland ice (snow mountains) must stay impassable.
 UPDATE Traits SET CrossesMountainsAfterGreatGeneral = 0 WHERE Type = 'TRAIT_PHOENICIAN_HERITAGE';
 -- No donor trait gives a free unit (FreeUnit / FreeUnitPrereqTech are empty for all four), so nothing fires while the scenario loads.
+
+-- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_GL1250_HISTORICAL with the calendar of the historical scenario and
+-- GAMESPEED_GL1250_UNBOUND with the calendar of the Unbound one; each load screen picks its speed, and the scenario script reads it
+-- to tell the two scenarios apart. The stock speeds stay as they are.
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_STANDARD';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_GL1250_HISTORICAL', Description = 'TXT_KEY_GAMESPEED_GL1250_HISTORICAL', Help = 'TXT_KEY_GAMESPEED_GL1250_HISTORICAL_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_HISTORICAL', 24, 236);
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_STANDARD';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_GL1250_UNBOUND', Description = 'TXT_KEY_GAMESPEED_GL1250_UNBOUND', Help = 'TXT_KEY_GAMESPEED_GL1250_UNBOUND_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_UNBOUND', 60, 40);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_UNBOUND', 36, 60);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_UNBOUND', 24, 85);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_UNBOUND', 12, 150);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_GL1250_UNBOUND', 6, 200);
+-- The world size of the historical map: the Small world without religion slots, so that faith founds pantheons only and no Great
+-- Prophet is born (the game spawns none while no religion can be founded). The Unbound map is the stock Small world.
+CREATE TEMP TABLE tmp_w AS SELECT * FROM Worlds WHERE Type = 'WORLDSIZE_SMALL';
+UPDATE tmp_w SET ID = (SELECT MAX(ID) + 1 FROM Worlds), Type = 'WORLDSIZE_GL1250_HISTORICAL', Description = 'TXT_KEY_WORLDSIZE_GL1250_HISTORICAL', Help = 'TXT_KEY_WORLDSIZE_GL1250_HISTORICAL_HELP', MaxActiveReligions = 0;
+INSERT INTO Worlds SELECT * FROM tmp_w; DROP TABLE tmp_w;

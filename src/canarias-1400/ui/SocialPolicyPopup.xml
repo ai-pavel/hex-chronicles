@@ -78,16 +78,18 @@
 					<!-- TOP ROW of 5 Policies HorizontalTrim -->
 					<Image Anchor="L,T" Offset="0,0" Size="970,5" Texture="HorizontalTrim.dds"/>
 					<Stack Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right">
-						<!-- CAN1400_CEREMONY BOX  -->
+						<Box Anchor="L,T" Offset="0,0" Size="970,290" Color="0,0,0,0">
+<Stack ID="StockTopRow" Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right">
+<!-- TRADITION BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesTradition.dds"/>
 							<!-- Policy Branch Image -->
-							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_Ceremony.dds" ID="BranchBack0" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_HELP"/>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTradition.dds" ID="BranchBack0" ToolTip="TXT_KEY_POLICY_BRANCH_TRADITION_HELP"/>
 							<Image ID="ImageMask0" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
 							<Box ID="DisabledMask0" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
 								<!-- Policy Choices ScrollPanel  -->
-								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="CeremonyPanel">
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="TraditionPanel">
 									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
 									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
 									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
@@ -96,38 +98,37 @@
 							<!-- Disabled Boxes -->
 							<Box ID="LockedBox0" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesTradition.dds"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- adopt button -->
-							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_HELP" Hidden="0" ID="BranchButton0">
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_TRADITION_HELP" Hidden="0" ID="BranchButton0">
 								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
 								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock0"/>
 							</GridButton>
 							<Box ID="DisabledBox0" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesTradition.dds"/>
 									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- Title -->
-							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_TRADITION_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
 							<!-- Era Label
                         <Label ID="EraLabel0" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
                         -->
 						</Box>
-						
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<!-- CAN1400_THE_ARTS BOX  -->
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- LIBERTY BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesLiberty.dds"/>
 							<!-- Policy Branch Image -->
-							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_TheArts.dds" ID="BranchBack1" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_HELP"/>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesLiberty.dds" ID="BranchBack1" ToolTip="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP"/>
 							<Image ID="ImageMask1" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
 							<Box ID="DisabledMask1" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
 								<!-- Policy Choices ScrollPanel  -->
-								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="ArtsPanel">
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="LibertyPanel">
 									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
 									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
 									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
@@ -136,33 +137,31 @@
 							<!-- Disabled Boxes -->
 							<Box ID="LockedBox1" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesLiberty.dds"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- adopt button -->
-							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_HELP" Hidden="0" ID="BranchButton1">
-								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Color="255,255,255,200" Font="TwCenMT18" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_LIBERTY_HELP" Hidden="0" ID="BranchButton1">
 								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock1"/>
 							</GridButton>
 							<Box ID="DisabledBox1" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesLiberty.dds"/>
 									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- Title -->
-							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
-							<!-- Era Label
-                        <Label ID="EraLabel1" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_LIBERTY_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label 
+						<Label ID="EraLabel1" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT16"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128"  />
                         -->
 						</Box>
-						
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<!-- CAN1400_HONOR BOX  -->
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- HONOR BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Assets/UI/Art/Icons/SocialPoliciesHonor.dds"/>
 							<!-- Policy Branch Image -->
-							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_Honor.dds" ID="BranchBack2" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP"/>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="SocialPoliciesHonor.dds" ID="BranchBack2" ToolTip="TXT_KEY_POLICY_BRANCH_HONOR_HELP"/>
 							<Image ID="ImageMask2" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
 							<Box ID="DisabledMask2" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
@@ -176,38 +175,36 @@
 							<!-- Disabled Boxes -->
 							<Box ID="LockedBox2" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesHonor.dds"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- adopt button -->
-							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP" Hidden="0" ID="BranchButton2">
-								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Color="255,255,255,200" Font="TwCenMT18" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_HONOR_HELP" Hidden="0" ID="BranchButton2">
 								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock2"/>
 							</GridButton>
 							<Box ID="DisabledBox2" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesHonor.dds"/>
 									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- Title -->
-							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
-							<!-- Era Label
-                        <Label ID="EraLabel2" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_HONOR_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label 
+                        <Label ID="EraLabel2" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT16"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128"  />
                         -->
 						</Box>
-						
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<!-- CAN1400_FAITH BOX  -->
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- PIETY BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds" ToolTip="TXT_KEY_POLICY_BRANCH_PIETY_HELP"/>
 							<!-- Policy Branch Image -->
-							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="SocialPoliciesPiety.dds" ID="BranchBack3" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_HELP"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,90" Texture="SocialPoliciesPiety.dds" ID="BranchBack3" ToolTip="TXT_KEY_POLICY_BRANCH_PIETY_HELP"/>
 							<Image ID="ImageMask3" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
 							<Box ID="DisabledMask3" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
 								<!-- Policy Choices ScrollPanel  -->
-								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="FaithPanel">
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PietyPanel">
 									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
 									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
 									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
@@ -220,34 +217,32 @@
 								</HideOnMouseOver>
 							</Box>
 							<!-- adopt button -->
-							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_HELP" Hidden="0" ID="BranchButton3">
-								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+							<GridButton Size="170,36" Anchor="C,T" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Offset="0,46" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_PIETY_HELP" Hidden="0" ID="BranchButton3">
 								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock3"/>
 							</GridButton>
 							<Box ID="DisabledBox3" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
-									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
-									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
+									<Image ID="DisabledBoxImage3" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- Title -->
-							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
-							<!-- Era Label
-                        <Label ID="EraLabel3" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_PIETY_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label 
+                        <Label ID="EraLabel3" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT16"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128"  />
                         -->
 						</Box>
-						
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<!-- CAN1400_TRADE BOX  -->
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- PATRONAGE BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPatronage.dds" ToolTip="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"/>
 							<!-- Policy Branch Image -->
-							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="SocialPoliciesCommerce.dds" ID="BranchBack4" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_TRADE_HELP"/>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,90" Texture="SocialPoliciesPatronage.dds" ID="BranchBack4" ToolTip="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP"/>
 							<Image ID="ImageMask4" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
 							<Box ID="DisabledMask4" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
 							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
 								<!-- Policy Choices ScrollPanel  -->
-								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="TradePanel">
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PatronagePanel">
 									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
 									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
 									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
@@ -256,15 +251,214 @@
 							<!-- Disabled Boxes -->
 							<Box ID="LockedBox4" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesPatronage.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_PATRONAGE_HELP" Hidden="0" ID="BranchButton4">
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock4"/>
+							</GridButton>
+							<Box ID="DisabledBox4" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPatronage.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_PATRONAGE_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label 
+                        <Label ID="EraLabel4" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT16"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128"  />
+                        -->
+						</Box>
+					</Stack>
+<Stack ID="ScenarioTopRow" Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right" Hidden="1">
+<!-- CAN1400_CEREMONY BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_Ceremony.dds" ID="BranchBackS0" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_HELP"/>
+							<Image ID="ImageMaskS0" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMaskS0" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PfCeremonyPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBoxS0" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_HELP" Hidden="0" ID="BranchButtonS0">
+								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="LockS0"/>
+							</GridButton>
+							<Box ID="DisabledBoxS0" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Ceremony.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_CEREMONY_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label
+                        <Label ID="EraLabelS0" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+                        -->
+						</Box>
+						
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<!-- CAN1400_THE_ARTS BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_TheArts.dds" ID="BranchBackS1" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_HELP"/>
+							<Image ID="ImageMaskS1" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMaskS1" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PfArtsPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBoxS1" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_HELP" Hidden="0" ID="BranchButtonS1">
+								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="LockS1"/>
+							</GridButton>
+							<Box ID="DisabledBoxS1" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_TheArts.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label
+                        <Label ID="EraLabelS1" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+                        -->
+						</Box>
+						
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<!-- CAN1400_HONOR BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="Polynesia_PolicyBranch_Honor.dds" ID="BranchBackS2" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP"/>
+							<Image ID="ImageMaskS2" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMaskS2" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PfHonorPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBoxS2" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP" Hidden="0" ID="BranchButtonS2">
+								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="LockS2"/>
+							</GridButton>
+							<Box ID="DisabledBoxS2" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="Polynesia_PolicyBranch_Honor.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label
+                        <Label ID="EraLabelS2" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+                        -->
+						</Box>
+						
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<!-- CAN1400_FAITH BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="SocialPoliciesPiety.dds" ID="BranchBackS3" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_HELP"/>
+							<Image ID="ImageMaskS3" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMaskS3" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PfFaithPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBoxS3" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_HELP" Hidden="0" ID="BranchButtonS3">
+								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="LockS3"/>
+							</GridButton>
+							<Box ID="DisabledBoxS3" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesPiety.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+							<!-- Era Label
+                        <Label ID="EraLabelS3" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+                        -->
+						</Box>
+						
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<!-- CAN1400_TRADE BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" TextureOffset="0,0" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Texture="SocialPoliciesCommerce.dds" ID="BranchBackS4" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_TRADE_HELP"/>
+							<Image ID="ImageMaskS4" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMaskS4" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="PfTradePanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBoxS4" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
 									<Image Anchor="C,T" TextureOffset="0,30" Offset="0,0" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
 								</HideOnMouseOver>
 							</Box>
 							<!-- adopt button -->
-							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_TRADE_HELP" Hidden="0" ID="BranchButton4">
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Style="BaseButton" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" ToolTip="TXT_KEY_POLICY_BRANCH_CAN1400_TRADE_HELP" Hidden="0" ID="BranchButtonS4">
 								<!--Label Anchor="C,C" Offset="0,-2"  String="TXT_KEY_POP_ADOPT_BUTTON" Font="TwCenMT18"  FontStyle="Shadow"  Color0="Beige.255" Color1="Black.128" ID="AdoptLabel" /-->
-								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock4"/>
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="LockS4"/>
 							</GridButton>
-							<Box ID="DisabledBox4" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+							<Box ID="DisabledBoxS4" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
 								<HideOnMouseOver>
 									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
 									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0"/>
@@ -273,11 +467,13 @@
 							<!-- Title -->
 							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_CAN1400_TRADE_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
 							<!-- Era Label
-                        <Label ID="EraLabel4" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
+                        <Label ID="EraLabelS4" Anchor="C,T" Offset="0,40"  WrapWidth="185" LeadingOffset="-4" String="TXT_KEY_ERA_AVAILALBE" Font="TwCenMT18"  FontStyle="Stroke"  Color0="Beige.255" Color1="Black.128"  />
                         -->
 						</Box>
 						
-					</Stack>
+</Stack>
+</Box>
+</Stack>
 					<!-- BOTTOM ROW Horizontal Stack of 5 Policies  -->
 					<Image Anchor="L,T" Offset="0,0" Size="970,5" Texture="HorizontalTrim.dds"/>
 					<Stack Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right">
@@ -301,23 +497,172 @@
 							</GridButton>
 						</Box>
 						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-						<!-- empty slots -->
+						<Box Anchor="L,T" Offset="0,0" Size="775,290" Color="0,0,0,0">
+<Stack ID="StockBottomRow" Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right">
+<!-- RATIONALISM BOX  -->
 						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
-						</Box>
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
-						</Box>
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
-						</Box>
-<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
-<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
-							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
-						</Box>
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesRationalism.dds" ToolTip="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,90" Texture="SocialPoliciesRationalism.dds" ID="BranchBack5" ToolTip="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP"/>
+							<Image ID="ImageMask8" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMask8" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="RationalismPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBox8" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesRationalism.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_RATIONALISM_HELP" Hidden="0" ID="BranchButton8">
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock8"/>
+							</GridButton>
+							<Box ID="DisabledBox8" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesRationalism.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_RATIONALISM_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+              -->
+            </Box>
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- EXPLORATION BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Color="255,255,255,255" Texture="PolicyBranch_Exploration.dds" ToolTip="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,90" Texture="PolicyBranch_Exploration.dds" ID="BranchBack6" ToolTip="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP"/>
+							<Image ID="ImageMask7" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMask7" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="ExplorationPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBox7" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="PolicyBranch_Exploration.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP" Hidden="0" ID="BranchButton7">
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock7"/>
+							</GridButton>
+							<Box ID="DisabledBox7" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="PolicyBranch_Exploration.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_EXPLORATION_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+              -->
+            </Box>
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- COMMERCE BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds" ToolTip="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,90" Texture="SocialPoliciesCommerce.dds" ID="BranchBack7" ToolTip="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP"/>
+							<Image ID="ImageMask6" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMask6" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="CommercePanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBox6" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_COMMERCE_HELP" Hidden="0" ID="BranchButton6">
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock6"/>
+							</GridButton>
+							<Box ID="DisabledBox6" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="SocialPoliciesCommerce.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_COMMERCE_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+              -->
+            </Box>
+						<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+						<!-- AESTHETICS BOX  -->
+						<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,290" Color="255,255,255,255" Texture="PolicyBranch_Aesthetics.dds" ToolTip="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"/>
+							<!-- Policy Branch Image -->
+							<Image Anchor="C,T" Offset="0,0" TextureOffset="0,0" Size="190,90" Texture="PolicyBranch_Aesthetics.dds" ID="BranchBack8" ToolTip="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP"/>
+							<Image ID="ImageMask5" Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,200" Texture="Assets/UI/Art/Icons/SocialPoliciesBranchBlackMask.dds"/>
+							<Box ID="DisabledMask5" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Texture="Assets/UI/Art/Icons/SocialPoliciesTrim.dds">
+								<!-- Policy Choices ScrollPanel  -->
+								<ScrollPanel Anchor="C,T" Offset="0,86" Size="190,500" Vertical="1" ID="AestheticsPanel">
+									<ScrollBar Offset="-4,0" Style="VertSlider" Anchor="R,C" AnchorSide="I,I" Length="460"/>
+									<UpButton Offset="-4,-3" Style="ScrollBarUp" Anchor="R,T" AnchorSide="I,I"/>
+									<DownButton Offset="-4,-3" Style="ScrollBarDown" Anchor="R,B" AnchorSide="I,I"/>
+								</ScrollPanel>
+							</Image>
+							<!-- Disabled Boxes -->
+							<Box ID="LockedBox5" Size="190,260" Offset="0,30" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" TextureOffset="0,30" Size="190,260" Color="255,255,255,255" Texture="PolicyBranch_Aesthetics.dds"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- adopt button -->
+							<GridButton Size="170,36" Anchor="C,T" Offset="0,46" Font="TwCenMT18" Color="255,255,255,200" String="" FontStyle="Shadow" Color0="Beige.255" Color1="Black.128" Style="BaseButton" ToolTip="TXT_KEY_POLICY_BRANCH_AESTHETICS_HELP" Hidden="0" ID="BranchButton5">
+								<Image Anchor="R,C" Offset="0,0" Size="48,48" Texture="48Lock.dds" ID="Lock5"/>
+							</GridButton>
+							<Box ID="DisabledBox5" Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,0">
+								<HideOnMouseOver>
+									<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,255" Texture="PolicyBranch_Aesthetics.dds"/>
+									<Box Size="190,290" Offset="0,0" Anchor="C,T" Color="0,0,0,200"/>
+								</HideOnMouseOver>
+							</Box>
+							<!-- Title -->
+							<Label Anchor="C,T" Offset="0,8" String="TXT_KEY_POLICY_BRANCH_AESTHETICS_CAP" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige.255" Color1="Black.255"/>
+              -->
+            </Box>
 					</Stack>
+<Stack ID="ScenarioBottomRow" Anchor="L,T" Offset="0,0" Padding="0" Size="0,0" StackGrowth="Right" Hidden="1">
+<!-- empty slots -->
+<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
+						</Box>
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
+						</Box>
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
+						</Box>
+<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5,290"/>
+<Box Size="190,290 " Anchor="C,T" Color="0,0,0,0">
+							<Image Anchor="C,T" Offset="0,0" Size="190,290" Color="255,255,255,50" Texture="SocialPoliciesLiberty.dds"/>
+						</Box>
+</Stack>
+</Box>
+</Stack>
 					<Image Anchor="L,T" Offset="0,0" Size="970,5" Texture="HorizontalTrim.dds"/>
 					<!-- End bottom row -->
 					<Box Anchor="L,B" AnchorSide="I.I" Offset="0,0" Size="970,46" Color="0,0,0,0">

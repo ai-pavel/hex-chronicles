@@ -10,6 +10,10 @@ Ancient era, without bronze or iron working; faith founds **pantheons only**. Th
 Ice Age** (1300 to 1650) bring snow to the northern and eastern tundra, push the sea ice south and drive the game from the north, and
 the centre of life moves to the south-west. Domination victory, or the best score at the turn limit in 1722.
 
+The mod has two scenarios, two entries in Mods > Single Player > Scenarios: **Greenland 1250**, the historical one described here,
+and **Greenland 1250: Unbound**, the same coasts and peoples with no historical limit and no turn limit (see
+[Unbound](#greenland-1250-unbound)).
+
 ![Map preview](Greenland1250_preview.png)
 
 *Generator preview: pale blue the inland ice (impassable snow mountains), the three trails over it a darker blue, brown tundra, light grey snow, green grassland and teal
@@ -51,26 +55,53 @@ Barbarians are the stock ones as **Wandering Hunters** with their **Hunters Camp
 
 ## Rules
 
-- **Era and research**: Ancient era start (everyone knows Agriculture). Every tech after the Ancient era and Bronze Working is disabled
-  (the Disable column), so the tree ends with Masonry, Writing, Calendar, Sailing, Trapping and the Wheel. No bronze, no iron working:
-  the only iron is the meteorite iron of Cape York.
+- **Era and research**: Ancient era start (everyone knows Agriculture). No tech after the Ancient era and no Bronze Working can be
+  researched, so the tree ends with Masonry, Writing, Calendar, Sailing, Trapping and the Wheel. No bronze, no iron working: the only
+  iron is the meteorite iron of Cape York. The cap is not in the database, which the Unbound scenario shares: `ui/Greenland1250_Scenario.lua`
+  refuses those techs (`GameEvents.PlayerCanEverResearch`, `PlayerCanResearch`, `GoodyHutCanResearch`) in the historical scenario only.
+  The coal, oil, aluminium and uranium of the map stay hidden: their techs are beyond the cap.
 - **Iron**: three iron hexes (2 iron each) at Savissivik and Cape York on Avanersuaq's coast. Iron is revealed and mined with Mining
-  instead of the disabled Bronze Working. No unit of the Ancient era needs iron, so it gives production (+1 from the hex, more with a
+  instead of Bronze Working, which is beyond the cap. No unit of the Ancient era needs iron, so it gives production (+1 from the hex, more with a
   mine) and something to trade.
-- **The sea**: Sailing lets land units embark onto the coast (the disabled Optics would otherwise be needed), and the Lighthouse
+- **The sea**: Sailing lets land units embark onto the coast (Optics, beyond the cap, would otherwise be needed), and the Lighthouse
   (+1 food on sea tiles) comes with Sailing: on this coast the sea feeds the camps. Ocean is closed to everyone but Disko Bay.
-- **Religion, pantheons only**: faith accumulates and pantheons are founded as usual. No religion can be founded (no religion slots on
-  any map size), no Great Prophet is born from faith (the first would need a million faith) and the ancient ruin that grants a Great
-  Prophet's faith is taken out. Pantheon beliefs that fit are renamed: Sedna, Mother of the Sea (fishing boats), Hunting Taboos (camps),
+- **Religion, pantheons only**: faith accumulates and pantheons are founded as usual. No religion can be founded: the historical map
+  uses a world size of the mod's own, the stock Small world without religion slots (`WORLDSIZE_GL1250_HISTORICAL`), so the game
+  spawns no Great Prophet either, and the scenario script refuses the founding of a religion (`GameEvents.PlayerCanFoundReligion`).
+  The database keeps the stock religion rules, which the Unbound scenario uses. The ancient ruin that grants a Great Prophet's faith is
+  taken out in both scenarios. Pantheon beliefs that fit are renamed: Sedna, Mother of the Sea (fishing boats), Hunting Taboos (camps),
   The Aurora Players (tundra), The Angakkuq (healing), Helping Spirits, Nanuq the Bear, Name Souls, Inuksuit, Sila the Breath of the
   World, Taqqiq the Moon Man, Siqiniq the Sun Woman, Amulets of the Newborn, The Winter Feast, Drum-Song Duels, Spirit of the Carvers.
-- **Social policies**: Tradition, Liberty and Honor. Piety is closed (it needs an era nobody reaches, as in the war scenarios); the
-  later branches need eras beyond the tech cap.
+- **Social policies**: Tradition, Liberty and Honor. Piety is closed (the scenario script, `GameEvents.PlayerCanAdoptPolicyBranch`,
+  which the AI goes through too); the later branches need eras beyond the tech cap.
 - **Victory**: domination (the capitals of the three other peoples; the city-states do not count) or time: the game ends after
   **236 turns**, at the turn of 1722, the first after 1721, and the best score wins. No culture, science or diplomatic victory (the load
   screen switches them off; no World Congress in the Ancient era anyway).
-- **Calendar**: Standard speed, one turn = two years from 1250 (GameSpeed_Turns: 24 months a turn, 236 turns).
+- **Calendar**: a game speed of the mod's own with Standard costs (`GAMESPEED_GL1250_HISTORICAL`), one turn = two years from 1250
+  (GameSpeed_Turns: 24 months a turn, 236 turns).
 - Stock world wonders of the Ancient era stay, as in the other sandboxes.
+
+## Greenland 1250: Unbound
+
+The second entry plays the same map, peoples, uniques, art and Little Ice Age with no historical limit:
+
+- every era to the end of the tech tree: no tech cap;
+- founded religions and Great Prophets (the stock Small world and the stock religion rules), Piety open;
+- tourism and archaeology, the World Congress;
+- domination, science, culture and diplomatic victory, and **no turn limit** (no time victory);
+- coal (on hills, the tundra hills too: the coal of Disko Island), oil (on the tundra and snow flats and offshore), aluminium and
+  uranium for every people, off the inland ice, the trails and the hexes of the climate waves;
+- its own calendar, from 1250 to 2050 in 535 turns at Standard costs, and on: five years a turn to 1450, three to 1630, two to 1800,
+  one to 1950, half a year to 2050.
+
+What stays: the five waves of the Little Ice Age (they end in 1650; the script reads the year, not the turn), the meteorite iron
+revealed by Mining, the three trails over the inland ice, Sailing for embarking and the Lighthouse, the uniques.
+
+How the two scenarios share one database: each load screen (`ui/Greenland1250LoadScreen.lua`, `ui/Greenland1250UnboundLoadScreen.lua`,
+written by `tools/unbound.py`) picks its own map file (`Greenland1250.Civ5Map`, `Greenland1250_Unbound.Civ5Map`: the same map, each
+header with its own world size, victories, options and speed), a game speed of the mod's own (`GAMESPEED_GL1250_HISTORICAL`,
+`GAMESPEED_GL1250_UNBOUND`), the victories, the turn limit and the World Congress option. The game speed is kept in the save, and the
+scenario script reads it to tell the two apart.
 
 ## Map
 
@@ -102,7 +133,9 @@ Barbarians are the stock ones as **Wandering Hunters** with their **Hunters Camp
   bowheads of Disko Bay and the North Water, Ammassalik, Scoresby Sund), narwhal (Pearls, 5: Inglefield Bredning, Smith Sound, Melville
   Bay, the Uummannaq fjord, Scoresby Sund), walrus ivory (Ivory, 6), soapstone (Marble, 4: the Nuuk fjords, Maniitsoq, Uummannaq,
   Ammassalik), caribou (Deer, 18, the west coast), musk oxen (Sheep, 14, the north and north-east), iron (3). Every capital has a luxury
-  within five hexes.
+  within five hexes. Coal (8), oil (8, on land and offshore), aluminium (4) and uranium (4) come last, at seeded random spots of
+  fitting terrain on the land nearest each capital, never on the inland ice, a trail or a hex of a climate wave; hidden in the
+  historical scenario.
 - 49 ancient ruins on the unowned ice-free land.
 - City spacing: at least 4 hexes between any two cities (the closest pair is 10 apart).
 
@@ -113,7 +146,7 @@ Barbarians are the stock ones as **Wandering Hunters** with their **Hunters Camp
 *The waves on the map: snow (lilac) and sea ice (blue), darker for the later waves; red crosses: game that disappears.*
 
 `ui/Greenland1250_Climate.lua` applies five waves at the start of the turns of **1300, 1350, 1450, 1550 and 1650** (turns 25, 50, 100,
-150, 200), each with a short popup (EN/RU) that gives the counts. The hexes are chosen by the generator, which writes them into the
+150, 200 of the historical scenario; in Unbound the first turn of that year or after), each with a short popup (EN/RU) that gives the counts. The hexes are chosen by the generator, which writes them into the
 Lua's data block, so the waves are the same in every game:
 
 | Wave | Snow on tundra | Sea ice | Game lost |
@@ -160,8 +193,10 @@ summer tents on rings of stones, the umiak and the kayak of skin, clothing of ca
 - `gen_greenland1250.py`: terrain, sides, cities, units, resources, wonders, ruins, the Little Ice Age waves (into the Lua), the
   scenario records with no contact, previews, `map_layout.json` and the mod wrapper (`.modinfo`).
 - `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text, the database rows (`ui/Greenland1250_Rules.xml`: city lists,
-  colours, art style, city-states, calendar) and the SQL of the uniques and the rules (`ui/Greenland1250_Uniques.sql`).
-- `ui/Greenland1250LoadScreen.lua/.xml`: scenario entry with the choice of people and difficulty.
+  colours, art style, city-states, start year) and the SQL of the uniques, the rules, the two game speeds and the world size of the
+  historical map (`ui/Greenland1250_Uniques.sql`).
+- `ui/Greenland1250LoadScreen.lua/.xml`, `ui/Greenland1250UnboundLoadScreen.lua/.xml`: the two scenario entries with the choice of people and difficulty (the Lua written by `text/build_text.py` through `tools/unbound.py`).
+- `ui/Greenland1250_Scenario.lua/.xml`: the limits of the historical scenario (tech cap, pantheons only, Piety closed), written by `text/build_text.py` through `tools/unbound.py`.
 - `ui/Greenland1250_Climate.lua/.xml`: the Little Ice Age.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: the generated art, its build and the processed pieces.
 - `publish/PUBLISH.md`, `publish/make_screens.py`: release steps, texts and page images.

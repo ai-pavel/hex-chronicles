@@ -1,6 +1,6 @@
 # Indonesia 1500: the unique units and buildings of the eight kingdoms.  Two kinds: SQL clones of stock rows (base set) and
 # renames of the donor civilization's own unique (base None, rename = text keys), e.g. Indonesia's Kris Swordsman becomes the Bhayangkara.
-# The start is Medieval with everything after the Medieval era disabled except Astronomy and Gunpowder.
+# The start is Medieval; the historical scenario stops after the Medieval era except Astronomy and Gunpowder (ui/Indonesia1500_Scenario.lua).
 # Russian text is RU_UNIQUES and RU_RENAMES in ru.py.
 
 UNITS = [
@@ -132,8 +132,9 @@ def sql():
     for civ, bld in DROP_BUILDINGS: out.append(f"DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = '{civ}' AND BuildingType = '{bld}';")
     for b in BUILDINGS:
         if b['base']: out.append(f"INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('{DONOR_CIVS[b['people']]}', '{b['cls']}', 'BUILDING_IDN1500_{b['key']}');")
-    out += ["", "-- Polynesia's Moai goes to Navigation, which nobody can research: Ternate builds the Dusun Cengkeh instead.",
-            "UPDATE Builds SET PrereqTech = 'TECH_NAVIGATION' WHERE Type = 'BUILD_MOAI';", ""]
+    out += ["", "-- Polynesia's Moai goes to the barbarians, who build nothing: Ternate builds the Dusun Cengkeh instead, in both scenarios (the",
+            "-- Navigation it needed before is within reach of the Unbound scenario).",
+            "UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_MOAI';", ""]
     out += ["", "-- Venice gives its Merchant on Optics; Optics is known at the start, and the trait would fire while the scenario loads, before",
             "-- Malacca has a capital, and crash the game. The Shahbandar comes with Guilds instead.",
             "UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';", ""]

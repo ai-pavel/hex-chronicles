@@ -128,24 +128,8 @@
     <Update><Where Type="CIVILIZATION_MOROCCO" /><Set DefaultPlayerColor="PLAYERCOLOR_CAN1400_FUERTEVENTURA" /></Update>
     <Update><Where Type="CIVILIZATION_CARTHAGE" /><Set DefaultPlayerColor="PLAYERCOLOR_CAN1400_LANZAROTE" /></Update>
   </Civilizations>
-  <!-- Development stops at the end of the Classical era: no pikes, crossbows or castles, no Astronomy, no caravels or ocean crossing, no Printing Press and no World Congress. The techs stay in the tree but cannot be researched. -->
-  <Technologies>
-    <Update><Where Era="ERA_MEDIEVAL" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_RENAISSANCE" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_INDUSTRIAL" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_MODERN" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_POSTMODERN" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_FUTURE" /><Set Disable="true" /></Update>
-    <Update><Where Type="TECH_GUILDS" /><Set Disable="false" /></Update>   <!-- the one Medieval technology: trading posts, the gold of the islands -->
-  </Technologies>
-  <!-- Calendar (Standard and Quick speeds): one turn = one year from 1400 on Standard speed; the game ends by time in 2000 (turn 600). -->
+  <!-- Both scenarios start in 1400. The calendars are the two game speeds of the mod (Canarias1400_Uniques.sql); the tech cap of the historical scenario is in Canarias1400_Scenario.lua. -->
   <Defines>
     <Update><Where Name="START_YEAR" /><Set Value="1400" /></Update>
   </Defines>
-  <GameSpeed_Turns>
-    <Delete GameSpeedType="GAMESPEED_STANDARD" />
-    <Row><GameSpeedType>GAMESPEED_STANDARD</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>600</TurnsPerIncrement></Row>
-    <Delete GameSpeedType="GAMESPEED_QUICK" />
-    <Row><GameSpeedType>GAMESPEED_QUICK</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>600</TurnsPerIncrement></Row>
-  </GameSpeed_Turns>
 </GameData>

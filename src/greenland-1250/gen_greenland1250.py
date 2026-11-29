@@ -7,6 +7,9 @@ Four Thule peoples on donor civilizations, each with a founded capital and Settl
 the West Coast (Inca), the South-East (Carthage); three city-states: the Late Dorset (Tuniit) of Inglefield Land and of the
 north-east, the Inuit of Scoresby Sund. Nobody has met anybody and nothing of the map is revealed. Ancient era, research capped at
 its end without Bronze Working; pantheons only; five waves of the Little Ice Age (ui/Greenland1250_Climate.lua, data written here).
+Two scenarios in the mod (tools/unbound.py): the historical one and "Greenland 1250: Unbound" with no historical limit and no turn
+limit; each has its own map file, the same map with its own header (the historical one on a Small world without religion slots), and
+the map carries coal, oil, aluminium and uranium off the inland ice, hidden in the historical scenario.
 
 Region: all of Greenland, from Cape Farewell (59.8 N) to Peary Land (83.6 N) and from Smith Sound to Northeast Greenland (11 W), with the
 east shore of Ellesmere Island across Nares Strait. 57 hexes wide (about 27.5 km per hex, 114 rows: the north-south span sets the scale).
@@ -25,14 +28,15 @@ from scenario_map import (AlbersMap, etopo_sampler, koppen_sampler, hex_samples,
                           NONE, TERRAINS, FEATURES, WONDERS, RESOURCES, GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN,
                           ICE, MARSH, RID, mountain_passes, unit_records, leader_art)
 from island_map import place_huts, plot_records  # noqa: E402
+import unbound  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 CACHE = os.environ.get('HEX_CACHE', os.path.join(DATA, 'cache'))                    # hex sampling cache
 MOD_NAME = 'Greenland 1250'
-OUT_DIR = os.path.join(HERE, 'mod', 'Greenland 1250 (v 1)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Greenland 1250 (v 2)')
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT_MAP = os.path.join(OUT_DIR, 'Greenland1250.Civ5Map')
+OUT_MAP = os.path.join(OUT_DIR, 'Greenland1250.Civ5Map'); OUT_MAP_UNBOUND = os.path.join(OUT_DIR, 'Greenland1250_Unbound.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Greenland1250_preview.png')
 # ETOPO 2022 export of 95 W-10 E, 58.4-84.5 N at 0.03 deg (3500 x 870): the fan of meridians over the map's corners reaches 91 W
 # (Ellesmere) and 4 E (the Greenland Sea) in the far north
@@ -469,8 +473,13 @@ improvement = place_huts(geo, is_land & ~is_sheet, elev, wonder, resource, owner
 TECHS = ['TECH_AGRICULTURE']   # everyone's free tech anyway; the list must not be empty
 BUILDINGS = ['BUILDING_PALACE']; BID = {b: i for i, b in enumerate(BUILDINGS)}
 POLICIES = ['POLICY_TRADITION']
-VICTORIES = ['VICTORY_DOMINATION', 'VICTORY_TIME']   # conquest of the three other capitals, or the best score at the turn limit (1722)
-GAMEOPTIONS = ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES']
+# the two scenarios: map file, world size, game speed (the mod's own, text/build_text.py), victories, options.
+# historical: conquest of the three other capitals, or the best score at the turn limit (1722); the Small world without religion slots.
+# Unbound: every victory but time (no turn limit), the World Congress on, the stock Small world.
+HEADERS = [(OUT_MAP, 'WORLDSIZE_GL1250_HISTORICAL', 'GAMESPEED_GL1250_HISTORICAL', ['VICTORY_DOMINATION', 'VICTORY_TIME'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
+            'Ancient era, research on, pantheons only, five waves of the Little Ice Age. One turn is two years. Domination or the best score in 1722.'),
+           (OUT_MAP_UNBOUND, 'WORLDSIZE_SMALL', 'GAMESPEED_GL1250_UNBOUND', [v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: every era, religions, coal, oil, aluminium and uranium, five waves of the Little Ice Age, every victory but time, no turn limit.')]
 T = NP + NCS
 unit_data, tile_units = unit_records(units, UID, [], CIVIL, set(), city_at)
 ccap = pow2(len(cities) + 1); crec = bytearray()
@@ -495,18 +504,33 @@ for i, (key, mtype, trait, site) in enumerate(CITY_STATES):
     player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
     player_data += struct.pack('<IIIIBB2s', 0, 0, cs_tiles[i][0], cs_tiles[i][1], NP + i, 0, b'\0\0')
 plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
-write_map(OUT_MAP, width=W, height=H, players=NP, city_states=NCS, name=MOD_NAME, world_size='WORLDSIZE_SMALL', speed='GAMESPEED_STANDARD', year=1250,
-          description=('Greenland from 1250 to 1721 at ~%d km per hex, from Cape Farewell to Peary Land: four Thule peoples (Avanersuaq, Disko Bay, the West Coast, '
-                       'the South-East) and three city-states on the ice-free coast; the inland ice is impassable. Ancient era, research on, pantheons only, '
-                       'five waves of the Little Ice Age. One turn is two years. Domination or the best score in 1722.' % int(round(HW))),
-          terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
-          tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
-          improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=[],
-          unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
-          scenario=rel + influence + visibility + team_data + player_data + plot_data)
-m = read_map(OUT_MAP); assert (m['width'], m['height'], m['players'], m['city_count'], m['unit_count']) == (W, H, NP, len(cities), len(units))
-assert m['scenario'][:len(rel) + len(influence) + len(visibility)].count(0) == len(rel) + len(influence) + len(visibility)   # no contact, nothing seen
-print('wrote', OUT_MAP, os.path.getsize(OUT_MAP), 'bytes;', len(cities), 'cities,', len(units), 'units')
+# the late strategic resources, after the ruins and the Little Ice Age so that nothing placed before moves: on the ice-free land and the
+# open coast only, never on the inland ice, a trail or a hex of a climate wave; balanced between the four peoples (the land nearest each
+# capital). Coal on hills (tundra too: the coal of Disko Island), oil on the tundra and snow flats and offshore, aluminium on hills,
+# uranium anywhere.
+region = np.full((H, W), -1, int)
+for y in range(H):
+    for x in range(W):
+        if is_land[y, x] and not is_sheet[y, x]: region[y, x] = min(range(NP), key=lambda i: (hexdist((x, y), capitals[i]), i))
+WAVE_HEXES = {t for waves in (snow_waves, ice_waves, loss_waves) for w in waves for t in w}
+AVOID = WAVE_HEXES | TRAIL | {(x, y) for y in range(H) for x in range(W) if is_sheet[y, x]}
+LATE = {i: dict(COAL=(2, 4), OIL=(1, 4), OIL_SEA=(1, 4), ALUMINUM=(1, 4), URANIUM=(1, 2)) for i in range(NP)}
+late, late_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, [c[2] for c in cities], LATE,
+                                        region=region, avoid=AVOID, salt='late', coal_on_tundra=True, clear=1, mind=4)
+print('  late strategic resources (hidden in the historical scenario):', late, {PLAYERS[i]['key']: v for i, v in late_by.items()})
+assert not any(resource[y, x] != NONE and resource[y, x] in (RID['COAL'], RID['OIL'], RID['ALUMINUM'], RID['URANIUM']) for x, y in AVOID)
+for path, world, speed, victories, options, rules in HEADERS:
+    write_map(path, width=W, height=H, players=NP, city_states=NCS, name=MOD_NAME, world_size=world, speed=speed, year=1250,
+              description=('Greenland from 1250%s at ~%d km per hex, from Cape Farewell to Peary Land: four Thule peoples (Avanersuaq, Disko Bay, the West Coast, '
+                           'the South-East) and three city-states on the ice-free coast; the inland ice is impassable. ' % (' to 1721' if path == OUT_MAP else '', int(round(HW)))) + rules,
+              terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
+              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
+              improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=[],
+              unit_data=unit_data, city_data=city_data, victories=victories, options=options,
+              scenario=rel + influence + visibility + team_data + player_data + plot_data)
+    m = read_map(path); assert (m['width'], m['height'], m['players'], m['city_count'], m['unit_count']) == (W, H, NP, len(cities), len(units))
+    assert m['scenario'][:len(rel) + len(influence) + len(visibility)].count(0) == len(rel) + len(influence) + len(visibility)   # no contact, nothing seen
+    print('wrote', path, os.path.getsize(path), 'bytes;', len(cities), 'cities,', len(units), 'units')
 land_n = int(is_land.sum()); free = is_land & ~is_sheet; coast_land = is_land & (sea_dist == 1)
 print(f'grid {W}x{H}, {HW:.1f} km per hex; land {land_n} ({land_n/(W*H):.1%}): inland ice {int(is_sheet.sum())}, ice-free {int(free.sum())} '
       f'(on the shore {int(coast_land.sum())}); mountains of the ice-free ranges {int((free & (elev==2)).sum())} hills {int((elev==1).sum())} '
@@ -567,13 +591,15 @@ draw_places(preview, label=False)
 preview.img.save(os.path.join(HERE, 'Greenland1250_climate.png')); print('wrote Greenland1250_climate.png')
 
 # ============================================================== mod wrapper
-UI_FILES = ['Greenland1250LoadScreen.lua', 'Greenland1250LoadScreen.xml', 'Greenland1250_Climate.lua', 'Greenland1250_Climate.xml',
+UI_FILES = ['Greenland1250LoadScreen.lua', 'Greenland1250LoadScreen.xml', 'Greenland1250UnboundLoadScreen.lua', 'Greenland1250UnboundLoadScreen.xml',
+            'Greenland1250_Scenario.lua', 'Greenland1250_Scenario.xml', 'Greenland1250_Climate.lua', 'Greenland1250_Climate.xml',
             'Greenland1250_Rules.xml', 'Greenland1250_Uniques.sql', 'Greenland1250_Text.xml']
 missing = [fn for fn in UI_FILES if not os.path.exists(os.path.join(HERE, 'ui', fn))]
 if missing: print('  !! ui files missing, mod wrapper skipped:', missing); sys.exit(0)
 for fn in os.listdir(OUT_DIR):   # start from the map alone: no file of an older build is left behind
-    if fn != os.path.basename(OUT_MAP): os.remove(os.path.join(OUT_DIR, fn))
+    if fn not in (os.path.basename(OUT_MAP), os.path.basename(OUT_MAP_UNBOUND)): os.remove(os.path.join(OUT_DIR, fn))
 for fn in UI_FILES: shutil.copy(os.path.join(HERE, 'ui', fn), os.path.join(OUT_DIR, fn))
+ENTRY_IMAGES = unbound.entry_images(os.path.join(HERE, 'publish', 'cover.jpg'), OUT_DIR, PREFIX, keep=82)   # the pictures of the two entries in Mods > Scenarios
 LEADER_ART = [(DONOR_LEADER[p['key']], p['civ'], p['key']) for p in PLAYERS]
 art_files, scene_files = leader_art(HERE, OUT_DIR, PREFIX, MOD_NAME, 'Greenland1250_Leaders.xml', LEADER_ART)
 if f'{PREFIX}_Units256.dds' in art_files:
@@ -591,16 +617,16 @@ if f'{PREFIX}_Units256.dds' in art_files:
     for i, b in enumerate(uniques.BUILDINGS): lx += f'    <Update><Where Type="BUILDING_{PREFIX}_{b["key"]}" /><Set PortraitIndex="{i}" IconAtlas="{PREFIX}_BUILDING_ATLAS" /></Update>\n'
     lx += '  </Buildings>\n</GameData>\n'
     open(os.path.join(OUT_DIR, 'Greenland1250_Leaders.xml'), 'w').write(lx)
-FILES = [(os.path.basename(OUT_MAP), 1)] + [(fn, 0) for fn in UI_FILES]
+FILES = [(os.path.basename(OUT_MAP), 1), (os.path.basename(OUT_MAP_UNBOUND), 1)] + [(fn, 0) for fn in UI_FILES] + [(fn, 1) for fn in ENTRY_IMAGES]
 if art_files: FILES += [('Greenland1250_Leaders.xml', 0)] + [(f, 1) for f in scene_files] + [(f, 1) for f in art_files]
 FILES_XML = '\n'.join(f'    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="{imp}">{fn}</File>' for fn, imp in FILES)
 LEADERS_DB = '      <UpdateDatabase>Greenland1250_Leaders.xml</UpdateDatabase>\n' if art_files else ''
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="{MOD_ID}" version="1">
+<Mod id="{MOD_ID}" version="2">
   <Properties>
     <Name>Greenland 1250</Name>
-    <Teaser>Greenland from 1250 to 1721: four Thule peoples on the ice-free coast, pantheons, the Little Ice Age. One turn is two years.</Teaser>
-    <Description>Greenland when the Thule people, the ancestors of the Inuit, had crossed Smith Sound and spread along its coasts, on a {W}x{H} hex map (about 27 km per hex) built from NOAA ETOPO 2022 relief and the Koppen-Geiger climate: the inland ice is an impassable wall, life is on the coast and in the fjords. Four Thule peoples start with a camp and Settlers: Avanersuaq in the far north-west with the iron of the Cape York meteorites and its dog sledges, Disko Bay of the whalers and kayaks, the West Coast of the caribou fjords and the qaggiq feast house, and the South-East of Ammassalik with its umiaks. The Late Dorset (the Tuniit of Inuit tradition) of Inglefield Land and of the north-east and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start. Ancient era with research, no bronze and no iron working; faith and pantheons but no founded religions; seals, walrus ivory, narwhal, whales, caribou, musk oxen and soapstone; the Ilulissat icefjord and the hot springs of Uunartoq. Five waves of the Little Ice Age (1300 to 1650) bring snow to the northern and eastern tundra, push the sea ice south and drive the game from the north. One turn = two years; domination or the best score in 1722. Start it from Mods, Single Player, Scenarios.</Description>
+    <Teaser>Greenland from 1250 to 1721: four Thule peoples on the ice-free coast, pantheons, the Little Ice Age. One turn is two years. Two scenarios: historical and Unbound.</Teaser>
+    <Description>Greenland when the Thule people, the ancestors of the Inuit, had crossed Smith Sound and spread along its coasts, on a {W}x{H} hex map (about 27 km per hex) built from NOAA ETOPO 2022 relief and the Koppen-Geiger climate: the inland ice is an impassable wall, life is on the coast and in the fjords. Four Thule peoples start with a camp and Settlers: Avanersuaq in the far north-west with the iron of the Cape York meteorites and its dog sledges, Disko Bay of the whalers and kayaks, the West Coast of the caribou fjords and the qaggiq feast house, and the South-East of Ammassalik with its umiaks. The Late Dorset (the Tuniit of Inuit tradition) of Inglefield Land and of the north-east and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start. Ancient era with research, no bronze and no iron working; faith and pantheons but no founded religions; seals, walrus ivory, narwhal, whales, caribou, musk oxen and soapstone; the Ilulissat icefjord and the hot springs of Uunartoq. Five waves of the Little Ice Age (1300 to 1650) bring snow to the northern and eastern tundra, push the sea ice south and drive the game from the north. One turn = two years; domination or the best score in 1722. A second scenario, Greenland 1250: Unbound, plays the same map with no historical limit: every era to the end of the tech tree, founded religions, coal, oil, aluminium and uranium off the inland ice, the World Congress and every victory but time, with no turn limit; the Little Ice Age comes all the same. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -614,6 +640,8 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
     <ReloadLeaderSystem>{1 if art_files else 0}</ReloadLeaderSystem>
     <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
     <ReloadUnitSystem>0</ReloadUnitSystem>
+    <Custom_Background_TXT_KEY_GL1250_TITLE>{ENTRY_IMAGES[0]}</Custom_Background_TXT_KEY_GL1250_TITLE>
+    <Custom_Background_TXT_KEY_GL1250_UNBOUND_TITLE>{ENTRY_IMAGES[1]}</Custom_Background_TXT_KEY_GL1250_UNBOUND_TITLE>
   </Properties>
   <Dependencies>
     <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
@@ -633,12 +661,20 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   </Actions>
   <EntryPoints>
     <EntryPoint type="Custom" file="Greenland1250LoadScreen.xml">
-      <Name>Greenland 1250</Name>
-      <Description>Four Thule peoples on the coasts of Greenland, 1250 to 1721. Choose your people and difficulty.</Description>
+      <Name>TXT_KEY_GL1250_TITLE</Name>
+      <Description>TXT_KEY_GL1250_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="Custom" file="Greenland1250UnboundLoadScreen.xml">
+      <Name>TXT_KEY_GL1250_UNBOUND_TITLE</Name>
+      <Description>TXT_KEY_GL1250_UNBOUND_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Greenland1250_Scenario.xml">
+      <Name>Greenland 1250 rules</Name>
+      <Description>The limits of the historical scenario: the tech cap, pantheons only, Piety closed.</Description>
     </EntryPoint>
     <EntryPoint type="InGameUIAddin" file="Greenland1250_Climate.xml">
       <Name>Greenland 1250 climate</Name>
-      <Description>The five waves of the Little Ice Age, 1300 to 1650.</Description>
+      <Description>The five waves of the Little Ice Age, 1300 to 1650, in both scenarios.</Description>
     </EntryPoint>
   </EntryPoints>
 </Mod>

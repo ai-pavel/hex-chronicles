@@ -98,8 +98,10 @@ def sql():
     for civ in DROP_BUILDING_OVERRIDES: out.append(f"DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = '{civ}';")
     for b in BUILDINGS:
         if b['base']: out.append(f"INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('{DONOR_CIVS[b['people']]}', '{b['cls']}', 'BUILDING_HI1778_{b['key']}');")
-    out += ["", "-- No horses in the islands: every mounted unit, every unit that needs Horses and the stables move to a technology nobody can research,",
+    out += ["", "-- No horses in the islands: every mounted unit, every unit that needs Horses and the stables move to Astronomy, which the historical scenario never reaches,",
             "-- so that neither the chiefdoms nor the barbarians ever field them.",
-            "UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE CombatClass = 'UNITCOMBAT_MOUNTED' OR Type IN (SELECT UnitType FROM Unit_ResourceQuantityRequirements WHERE ResourceType = 'RESOURCE_HORSE');",
+            "-- Only the units of the techs before Astronomy move there; the later ones (Lancer, Cavalry) keep their own tech for the Unbound scenario.",
+            "UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE (CombatClass = 'UNITCOMBAT_MOUNTED' OR Type IN (SELECT UnitType FROM Unit_ResourceQuantityRequirements WHERE ResourceType = 'RESOURCE_HORSE'))",
+            "    AND (PrereqTech IS NULL OR PrereqTech IN (SELECT Type FROM Technologies WHERE GridX < (SELECT GridX FROM Technologies WHERE Type = 'TECH_ASTRONOMY')));",
             "UPDATE Buildings SET PrereqTech = 'TECH_ASTRONOMY' WHERE BuildingClass = 'BUILDINGCLASS_STABLE';", ""]
     return '\n'.join(out)

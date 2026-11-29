@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Canarias 1400 text and database rows: the seven native peoples on top of their donor civilizations (names, leaders,
 unique-ability text, Dawn of Man, civilopedia, diplomacy dialogue, city lists), natural wonder names, load-screen blurbs,
-EN + RU.  Writes ui/Canarias1400_Text.xml and ui/Canarias1400_Rules.xml (city lists, colours, calendar)."""
+EN + RU.  Writes ui/Canarias1400_Text.xml and ui/Canarias1400_Rules.xml (city lists, colours, start year), the SQL of the uniques, the
+game speeds and the policy tree, the policy screen, and the files of the two scenarios (tools/unbound.py): the historical rules script
+ui/Canarias1400_Scenario.lua and the load screens ui/Canarias1400LoadScreen.lua and ui/Canarias1400UnboundLoadScreen.lua."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); UI = os.path.join(HERE, '..', 'ui')
 sys.path.insert(0, HERE)
 from ru import RU, RU_WONDERS, RU_EXTRA, RU_UNIQUES, RU_RENAMES, RU_RELIGIONS
 import uniques
-sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import paradise_policies, build_policy_screen
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import paradise_policies, build_policy_screen, unbound
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -246,12 +248,31 @@ def emit(lang, FF, WONDERS, EXTRA):
     rep('TXT_KEY_IMPROVEMENT_TERRACE_FARM', bancal); rep('TXT_KEY_BUILD_TERRACE_FARM', bancal)
     for key, text in (next(u for u in uniques.BUILDINGS if u['key'] == 'BANCALES')['texts'] if lang == 'en' else RU_RENAMES['BANCALES']).items(): rep(key, text)
     return rows
+# ---- the two scenarios of the mod (tools/unbound.py): the calendars, the entries in Mods > Scenarios, the load screens, the speeds
+CAL_HISTORICAL = ('GAMESPEED_QUICK', [(12, 600)])   # as before the Unbound scenario: Quick costs, one turn = one year from 1400
+CAL_UNBOUND = ('GAMESPEED_STANDARD', [(48, 40), (24, 120), (12, 150), (6, 200)])   # 1400-1560 four years a turn, to 1800 two, to 1950 one, to 2050 half a year
+UNBOUND_END, UNBOUND_TURNS = unbound.calendar(1400, CAL_UNBOUND[1]); assert UNBOUND_END == 2050
+UNBOUND_TEXT = {
+    'TXT_KEY_CAN1400_DESC': ('The Canary Islands before the conquest, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your island and difficulty.',
+                             'Канарские острова до завоевания, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите остров и сложность.'),
+    'TXT_KEY_CAN1400_UNBOUND_TITLE': ('Canarias 1400: Unbound', 'Канары 1400: без границ'),
+    'TXT_KEY_CAN1400_UNBOUND_DESC': (f'The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your island and difficulty.',
+                                     f'Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите остров и сложность.'),
+    'TXT_KEY_CAN1400_UNBOUND_INTRO': ('The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
+                                      'Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_GAMESPEED_CAN1400_HISTORICAL': ('Canarias 1400', 'Канары 1400'),
+    'TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP': ('The calendar of Canarias 1400: one turn is one year from 1400.', 'Календарь сценария «Канары 1400»: один ход равен одному году с 1400 года.'),
+    'TXT_KEY_GAMESPEED_CAN1400_UNBOUND': ('Canarias 1400: Unbound', 'Канары 1400: без границ'),
+    'TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP': ('The calendar of Canarias 1400: Unbound, from 1400 to 2050: four years a turn at first, then two, one and half a year.',
+                                               'Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год: сначала четыре года за ход, потом два, один и полгода.'),
+}
+for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN); rows_ru = emit('ru', RU, RU_WONDERS, RU_EXTRA)
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Canarias 1400: the seven native peoples on their donor civilizations, natural wonders, load screen (EN + RU). -->\n<GameData>\n  <Language_en_US>\n'
        + '\n'.join(rows_en) + '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
 open(os.path.join(UI, 'Canarias1400_Text.xml'), 'w', encoding='utf-8').write(xml)
 
-# ---- database rows: city lists, colours, calendar
+# ---- database rows: city lists, colours, start year
 def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Canarias 1400 database rows: native city lists for the seven donor civilizations, faction colours, one turn = one year from 1400. -->', '<GameData>', '  <Civilization_CityNames>']
 for k, f in EN.items():
@@ -266,15 +287,21 @@ for k in COLORS: lx.append(f'    <Row><Type>PLAYERCOLOR_CAN1400_{k}</Type><Prima
 lx += ['  </PlayerColors>', '  <Civilizations>']
 for k in COLORS: lx.append(f'    <Update><Where Type="CIVILIZATION_{DONOR[k]["civ"]}" /><Set DefaultPlayerColor="PLAYERCOLOR_CAN1400_{k}" /></Update>')
 lx += ['  </Civilizations>',
-       '  <!-- Development stops at the end of the Classical era: no pikes, crossbows or castles, no Astronomy, no caravels or ocean crossing, no Printing Press and no World Congress. The techs stay in the tree but cannot be researched. -->',
-       '  <Technologies>'] + [f'    <Update><Where Era="{era}" /><Set Disable="true" /></Update>' for era in ('ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE')] + ['    <Update><Where Type="TECH_GUILDS" /><Set Disable="false" /></Update>   <!-- the one Medieval technology: trading posts, the gold of the islands -->', '  </Technologies>',
-
-       '  <!-- Calendar (Standard and Quick speeds): one turn = one year from 1400 on Standard speed; the game ends by time in 2000 (turn 600). -->',
-       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1400" /></Update>', '  </Defines>',
-       '  <GameSpeed_Turns>'] + sum([[f'    <Delete GameSpeedType="{sp}" />', f'    <Row><GameSpeedType>{sp}</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>600</TurnsPerIncrement></Row>'] for sp in ('GAMESPEED_STANDARD', 'GAMESPEED_QUICK')], []) + [
-       '  </GameSpeed_Turns>', '</GameData>', '']
+       '  <!-- Both scenarios start in 1400. The calendars are the two game speeds of the mod (Canarias1400_Uniques.sql); the tech cap of the historical scenario is in Canarias1400_Scenario.lua. -->',
+       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1400" /></Update>', '  </Defines>', '</GameData>', '']
 open(os.path.join(UI, 'Canarias1400_Rules.xml'), 'w', encoding='utf-8').write('\n'.join(lx))
-open(os.path.join(UI, 'Canarias1400_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql())
+open(os.path.join(UI, 'Canarias1400_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql() + '\n' + unbound.speeds_sql('CAN1400', CAL_HISTORICAL, CAL_UNBOUND))
 open(os.path.join(UI, 'Canarias1400_Policies.sql'), 'w', encoding='utf-8').write(paradise_policies.sql('CAN1400'))
-build_policy_screen.build(UI, [(f'CAN1400_{k}', n, tex, f'TXT_KEY_POLICY_BRANCH_CAN1400_{k}_HELP', f'TXT_KEY_POLICY_BRANCH_CAN1400_{k}_CAP') for (k, tex), n in zip(paradise_policies.BRANCHES, ('Ceremony', 'Arts', 'Honor', 'Faith', 'Trade'))], 'Canarias 1400:')
+build_policy_screen.build(UI, [(f'CAN1400_{k}', n, tex, f'TXT_KEY_POLICY_BRANCH_CAN1400_{k}_HELP', f'TXT_KEY_POLICY_BRANCH_CAN1400_{k}_CAP') for (k, tex), n in zip(paradise_policies.BRANCHES, ('PfCeremony', 'PfArts', 'PfHonor', 'PfFaith', 'PfTrade'))],
+                          'Canarias 1400:', 'GAMESPEED_CAN1400_HISTORICAL')
+# the historical scenario: research stops at the end of the Classical era but for Guilds (trading posts, the gold of the islands): no
+# pikes, crossbows or castles, no Astronomy, no caravels or ocean crossing, no Printing Press and no World Congress; the Paradise
+# Found branches instead of the stock ones. Unbound: everything, with the stock branches.
+unbound.write_scenario_lua(UI, 'Canarias1400', unbound.scenario_lua(
+    'Canarias 1400', 'CAN1400', cap_eras=['ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE'], cap_allow=['TECH_GUILDS'],
+    hist_closed_branches=unbound.STOCK_BRANCHES, unbound_closed_prefix='POLICY_BRANCH_CAN1400_', wonders=paradise_policies.wonder_branches('CAN1400')))
+unbound.load_screens(UI, title='Canarias 1400', base='Canarias1400', prefix='CAN1400', mod_id='c4a2e9d1-1400-4b7f-8e63-5d1a9f0c2b77',
+                     sides='the seven island peoples', choose='an island', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_ANCIENT',
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
+                     turns_note=f'historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
 print(f'wrote Canarias1400_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Canarias1400_Rules.xml and Canarias1400_Uniques.sql')

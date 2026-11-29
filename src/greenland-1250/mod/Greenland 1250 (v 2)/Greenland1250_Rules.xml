@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Greenland 1250 database rows: city lists for the four donor civilizations, colours and art style, three city-states, one turn = two years from 1250 to 1722. -->
+<GameData>
+  <Civilization_CityNames>
+    <Delete CivilizationType="CIVILIZATION_SHOSHONE" />
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_0</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_1</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_2</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_3</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_4</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_5</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_6</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_7</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_8</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_9</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12</CityName></Row>
+    <Delete CivilizationType="CIVILIZATION_POLYNESIA" />
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_0</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_1</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_2</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_3</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_4</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_5</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_6</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_7</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_8</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_9</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_10</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_11</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_14</CityName></Row>
+    <Delete CivilizationType="CIVILIZATION_INCA" />
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_0</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_1</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_2</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_3</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_4</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_5</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_6</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_7</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_8</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_9</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_10</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_11</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_14</CityName></Row>
+    <Delete CivilizationType="CIVILIZATION_CARTHAGE" />
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_2</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_3</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_4</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_5</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_6</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_7</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_8</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_9</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_10</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_11</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14</CityName></Row>
+  </Civilization_CityNames>
+  <Colors>
+    <Row><Type>COLOR_PLAYER_GL1250_AVANERSUAQ_ICON</Type><Red>0.949</Red><Green>0.933</Green><Blue>0.894</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_AVANERSUAQ_BG</Type><Red>0.478</Red><Green>0.180</Green><Blue>0.133</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_DISKO_ICON</Type><Red>1.000</Red><Green>1.000</Green><Blue>1.000</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_DISKO_BG</Type><Red>0.122</Red><Green>0.373</Green><Blue>0.545</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_WEST_ICON</Type><Red>0.953</Red><Green>0.902</Green><Blue>0.769</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_WEST_BG</Type><Red>0.239</Red><Green>0.420</Green><Blue>0.208</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_SOUTHEAST_ICON</Type><Red>0.110</Red><Green>0.110</Green><Blue>0.110</Blue><Alpha>1</Alpha></Row>
+    <Row><Type>COLOR_PLAYER_GL1250_SOUTHEAST_BG</Type><Red>0.878</Red><Green>0.690</Green><Blue>0.251</Blue><Alpha>1</Alpha></Row>
+  </Colors>
+  <PlayerColors>
+    <Row><Type>PLAYERCOLOR_GL1250_AVANERSUAQ</Type><PrimaryColor>COLOR_PLAYER_GL1250_AVANERSUAQ_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_GL1250_AVANERSUAQ_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_GL1250_DISKO</Type><PrimaryColor>COLOR_PLAYER_GL1250_DISKO_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_GL1250_DISKO_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_GL1250_WEST</Type><PrimaryColor>COLOR_PLAYER_GL1250_WEST_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_GL1250_WEST_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+    <Row><Type>PLAYERCOLOR_GL1250_SOUTHEAST</Type><PrimaryColor>COLOR_PLAYER_GL1250_SOUTHEAST_ICON</PrimaryColor><SecondaryColor>COLOR_PLAYER_GL1250_SOUTHEAST_BG</SecondaryColor><TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor></Row>
+  </PlayerColors>
+  <Civilizations>
+    <Update><Where Type="CIVILIZATION_SHOSHONE" /><Set DefaultPlayerColor="PLAYERCOLOR_GL1250_AVANERSUAQ" ArtStyleType="ARTSTYLE_SOUTH_AMERICA" ArtStyleSuffix="_AMER" ArtStylePrefix="AMERICAN " /></Update>
+    <Update><Where Type="CIVILIZATION_POLYNESIA" /><Set DefaultPlayerColor="PLAYERCOLOR_GL1250_DISKO" ArtStyleType="ARTSTYLE_SOUTH_AMERICA" ArtStyleSuffix="_AMER" ArtStylePrefix="AMERICAN " /></Update>
+    <Update><Where Type="CIVILIZATION_INCA" /><Set DefaultPlayerColor="PLAYERCOLOR_GL1250_WEST" ArtStyleType="ARTSTYLE_SOUTH_AMERICA" ArtStyleSuffix="_AMER" ArtStylePrefix="AMERICAN " /></Update>
+    <Update><Where Type="CIVILIZATION_CARTHAGE" /><Set DefaultPlayerColor="PLAYERCOLOR_GL1250_SOUTHEAST" ArtStyleType="ARTSTYLE_SOUTH_AMERICA" ArtStyleSuffix="_AMER" ArtStylePrefix="AMERICAN " /></Update>
+  </Civilizations>
+  <MinorCivilizations>
+    <Row><Type>MINOR_CIV_GL1250_INGLEFIELD</Type><Description>TXT_KEY_CITYSTATE_GL1250_INGLEFIELD</Description><Civilopedia>TXT_KEY_CITYSTATE_GL1250_INGLEFIELD</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_GL1250_INGLEFIELD</ShortDescription><Adjective>TXT_KEY_CITYSTATE_GL1250_INGLEFIELD</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_PURPLE</DefaultPlayerColor><ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType><ArtStyleSuffix>_AMER</ArtStyleSuffix><ArtStylePrefix>AMERICAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_GL1250_NORTHEAST</Type><Description>TXT_KEY_CITYSTATE_GL1250_NORTHEAST</Description><Civilopedia>TXT_KEY_CITYSTATE_GL1250_NORTHEAST</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_GL1250_NORTHEAST</ShortDescription><Adjective>TXT_KEY_CITYSTATE_GL1250_NORTHEAST</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_CYAN</DefaultPlayerColor><ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType><ArtStyleSuffix>_AMER</ArtStyleSuffix><ArtStylePrefix>AMERICAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait></Row>
+    <Row><Type>MINOR_CIV_GL1250_SCORESBY</Type><Description>TXT_KEY_CITYSTATE_GL1250_SCORESBY</Description><Civilopedia>TXT_KEY_CITYSTATE_GL1250_SCORESBY</Civilopedia><ShortDescription>TXT_KEY_CITYSTATE_GL1250_SCORESBY</ShortDescription><Adjective>TXT_KEY_CITYSTATE_GL1250_SCORESBY</Adjective><ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag><DefaultPlayerColor>PLAYERCOLOR_MINOR_GOLDENROD</DefaultPlayerColor><ArtStyleType>ARTSTYLE_SOUTH_AMERICA</ArtStyleType><ArtStyleSuffix>_AMER</ArtStyleSuffix><ArtStylePrefix>AMERICAN </ArtStylePrefix><MinorCivTrait>MINOR_TRAIT_MARITIME</MinorCivTrait></Row>
+  </MinorCivilizations>
+  <MinorCivilization_CityNames>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><CityName>TXT_KEY_CITY_GL1250_INGLEFIELD</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><CityName>TXT_KEY_CITY_GL1250_NORTHEAST</CityName></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><CityName>TXT_KEY_CITY_GL1250_SCORESBY</CityName></Row>
+  </MinorCivilization_CityNames>
+  <MinorCivilization_Flavors>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_INGLEFIELD</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_NORTHEAST</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_CITY_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_DEFENSE</FlavorType><Flavor>8</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_GROWTH</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
+    <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
+  </MinorCivilization_Flavors>
+  <!-- Both scenarios start in 1250. The calendars are the two game speeds of the mod (Greenland1250_Uniques.sql): the historical one is two years a turn, turn 236 is 1722, the first after 1721, and the game ends there by time; the tech cap of the historical scenario is in Greenland1250_Scenario.lua. -->
+  <Defines>
+    <Update><Where Name="START_YEAR" /><Set Value="1250" /></Update>
+  </Defines>
+</GameData>

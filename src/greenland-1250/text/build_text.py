@@ -2,14 +2,16 @@
 """Greenland 1250 text and database rows: the four Thule peoples on top of their donor civilizations (names, leaders, unique-ability
 text, Dawn of Man, civilopedia, diplomacy dialogue, city lists), the three city-states, the renamed resources, natural wonders,
 pantheon beliefs and barbarians, the unique units and building, the load screen and the Little Ice Age popups, EN + RU.
-Run as a script it writes ui/Greenland1250_Text.xml, ui/Greenland1250_Rules.xml (city lists, city-states, colours, art style, calendar) and
-ui/Greenland1250_Uniques.sql (uniques and rules, from text/uniques.py);
-imported it only gives its data (publish/make_screens.py)."""
+Run as a script it writes ui/Greenland1250_Text.xml, ui/Greenland1250_Rules.xml (city lists, city-states, colours, art style, start
+year), ui/Greenland1250_Uniques.sql (uniques and rules, from text/uniques.py, the game speeds and the world size of the historical
+scenario) and the files of the two scenarios (tools/unbound.py): the historical rules script ui/Greenland1250_Scenario.lua and the load
+screens ui/Greenland1250LoadScreen.lua and ui/Greenland1250UnboundLoadScreen.lua; imported it only gives its data (publish/make_screens.py)."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); UI = os.path.join(HERE, '..', 'ui')
 sys.path.insert(0, HERE)
 from ru import RU, RU_CS, RU_WONDERS, RU_RESOURCES, RU_BELIEFS, RU_EXTRA, RU_UNIQUES
 import uniques
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import unbound
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -146,6 +148,27 @@ EXTRA_EN = {f'TXT_KEY_{PREFIX}_TITLE': 'Greenland 1250',
             'TXT_KEY_CIV_BARBARIAN_DESC': 'Wandering Hunters', 'TXT_KEY_CIV_BARBARIAN_SHORT_DESC': 'Wandering Hunters', 'TXT_KEY_CIV_BARBARIAN_ADJECTIVE': 'Wandering',
             'TXT_KEY_IMPROVEMENT_ENCAMPMENT': 'Hunters Camp'}
 for k, (title, text) in enumerate(WAVE_EN, 1): EXTRA_EN[f'TXT_KEY_{PREFIX}_WAVE_{k}_TITLE'] = title; EXTRA_EN[f'TXT_KEY_{PREFIX}_WAVE_{k}_TEXT'] = text
+# ---- the two scenarios of the mod (tools/unbound.py): the calendars, the entries in Mods > Scenarios, the load screens, the speeds
+CAL_HISTORICAL = ('GAMESPEED_STANDARD', [(24, TURNS)])   # as before the Unbound scenario: Standard costs, one turn = two years from 1250
+CAL_UNBOUND = ('GAMESPEED_STANDARD', [(60, 40), (36, 60), (24, 85), (12, 150), (6, 200)])   # 1250-1450 five years a turn, to 1630 three, to 1800 two, to 1950 one, to 2050 half a year
+UNBOUND_END, UNBOUND_TURNS = unbound.calendar(1250, CAL_UNBOUND[1]); assert UNBOUND_END == 2050
+UNBOUND_TEXT = {
+    f'TXT_KEY_{PREFIX}_DESC': ('Four Thule peoples on the coasts of Greenland, 1250 to 1721, as history allows: the Ancient era without bronze, pantheons only, the Little Ice Age, domination or the best score in 1722. Choose your people and difficulty.',
+                               'Четыре народа туле на берегах Гренландии, 1250-1721 годы, как позволяет история: древность без бронзы, только пантеоны, малый ледниковый период, победа завоеванием или по очкам в 1722 году. Выберите народ и сложность.'),
+    f'TXT_KEY_{PREFIX}_UNBOUND_TITLE': ('Greenland 1250: Unbound', 'Гренландия 1250: без границ'),
+    f'TXT_KEY_{PREFIX}_UNBOUND_DESC': ('The same coasts and peoples with no historical limits: every era to the end of the tech tree, founded religions, the World Congress, domination, science, culture and diplomatic victory and no turn limit. The Little Ice Age still comes. Choose your people and difficulty.',
+                                       'Те же берега и народы без исторических ограничений: все эпохи до конца дерева технологий, основанные религии, Всемирный конгресс, победы завоеванием, наукой, культурой и дипломатией и никакого предела ходов. Малый ледниковый период всё равно придёт. Выберите народ и сложность.'),
+    f'TXT_KEY_{PREFIX}_UNBOUND_INTRO': ('Greenland about 1250, and nothing to stop you. Four Thule peoples, three older or smaller peoples, the inland ice between them and the Little Ice Age ahead: outlast the cold, found your faith, master the sea and carry your people through every era to the space age. Every victory but time counts; there is no turn limit.',
+                                       'Гренландия около 1250 года, и ничто вас не остановит. Четыре народа туле, три древних или малых народа, материковый лёд между ними и малый ледниковый период впереди: переживите холод, обретите веру, покорите море и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени; предела ходов нет.'),
+    f'TXT_KEY_GAMESPEED_{PREFIX}_HISTORICAL': ('Greenland 1250', 'Гренландия 1250'),
+    f'TXT_KEY_GAMESPEED_{PREFIX}_HISTORICAL_HELP': ('The calendar of Greenland 1250: one turn is two years from 1250.', 'Календарь сценария «Гренландия 1250»: один ход равен двум годам с 1250 года.'),
+    f'TXT_KEY_GAMESPEED_{PREFIX}_UNBOUND': ('Greenland 1250: Unbound', 'Гренландия 1250: без границ'),
+    f'TXT_KEY_GAMESPEED_{PREFIX}_UNBOUND_HELP': ('The calendar of Greenland 1250: Unbound, from 1250 to 2050 and on: five years a turn at first, then three, two, one and half a year.',
+                                                 'Календарь сценария «Гренландия 1250: без границ», с 1250 по 2050 год и дальше: сначала пять лет за ход, потом три, два, один и полгода.'),
+    f'TXT_KEY_WORLDSIZE_{PREFIX}_HISTORICAL': ('Greenland 1250', 'Гренландия 1250'),
+    f'TXT_KEY_WORLDSIZE_{PREFIX}_HISTORICAL_HELP': ('The Small world of Greenland 1250 without religion slots: pantheons only.', 'Малый мир сценария «Гренландия 1250» без мест для религий: только пантеоны.'),
+}
+for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 assert set(RU_EXTRA) == set(EXTRA_EN), set(RU_EXTRA) ^ set(EXTRA_EN)
 assert set(RU_BELIEFS) == set(BELIEFS_EN) and set(RU_RESOURCES) == set(RESOURCES_EN) and set(RU_WONDERS) == set(WONDERS_EN)
 MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
@@ -200,7 +223,7 @@ def main():
            + '\n'.join(rows_en) + '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
     open(os.path.join(UI, 'Greenland1250_Text.xml'), 'w', encoding='utf-8').write(xml)
 
-    # ---- database rows: city lists, colours and art style, city-states, calendar
+    # ---- database rows: city lists, colours and art style, city-states, start year
     def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
     st, suffix, pre = ART_STYLE
     lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Greenland 1250 database rows: city lists for the four donor civilizations, colours and art style, three city-states, one turn = two years from 1250 to 1722. -->', '<GameData>', '  <Civilization_CityNames>']
@@ -226,12 +249,24 @@ def main():
         for fl, v in (('FLAVOR_CITY_DEFENSE', 8), ('FLAVOR_DEFENSE', 8), ('FLAVOR_GROWTH', 5), ('FLAVOR_GOLD', 5), ('FLAVOR_PRODUCTION', 5)):
             lx.append(f'    <Row><MinorCivType>{mtype}</MinorCivType><FlavorType>{fl}</FlavorType><Flavor>{v}</Flavor></Row>')
     lx += ['  </MinorCivilization_Flavors>',
-           f'  <!-- Calendar (Standard and Quick speeds): one turn = two years from 1250; turn {TURNS} is {1250 + 2 * TURNS}, the first after 1721, and the game ends there by time (the load screen also sets the turn limit). -->',
-           '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1250" /></Update>', '  </Defines>',
-           '  <GameSpeed_Turns>'] + sum([[f'    <Delete GameSpeedType="{sp}" />', f'    <Row><GameSpeedType>{sp}</GameSpeedType><MonthIncrement>24</MonthIncrement><TurnsPerIncrement>{TURNS}</TurnsPerIncrement></Row>'] for sp in ('GAMESPEED_STANDARD', 'GAMESPEED_QUICK')], []) + [
-           '  </GameSpeed_Turns>', '</GameData>', '']
+           f'  <!-- Both scenarios start in 1250. The calendars are the two game speeds of the mod (Greenland1250_Uniques.sql): the historical one is two years a turn, turn {TURNS} is {1250 + 2 * TURNS}, the first after 1721, and the game ends there by time; the tech cap of the historical scenario is in Greenland1250_Scenario.lua. -->',
+           '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1250" /></Update>', '  </Defines>', '</GameData>', '']
     open(os.path.join(UI, 'Greenland1250_Rules.xml'), 'w', encoding='utf-8').write('\n'.join(lx))
-    open(os.path.join(UI, 'Greenland1250_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql())
+    open(os.path.join(UI, 'Greenland1250_Uniques.sql'), 'w', encoding='utf-8').write(
+        uniques.sql() + '\n' + unbound.speeds_sql(PREFIX, CAL_HISTORICAL, CAL_UNBOUND) +
+        f'-- The world size of the historical map: the Small world without religion slots, so that faith founds pantheons only and no Great\n'
+        f'-- Prophet is born (the game spawns none while no religion can be founded). The Unbound map is the stock Small world.\n' +
+        unbound.world_sql(PREFIX, 'WORLDSIZE_SMALL', MaxActiveReligions=0))
+    # the historical scenario: research stops at the end of the Ancient era, without Bronze Working (no bronze, no iron working: the iron
+    # of the Inuit was the meteorite iron of Cape York); pantheons only; Piety closed. Unbound: everything.
+    unbound.write_scenario_lua(UI, 'Greenland1250', unbound.scenario_lua(
+        'Greenland 1250', PREFIX, cap_eras=['ERA_CLASSICAL', 'ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE'],
+        cap_block=['TECH_BRONZE_WORKING'], hist_closed_branches=['POLICY_BRANCH_PIETY'], no_religion=True))
+    unbound.load_screens(UI, title='Greenland 1250', base='Greenland1250', prefix=PREFIX, mod_id='3f8a2d61-1250-4e7b-b5c9-6d0e1a4c9f27',
+                         sides='the four Thule peoples', choose='a people', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_ANCIENT',
+                         hist_victories=['VICTORY_DOMINATION', 'VICTORY_TIME'], hist_turns=TURNS,
+                         unb_victories=[v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], unb_turns=0,
+                         turns_note=f'historical: one turn = two years from 1250, turn {TURNS} is 1722, the first turn after 1721; Unbound: no turn limit (no time victory)')
     print(f'wrote Greenland1250_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Greenland1250_Rules.xml and Greenland1250_Uniques.sql')
 
 
