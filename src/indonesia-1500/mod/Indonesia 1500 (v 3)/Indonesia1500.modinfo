@@ -3,7 +3,7 @@
   <Properties>
     <Name>Indonesia 1500</Name>
     <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade. Two scenarios: historical and Unbound.</Teaser>
-    <Description>The archipelago and the Malay Peninsula in 1500, on a 160x80 hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, each starting from a Settler and a Warrior in the Ancient era at its seat of power, with eighteen city-states from Pasai to Banda. Ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
+    <Description>The archipelago and the Malay Peninsula in 1500, on a 160x80 hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, each starting from a Settler and a Spearman in the Ancient era at its seat of power, with eighteen city-states from Pasai to Banda. Ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -27,7 +27,7 @@
   <References />
   <Blocks />
   <Files>
-    <File md5="163043E3DE7D46C3133876824BB64778" import="1">Indonesia1500.Civ5Map</File>
+    <File md5="29888AF1CB3D5286CC83C4932B66B6A3" import="1">Indonesia1500.Civ5Map</File>
     <File md5="1FD19BD28F34239AA011F17C1CC6A280" import="0">Indonesia1500LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Indonesia1500LoadScreen.xml</File>
     <File md5="A695C79F0A5506DA252BD389DAA1DBB0" import="0">Indonesia1500UnboundLoadScreen.lua</File>
@@ -96,9 +96,9 @@
     <File md5="15E066949F86F4C9F0CD4C680476D3E4" import="1">IDN1500_Units45.dds</File>
     <File md5="65F31F8CB6B431A94F7A1BB1B0888138" import="1">IDN1500_Units64.dds</File>
     <File md5="2B90DB5E3CC80AA8DBFECC6C9F369AB6" import="1">IDN1500_Units80.dds</File>
-    <File md5="A3DEA35C7EBC5B8BAD4754C5782E843A" import="1">Indonesia1500_Unbound.Civ5Map</File>
-    <File md5="BC52E8695D6819D91CC358D8D4A05050" import="1">IDN1500_Scenario.dds</File>
-    <File md5="381EB5BDFF8E7B97AC94BCEC675C9442" import="1">IDN1500_Unbound.dds</File>
+    <File md5="49D89885B66887C2E6809A7AA464BD02" import="1">Indonesia1500_Unbound.Civ5Map</File>
+    <File md5="4C2D98B0CA86DC1BEACA5224F1C08452" import="1">IDN1500_Scenario.dds</File>
+    <File md5="E94094887A2D910AC445BD1FD167F4F1" import="1">IDN1500_Unbound.dds</File>
   </Files>
   <Actions>
     <OnModActivated>

@@ -2,7 +2,7 @@
 
 The archipelago and the Malay Peninsula in 1500, a decade before the first European ships, as a Civilization V (Brave New World)
 scenario built with the Canarias 1400 and Hawaii 1778 pipeline. A sandbox: no scripted events and no Europeans. Eight kingdoms and
-sultanates each start from **a Settler and a Warrior in the Ancient era** at their historical seat of power, as in Canarias 1400 and
+sultanates each start from **a Settler and a Spearman in the Ancient era** at their historical seat of power, as in Canarias 1400 and
 Hawaii 1778; eighteen more polities are city-states with their cities. Stock rules and
 stock social policies, normal barbarians, **one turn = one year from 1500**, development capped at the end of the Medieval era plus
 Astronomy (ocean crossing, the jong) and Gunpowder, domination victory only (no time victory, so the game does not end at the turn limit).
@@ -31,7 +31,7 @@ wonders, white dots resources, light blue the coast and the sills between island
 | South Sulawesi, Gulf of Bone (Malangke) | Luwu, Dewaraja | Russia | Land of Iron: double iron, horses and uranium, production from strategic resources |
 | North Maluku (Ternate, the Halmahera coast) | Ternate, Bayan Sirrullah | Polynesia | Lord of the Four Mountains: embark and cross ocean from the start |
 
-Each major starts from a Settler and a Warrior, both on its start hex at the historical seat of power: Daha, Demak, Pakuan, Malacca,
+Each major starts from a Settler and a Spearman, both on its start hex at the historical seat of power: Daha, Demak, Pakuan, Malacca,
 Banda Aceh, Brunei, Malangke and Ternate, each the first name of its side's city list, on a flat hex without jungle or marsh where the
 capital can be founded at once. No technology beyond Agriculture, which everyone has. Malacca (Venice) cannot train Settlers, but its
 starting Settler founds Malacca as any other; the city-states start with their cities (size 3, Monument and Walls), a Warrior and a
