@@ -175,7 +175,7 @@ EN = {
     'TRIBUTE_YES': ["Take it.", "Very well."], 'TRIBUTE_NO': ["No.", "The Majos pay nobody."], 'TRADE_NEEDMORE': ["Not enough.", "More."],
    }),
  'LANZAROTE': dict(leader='Guadarfia', civ_long='The Kingdom of Titerogaka', civ_short='Majos of Titerogaka', adj='Majo', trait_short='Harbours of the Majos',
-   trait='All coastal cities receive a free Harbor. Units may cross Mountains after the first Great General is earned, taking 50 HP damage if they end a turn on a Mountain.',
+   trait='All coastal cities receive a free Harbor. +1 [ICON_FOOD] Food from Fishing Boats.',
    dawn="Guadarfia, king of Titerogaka, the first island that every ship from the north reaches. Your people live between the lava fields of the volcanoes and the sea, in a land where it almost never rains and where strangers have already come to take slaves more than once." + NL + "The sea brought the raiders; it can bring trade as well. Build harbours in every bay, fortify Zonzamas, and make Titerogaka the gate of the archipelago rather than its victim.",
    pedia="Guadarfia was king of Lanzarote when Jean de Bethencourt and Gadifer de La Salle landed in 1402. His people, perhaps three hundred after decades of slave raids, made a pact with the Normans; after a betrayal by Bethencourt's own men he rose against them, was defeated and baptised as Luis in 1404." + NL + "Lanzarote had been known to Europeans since Lancelotto Malocello's visit of about 1312, which gave the island its European name; its native name was Titerogaka. The royal seat was at Zonzamas, whose ruins survive near Teguise.",
    cities=['Zonzamas', 'Acatife', 'Tinajo', 'Tias', 'Yaiza', 'Guatiza', 'Haria', 'Mala', 'Tahiche', 'Macher', 'Femes', 'Tiagua'],

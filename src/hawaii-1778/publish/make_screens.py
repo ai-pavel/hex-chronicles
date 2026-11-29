@@ -4,7 +4,7 @@ generator's map preview) and the scenario text (text/build_text.py, text/uniques
 
   python3 src/hawaii-1778/publish/make_screens.py      -> publish/screens/*.jpg, 1920x1080
 
-One card per chiefdom (scene as background, emblem, leader, unique ability, unique unit and building), one map card with the
+One card per chiefdom (scene as background, emblem, leader, unique ability, unique unit and building, Kona has no building), one map card with the
 emblems and the city-states, one card with all the uniques. cover.jpg (the thumbnail) is made separately by ImageMagick."""
 import os, re, sys
 import numpy as np
@@ -68,12 +68,12 @@ def item_row(img, draw, x0, y, width, it, kind, fallback_glyph):
     else:
         draw.ellipse((x0, y, x0 + 120, y + 120), outline=GOLD, width=3); g = piece(fallback_glyph, 76); img.paste(g, (x0 + 22, y + 22), g)
     nf = font(36, 'b'); draw.text((x0 + 145, y - 4), it['name'], font=nf, fill=INK)
-    sub = f"replaces the {replaces}" if replaces else {'KII': 'the Moai improvement of Kona', 'HALAU': 'replaces the Barracks'}.get(it['key'], '')
+    sub = f"replaces the {replaces}" if replaces else {'HALAU': 'replaces the Barracks'}.get(it['key'], '')
     if sub: draw.text((x0 + 145 + draw.textlength(it['name'], font=nf) + 16, y + 6), sub, font=font(24, 'i'), fill=INK2)
     return max(block(draw, (x0 + 145, y + 48), text, font(25), width - 145, INK2, 6), y + 130) + 22
 
 def people_card(n, key):
-    e = EN[key]; u = next(x for x in uniques.UNITS if x['people'] == key); b = next(x for x in uniques.BUILDINGS if x['people'] == key)
+    e = EN[key]; u = next(x for x in uniques.UNITS if x['people'] == key); b = next((x for x in uniques.BUILDINGS if x['people'] == key), None)   # Kona has none
     img = cover(Image.open(os.path.join(ART, 'src', f'{key}_scene.png')).convert('RGBA'), W, H)
     alpha = np.clip((np.arange(W) - 940) / 220, 0, 1) ** 1.5 * 0.86   # dark panel on the right; the chiefs stand in the left third
     mask = Image.fromarray((np.tile(alpha, (H, 1)) * 255).astype('uint8'), 'L')
@@ -87,7 +87,7 @@ def people_card(n, key):
     draw.text((x0, y), e['trait_short'], font=fit(draw, e['trait_short'], 40, width), fill=INK); y += 56
     y = block(draw, (x0, y), clean(e['trait']), font(27), width, INK2) + 26
     y = label(draw, (x0, y), 'Unique unit'); y = item_row(img, draw, x0, y, width, u, 'unit', f'{key}_glyph.png')
-    y = label(draw, (x0, y), 'Unique improvement' if b.get('improvement') else 'Unique building'); item_row(img, draw, x0, y, width, b, 'building', f'{key}_glyph.png')
+    if b: y = label(draw, (x0, y), 'Unique improvement' if b.get('improvement') else 'Unique building'); item_row(img, draw, x0, y, width, b, 'building', f'{key}_glyph.png')
     draw.text((W - 40 - draw.textlength('Hawaii 1778', font=font(26, 'b')), H - 56), 'Hawaii 1778', font=font(26, 'b'), fill=GOLD)
     save(img, f'{n:02d}_{key.lower()}.jpg')
 
@@ -111,16 +111,16 @@ def map_card():
     save(img, '01_map.jpg')
 
 def uniques_card():
-    img = Image.new('RGBA', (W, H), NAVY + (255,)); draw = ImageDraw.Draw(img); col = W // 5
+    img = Image.new('RGBA', (W, H), NAVY + (255,)); draw = ImageDraw.Draw(img)
     t = font(60, 'b'); draw.text(((W - draw.textlength('Five chiefdoms, five ways of war and water', font=t)) / 2, 36), 'Five chiefdoms, five ways of war and water', font=t, fill=INK)
     for items, kind, y in ((uniques.UNITS, 'unit', 150), (uniques.BUILDINGS, 'building', 600)):
-        label(draw, (60, y), 'Unique units' if kind == 'unit' else 'Unique buildings and improvements')
+        label(draw, (60, y), 'Unique units' if kind == 'unit' else 'Unique buildings'); col = W // len(items)   # five units, four buildings (Kona has none)
         for i, it in enumerate(items):
             key = it['people']; cx = col * i + col // 2; ic = icon_of(it, kind); replaces, _ = describe(it)
             if ic: im = piece(ic, 190); img.paste(im, (cx - 95, y + 44), im)
             else:
                 draw.ellipse((cx - 95, y + 44, cx + 95, y + 234), outline=GOLD, width=4); g = piece(f'{key}_glyph.png', 120); img.paste(g, (cx - 60, y + 79), g)
-            sub = f"replaces the {replaces}" if replaces else {'KII': 'the Moai improvement', 'HALAU': 'replaces the Barracks'}.get(it['key'], '')
+            sub = f"replaces the {replaces}" if replaces else {'HALAU': 'replaces the Barracks'}.get(it['key'], '')
             nf = fit(draw, it['name'], 30, col - 16)
             draw.text((cx - draw.textlength(it['name'], font=nf) / 2, y + 250 + (30 - nf.size) // 2), it['name'], font=nf, fill=INK)
             draw.text((cx - draw.textlength(sub, font=font(21, 'i')) / 2, y + 290), sub, font=font(21, 'i'), fill=INK2)

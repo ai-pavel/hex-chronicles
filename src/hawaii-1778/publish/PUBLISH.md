@@ -12,7 +12,7 @@ python3 tools/build.py hawaii-1778 --screens   # all of the below in one go, log
 or step by step:
 
 ```
-python3 src/hawaii-1778/art/build_art.py            # the 47 DDS textures into art/out (not committed; ~25 s)
+python3 src/hawaii-1778/art/build_art.py            # the 43 DDS textures into art/out (not committed; ~25 s)
 python3 src/hawaii-1778/text/build_text.py          # only if the text or rules changed
 python3 src/hawaii-1778/gen_hawaii1778.py           # only if the map changed (needs data/, see the root README)
 python3 tools/pack_civ5mod.py src/hawaii-1778       # copies the textures into mod/, checks every MD5, writes dist/Hawaii 1778 (v 2).civ5mod
@@ -74,7 +74,7 @@ with Sailing and Optics. Unite the islands before the ships from outside do it f
 [b]The chiefdoms[/b]
 The Big Island is split as it was in 1782: Kamehameha's Kona and Kohala against his cousin Keoua's Hilo, Puna and Kau.
 Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai hold the other islands; Molokai, Lanai and Niihau are
-city-states. Each chiefdom has its own ability, unique unit and building, city list of ahupuaa and districts, leader
+city-states. Each chiefdom has its own ability, unique unit (four of them a unique building too), city list of ahupuaa and districts, leader
 portrait, diplomacy scene and emblem.
 
 [b]The map[/b]
@@ -107,7 +107,12 @@ depicted. Unit and building art: Firaxis.
 v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World
 Congress, every victory but time and no turn limit, iron and horses (in the Unbound map only), coal, oil, aluminium and uranium
 on the map, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its limits moved from the
-database to a script that reads the scenario's game speed.
+database to a script that reads the scenario's game speed. In both scenarios: Polynesia's Moai is gone from the map (it belongs to
+the barbarians); Kona's combat bonus near it gives way to Amphibious melee and gunpowder units. Oahu loses Carthage's Forest
+Elephant and its mountain crossing after a Great General, and gets +1 gold from fishing boats instead. Hilo's culture from
+atolls (there are none) becomes faith from unimproved rainforest. The Koa's promotion is the Haa War Dance, the Pohaku policy
+gives +3 culture in the capital, the Kii policy is now Noeau, and Kamehameha (more offence) and Kahahana (more defence) have AI
+personalities closer to history.
 
 v1 (2026-10-18): first release. Five chiefdoms, three city-states, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

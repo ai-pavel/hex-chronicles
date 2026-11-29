@@ -22,16 +22,21 @@ wonders, white dots resources, light blue the coast and the sills between island
 | Island and region | Side, leader | Donor civ | Ability as flavoured |
 |---|---|---|---|
 | East Java (Daha, Tuban) | Majapahit, Ranawijaya | Indonesia | Nusantara: the donor's Spice Islanders unchanged (the first three cities on other islands get two unique luxuries each and cannot be razed) |
-| Central Java, north coast (Demak, Cirebon) | Demak, Raden Patah | Arabia | The Nine Saints: trade routes spread the religion with double pressure, caravans +50% range |
+| Central Java, north coast (Demak, Cirebon) | Demak, Raden Patah | Arabia | The Nine Saints: trade routes spread the religion with double pressure, caravans +50% range, double oil |
 | West Java (Pakuan, Banten) | Sunda, Sri Baduga Maharaja | Inca | Tatar Parahyangan: units ignore hills, cheap improvements in the uplands |
 | Malay Peninsula and the Strait (Malacca) | Malacca, Mahmud Shah | Venice | Bandar of the Winds: double trade routes, cannot found or annex cities (conquests become puppets), the Shahbandar can buy a city-state |
 | Northern tip of Sumatra (Banda Aceh) | Aceh, Ali Mughayat Syah | Ottomans | Lords of the Northern Gate: melee ships may capture the ships they defeat, cheap naval upkeep |
 | North-west Borneo (Brunei) | Brunei, Bolkiah | Denmark | The Fleets of Nakhoda Ragam: embarked units move faster and land cheaply, free pillage |
-| South Sulawesi, Gulf of Bone (Malangke) | Luwu, Dewaraja | Russia | Land of Iron: double iron and horses, production from strategic resources |
+| South Sulawesi, Gulf of Bone (Malangke) | Luwu, Dewaraja | Russia | Land of Iron: double iron, horses and uranium, production from strategic resources |
 | North Maluku (Ternate, the Halmahera coast) | Ternate, Bayan Sirrullah | Polynesia | Lord of the Four Mountains: embark and cross ocean from the start |
 
 Each major starts with its cities (population 3 to 8), a Worker, a Spearman, a Composite Bowman, a Trireme and, except Malacca (Venice
 cannot found cities), a Settler. All Ancient and Classical technologies are known.
+
+The abilities are the donors' own and work the same in both scenarios. Demak's double oil (Arabia) and Luwu's double uranium (Russia)
+only come into play in Unbound, where those resources can be revealed; the trait texts name them. Ternate's donor trait (Polynesia) also
+had a combat bonus next to Moai, which nobody can build here; it is taken out. One AI personality is changed: Dewaraja of Luwu
+(Catherine) gets naval 6 (stock 3) and science 6 (8), the Bugis being seafarers rather than scholars.
 
 City-states (18): Samudera Pasai, Kedah, Patani, Pahang, Minangkabau, Jambi, Palembang, Negara Daha (Banjar), Kutai, Sulu, Gowa-Tallo,
 Bone, Blambangan, Bali (Gelgel), Bima, Wehali, Bacan and Banda. Tidore shares Ternate's hex at 30 km per hex and is left out.
@@ -48,7 +53,7 @@ Ali Mughayat Syah reigned from about 1514-1520, a decade or two after the start,
 |---|---|---|
 | Majapahit | **Bhayangkara**: the donor's Kris Swordsman under the name of Gajah Mada's guard | **Candi**: the donor's own, for Majapahit's temples |
 | Demak | **Jong** (Caravel): 24 strength instead of 20 | **Masjid Agung** (Temple): +1 culture |
-| Sunda | **Pasukan Kujang** (Pikeman): 17 strength, Cover I | **Parit** (Walls): +8 defence and +75 HP |
+| Sunda | **Pasukan Kujang** (Pikeman): 17 strength, Cover I | **Parit** (Walls): +8 defence and +75 HP; and the donor's Terrace Farm as the **Sawah** (rice terraces on hills) |
 | Malacca | **Penjajap** and **Shahbandar**: Venice's Great Galleass and Merchant of Venice renamed | **Gudang** (Market): +2 gold |
 | Aceh | **Gajah Perang** (Knight): a war elephant, 25 strength, slower | **Kuta** (Castle): +1 culture |
 | Brunei | **Pahlawan**: Denmark's Berserker renamed | **Kampong Ayer** (Lighthouse): no maintenance, +1 production on sea tiles |

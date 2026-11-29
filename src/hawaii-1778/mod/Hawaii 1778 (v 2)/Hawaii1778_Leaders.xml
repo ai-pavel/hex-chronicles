@@ -58,18 +58,6 @@
     <Update><Where Type="BUILDING_HI1778_LOIKALO" /><Set PortraitIndex="2" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
   </Buildings>
   <IconTextureAtlases>
-    <Row><Atlas>HI1778_IMPROVEMENT_ATLAS</Atlas><IconSize>256</IconSize><Filename>HI1778_Improvements256.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_IMPROVEMENT_ATLAS</Atlas><IconSize>64</IconSize><Filename>HI1778_Improvements64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_ACTION_ATLAS</Atlas><IconSize>64</IconSize><Filename>HI1778_Actions64.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_ACTION_ATLAS</Atlas><IconSize>45</IconSize><Filename>HI1778_Actions45.dds</Filename><IconsPerRow>1</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-  </IconTextureAtlases>
-  <Improvements>
-    <Update><Where Type="IMPROVEMENT_MOAI" /><Set PortraitIndex="0" IconAtlas="HI1778_IMPROVEMENT_ATLAS" /></Update>
-  </Improvements>
-  <Builds>
-    <Update><Where Type="BUILD_MOAI" /><Set IconIndex="0" IconAtlas="HI1778_ACTION_ATLAS" /></Update>
-  </Builds>
-  <IconTextureAtlases>
     <Row><Atlas>HI1778_RELIGION_ATLAS</Atlas><IconSize>128</IconSize><Filename>HI1778_Religions128.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
     <Row><Atlas>HI1778_RELIGION_ATLAS</Atlas><IconSize>80</IconSize><Filename>HI1778_Religions80.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
     <Row><Atlas>HI1778_RELIGION_ATLAS</Atlas><IconSize>64</IconSize><Filename>HI1778_Religions64.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>

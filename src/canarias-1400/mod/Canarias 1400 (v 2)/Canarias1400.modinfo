@@ -35,9 +35,9 @@
     <File md5="55FDC56C45041C65245EDBEA212B5ED6" import="0">Canarias1400_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Canarias1400_Scenario.xml</File>
     <File md5="0D921E3CBB263766A4A382275D768DC4" import="0">Canarias1400_Rules.xml</File>
-    <File md5="8528BBF49B1C93310CD2899C56AFC4D9" import="0">Canarias1400_Uniques.sql</File>
+    <File md5="18CB8BFBB608203C48A9223B78AB9AB2" import="0">Canarias1400_Uniques.sql</File>
     <File md5="5BAD832C55998CD0E7860CE3E7060787" import="0">Canarias1400_Policies.sql</File>
-    <File md5="E42FABD0758DE194ACC809EABFF3D953" import="0">Canarias1400_Text.xml</File>
+    <File md5="A5E52F3FDE5B74A691177682E4775C5E" import="0">Canarias1400_Text.xml</File>
     <File md5="096A5000DA1A78558CC832A48655CF92" import="1">SocialPolicyPopup.lua</File>
     <File md5="4EE7ED2031B94F7357A329043E218F98" import="1">SocialPolicyPopup.xml</File>
     <File md5="D3CE6E4152A4FABA6FB173BBFFF1B95D" import="0">CREDITS.txt</File>

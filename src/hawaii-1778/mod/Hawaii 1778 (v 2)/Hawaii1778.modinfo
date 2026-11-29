@@ -35,20 +35,18 @@
     <File md5="00EC73AA5EB2E0832983253703CC3E73" import="0">Hawaii1778_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Hawaii1778_Scenario.xml</File>
     <File md5="6311988D7373A722942DC6A7C28BDAFD" import="0">Hawaii1778_Rules.xml</File>
-    <File md5="326E08EA4EA1515DD0DE02F07C88F55E" import="0">Hawaii1778_Uniques.sql</File>
-    <File md5="086A1115A07BFC83A6110A5570CC111C" import="0">Hawaii1778_Policies.sql</File>
-    <File md5="1799FABF5FDFAF8D72DA8F3908E844CC" import="0">Hawaii1778_Text.xml</File>
+    <File md5="A5EC489B9A15BD1E7F57AC86933D5821" import="0">Hawaii1778_Uniques.sql</File>
+    <File md5="05093F39584C4C793D1F922824E2604E" import="0">Hawaii1778_Policies.sql</File>
+    <File md5="1CC202C175A7AC7C6ADD657EC045E2E3" import="0">Hawaii1778_Text.xml</File>
     <File md5="C1EA3982761AFA14CB7ADC2126412B94" import="1">SocialPolicyPopup.lua</File>
     <File md5="E6E22CA4864C0EA26DB5640E008BBA18" import="1">SocialPolicyPopup.xml</File>
     <File md5="B756C9821BED89BF99AB0BEA3A86696B" import="0">CREDITS.txt</File>
-    <File md5="C8CDE073E6BD537C7E0C5081CC2A012B" import="0">Hawaii1778_Leaders.xml</File>
+    <File md5="314777473170283D4DB5112FB6559487" import="0">Hawaii1778_Leaders.xml</File>
     <File md5="A369102A90BC62A49D5756ADAB0A803F" import="1">HI1778_KONA_Scene.xml</File>
     <File md5="DBB8060458DDF5AF3F34F8794A530F02" import="1">HI1778_HILO_Scene.xml</File>
     <File md5="5260E160DE83218334FDC9AECC0FA51B" import="1">HI1778_MAUI_Scene.xml</File>
     <File md5="E134C0A46C9AA69942939ACBEF0A83C2" import="1">HI1778_OAHU_Scene.xml</File>
     <File md5="A372E4A1154080C8B3922B3C156B4701" import="1">HI1778_KAUAI_Scene.xml</File>
-    <File md5="C507775AA794FAF334B290A44E76E327" import="1">HI1778_Actions45.dds</File>
-    <File md5="9681D5694C95CE2FF1E7BBB083DB6880" import="1">HI1778_Actions64.dds</File>
     <File md5="02376DAD9877715F5D60937B7FB6B7C2" import="1">HI1778_Buildings128.dds</File>
     <File md5="F72C224F212427631D91E334779319A6" import="1">HI1778_Buildings256.dds</File>
     <File md5="E7BF334D6A65837A664D09C5FA02D624" import="1">HI1778_Buildings45.dds</File>
@@ -70,8 +68,6 @@
     <File md5="E13ACDEB7C17D86212632CF453CC5B60" import="1">HI1778_DOM_KONA.dds</File>
     <File md5="2465DB855C35031918A217C056BE934E" import="1">HI1778_DOM_MAUI.dds</File>
     <File md5="B81542190519145FE74BB70BCE77D59E" import="1">HI1778_DOM_OAHU.dds</File>
-    <File md5="9E6E7F178C21AA8038CB31CBE14BE717" import="1">HI1778_Improvements256.dds</File>
-    <File md5="0FD05392F028CA85F7F25BB60BB35CDE" import="1">HI1778_Improvements64.dds</File>
     <File md5="60D53D3363492C33DB051407F98628E7" import="1">HI1778_Leaders128.dds</File>
     <File md5="77D4AE4EACA78783CE34691816EAD380" import="1">HI1778_Leaders256.dds</File>
     <File md5="7DF044A5D7362478E645C2004B7B2C2E" import="1">HI1778_Leaders64.dds</File>

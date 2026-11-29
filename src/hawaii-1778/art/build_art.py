@@ -26,7 +26,7 @@ BLD_KEYS = [b['key'] for b in uniques.BUILDINGS if b['base']]
 # chosen variant per key and kind
 SELECT = {'KONA': dict(scene=2, emblem=2), 'HILO': dict(scene=1, emblem=1), 'MAUI': dict(scene=2, emblem=2), 'OAHU': dict(scene=2, emblem=1), 'KAUAI': dict(scene=2, emblem=2),
           'OLOHE': dict(unit=2), 'MAA': dict(unit=2), 'KOA': dict(unit=1), 'POLOLU': dict(unit=2), 'PELELEU': dict(unit=1),
-          'PUUHONUA': dict(building=2), 'LOKOIA': dict(building=1), 'LOIKALO': dict(building=1), 'KII': dict(improvement=1, action=2),
+          'PUUHONUA': dict(building=2), 'LOKOIA': dict(building=1), 'LOIKALO': dict(building=1),
           **{r: dict(religion=v) for r, v in zip(('BUDDHISM', 'CHRISTIANITY', 'CONFUCIANISM', 'HINDUISM', 'ISLAM', 'JUDAISM', 'SHINTO', 'SIKHISM', 'TAOISM', 'TENGRIISM', 'ZOROASTRIANISM', 'ORTHODOXY', 'PROTESTANTISM'), [2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 1])}}
 RELIGIONS = ['BUDDHISM', 'CHRISTIANITY', 'CONFUCIANISM', 'HINDUISM', 'ISLAM', 'JUDAISM', 'SHINTO', 'SIKHISM', 'TAOISM', 'TENGRIISM', 'ZOROASTRIANISM', 'ORTHODOXY', 'PROTESTANTISM']   # stock slots the native cults replace, in PortraitIndex order
 # face square in the 1792x1024 scene: (size, x, y)
@@ -112,8 +112,7 @@ atlas([w for c, w in emblems], (128, 64, 48, 32, 24, 16), 'CivWhite')
 atlas(unit_icons, (256, 128, 80, 64, 45, 32), 'Units')
 atlas(unit_glyphs, (32,), 'UnitFlags')
 atlas(bld_icons, (256, 128, 64, 45), 'Buildings')
-atlas(imp_icons, (256, 64), 'Improvements')
-atlas(act_icons, (64, 45), 'Actions')
+if imp_icons: atlas(imp_icons, (256, 64), 'Improvements'); atlas(act_icons, (64, 45), 'Actions')   # none since the Kii (Polynesia's Moai) went to the barbarians
 if rel_icons: atlas(rel_icons, (128, 80, 64, 48, 32, 24, 16), 'Religions')
 # ---- 4. diplomacy fallback scene (2048x1024) and Dawn of Man image (1024x1024), both from the scene
 for i, (k, name, icon, bg) in enumerate(LEADERS):

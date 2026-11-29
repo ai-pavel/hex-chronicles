@@ -113,7 +113,8 @@ their names and their faces are invented. Unit and building art: Firaxis.
 v2 (2026-11-28): a second scenario, Greenland 1250: Unbound: no tech cap, founded religions, the World Congress, every victory but
 time and no turn limit, coal, oil, aluminium and uranium off the inland ice, its own calendar from 1250 to 2050; the Little Ice
 Age in both. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game
-speed, and its map uses the Small world without religion slots.
+speed, and its map uses the Small world without religion slots. Disko Bay's dead combat bonus near Moai is taken out and its
+trait text names the +1 sight of embarked units; the South-East has a less aggressive AI personality.
 
 v1 (2026-11-28): first release. Four Thule peoples with founded camps and Settlers, three city-states, no contact at the start, Ancient
 era without bronze or iron working, pantheons only, five waves of the Little Ice Age, generated leader art.

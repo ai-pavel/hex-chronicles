@@ -52,8 +52,8 @@ BUILDING_ICONS = {
     'LOKOIA': 'a Hawaiian fishpond: a curved stone wall across a shallow turquoise bay with a wooden sluice gate, fish in the water, palms on the shore',
     'LOIKALO': 'terraced taro paddies with heart-shaped leaves in flooded plots fed by a stone-lined ditch, green cliffs behind',
 }
-IMPROVEMENT_ICONS = {'KII': 'a tall carved wooden Hawaiian kii statue with a grimacing face and crested head standing on a black stone platform among palms'}
-ACTION_ICONS = {'KII': 'a carved Hawaiian kii statue, a tall totem-like wooden figure with a grimacing face and a crest, seen from the front'}
+IMPROVEMENT_ICONS = {}   # the Kii improvement (Polynesia's Moai) is gone: the Moai belongs to the barbarians
+ACTION_ICONS = {}
 # the eleven stock religions become Hawaiian cults; keys are the stock religion names (the slots), prompts the symbols
 RELIGION_ICONS = {
     'BUDDHISM': 'a stylised sun with straight rays rising over a horizon line (Kane, the light)',
