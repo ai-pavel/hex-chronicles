@@ -169,7 +169,7 @@ def load_mod(entry):
     m = re.search(rf"v{version} \((\d{{4}}-\d{{2}}-\d{{2}})\)", changelog)
     dates = re.findall(r"v\d+ \((\d{4}-\d{2}-\d{2})\)", changelog)        # every version's date in the changelog
     return dict(entry, title=title, lead=lead, sections=sections, version=version, package=package,
-                released=m.group(1) if m else None, first_release=min(dates, default=""),
+                released=m.group(1) if m else None, first_release=min(dates, default=""), first_release_date=min(dates, default=""),
                 updated=(m.group(1) if m else max(dates, default="")), cover=pub / "cover.jpg",
                 screens=sorted((pub / "screens").glob("*.jpg")),
                 zip_name=f"{title.replace(' ', '-')}-v{version}.zip")
@@ -673,7 +673,8 @@ def steam_data(mods):
     by_slug = {slug: v for _, slug, v in STEAM_ROWS}
     for mod in mods:
         v = by_slug.get(mod["slug"])
-        if v:
+        if v:                                               # the day the mod first came out: its Workshop item
+            mod["first_release_date"] = datetime.datetime.fromtimestamp(v["time_created"], datetime.timezone.utc).strftime("%Y-%m-%d")
             mod["first_release"] = str(v["time_created"])
             mod["updated"] = str(max(v["time_updated"], v["time_created"]))
 
@@ -860,7 +861,11 @@ def mod_page(site, mod, zip_size, shots):
         f'  <a href="screens/{name}" data-lightbox><img src="screens/thumb-{name}" width="{w}" height="{h}" '
         f'alt="{html.escape(mod["title"])}, page image {n}" loading="lazy"></a>'
         for n, (name, (w, h)) in enumerate(shots, 1))
-    released = f' · released {mod["released"]}' if mod["released"] else ""
+    def day(iso): return datetime.datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %b %Y") if iso else ""
+    first, current = mod.get("first_release_date") or mod["released"], mod["released"]
+    released = f' · released {day(first)}' if first else ""
+    if current and current != first:                        # a later version: when it came out
+        released += f' · updated {day(current)}'
     # a mod can go on the site before its Workshop item exists: the button waits for the link in mods.json
     steam = (f'        <a class="button primary steam" href="{html.escape(mod["steam"])}" rel="noopener" data-track="steam" data-mod="{slug}">\n'
              f'          Steam Workshop<span>subscribe, updates come automatically</span></a>' if mod.get("steam") else
@@ -880,7 +885,7 @@ def mod_page(site, mod, zip_size, shots):
           Download .zip<span>v{mod["version"]} · {human_size(zip_size)}</span></a>
 {steam}
       </div>
-      <p class="meta">Version {mod["version"]}{released} · Civilization V with Gods &amp; Kings and Brave New World</p>
+      <p class="meta">Version {mod["version"]}{released}</p>
     </div>
   </div>
   <section class="gallery">
