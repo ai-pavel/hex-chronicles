@@ -17,6 +17,8 @@
     <Row><CivilizationType>CIVILIZATION_INDONESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MAJAPAHIT_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INDONESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MAJAPAHIT_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INDONESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MAJAPAHIT_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INDONESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MAJAPAHIT_14</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INDONESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MAJAPAHIT_15</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_ARABIA" />
     <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_1</CityName></Row>
@@ -32,6 +34,8 @@
     <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_14</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_ARABIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_DEMAK_15</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_INCA" />
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_1</CityName></Row>
@@ -46,6 +50,8 @@
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_10</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_SUNDA_14</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_VENICE" />
     <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_1</CityName></Row>
@@ -60,6 +66,7 @@
     <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_10</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_VENICE</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_MALACCA_13</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_OTTOMAN" />
     <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_1</CityName></Row>
@@ -74,6 +81,7 @@
     <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_10</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_OTTOMAN</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_ACEH_13</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_DENMARK" />
     <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_1</CityName></Row>
@@ -89,6 +97,7 @@
     <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_DENMARK</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_BRUNEI_14</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_RUSSIA" />
     <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_1</CityName></Row>
@@ -104,6 +113,7 @@
     <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_RUSSIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_LUWU_14</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_POLYNESIA" />
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_1</CityName></Row>
@@ -119,6 +129,7 @@
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_13</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_IDN1500_TERNATE_14</CityName></Row>
   </Civilization_CityNames>
   <Colors>
     <Row><Type>COLOR_PLAYER_IDN1500_MAJAPAHIT_ICON</Type><Red>0.949</Red><Green>0.761</Green><Blue>0.188</Blue><Alpha>1</Alpha></Row>

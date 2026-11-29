@@ -3,8 +3,8 @@
 Smith Sound from Ellesmere Island and spread along its coasts at the expense of the Late Dorset. A sandbox from 1250 to 1721
 (Hans Egede lands); one turn = two years.
 
-Four Thule peoples on donor civilizations, each with a founded capital and Settlers: Avanersuaq (Shoshone), Disko Bay (Polynesia),
-the West Coast (Inca), the South-East (Carthage); three city-states: the Late Dorset (Tuniit) of Inglefield Land and of the
+Four Thule peoples on donor civilizations, each starting from a Settler and a Warrior at its historical seat, as in Canarias 1400 and
+Hawaii 1778: Avanersuaq (Shoshone), Disko Bay (Polynesia), the West Coast (Inca), the South-East (Carthage); three city-states: the Late Dorset (Tuniit) of Inglefield Land and of the
 north-east, the Inuit of Scoresby Sund. Nobody has met anybody and nothing of the map is revealed. Ancient era, research capped at
 its end without Bronze Working; pantheons only; five waves of the Little Ice Age (ui/Greenland1250_Climate.lua, data written here).
 Two scenarios in the mod (tools/unbound.py): the historical one and "Greenland 1250: Unbound" with no historical limit and no turn
@@ -267,15 +267,14 @@ coast_land = is_land & (sea_dist == 1)
 assert not (coast_land & (elev == 2)).any()
 
 # ============================================================== scenario: four Thule sides, three city-states
-# Slot order = the load screen's order. Each side starts with a founded capital (population 2, Palace), a Warrior in it with a
-# Settler, a scout (Avanersuaq: its dog sledge) and a Worker on a land hex next to it, and Avanersuaq and the South-East, the two
-# harsh coasts, a second Settler on another hex. The capitals stand at the historical centres of the Thule groups.
+# Slot order = the load screen's order. Each side starts from a Settler and a Warrior on one hex at the historical centre of its Thule
+# group, where the capital (the first name of its city list) can be founded at once; nothing else, as in Canarias 1400 and Hawaii 1778.
 PREFIX = 'GL1250'; MOD_ID = '3f8a2d61-1250-4e7b-b5c9-6d0e1a4c9f27'
 PLAYERS = [
-    dict(key='AVANERSUAQ', civ='CIVILIZATION_SHOSHONE', leader='Aqqaluk', name='Avanersuaq', capital=('Uummannaq', -68.80, 76.55), settlers=2, scout='GL1250_QIMUSSEQ'),
-    dict(key='DISKO', civ='CIVILIZATION_POLYNESIA', leader='Malik', name='Disko Bay', capital=('Sermermiut', -51.10, 69.20), settlers=1, scout='SCOUT'),
-    dict(key='WEST', civ='CIVILIZATION_INCA', leader='Nukappiaq', name='The West Coast', capital=('Nuuk', -51.72, 64.18), settlers=1, scout='SCOUT'),
-    dict(key='SOUTHEAST', civ='CIVILIZATION_CARTHAGE', leader='Kunuk', name='The South-East', capital=('Ammassalik', -37.60, 65.62), settlers=2, scout='SCOUT'),
+    dict(key='AVANERSUAQ', civ='CIVILIZATION_SHOSHONE', leader='Aqqaluk', name='Avanersuaq', capital=('Uummannaq', -68.80, 76.55)),
+    dict(key='DISKO', civ='CIVILIZATION_POLYNESIA', leader='Malik', name='Disko Bay', capital=('Sermermiut', -51.10, 69.20)),
+    dict(key='WEST', civ='CIVILIZATION_INCA', leader='Nukappiaq', name='The West Coast', capital=('Nuuk', -51.72, 64.18)),
+    dict(key='SOUTHEAST', civ='CIVILIZATION_CARTHAGE', leader='Kunuk', name='The South-East', capital=('Ammassalik', -37.60, 65.62)),
 ]
 DONOR_LEADER = {'AVANERSUAQ': 'LEADER_POCATELLO', 'DISKO': 'LEADER_KAMEHAMEHA', 'WEST': 'LEADER_PACHACUTI', 'SOUTHEAST': 'LEADER_DIDO'}
 # the Late Dorset (Tuniit in Inuit tradition) of Inglefield Land, on the Thule route from Ellesmere, and of the north-east coast;
@@ -298,46 +297,47 @@ wonder[iy, ix] = WID['REEF']; feature[iy, ix] = NONE; terrain[iy, ix] = COAST; w
 t = find_tile(-45.33, 60.52, lambda x, y: is_land[y, x] and not is_sheet[y, x] and elev[y, x] < 2, 3)
 wonder[t[1], t[0]] = WID['GEYSER']; feature[t[1], t[0]] = NONE; terrain[t[1], t[0]] = TUNDRA; elev[t[1], t[0]] = 0; wonder_tiles['Uunartoq'] = t
 
-# ---- cities: the nearest open, coastal land hex to the real site, at least MIN_CITY_DIST hexes from every other city
-cities = []   # (name, owner, (x, y), population)
-def place_city(name, lon, lat):
-    taken = [c[2] for c in cities]
+# ---- the start of each side (where its Settler founds the capital) and the city-states: the nearest open, coastal land hex to the real
+# site, at least MIN_CITY_DIST hexes from every other start or city
+sites = []   # (name, (x, y)): the starts first, then the city-states
+def place_site(name, lon, lat):
     def ok(x, y, need_coast):
         if not is_land[y, x] or is_sheet[y, x] or elev[y, x] == 2 or wonder[y, x] != NONE: return False
-        if any(hexdist((x, y), u) < MIN_CITY_DIST for u in taken): return False
+        if any(hexdist((x, y), u) < MIN_CITY_DIST for _, u in sites): return False
         return coastal(x, y) or not need_coast
     for need_coast, radius in ((True, 2), (True, 4), (False, 4)):
         t = find_tile(lon, lat, lambda x, y: ok(x, y, need_coast), radius)
-        if t: return t
+        if t: sites.append((name, t)); return t
     raise SystemExit('no tile for ' + name)
-for i, p in enumerate(PLAYERS):
-    name, lo, la = p['capital']; cities.append((name, i, place_city(name, lo, la), 2))
-for i, (key, mtype, trait, (name, lo, la)) in enumerate(CITY_STATES): cities.append((name, 32 + i, place_city(name, lo, la), 2))
+capitals = [place_site(*p['capital']) for p in PLAYERS]   # the start plots: no city yet, the Settler founds it
+cities = []   # the city-states: (name, owner, (x, y), population)
+for i, (key, mtype, trait, (name, lo, la)) in enumerate(CITY_STATES): cities.append((name, 32 + i, place_site(name, lo, la), 2))
 city_at = {c[2]: k for k, c in enumerate(cities)}
-capitals = [c[2] for c in cities if c[1] < 32]; cs_tiles = [c[2] for c in cities if c[1] >= 32]
-for name, pl, (x, y), pop in cities:
+cs_tiles = [c[2] for c in cities]
+SITES = {t for _, t in sites}   # kept clear of resources, ruins and the snow of the Little Ice Age
+for x, y in SITES:   # a hex to found on: no feature, tundra rather than snow
     feature[y, x] = NONE
     if terrain[y, x] == SNOW: terrain[y, x] = TUNDRA
-assert all(coastal(*t) for t in capitals), 'a capital without open sea next to it'
-# every city reaches the open land of its landmass without crossing mountains; a pass would have to cut the inland ice, which must
-# stay closed, so none may be dug
-passes = mountain_passes(geo, is_land, elev, [(c[0], c[2]) for c in cities])
+assert all(coastal(*t) for t in capitals), 'a start without open sea next to it'
+assert all(is_land[y, x] and not is_sheet[y, x] and elev[y, x] < 2 and wonder[y, x] == NONE and terrain[y, x] == TUNDRA and feature[y, x] == NONE for x, y in capitals)
+# every start and city reaches the open land of its landmass without crossing mountains; a pass would have to cut the inland ice, which
+# must stay closed, so none may be dug
+passes = mountain_passes(geo, is_land, elev, sites)
 assert not passes, f'mountain passes needed: {passes}'
 owner = np.full((H, W), NONE, np.uint8)
 def ring(t, r): return [(x, y) for y in range(max(0, t[1] - r - 1), min(H, t[1] + r + 2)) for x in range(max(0, t[0] - r - 1), min(W, t[0] + r + 2)) if hexdist(t, (x, y)) == r]
-for r in (0, 1, 2):   # the ring next to each city first; Avanersuaq (the Great Expanse of its donor) also holds the second ring
+for r in (0, 1):   # the city-states' land: the city and the ring next to it
     for name, pl, t, pop in cities:
-        if r == 2 and pl != 0: continue
         for x, y in ring(t, r):
             if owner[y, x] == NONE and not is_sheet[y, x]: owner[y, x] = pl
-print('  capitals:', {p['key']: t for p, t in zip(PLAYERS, capitals)}, 'city-states:', {c[0]: c[2] for c in cities if c[1] >= 32})
+print('  starts:', {p['key']: t for p, t in zip(PLAYERS, capitals)}, 'city-states:', {c[0]: c[2] for c in cities})
 
 # ============================================================== resources
 # Renamed stock resources (text/build_text.py): Crab = seals, Pearls = narwhal, Ivory = walrus ivory, Marble = soapstone, Deer =
 # caribou, Sheep = musk oxen. Whales and fish stay. Iron only as the meteorite iron of Cape York.
 def put(res, lon, lat, amt=1, radius=3, water=False):
     def ok(x, y):
-        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: return False
+        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in SITES: return False
         if water: return open_water(x, y) and terrain[y, x] == COAST
         return is_land[y, x] and not is_sheet[y, x] and elev[y, x] < 2 and terrain[y, x] == TUNDRA
     t = find_tile(lon, lat, ok, radius)
@@ -367,7 +367,7 @@ for res, lo, la, water in HAND: put(res, lo, la, 1, 3, water)
 # tundra, musk oxen in the north and north-east
 for y in range(H):
     for x in range(W):
-        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: continue
+        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in SITES: continue
         lo, la = lonlat(x, y); r = rnd(x, y, 'scatter')
         if not is_land[y, x]:
             if terrain[y, x] != COAST or feature[y, x] == ICE or not any(is_land[b, a] for a, b in neighbors(x, y)): continue
@@ -379,7 +379,7 @@ for y in range(H):
             elif ((la >= 74 and lo > -45) or la >= 80.5) and r < 0.05: resource[y, x] = RID['SHEEP']; resamt[y, x] = 1
 RES_COUNT = {r.split('_', 1)[1]: int((resource == i).sum()) for i, r in enumerate(RESOURCES) if (resource == i).any()}
 print('  resources:', RES_COUNT)
-for p, cap in zip(PLAYERS, capitals):   # every side has a luxury within reach of its capital
+for p, cap in zip(PLAYERS, capitals):   # every side has a luxury within reach of its start, where its capital will stand
     lux = {RESOURCES[resource[y, x]] for y in range(H) for x in range(W) if resource[y, x] in (RID['CRAB'], RID['WHALE'], RID['PEARLS'], RID['IVORY'], RID['MARBLE']) and hexdist(cap, (x, y)) <= 5}
     assert lux, p['key']
 
@@ -391,7 +391,7 @@ for p, cap in zip(PLAYERS, capitals):   # every side has a luxury within reach o
 #            Farewell into the far south-west);
 #   game: a share of the seals, walrus and whales north of 72 N (73 N on the west coast) disappears.
 # Never: ice on a hex next to land (so every coastal city keeps the water along its shore), on Scoresby Sund, on a resource or a
-# wonder; snow on a city, a resource or a wonder. The Lua also skips a hex that holds a unit, a city or an improvement at the time.
+# wonder; snow on a start plot, a city, a resource or a wonder. The Lua also skips a hex that holds a unit, a city or an improvement at the time.
 WAVES = [1300, 1350, 1450, 1550, 1650]
 SNOW_SHARE = [0.07, 0.07, 0.09, 0.09, 0.08]      # of the candidate tundra; 40% by 1650 (the medium setting)
 LOSS_CUM = [0.12, 0.24, 0.38, 0.50, 0.60]        # of the northern seals, walrus and whales; 60% by 1650
@@ -400,7 +400,7 @@ def in_scoresby(lo, la): return SCORESBY[0] <= lo <= SCORESBY[1] and SCORESBY[2]
 cands = []
 for y in range(H):
     for x in range(W):
-        if not is_land[y, x] or is_sheet[y, x] or terrain[y, x] != TUNDRA or resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: continue
+        if not is_land[y, x] or is_sheet[y, x] or terrain[y, x] != TUNDRA or resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in SITES: continue
         lo, la = lonlat(x, y)
         if sea_dist[y, x] <= 3 and (la >= 72 or east_side(lo, la)):
             cands.append(((la - 60) / 25 + 0.35 * rnd(x, y, 'lia-snow'), (x, y)))
@@ -449,25 +449,19 @@ if os.path.exists(CLIMATE_LUA):
     open(CLIMATE_LUA, 'w', encoding='utf-8').write(src_lua[:a] + '\n'.join(lua_block) + src_lua[b:])
 
 # ============================================================== units, ancient ruins
-UNITS = ['UNIT_SETTLER', 'UNIT_WORKER', 'UNIT_WARRIOR', 'UNIT_SCOUT', 'UNIT_GL1250_QIMUSSEQ']
-UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}; CIVIL = {'SETTLER', 'WORKER'}
+# each side: a Settler and a Warrior on its start hex (one civilian and one military unit, which the engine allows on a tile; no donor's
+# Warrior class is replaced here); each city-state: a Warrior in its city
+UNITS = ['UNIT_SETTLER', 'UNIT_WARRIOR']
+UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}; CIVIL = {'SETTLER'}
 units = []
 def add(tp, pl, t): units.append(dict(type=tp, owner=pl, x=t[0], y=t[1], promos=[]))
-def free_land(t):
-    """The open land hexes next to t without a city or a unit, nearest the coast first."""
-    return [nb for nb in sorted(neighbors(*t), key=lambda n: (sea_dist[n[1], n[0]], n)) if is_land[nb[1], nb[0]] and not is_sheet[nb[1], nb[0]] and elev[nb[1], nb[0]] < 2
-            and wonder[nb[1], nb[0]] == NONE and nb not in city_at and all((u['x'], u['y']) != nb for u in units)]
-for i, p in enumerate(PLAYERS):
-    cap = capitals[i]; add('WARRIOR', i, cap); add('SETTLER', i, cap)
-    side = free_land(cap); assert len(side) >= p['settlers'], p['key']
-    add(p['scout'], i, side[0]); add('WORKER', i, side[0])
-    if p['settlers'] == 2: add('SETTLER', i, side[1])
+for i, cap in enumerate(capitals): add('SETTLER', i, cap); add('WARRIOR', i, cap)
 for i, t in enumerate(cs_tiles): add('WARRIOR', 32 + i, t)
 from collections import Counter  # noqa: E402
 stack = Counter(((u['x'], u['y']), u['type'] in CIVIL) for u in units)
 assert all(n == 1 for n in stack.values()), [k for k, n in stack.items() if n > 1]   # one military and one civilian unit per tile at most
 IMPROVEMENTS = ['IMPROVEMENT_GOODY_HUT']
-improvement = place_huts(geo, is_land & ~is_sheet, elev, wonder, resource, owner, [c[2] for c in cities], IMPROVEMENTS)
+improvement = place_huts(geo, is_land & ~is_sheet, elev, wonder, resource, owner, sorted(SITES), IMPROVEMENTS)
 
 # ============================================================== write map
 TECHS = ['TECH_AGRICULTURE']   # everyone's free tech anyway; the list must not be empty
@@ -486,7 +480,7 @@ ccap = pow2(len(cities) + 1); crec = bytearray()
 for i in range(ccap):
     if i < len(cities):
         name, pl, t, pop = cities[i]
-        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset(['BUILDING_PALACE'] if pl < 32 else [], BID, 64)
+        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset([], BID, 64)   # a city-state, size 2
     else: crec += bytes(136)
 city_data = struct.pack('<I', len(cities)) + bytes(crec)
 # nobody knows anybody: no contact, war, peace or other relation between any two teams (majors and city-states alike), no influence,
@@ -515,7 +509,7 @@ for y in range(H):
 WAVE_HEXES = {t for waves in (snow_waves, ice_waves, loss_waves) for w in waves for t in w}
 AVOID = WAVE_HEXES | TRAIL | {(x, y) for y in range(H) for x in range(W) if is_sheet[y, x]}
 LATE = {i: dict(COAL=(2, 4), OIL=(1, 4), OIL_SEA=(1, 4), ALUMINUM=(1, 4), URANIUM=(1, 2)) for i in range(NP)}
-late, late_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, [c[2] for c in cities], LATE,
+late, late_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, sorted(SITES), LATE,
                                         region=region, avoid=AVOID, salt='late', coal_on_tundra=True, clear=1, mind=4)
 print('  late strategic resources (hidden in the historical scenario):', late, {PLAYERS[i]['key']: v for i, v in late_by.items()})
 assert not any(resource[y, x] != NONE and resource[y, x] in (RID['COAL'], RID['OIL'], RID['ALUMINUM'], RID['URANIUM']) for x, y in AVOID)
@@ -536,13 +530,12 @@ print(f'grid {W}x{H}, {HW:.1f} km per hex; land {land_n} ({land_n/(W*H):.1%}): i
       f'(on the shore {int(coast_land.sum())}); mountains of the ice-free ranges {int((free & (elev==2)).sum())} hills {int((elev==1).sum())} '
       f'tundra {int(((terrain==TUNDRA)&free).sum())} snow {int(((terrain==SNOW)&free).sum())} grass {int(((terrain==GRASS)&is_land).sum())} '
       f'marsh {int((feature==MARSH).sum())}; sea ice {int((feature==ICE).sum())}')
-json.dump(dict(W=W, H=H, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1])) for c in cities}, wonders={k: list(v) for k, v in wonder_tiles.items()},
+json.dump(dict(W=W, H=H, starts={p['key']: list(t) for p, t in zip(PLAYERS, capitals)}, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1])) for c in cities}, wonders={k: list(v) for k, v in wonder_tiles.items()},
                resources=RES_COUNT, climate=CLIMATE), open(os.path.join(HERE, 'map_layout.json'), 'w'), indent=1)
 
 # ============================================================== previews
 S = 12
 TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (150, 140, 110), SNOW: (225, 230, 235), COAST: (70, 140, 210), OCEAN: (20, 60, 130)}
-SIDE_COL = [(214, 60, 50), (40, 160, 200), (70, 160, 70), (230, 170, 40)]
 def base_preview():
     preview = HexPreview(W, H, S, (10, 30, 70)); d = preview.draw
     for y in range(H):
@@ -551,8 +544,6 @@ def base_preview():
             if is_sheet[y, x]: col = (200, 222, 240) if (x, y) not in TRAIL else (150, 170, 195)   # the trails a shade darker
             if feature[y, x] == ICE: col = (235, 245, 255) if terrain[y, x] == OCEAN else (205, 225, 245)
             if feature[y, x] == MARSH: col = (80, 150, 130)
-            o = int(owner[y, x])
-            if o < NP and is_land[y, x]: col = tuple(int(c * 0.55 + k * 0.45) for c, k in zip(col, SIDE_COL[o]))
             d.polygon(preview.pcorners(x, y), fill=col)
             cx, cy = preview.pcenter(x, y)
             if is_sheet[y, x]: continue
@@ -563,7 +554,7 @@ def draw_places(preview, label=True):
     d = preview.draw
     for name, t in wonder_tiles.items():
         cx, cy = preview.pcenter(*t); d.rectangle([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 0, 255), outline=(0, 0, 0))
-    for name, pl, t, pop in cities:
+    for name, pl, t in [(p['capital'][0], i, c) for i, (p, c) in enumerate(zip(PLAYERS, capitals))] + [c[:3] for c in cities]:
         cx, cy = preview.pcenter(*t)
         if pl < 32: d.rectangle([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 215, 0), outline=(0, 0, 0))
         else: d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(255, 255, 255), outline=(0, 0, 0))

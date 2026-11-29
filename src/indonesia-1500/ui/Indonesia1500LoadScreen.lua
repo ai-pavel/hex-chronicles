@@ -65,7 +65,7 @@ Controls.StartButton:RegisterCallback(Mouse.eLClick, function()
 	PreGame.SetOverrideScenarioHandicap(true);
 	PreGame.SetHandicap(0, g_CurrentDifficulty);
 	PreGame.SetGameSpeed(GameInfo.GameSpeeds[ksSpeed].ID);
-	PreGame.SetEra(GameInfo.Eras["ERA_MEDIEVAL"].ID);
+	PreGame.SetEra(GameInfo.Eras["ERA_ANCIENT"].ID);
 	-- the victories, the turn limit and the options of this scenario (the map's header lists the same)
 	for row in GameInfo.Victories() do
 		PreGame.SetVictory(row.ID, ktVictories[row.Type] == true);

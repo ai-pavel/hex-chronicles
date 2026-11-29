@@ -1,62 +1,41 @@
 {
  "W": 160,
  "H": 80,
+ "starts": {
+  "MAJAPAHIT": [
+   62,
+   13
+  ],
+  "DEMAK": [
+   58,
+   18
+  ],
+  "SUNDA": [
+   45,
+   19
+  ],
+  "MALACCA": [
+   27,
+   57
+  ],
+  "ACEH": [
+   1,
+   71
+  ],
+  "BRUNEI": [
+   74,
+   68
+  ],
+  "LUWU": [
+   93,
+   35
+  ],
+  "TERNATE": [
+   120,
+   51
+  ]
+ },
  "cities": {
-  "Daha": {
-   "x": 62,
-   "y": 13,
-   "owner": 0
-  },
-  "Tuban": {
-   "x": 63,
-   "y": 18,
-   "owner": 0
-  },
-  "Demak": {
-   "x": 58,
-   "y": 18,
-   "owner": 1
-  },
-  "Cirebon": {
-   "x": 50,
-   "y": 19,
-   "owner": 1
-  },
-  "Pakuan": {
-   "x": 45,
-   "y": 19,
-   "owner": 2
-  },
-  "Banten": {
-   "x": 42,
-   "y": 22,
-   "owner": 2
-  },
-  "Malacca": {
-   "x": 27,
-   "y": 57,
-   "owner": 3
-  },
-  "Banda Aceh": {
-   "x": 1,
-   "y": 71,
-   "owner": 4
-  },
-  "Brunei": {
-   "x": 74,
-   "y": 68,
-   "owner": 5
-  },
-  "Malangke": {
-   "x": 93,
-   "y": 35,
-   "owner": 6
-  },
-  "Ternate": {
-   "x": 120,
-   "y": 51,
-   "owner": 7
-  },
   "Pasai": {
    "x": 8,
    "y": 69,
