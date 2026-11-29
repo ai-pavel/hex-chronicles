@@ -553,6 +553,9 @@ def inset(entry, x, y):
 
 # ---------------------------------------------------------------------------------------------------------- the pages
 
+UPCOMING_LINK = '    <a href="{up}#upcoming">Upcoming</a>'   # the menu entry; empty when no scenario is upcoming (build)
+
+
 def page(site, *, title, description, body, depth, canonical, image=None):
     up = "../" * depth
     ga = site["ga"]
@@ -592,7 +595,7 @@ gtag('config', '{ga}');
   <nav class="site-nav" aria-label="Sections">
     <a href="{up}#map">Map</a>
     <a href="{up}#scenarios">Released</a>
-    <a href="{up}#upcoming">Upcoming</a>
+{UPCOMING_LINK.format(up=up)}
     <a href="{up}#source">GitHub</a>
     <a href="{up}#stats">Stats</a>
     <a href="{up}#support">Support</a>
@@ -613,10 +616,12 @@ gtag('config', '{ga}');
 
 
 def map_section(mods, soon, svg):
+    # the Coming soon line of the legend only while a scenario is upcoming
     by_name = lambda m: m["title"].casefold()
     released = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in sorted(mods, key=by_name) if m.get("map") or m.get("inset"))
     coming = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' if m.get("preview") else html.escape(m["title"])
                        for m in sorted(soon, key=by_name))
+    coming_line = f'  <li><span class="swatch soon"></span><b>Coming soon</b> {coming}</li>' if soon else ""
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
 <h2 id="map-title">Map</h2>
@@ -624,7 +629,7 @@ def map_section(mods, soon, svg):
 <div class="map-head">
 <ul class="map-legend">
   <li><span class="swatch released"></span><b>Released</b> {released}</li>
-  <li><span class="swatch soon"></span><b>Coming soon</b> {coming}</li>
+{coming_line}
 </ul>
 <button type="button" class="map-toggle" aria-controls="map-frame" aria-expanded="true" hidden><span class="map-toggle-icon" aria-hidden="true">&#x23EC;&#xFE0E;</span>Hide map</button>
 </div>
@@ -973,6 +978,9 @@ def not_found_page(site):
 
 def build(config):
     site = config["site"]
+    global UPCOMING_LINK
+    if not any(entry.get("preview") for entry in config.get("soon", [])):   # nothing upcoming: no Upcoming section, so no menu entry
+        UPCOMING_LINK = ""
     mods = [load_mod(entry) for entry in config["mods"]]
     steam_data(mods)
 
@@ -999,6 +1007,7 @@ def build(config):
         print(f'{mod["title"]}: v{mod["version"]}, {len(shots)} images, {mod["zip_name"]} {human_size(zip_size)}')
 
     soon = [dict(entry, soon=True) for entry in config.get("soon", [])]
+
     # a coming-soon mod with a generated map ("preview": the PNG in src/<slug>/) gets a card and a page of its own
     previews = [mod for mod in soon if mod.get("preview") and (ROOT / "src" / mod["slug"] / mod["preview"]).exists()]
     for mod in soon:
