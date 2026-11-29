@@ -848,12 +848,12 @@
     <Replace Tag="TXT_KEY_IDN1500_INTRO" Text="The islands between the Indian Ocean and the Pacific in 1500, a decade before the Portuguese reach Malacca. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: the old Hindu-Buddhist courts of the interior against the new Muslim ports of the coast. Win by conquest." />
     <Replace Tag="TXT_KEY_IDN1500_DESC" Text="The archipelago before the Europeans, as history allows: development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Choose your kingdom and difficulty." />
     <Replace Tag="TXT_KEY_IDN1500_UNBOUND_TITLE" Text="Indonesia 1500: Unbound" />
-    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory, 430 turns to 2050. Choose your kingdom and difficulty." />
-    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after 430 turns and goes on. Choose your kingdom and difficulty." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit." />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL" Text="Indonesia 1500" />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP" Text="The calendar of Indonesia 1500: one turn is one year from 1500." />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND" Text="Indonesia 1500: Unbound" />
-    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="The calendar of Indonesia 1500: Unbound, from 1500 to 2050: three years a turn at first, then two, one and half a year." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="The calendar of Indonesia 1500: Unbound, from 1500 to 2050 and on: three years a turn at first, then two, one and half a year." />
     <Replace Tag="TXT_KEY_RELIGION_HINDUISM" Text="Siwa-Buddha" />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Tantrayana" />
     <Replace Tag="TXT_KEY_RELIGION_ISLAM" Text="Islam" />
@@ -1820,12 +1820,12 @@
     <Replace Tag="TXT_KEY_IDN1500_INTRO" Text="Острова между Индийским и Тихим океанами в 1500 году, за десять лет до прихода португальцев в Малакку. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: старые индуистско-буддийские дворы внутренних земель против новых мусульманских портов побережья. Победа только завоеванием." />
     <Replace Tag="TXT_KEY_IDN1500_DESC" Text="Архипелаг до прихода европейцев, как позволяет история: развитие до конца Средневековья, плюс астрономия и порох, победа только завоеванием. Выберите королевство и сложность." />
     <Replace Tag="TXT_KEY_IDN1500_UNBOUND_TITLE" Text="Индонезия 1500: без границ" />
-    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, 430 ходов до 2050 года. Выберите королевство и сложность." />
-    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за 430 ходов и идёт дальше. Выберите королевство и сложность." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет." />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL" Text="Индонезия 1500" />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP" Text="Календарь сценария «Индонезия 1500»: один ход равен одному году с 1500 года." />
     <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND" Text="Индонезия 1500: без границ" />
-    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год: сначала три года за ход, потом два, один и полгода." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год и дальше: сначала три года за ход, потом два, один и полгода." />
     <Replace Tag="TXT_KEY_RELIGION_HINDUISM" Text="Шива-Будда" />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Тантраяна" />
     <Replace Tag="TXT_KEY_RELIGION_ISLAM" Text="Ислам" />

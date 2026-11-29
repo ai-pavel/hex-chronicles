@@ -191,8 +191,8 @@ IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
 # Unbound: every victory, the World Congress on.
 HEADERS = [(OUT_MAP, 'GAMESPEED_HI1778_HISTORICAL', ['VICTORY_DOMINATION'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
             'one turn = one year, development capped at the Classical era. Domination victory only.'),
-           (OUT_MAP_UNBOUND, 'GAMESPEED_HI1778_UNBOUND', unbound.ALL_VICTORIES, ['GAMEOPTION_NO_TUTORIAL'],
-            'Unbound: from 1778 to 2050, every era, coal, oil, aluminium and uranium, every victory.')]
+           (OUT_MAP_UNBOUND, 'GAMESPEED_HI1778_UNBOUND', [v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: from 1778 to 2050 and on, every era, iron and horses, coal, oil, aluminium and uranium, every victory but time, no turn limit.')]
 P = NP; CS = len(CITY_STATES); T = P + CS
 unit_data, tile_units = unit_records(units, UID, city_at)
 city_data = city_records(CITY_STATES, BUILDINGS)
@@ -216,14 +216,23 @@ LATE = {BIG: MAJOR_Q, HILO_REGION: MAJOR_Q, IKEY['MAUI']: MID_Q, IKEY['OAHU']: M
         IKEY['MOLOKAI']: dict(COAL=(1, 3), OIL_SEA=(1, 3)), IKEY['LANAI']: dict(ALUMINUM=(1, 3)), IKEY['NIIHAU']: dict(OIL_SEA=(1, 3)), IKEY['KAHOOLAWE']: dict(URANIUM=(1, 2))}
 late, late_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, starts + city_tiles, LATE, region=region, salt='late', clear=1)
 print('  late strategic resources (hidden in the historical scenario):', late, {('HILO' if r == HILO_REGION else ISLANDS[r][0]): v for r, v in late_by.items()})
+# the Unbound map only: iron and horses, which the islands never had (the historical map keeps none), placed like the late resources
+# on copies of the resource arrays: iron on flats and hills, horses on open grass and plains; mounted units still need Astronomy
+res_unbound, amt_unbound = resource.copy(), resamt.copy()
+IH_MAJOR = dict(IRON=(2, 4), HORSE=(2, 2)); IH_MID = dict(IRON=(1, 4), HORSE=(1, 2))
+IH = {BIG: IH_MAJOR, HILO_REGION: IH_MAJOR, IKEY['MAUI']: IH_MID, IKEY['OAHU']: IH_MID, IKEY['KAUAI']: IH_MID, IKEY['MOLOKAI']: dict(HORSE=(1, 2)), IKEY['LANAI']: dict(IRON=(1, 2))}
+ih, ih_by = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, res_unbound, amt_unbound, improvement, RID, starts + city_tiles, IH, region=region, salt='ironhorse', clear=1)
+print('  iron and horses (the Unbound map only):', ih, {('HILO' if r == HILO_REGION else ISLANDS[r][0]): v for r, v in ih_by.items()})
+assert not any(r in (RID['IRON'], RID['HORSE']) for r in resource.flat)   # the historical map has none
 # no randomisation flags: resources and ruins are placed above
 for path, speed, victories, options, rules in HEADERS:
+    res_map, amt_map = (res_unbound, amt_unbound) if path == OUT_MAP_UNBOUND else (resource, resamt)
     write_map(path, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_STANDARD', speed=speed, year=1778,
               description=('The Hawaiian Islands in 1778, on the eve of contact: Hawaii, Maui, Oahu, Kauai, Molokai, Lanai, Niihau and Kahoolawe at 4 km per hex from NOAA ETOPO 2022 relief. '
-                           'Five chiefdoms start from a Settler in the Ancient era, three lesser islands are city-states, one natural wonder per island, '
-                           'no iron and no horses, normal barbarians, ' + rules),
+                           'Five chiefdoms start from a Settler in the Ancient era, three lesser islands are city-states, one natural wonder per island, ' +
+                           ('no iron and no horses, ' if path == OUT_MAP else '') + 'normal barbarians, ' + rules),
               terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
-              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
+              tiles=tile_bytes(W, H, terrain, res_map, feature, river, elev, is_land, wonder, amt_map),
               improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
               unit_data=unit_data, city_data=city_data, victories=victories, options=options,
               scenario=rel + influence + visibility + team_data + player_data + plot_data)

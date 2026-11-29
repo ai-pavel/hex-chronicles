@@ -433,6 +433,8 @@ def _ok_coal(t, e, f, tundra): return e == 1 and f == NONE and (t in (GRASS, PLA
 def _ok_oil(t, e, f): return e == 0 and ((f == NONE and t in (DESERT, TUNDRA, SNOW)) or (f in (JUNGLE, MARSH) and t in (GRASS, PLAINS)))
 def _ok_alu(t, e, f): return e == 1 and f == NONE and t in (PLAINS, DESERT, TUNDRA)
 def _ok_uranium(t, e, f): return e < 2 and t in (GRASS, PLAINS, DESERT, TUNDRA, SNOW) and f in (NONE, JUNGLE, FOREST, MARSH)
+def _ok_iron(t, e, f): return e < 2 and f == NONE and t in (GRASS, PLAINS, DESERT, TUNDRA, SNOW)
+def _ok_horse(t, e, f): return e == 0 and f == NONE and t in (GRASS, PLAINS, TUNDRA)
 
 
 def late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, keep_clear, quotas,
@@ -441,10 +443,11 @@ def late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, re
     and a salt, so a rebuild gives the same map), on the terrain the game allows each of them (Resource_TerrainBooleans,
     Hills / Flatlands), never on a wonder, a resource, an improvement (the ruins), a hex in `avoid` or within `clear` hexes of a
     tile in keep_clear (cities and starts), and `mind` hexes from each other.
-    quotas: {region: {'COAL' | 'OIL' | 'OIL_SEA' | 'ALUMINUM' | 'URANIUM': (count, amount)}}; region: an array of region labels
+    quotas: {region: {'COAL' | 'OIL' | 'OIL_SEA' | 'ALUMINUM' | 'URANIUM' | 'IRON' | 'HORSE': (count, amount)}} (iron and horses for a
+    map that lacks them, e.g. the Unbound map of Hawaii); region: an array of region labels
     for the land (None: the whole map is region 0); a sea hex belongs to the region of the land within two hexes of it.
     Returns ({resource: placed count}, {region: {resource: placed count}})."""
-    ok = {'COAL': lambda t, e, f: _ok_coal(t, e, f, coal_on_tundra), 'OIL': _ok_oil, 'ALUMINUM': _ok_alu, 'URANIUM': _ok_uranium}
+    ok = {'COAL': lambda t, e, f: _ok_coal(t, e, f, coal_on_tundra), 'OIL': _ok_oil, 'ALUMINUM': _ok_alu, 'URANIUM': _ok_uranium, 'IRON': _ok_iron, 'HORSE': _ok_horse}
     keep = list(keep_clear)
     def free(x, y):
         return resource[y, x] == NONE and wonder[y, x] == NONE and improvement[y, x] == NONE and (x, y) not in avoid and feature[y, x] not in (ICE, OASIS, FLOOD) \
@@ -473,7 +476,7 @@ def late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, re
                 if r is not None: cands.setdefault((r, 'OIL_SEA'), []).append((rnd(x, y, salt + 'OIL_SEA'), x, y))
     placed = []; counts = {}; per_region = {}
     for r in sorted(quotas):
-        for kind in ('ALUMINUM', 'URANIUM', 'COAL', 'OIL', 'OIL_SEA'):   # the scarcest terrain first
+        for kind in ('ALUMINUM', 'URANIUM', 'COAL', 'OIL', 'OIL_SEA', 'IRON', 'HORSE'):   # the scarcest terrain first
             n, amt = quotas[r].get(kind, (0, 0)); got = 0
             for _, x, y in sorted(cands.get((r, kind), [])):
                 if got >= n: break

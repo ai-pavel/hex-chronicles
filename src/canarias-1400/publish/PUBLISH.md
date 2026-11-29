@@ -96,8 +96,8 @@ Paradise Found policy tree in place of the nine stock branches, native cults in 
 victory only.
 [b]Canarias 1400: Unbound[/b]: the same islands and peoples with no historical limit: every era to the end of the tech tree,
 coal, oil, aluminium and uranium on every island, the nine stock policy branches and the ideologies, religions, tourism, the
-World Congress and every victory (domination, science, culture, diplomacy, and the best score in 2050). 510 turns from 1400 to
-2050, four years a turn at first and half a year at the end.
+World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar reaches 2050 after 510
+turns, four years a turn at first and half a year at the end, and goes on.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
@@ -113,8 +113,9 @@ depicted. Unit and building art: Firaxis.
 [b]Changelog[/b]
 
 v2 (2026-11-28): a second scenario, Canarias 1400: Unbound: no tech cap, the stock policies and ideologies, religions, the World
-Congress and every victory, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to 2050. The historical
-scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed.
+Congress, every victory but time and no turn limit, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to
+2050 and on. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's
+game speed.
 
 v1 (2026-10-18): first release. Seven peoples, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

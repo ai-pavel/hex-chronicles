@@ -16,8 +16,8 @@ ksModID = "c4a2e9d1-1400-4b7f-8e63-5d1a9f0c2b77";
 ksMapFile = kbUnbound and "Canarias1400_Unbound.Civ5Map" or "Canarias1400.Civ5Map";
 ksSpeed = kbUnbound and "GAMESPEED_CAN1400_UNBOUND" or "GAMESPEED_CAN1400_HISTORICAL";
 ksText = kbUnbound and "TXT_KEY_CAN1400_UNBOUND" or "TXT_KEY_CAN1400";   -- _TITLE and _INTRO
-kiMaxTurns = kbUnbound and 510 or 0; -- historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050
-ktVictories = kbUnbound and { VICTORY_TIME = true, VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
+kiMaxTurns = kbUnbound and 0 or 0; -- no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step
+ktVictories = kbUnbound and { VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
 
 -- index = player slot in the scenario map; names and blurbs come from the mod's text file (EN + RU)
 ktScenario = {

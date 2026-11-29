@@ -73,18 +73,20 @@ The second entry plays the same map, kingdoms, city-states, uniques and art with
 
 - every era to the end of the tech tree: no tech cap;
 - the World Congress, tourism and archaeology;
-- every victory: domination, science, culture, diplomacy and time (the best score in 2050);
+- domination, science, culture and diplomatic victory, and **no turn limit** (no time victory);
 - coal, oil (on land and offshore), aluminium and uranium over the archipelago;
-- its own calendar, from 1500 to 2050 in 430 turns at Standard costs: three years a turn to 1650, two to 1850, one to 1970, half a
-  year to 2050.
+- its own calendar at Standard costs: three years a turn to 1650, two to 1850, one to 1970, half a year to 2050 (turn 430) and on
+  (the game repeats the last step).
 
-Malacca (Venice) still gets its Shahbandar with Guilds, as in the historical scenario: Optics is known at the start.
+Malacca (Venice) still gets its Shahbandar with Guilds, as in the historical scenario: Optics is known at the start. Brunei (Denmark)
+keeps the Danish Ski Infantry, which the historical cap never reaches. Ternate has no unique improvement: Polynesia's Moai stays
+with the barbarians in both scenarios.
 
 How the two scenarios share one database: each load screen (`ui/Indonesia1500LoadScreen.lua`, `ui/Indonesia1500UnboundLoadScreen.lua`,
 written by `tools/unbound.py`) picks its own map file (`Indonesia1500.Civ5Map`, `Indonesia1500_Unbound.Civ5Map`: the same map, each
 header with its own victories, options and speed), a game speed of the mod's own (`GAMESPEED_IDN1500_HISTORICAL`: Quick costs, one year
-a turn as before; `GAMESPEED_IDN1500_UNBOUND`: Standard costs, the calendar above), the victories, the turn limit and the World Congress
-option. The game speed is kept in the save, and the scenario script reads it to tell the two apart.
+a turn as before; `GAMESPEED_IDN1500_UNBOUND`: Standard costs, the calendar above), the victories and the World Congress
+option, and no turn limit. The game speed is kept in the save, and the scenario script reads it to tell the two apart.
 
 ## Map
 

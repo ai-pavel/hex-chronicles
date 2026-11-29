@@ -16,8 +16,8 @@ ksModID = "5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53";
 ksMapFile = kbUnbound and "Indonesia1500_Unbound.Civ5Map" or "Indonesia1500.Civ5Map";
 ksSpeed = kbUnbound and "GAMESPEED_IDN1500_UNBOUND" or "GAMESPEED_IDN1500_HISTORICAL";
 ksText = kbUnbound and "TXT_KEY_IDN1500_UNBOUND" or "TXT_KEY_IDN1500";   -- _TITLE and _INTRO
-kiMaxTurns = kbUnbound and 430 or 0; -- historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050
-ktVictories = kbUnbound and { VICTORY_TIME = true, VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
+kiMaxTurns = kbUnbound and 0 or 0; -- no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step
+ktVictories = kbUnbound and { VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
 
 -- index = player slot in the scenario map; names and blurbs come from the mod's text file (EN + RU)
 ktScenario = {

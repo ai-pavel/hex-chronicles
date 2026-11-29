@@ -87,9 +87,9 @@ Kalaupapa, Keahiakawelo). No iron and no horses: the islands had neither, so the
 Guilds for trading posts), the Paradise Found policy tree in place of the nine stock branches, native cults in place of the
 world religions, domination victory only.
 [b]Hawaii 1778: Unbound[/b]: the same islands and chiefdoms with no historical limit: every era to the end of the tech tree,
-coal, oil, aluminium and uranium for every chiefdom (still no iron and no horses), the nine stock policy branches and the
-ideologies, religions, tourism, the World Congress and every victory (domination, science, culture, diplomacy, and the best
-score in 2050). 478 turns from 1778 to 2050, one year a turn at first and a quarter at the end.
+iron and horses, coal, oil, aluminium and uranium for every chiefdom, the nine stock policy branches and the ideologies,
+religions, tourism, the World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar
+reaches 2050 after 394 turns, one year a turn at first and half a year from 1928, and goes on.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
@@ -105,8 +105,9 @@ depicted. Unit and building art: Firaxis.
 [b]Changelog[/b]
 
 v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World
-Congress and every victory, coal, oil, aluminium and uranium on the map, its own calendar from 1778 to 2050. The historical
-scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed.
+Congress, every victory but time and no turn limit, iron and horses (in the Unbound map only), coal, oil, aluminium and uranium
+on the map, the Zulu Impi for Maui, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its
+limits moved from the database to a script that reads the scenario's game speed.
 
 v1 (2026-10-18): first release. Five chiefdoms, three city-states, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

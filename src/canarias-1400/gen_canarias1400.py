@@ -179,8 +179,8 @@ IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
 # Unbound: every victory, the World Congress on.
 HEADERS = [(OUT_MAP, 'GAMESPEED_CAN1400_HISTORICAL', ['VICTORY_DOMINATION'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
             'one turn = one year, development capped at the Classical era, no mounted units. Domination victory only.'),
-           (OUT_MAP_UNBOUND, 'GAMESPEED_CAN1400_UNBOUND', unbound.ALL_VICTORIES, ['GAMEOPTION_NO_TUTORIAL'],
-            'Unbound: from 1400 to 2050, every era, coal, oil, aluminium and uranium, every victory.')]
+           (OUT_MAP_UNBOUND, 'GAMESPEED_CAN1400_UNBOUND', [v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: from 1400 to 2050 and on, every era, coal, oil, aluminium and uranium, every victory but time, no turn limit.')]
 CITY_STATES = []; city_tiles = []; city_at = {}; owner = np.full((H, W), NONE, np.uint8)   # no city-states
 P = NP; CS = 0; T = P
 unit_data, tile_units = unit_records(units, UID, city_at)

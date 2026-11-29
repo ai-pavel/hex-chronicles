@@ -64,7 +64,6 @@ INSERT INTO Unit_ResourceQuantityRequirements (UnitType, ResourceType, Cost) SEL
 INSERT INTO UnitGameplay2DScripts (UnitType, SelectionSound, FirstSelectionSound) SELECT 'UNIT_IDN1500_KORAKORA', SelectionSound, FirstSelectionSound FROM UnitGameplay2DScripts WHERE UnitType = 'UNIT_GALLEASS';
 
 -- replace the donors' unique units
-DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_DENMARK' AND UnitType = 'UNIT_DANISH_SKI_INFANTRY';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ARABIA' AND UnitType = 'UNIT_ARABIAN_CAMELARCHER';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_INCA' AND UnitType = 'UNIT_INCAN_SLINGER';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_OTTOMAN' AND UnitType = 'UNIT_OTTOMAN_JANISSARY';

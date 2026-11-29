@@ -256,15 +256,15 @@ UNBOUND_TEXT = {
     'TXT_KEY_CAN1400_DESC': ('The Canary Islands before the conquest, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your island and difficulty.',
                              'Канарские острова до завоевания, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите остров и сложность.'),
     'TXT_KEY_CAN1400_UNBOUND_TITLE': ('Canarias 1400: Unbound', 'Канары 1400: без границ'),
-    'TXT_KEY_CAN1400_UNBOUND_DESC': (f'The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your island and difficulty.',
-                                     f'Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите остров и сложность.'),
-    'TXT_KEY_CAN1400_UNBOUND_INTRO': ('The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
-                                      'Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_CAN1400_UNBOUND_DESC': (f'The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after {UNBOUND_TURNS} turns and goes on. Choose your island and difficulty.',
+                                     f'Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за {UNBOUND_TURNS} ходов и идёт дальше. Выберите остров и сложность.'),
+    'TXT_KEY_CAN1400_UNBOUND_INTRO': ('The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit.',
+                                      'Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет.'),
     'TXT_KEY_GAMESPEED_CAN1400_HISTORICAL': ('Canarias 1400', 'Канары 1400'),
     'TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP': ('The calendar of Canarias 1400: one turn is one year from 1400.', 'Календарь сценария «Канары 1400»: один ход равен одному году с 1400 года.'),
     'TXT_KEY_GAMESPEED_CAN1400_UNBOUND': ('Canarias 1400: Unbound', 'Канары 1400: без границ'),
-    'TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP': ('The calendar of Canarias 1400: Unbound, from 1400 to 2050: four years a turn at first, then two, one and half a year.',
-                                               'Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год: сначала четыре года за ход, потом два, один и полгода.'),
+    'TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP': ('The calendar of Canarias 1400: Unbound, from 1400 to 2050 and on: four years a turn at first, then two, one and half a year.',
+                                               'Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год и дальше: сначала четыре года за ход, потом два, один и полгода.'),
 }
 for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN); rows_ru = emit('ru', RU, RU_WONDERS, RU_EXTRA)
@@ -302,6 +302,6 @@ unbound.write_scenario_lua(UI, 'Canarias1400', unbound.scenario_lua(
     hist_closed_branches=unbound.STOCK_BRANCHES, unbound_closed_prefix='POLICY_BRANCH_CAN1400_', wonders=paradise_policies.wonder_branches('CAN1400')))
 unbound.load_screens(UI, title='Canarias 1400', base='Canarias1400', prefix='CAN1400', mod_id='c4a2e9d1-1400-4b7f-8e63-5d1a9f0c2b77',
                      sides='the seven island peoples', choose='an island', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_ANCIENT',
-                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
-                     turns_note=f'historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=[v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], unb_turns=0,
+                     turns_note='no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step')
 print(f'wrote Canarias1400_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Canarias1400_Rules.xml and Canarias1400_Uniques.sql')

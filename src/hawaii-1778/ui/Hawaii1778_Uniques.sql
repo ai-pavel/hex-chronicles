@@ -41,7 +41,6 @@ INSERT INTO Unit_FreePromotions (UnitType, PromotionType) VALUES ('UNIT_HI1778_M
 -- replace the donors' unique units
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_JAPAN';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ETHIOPIA';
-DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ZULU';
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_JAPAN', 'UNITCLASS_SWORDSMAN', 'UNIT_HI1778_OLOHE');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ZULU', 'UNITCLASS_SPEARMAN', 'UNIT_HI1778_POLOLU');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ETHIOPIA', 'UNITCLASS_ARCHER', 'UNIT_HI1778_MAA');
@@ -118,5 +117,4 @@ CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_STA
 UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_HI1778_UNBOUND', Description = 'TXT_KEY_GAMESPEED_HI1778_UNBOUND', Help = 'TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP';
 INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
 INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 12, 150);
-INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 6, 160);
-INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 3, 168);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 6, 244);

@@ -28,15 +28,15 @@
   <Blocks />
   <Files>
     <File md5="F1F7FD9CA24DB467146871B79823B366" import="1">Indonesia1500.Civ5Map</File>
-    <File md5="BBDFC1B5889E22FABC6B779B4751526E" import="0">Indonesia1500LoadScreen.lua</File>
+    <File md5="FD74827A1F0BFC41593C30D94F02C0D4" import="0">Indonesia1500LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Indonesia1500LoadScreen.xml</File>
-    <File md5="93BFF407D65E968A93AAAA8781B39A03" import="0">Indonesia1500UnboundLoadScreen.lua</File>
+    <File md5="AC73DFA152E87DEA1910F171812D7F06" import="0">Indonesia1500UnboundLoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Indonesia1500UnboundLoadScreen.xml</File>
     <File md5="B9242610C2C6BCF8BF77D8928104493F" import="0">Indonesia1500_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Indonesia1500_Scenario.xml</File>
     <File md5="6A4283136906127D3EEC76EDFE0F5441" import="0">Indonesia1500_Rules.xml</File>
-    <File md5="C5C1CE4AA93FA389D74ACBA21CF1E141" import="0">Indonesia1500_Uniques.sql</File>
-    <File md5="B2B0E72A7E0FAF729DE20C18032E031F" import="0">Indonesia1500_Text.xml</File>
+    <File md5="FE79D7844DDDE068C18863F9E90BE10C" import="0">Indonesia1500_Uniques.sql</File>
+    <File md5="07C4896D511640D60B7C90C53BD2EF3A" import="0">Indonesia1500_Text.xml</File>
     <File md5="061D38D5CDC0C4F5C5C6AAF27EE161C7" import="0">CREDITS.txt</File>
     <File md5="B8552709439A919A029F19AD6C491FB8" import="0">Indonesia1500_Leaders.xml</File>
     <File md5="A236F29779665B9D1C690ADB2CF08F92" import="1">IDN1500_MAJAPAHIT_Scene.xml</File>
@@ -96,7 +96,7 @@
     <File md5="15E066949F86F4C9F0CD4C680476D3E4" import="1">IDN1500_Units45.dds</File>
     <File md5="65F31F8CB6B431A94F7A1BB1B0888138" import="1">IDN1500_Units64.dds</File>
     <File md5="2B90DB5E3CC80AA8DBFECC6C9F369AB6" import="1">IDN1500_Units80.dds</File>
-    <File md5="D2BA0DA60CB8DFAE1BB40D9F386A81D2" import="1">Indonesia1500_Unbound.Civ5Map</File>
+    <File md5="D7CD6484AA56B82C448F570DD7F33057" import="1">Indonesia1500_Unbound.Civ5Map</File>
     <File md5="BC52E8695D6819D91CC358D8D4A05050" import="1">IDN1500_Scenario.dds</File>
     <File md5="381EB5BDFF8E7B97AC94BCEC675C9442" import="1">IDN1500_Unbound.dds</File>
   </Files>

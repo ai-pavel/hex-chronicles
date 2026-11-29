@@ -294,8 +294,8 @@ IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
 # historical: domination only, no time victory (the game does not end at the turn limit); Unbound: every victory, the World Congress on
 HEADERS = [(OUT_MAP, 'GAMESPEED_IDN1500_HISTORICAL', ['VICTORY_DOMINATION'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
             'one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder. Domination victory only.'),
-           (OUT_MAP_UNBOUND, 'GAMESPEED_IDN1500_UNBOUND', unbound.ALL_VICTORIES, ['GAMEOPTION_NO_TUTORIAL'],
-            'Unbound: from 1500 to 2050, every era, coal, oil, aluminium and uranium, every victory.')]
+           (OUT_MAP_UNBOUND, 'GAMESPEED_IDN1500_UNBOUND', [v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: from 1500 to 2050 and on, every era, coal, oil, aluminium and uranium, every victory but time, no turn limit.')]
 P = NP; CS = NCS; T = P + CS
 unit_data, tile_units = unit_records(units, UID, PROMOS, CIVIL, set(), city_at)
 ccap = pow2(len(cities) + 1); crec = bytearray()
