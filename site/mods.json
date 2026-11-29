@@ -5,8 +5,7 @@
     "url": "https://hex-chronicles.gitlab.io/",
     "ga": "G-HF4RHB9QVX",
     "project": "hex-chronicles/hex-chronicles.gitlab.io",
-    "source": "https://github.com/ai-pavel/hex-chronicles",
-    "unbound_next": ["china-200", "paraguay-1864", "russia-1918", "spain-1936", "yugoslavia-1991"]
+    "source": "https://github.com/ai-pavel/hex-chronicles"
   },
   "mods": [
     {

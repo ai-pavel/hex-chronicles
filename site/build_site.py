@@ -815,7 +815,7 @@ def index_page(site, mods, worldmap="", previews=()):
 {chr(10).join(soon_rows)}
 </ul>
 </section>
-""" if previews else unbound_note(site, mods))
+""" if previews else "")
     body = f"""<section class="hero">
   <h1 class="visually-hidden">{html.escape(site["title"])}</h1>
   <p>{html.escape(site["tagline"])}. Real geography (<a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>,
@@ -927,30 +927,6 @@ def mod_page(site, mod, zip_size, shots):
                 depth=2, canonical=f"mods/{slug}/", image=f"mods/{slug}/cover.jpg")
 
 
-def unbound_note(site, mods):
-    """The Upcoming section when no new scenario is announced: the Unbound mode, what it is, and the released scenarios that will
-    get it next (site.unbound_next in mods.json, the ones released so far)."""
-    note = site.get("unbound_next")
-    by_slug = {m["slug"]: m for m in mods}
-    next_mods = [by_slug[s] for s in (note or []) if s in by_slug]
-    if not next_mods:
-        return ""
-    names = [f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in next_mods]
-    listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-    return f"""<section class="scenarios upcoming" id="upcoming" aria-labelledby="upcoming-title">
-<div class="section-head">
-  <h2 id="upcoming-title">Upcoming</h2>
-</div>
-<div class="upcoming-note">
-<p><strong>Unbound mode.</strong> A second scenario inside the same mod: the same map and the same sides with no historical cap. The whole
-tech tree to the modern age, ideologies, the World Congress, tourism and every victory type, with no turn limit. The historical scenario
-stays as it is; pick either from the Scenarios menu. The island sandboxes have it already.</p>
-<p>Coming next to {listed}.</p>
-</div>
-</section>
-"""
-
-
 def preview_page(site, mod):
     """The page of a scenario not out yet: its generated map, the period, the teaser and a Coming soon button in place of the
     downloads."""
@@ -1001,7 +977,7 @@ def not_found_page(site):
 def build(config):
     site = config["site"]
     global UPCOMING_LINK
-    if not any(entry.get("preview") for entry in config.get("soon", [])) and not config["site"].get("unbound_next"):   # nothing upcoming
+    if not any(entry.get("preview") for entry in config.get("soon", [])):   # nothing upcoming
         UPCOMING_LINK = ""
     mods = [load_mod(entry) for entry in config["mods"]]
     steam_data(mods)
