@@ -40,4 +40,4 @@ def glyph(leader, raw, wht):
           '-draw', 'ellipse 256,256 166,52 0,360', '-draw', 'line 256,90 256,422', '-draw', 'ellipse 256,256 52,166 0,360', wht)
     return mode is not None
 
-build(HERE, 'ESP1936', LEADERS, glyph, photo=photo)
+build(HERE, 'ESP1936', LEADERS, glyph, photo=photo, dom_left=True)   # the Dawn of Man faces clear of the load screen's text panel

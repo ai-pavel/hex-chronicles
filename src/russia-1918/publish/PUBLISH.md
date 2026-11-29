@@ -15,7 +15,7 @@ or step by step:
 python3 src/russia-1918/art/build_art.py            # the 29 DDS textures into art/out and the pieces into art/tmp (neither committed)
 python3 src/russia-1918/text/build_text.py          # only if the text or events changed
 python3 src/russia-1918/gen_russia1918.py           # only if the map changed: needs data/ and data/xml from an INSTALLED game (see below)
-python3 tools/pack_civ5mod.py src/russia-1918       # checks every MD5, writes dist/Russia 1918 (v 6).civ5mod (48 files, 13.2 MB unpacked)
+python3 tools/pack_civ5mod.py src/russia-1918       # checks every MD5, writes dist/Russia 1918 (v 7).civ5mod (48 files, 13.2 MB unpacked)
 python3 src/russia-1918/publish/make_screens.py     # cover.jpg and the seven 1920x1080 page images in publish/screens/ (map, five sides, events); needs HEX_XML
 ```
 
@@ -35,7 +35,7 @@ and refresh the MD5s in the modinfo instead (the `filerow` lines in `gen_russia1
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Russia 1918 (v 6).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Russia 1918 (v 7).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Russia 1918`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*, *Leaders*,
    visibility *Public*.
@@ -91,6 +91,8 @@ Arkhangelsk is Allied from turn 1 (historically 2 August); Minsk and eastern Bel
 Portraits and emblems: Wikimedia Commons, public domain; the leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v7 (2026-11-29): on the loading screen the leader stands at the left of the picture, clear of the text panel that used to cover half of the face. Saved games of v6 do not carry over.
 
 v6 (2026-11-28): Poland (Pilsudski) and the Ottoman Empire (Sultan Mehmed V, capital Constantinople, with Ankara, Samsun, Erzurum, Trebizond, Sivas and Batum) are neutral AI players at locked peace with everybody: nobody can declare war on them, but they trade and sign open borders; the Ottoman city-state at Kars is gone. The load screen offers the five war sides; the Polish-Soviet war events are gone, the Kiev offensive of 1920 is Petliura's own, and Poland's independence, Blue Army and Greater Poland Army arrive as news. The winner is whoever holds the original capitals of the five war sides and Irkutsk (Warsaw and Constantinople do not count); if a deal hands Poland or the Ottomans such a city, its locked peace with the war sides ends and they may take the city back by war. The map is cropped to the theatre of war (121 x 86 hexes of about 47 km instead of 160 x 104, 117 cities, at least four hexes apart): Central Asia south of Samarkand, Persia (the Tabriz city-state is gone) and eastern Anatolia beyond Erzurum and Sivas are left out, and Warsaw and Lodz stand four hexes apart. Tiflis and Erivan stand on their own hexes; no city is walled in by mountains (Trebizond gets a pass). Crimea is wholly the White South's. Saved games of v5 do not carry over.
 

@@ -55,4 +55,4 @@ def glyph(leader, raw, wht):
         M('-size', '512x512', 'xc:none', '-fill', 'white', '-draw', 'rectangle 66,126 446,236', '-draw', 'rectangle 66,276 446,386', wht)
     return mode is not None
 
-build(HERE, 'PAR1864', LEADERS, glyph, photo=photo)
+build(HERE, 'PAR1864', LEADERS, glyph, photo=photo, dom_left=True)   # the Dawn of Man faces clear of the load screen's text panel

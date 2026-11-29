@@ -29,9 +29,11 @@ def dirs(art_dir):
     return src, out, tmp
 
 
-def build(art_dir, prefix, LEADERS, glyph, photo=None, scene_photo=None, emblem_size=lambda key: '300x300'):
+def build(art_dir, prefix, LEADERS, glyph, photo=None, scene_photo=None, emblem_size=lambda key: '300x300', dom_left=False):
     """photo(img): the file a portrait is cut from (default art/src/img); scene_photo(key, img): the file of the scene and the Dawn
-    of Man image (default photo(img)); emblem_size(key): the size of the emblem on its disc."""
+    of Man image (default photo(img)); emblem_size(key): the size of the emblem on its disc. dom_left: Dawn of Man images of
+    1024 x 768 (the size of the load screen's image) with the leader in the left 470 px, clear of the text panel, which the
+    load screen shows from x = 488 to the right edge while the game loads; otherwise 1024 x 1024 with the leader in the centre."""
     SRC, OUT, TMP = dirs(art_dir)
     if photo is None: photo = lambda img: os.path.join(SRC, img)
     if scene_photo is None: scene_photo = lambda key, img: photo(img)
@@ -71,7 +73,14 @@ def build(art_dir, prefix, LEADERS, glyph, photo=None, scene_photo=None, emblem_
         dds(scene, os.path.join(OUT, f'{prefix}_Scene_{key}.dds'), 'dxt1')
         dsub = ['(', src, '-resize', '1024x1024^', '-gravity', 'north', '-extent', '1024x1024', '(', '-size', '1024x1024', 'gradient:white-black', ')', '-compose', 'CopyOpacity', '-composite', ')', '-compose', 'over', '-gravity', 'center', '-composite'] if img else \
                ['(', os.path.join(SRC, emb), '-background', 'none', '-resize', '640x640', ')', '-gravity', 'center', '-compose', 'over', '-composite']
-        M('-size', '1024x1024', 'gradient:#3a2a1c-#120e0a', *dsub, '(', '-size', '1024x12', f'xc:{c1}', ')', '-gravity', 'south', '-geometry', '+0+12', '-composite', '(', '-size', '1024x12', f'xc:{c2}', ')', '-gravity', 'south', '-geometry', '+0+0', '-composite', dom)
+        if dom_left:
+            # the photo at the full height, cut to 470 px around its middle, fading out over its right 120 px
+            dsub = ['(', src, '-resize', 'x768', '-gravity', 'center', '-crop', '470x768+0+0', '+repage', '-gravity', 'center', '-extent', '470x768',
+                    '(', '-size', '768x120', 'gradient:white-black', '-rotate', '-90', '-size', '350x768', 'xc:white', '+swap', '+append', ')',
+                    '-compose', 'CopyOpacity', '-composite', ')', '-compose', 'over', '-gravity', 'west', '-geometry', '+0+0', '-composite'] if img else \
+                   ['(', os.path.join(SRC, emb), '-background', 'none', '-resize', '400x400', ')', '-gravity', 'west', '-geometry', '+40+0', '-compose', 'over', '-composite']
+            M('-size', '1024x768', 'gradient:#3a2a1c-#120e0a', *dsub, '(', '-size', '1024x12', f'xc:{c1}', ')', '-gravity', 'south', '-geometry', '+0+12', '-composite', '(', '-size', '1024x12', f'xc:{c2}', ')', '-gravity', 'south', '-geometry', '+0+0', '-composite', dom)
+        else: M('-size', '1024x1024', 'gradient:#3a2a1c-#120e0a', *dsub, '(', '-size', '1024x12', f'xc:{c1}', ')', '-gravity', 'south', '-geometry', '+0+12', '-composite', '(', '-size', '1024x12', f'xc:{c2}', ')', '-gravity', 'south', '-geometry', '+0+0', '-composite', dom)
         dds(dom, os.path.join(OUT, f'{prefix}_DOM_{key}.dds'), 'dxt1')
     # contact sheet: faces, emblems, glyphs on grey
     M(*faces, '+append', os.path.join(TMP, 'r1.png')); M(*[c for c, w in emblems], '+append', os.path.join(TMP, 'r2.png'))
