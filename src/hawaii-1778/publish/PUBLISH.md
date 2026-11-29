@@ -74,7 +74,7 @@ with Sailing and Optics. Unite the islands before the ships from outside do it f
 [b]The chiefdoms[/b]
 The Big Island is split as it was in 1782: Kamehameha's Kona and Kohala against his cousin Keoua's Hilo, Puna and Kau.
 Kahekili's Maui, Kahahana's Oahu and Kamakahelei's Kauai hold the other islands; Molokai, Lanai and Niihau are
-city-states. Each chiefdom has its own ability, unique unit (four of them a unique building too), city list of ahupuaa and districts, leader
+city-states. Each chiefdom has its own ability, unique unit and unique building (for Kona the Heiau, the war god's temple), city list of ahupuaa and districts, leader
 portrait, diplomacy scene and emblem.
 
 [b]The map[/b]
@@ -110,7 +110,8 @@ on the map, its own calendar from 1778 to 2050 and on. The historical scenario p
 database to a script that reads the scenario's game speed. In both scenarios: Polynesia's Moai is gone from the map (it belongs to
 the barbarians); Kona's combat bonus near it gives way to Amphibious melee and gunpowder units. Oahu loses Carthage's Forest
 Elephant and its mountain crossing after a Great General, and gets +1 gold from fishing boats instead. Hilo's culture from
-atolls (there are none) becomes faith from unimproved rainforest. The Koa's promotion is the Haa War Dance, the Pohaku policy
+atolls (there are none) becomes faith from unimproved rainforest. Kona gets a unique building instead of the Moai, the Heiau (replaces the Shrine; land units
+trained in the city start with 10 experience). The Koa's promotion is the Haa War Dance, the Pohaku policy
 gives +3 culture in the capital, the Kii policy is now Noeau, and Kamehameha (more offence) and Kahahana (more defence) have AI
 personalities closer to history.
 

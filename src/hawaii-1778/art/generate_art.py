@@ -48,6 +48,7 @@ UNIT_ICONS = {
 UNIT_ICON_STYLE = ('Solid black silhouette icon on a plain white background, one figure only, full body, clear readable outline, '
                    'thick simple shapes in the style of a strategy game unit icon, no text, no frame, no background scene, no shading.')
 BUILDING_ICONS = {
+    'HEIAU': 'close view of a Hawaiian heiau temple filling the frame: a terraced platform of stacked black lava stones with a thatched grass house on top, a tall slender oracle tower of poles wrapped in white bark cloth rising right behind the house in the centre, two carved wooden kii god images with fierce faces standing in front, compact centred composition, everything close to the middle',
     'PUUHONUA': 'a massive dry-stone wall of black lava rock with a thatched temple house and carved wooden kii figures inside, palms behind, the Hawaiian place of refuge',
     'LOKOIA': 'a Hawaiian fishpond: a curved stone wall across a shallow turquoise bay with a wooden sluice gate, fish in the water, palms on the shore',
     'LOIKALO': 'terraced taro paddies with heart-shaped leaves in flooded plots fed by a stone-lined ditch, green cliffs behind',

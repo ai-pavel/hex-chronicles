@@ -40,10 +40,10 @@
     <Row><Atlas>HI1778_UNIT_ATLAS</Atlas><IconSize>45</IconSize><Filename>HI1778_Units45.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
     <Row><Atlas>HI1778_UNIT_ATLAS</Atlas><IconSize>32</IconSize><Filename>HI1778_Units32.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
     <Row><Atlas>HI1778_UNIT_FLAG_ATLAS</Atlas><IconSize>32</IconSize><Filename>HI1778_UnitFlags32.dds</Filename><IconsPerRow>5</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>256</IconSize><Filename>HI1778_Buildings256.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>128</IconSize><Filename>HI1778_Buildings128.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>64</IconSize><Filename>HI1778_Buildings64.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
-    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>45</IconSize><Filename>HI1778_Buildings45.dds</Filename><IconsPerRow>3</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>256</IconSize><Filename>HI1778_Buildings256.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>128</IconSize><Filename>HI1778_Buildings128.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>64</IconSize><Filename>HI1778_Buildings64.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
+    <Row><Atlas>HI1778_BUILDING_ATLAS</Atlas><IconSize>45</IconSize><Filename>HI1778_Buildings45.dds</Filename><IconsPerRow>4</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>
   </IconTextureAtlases>
   <Units>
     <Update><Where Type="UNIT_POLYNESIAN_MAORI_WARRIOR" /><Set PortraitIndex="0" IconAtlas="HI1778_UNIT_ATLAS" UnitFlagAtlas="HI1778_UNIT_FLAG_ATLAS" UnitFlagIconOffset="0" /></Update>
@@ -53,9 +53,10 @@
     <Update><Where Type="UNIT_HI1778_MAA" /><Set PortraitIndex="4" IconAtlas="HI1778_UNIT_ATLAS" UnitFlagAtlas="HI1778_UNIT_FLAG_ATLAS" UnitFlagIconOffset="4" /></Update>
   </Units>
   <Buildings>
-    <Update><Where Type="BUILDING_HI1778_PUUHONUA" /><Set PortraitIndex="0" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
-    <Update><Where Type="BUILDING_HI1778_LOKOIA" /><Set PortraitIndex="1" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
-    <Update><Where Type="BUILDING_HI1778_LOIKALO" /><Set PortraitIndex="2" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_HI1778_HEIAU" /><Set PortraitIndex="0" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_HI1778_PUUHONUA" /><Set PortraitIndex="1" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_HI1778_LOKOIA" /><Set PortraitIndex="2" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
+    <Update><Where Type="BUILDING_HI1778_LOIKALO" /><Set PortraitIndex="3" IconAtlas="HI1778_BUILDING_ATLAS" /></Update>
   </Buildings>
   <IconTextureAtlases>
     <Row><Atlas>HI1778_RELIGION_ATLAS</Atlas><IconSize>128</IconSize><Filename>HI1778_Religions128.dds</Filename><IconsPerRow>13</IconsPerRow><IconsPerColumn>1</IconsPerColumn></Row>

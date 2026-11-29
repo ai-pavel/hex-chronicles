@@ -48,6 +48,23 @@ INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, Un
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ZULU', 'UNITCLASS_SPEARMAN', 'UNIT_HI1778_POLOLU');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ETHIOPIA', 'UNITCLASS_ARCHER', 'UNIT_HI1778_MAA');
 
+-- Heiau (KONA): BUILDING_SHRINE
+CREATE TEMP TABLE tmp_b AS SELECT * FROM Buildings WHERE Type = 'BUILDING_SHRINE';
+UPDATE tmp_b SET ID = (SELECT MAX(ID) + 1 FROM Buildings), Type = 'BUILDING_HI1778_HEIAU', Description = 'TXT_KEY_BUILDING_HI1778_HEIAU', Civilopedia = 'TXT_KEY_CIV5_HI1778_HEIAU_TEXT', Strategy = 'TXT_KEY_BUILDING_HI1778_HEIAU_STRATEGY', Help = 'TXT_KEY_BUILDING_HI1778_HEIAU_HELP', Cost = Cost;
+INSERT INTO Buildings SELECT * FROM tmp_b; DROP TABLE tmp_b;
+INSERT INTO Building_Flavors (BuildingType, FlavorType, Flavor) SELECT 'BUILDING_HI1778_HEIAU', FlavorType, Flavor FROM Building_Flavors WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_YieldChanges (BuildingType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', YieldType, Yield FROM Building_YieldChanges WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_ResourceYieldChanges (BuildingType, ResourceType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', ResourceType, YieldType, Yield FROM Building_ResourceYieldChanges WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_ClassesNeededInCity (BuildingType, BuildingClassType) SELECT 'BUILDING_HI1778_HEIAU', BuildingClassType FROM Building_ClassesNeededInCity WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_LocalResourceOrs (BuildingType, ResourceType) SELECT 'BUILDING_HI1778_HEIAU', ResourceType FROM Building_LocalResourceOrs WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_DomainFreeExperiences (BuildingType, DomainType, Experience) SELECT 'BUILDING_HI1778_HEIAU', DomainType, Experience FROM Building_DomainFreeExperiences WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_YieldModifiers (BuildingType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', YieldType, Yield FROM Building_YieldModifiers WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_RiverPlotYieldChanges (BuildingType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', YieldType, Yield FROM Building_RiverPlotYieldChanges WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_SeaPlotYieldChanges (BuildingType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', YieldType, Yield FROM Building_SeaPlotYieldChanges WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_SeaResourceYieldChanges (BuildingType, YieldType, Yield) SELECT 'BUILDING_HI1778_HEIAU', YieldType, Yield FROM Building_SeaResourceYieldChanges WHERE BuildingType = 'BUILDING_SHRINE';
+INSERT INTO Building_DomainFreeExperiences (BuildingType, DomainType, Experience) VALUES ('BUILDING_HI1778_HEIAU', 'DOMAIN_LAND', 10);
+INSERT INTO Building_Flavors (BuildingType, FlavorType, Flavor) VALUES ('BUILDING_HI1778_HEIAU', 'FLAVOR_MILITARY_TRAINING', 5);
+
 -- Puuhonua (HILO): BUILDING_SHRINE
 CREATE TEMP TABLE tmp_b AS SELECT * FROM Buildings WHERE Type = 'BUILDING_SHRINE';
 UPDATE tmp_b SET ID = (SELECT MAX(ID) + 1 FROM Buildings), Type = 'BUILDING_HI1778_PUUHONUA', Description = 'TXT_KEY_BUILDING_HI1778_PUUHONUA', Civilopedia = 'TXT_KEY_CIV5_HI1778_PUUHONUA_TEXT', Strategy = 'TXT_KEY_BUILDING_HI1778_PUUHONUA_STRATEGY', Help = 'TXT_KEY_BUILDING_HI1778_PUUHONUA_HELP', Happiness = 1;
@@ -98,6 +115,7 @@ INSERT INTO Building_ResourceYieldChanges (BuildingType, ResourceType, YieldType
 
 -- replace the donors' unique buildings
 DELETE FROM Civilization_BuildingClassOverrides WHERE CivilizationType = 'CIVILIZATION_ETHIOPIA';
+INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_POLYNESIA', 'BUILDINGCLASS_SHRINE', 'BUILDING_HI1778_HEIAU');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_JAPAN', 'BUILDINGCLASS_SHRINE', 'BUILDING_HI1778_PUUHONUA');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_CARTHAGE', 'BUILDINGCLASS_LIGHTHOUSE', 'BUILDING_HI1778_LOKOIA');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_GRANARY', 'BUILDING_HI1778_LOIKALO');
