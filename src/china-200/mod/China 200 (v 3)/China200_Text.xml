@@ -174,7 +174,7 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Jiangdong" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Sun Quan, in five years your brother Sun Ce has conquered everything south of the Yangtze from Kuaiji to Yuzhang, with a few thousand of your father's old soldiers and the friendship of Zhou Yu. This spring he will be killed, and Jiangdong will pass to you at eighteen. The old officers doubt you; the great families of Wu wait to see what you are worth; the Shanyue hold the hills; and upriver at Xiakou sits Huang Zu, whose men killed your father.[NEWLINE][NEWLINE]Keep Zhang Zhao at your side for the government and Zhou Yu for the army. Hold the river: it is your wall against the north and your road to the west. Avenge Sun Jian, and in time, the whole Yangtze may be yours." />
     <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="The Yangtze Fleets" />
-    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra Spy." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] Movement for all naval units and for embarked land units." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Very well." />
@@ -256,7 +256,7 @@
     <Replace Tag="TXT_KEY_CIV_SIAM_ADJECTIVE" Text="Jing" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_SIAM_TEXT" Text="Governor Liu Biao, for ten years you have ruled Jing province from Xiangyang, and while the north tore itself apart your province has been at peace. Scholars and refugees by the tens of thousands have come down the Han river to you; your schools edit the classics; you have a hundred thousand armoured men and a great fleet on the Han and the Yangtze. Yuan Shao calls you his ally; you have sent him nothing.[NEWLINE][NEWLINE]But Changsha and the south are in revolt under Zhang Xian, the Sun of Jiangdong are at war with your general Huang Zu at Xiakou, and when the war in the north is decided, the winner will look south. Keep Jing whole, and choose your moment, if it comes." />
     <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES_SHORT" Text="Refuge of the Scholars" />
-    <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES" Text="[ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly City-States increased by 50%." />
+    <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES" Text="[ICON_CULTURE] Culture from friendly City-States increased by 50%." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_3" Text="Very well." />
@@ -801,6 +801,10 @@
     <Replace Tag="TXT_KEY_BUILDING_C200_COURT_HELP" Text="The court of Emperor Xian at Xu. +4 [ICON_CULTURE] Culture, +4 [ICON_GOLD] Gold, +5 [ICON_STRENGTH] City Defense Strength, +50 Hit Points and +25% Great General points. It cannot be built: it passes to whoever takes Xu, and the events that act in the Emperor's name (the Chancellorship, the Duke and King of Wei, the abdication) go to its holder. It ends with the Han in 220." />
     <Replace Tag="TXT_KEY_BUILDING_C200_COURT_STRATEGY" Text="Whoever holds Xu holds the Emperor, and with him the right to give orders in his name. Defend Xu, or take it." />
     <Replace Tag="TXT_KEY_CIV5_C200_COURT_TEXT" Text="In 196 Cao Cao brought Emperor Xian, the last emperor of the Han, from the ruins of Luoyang to Xu in Yingchuan, which became the capital of the empire. 'Holding the Son of Heaven to command the feudal lords' gave Cao Cao the authority of the throne: titles, appointments and campaigns were made in the Emperor's name. The court stayed at Xu until the emperor abdicated in favour of Cao Pi in the 10th month of 220." />
+    <Replace Tag="TXT_KEY_IMPROVEMENT_TERRACE_FARM" Text="Terraced Fields of Shu" />
+    <Replace Tag="TXT_KEY_BUILD_TERRACE_FARM" Text="Construct [LINK=IMPROVEMENT_TERRACE_FARM]Terraced Fields of Shu[\LINK]" />
+    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP" Text="The Terraced Fields of Shu can only be built on hills and need no fresh water. +1 [ICON_FOOD] Food, and +1 [ICON_FOOD] Food for each adjacent mountain." />
+    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT" Text="The Sichuan basin is a floor of rich plain ringed by low red hills, and the hills were farmed as well as the plain. Their slopes were cut into level fields held up by banks of earth and stone, watered from ponds and springs and climbing in steps up the valley sides. Pottery models of fields and ponds from the Eastern Han tombs of Sichuan and Hanzhong show the care given to water and land in Shu; the word titian, ladder fields, was first written down only under the Song, a thousand years later." />
   </Language_en_US>
   <Language_RU_RU>
     <Replace Tag="TXT_KEY_LEADER_WU_ZETIAN" Text="Цао Цао" />
@@ -975,7 +979,7 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Цзяндунский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Сунь Цюань, за пять лет ваш брат Сунь Цэ завоевал всё к югу от Янцзы от Гуйцзи до Юйчжана, с несколькими тысячами старых воинов вашего отца и дружбой Чжоу Юя. Этой весной он будет убит, и Цзяндун перейдёт к вам в восемнадцать лет. Старые командиры сомневаются в вас, знатные семьи У выжидают, шаньюэ держат горы, а вверх по реке, в Сякоу, сидит Хуан Цзу, чьи люди убили вашего отца.[NEWLINE][NEWLINE]Держите при себе Чжан Чжао для правления и Чжоу Юя для войска. Держите реку: она ваша стена против севера и ваша дорога на запад. Отомстите за Сунь Цзяня, и со временем вся Янцзы может стать вашей." />
     <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="Флоты Янцзы" />
-    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] к передвижению всех морских отрядов. Дополнительный шпион." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] к передвижению всех морских отрядов и погружённых на корабли сухопутных отрядов." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Хорошо." />
@@ -1057,7 +1061,7 @@
     <Replace Tag="TXT_KEY_CIV_SIAM_ADJECTIVE" Text="Цзинский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_SIAM_TEXT" Text="Правитель Лю Бяо, десять лет вы правите провинцией Цзин из Сянъяна, и пока север терзал сам себя, в вашей провинции был мир. Учёные и беженцы десятками тысяч спускались к вам по реке Хань; ваши школы правят каноны; у вас сто тысяч воинов в доспехах и большой флот на Хань и Янцзы. Юань Шао называет вас союзником; вы не послали ему ничего.[NEWLINE][NEWLINE]Но Чанша и юг восстали во главе с Чжан Сянем, Сунь из Цзяндуна воюют с вашим полководцем Хуан Цзу в Сякоу, а когда война на севере решится, победитель посмотрит на юг. Сохраните Цзин целым и выберите свой час, если он придёт." />
     <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES_SHORT" Text="Прибежище учёных" />
-    <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES" Text="[ICON_FOOD] Пища, [ICON_CULTURE] культура и [ICON_PEACE] вера от дружественных городов-государств увеличены на 50%." />
+    <Replace Tag="TXT_KEY_TRAIT_CITY_STATE_BONUSES" Text="[ICON_CULTURE] Культура от дружественных городов-государств увеличена на 50%." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_RAMKHAMHAENG_AGREE_SHORT_3" Text="Хорошо." />
@@ -1602,5 +1606,9 @@
     <Replace Tag="TXT_KEY_BUILDING_C200_COURT_HELP" Text="Двор императора Сянь-ди в Сюе. +4 [ICON_CULTURE] культуры, +4 [ICON_GOLD] золота, +5 [ICON_STRENGTH] к защите города, +50 к прочности и +25% к очкам великих полководцев. Его нельзя построить: он переходит к тому, кто возьмёт Сюй, и события, совершаемые от имени императора (канцлерство, титулы гуна и вана Вэй, отречение), достаются его держателю. Двор кончается вместе с Хань в 220 году." />
     <Replace Tag="TXT_KEY_BUILDING_C200_COURT_STRATEGY" Text="Кто держит Сюй, тот держит императора, а с ним и право приказывать от его имени. Защищайте Сюй или возьмите его." />
     <Replace Tag="TXT_KEY_CIV5_C200_COURT_TEXT" Text="В 196 году Цао Цао перевёз Сянь-ди, последнего императора Хань, из руин Лояна в Сюй в Инчуани, который стал столицей империи. «Держать Сына Неба, чтобы повелевать князьями», давало Цао Цао власть престола: титулы, назначения и походы совершались от имени императора. Двор оставался в Сюе, пока в десятом месяце 220 года император не отрёкся в пользу Цао Пэя." />
+    <Replace Tag="TXT_KEY_IMPROVEMENT_TERRACE_FARM" Text="Террасные поля Шу" />
+    <Replace Tag="TXT_KEY_BUILD_TERRACE_FARM" Text="Построить [LINK=IMPROVEMENT_TERRACE_FARM]террасные поля Шу[\LINK]" />
+    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP" Text="Террасные поля Шу строятся только на холмах, и им не нужна пресная вода. +1 [ICON_FOOD] пищи и ещё +1 [ICON_FOOD] пищи за каждую соседнюю гору." />
+    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT" Text="Сычуаньская котловина это богатая равнина в кольце невысоких красных холмов, и возделывали не только равнину, но и холмы. Их склоны срезали в ровные поля, подпёртые валами из земли и камня; их поливали из прудов и родников, и они ступенями поднимались по склонам долин. Глиняные модели полей и прудов из восточноханьских гробниц Сычуани и Ханьчжуна показывают, как заботились о воде и земле в Шу; слово «титянь», поля-лестницы, впервые записано только при Сун, тысячу лет спустя." />
   </Language_RU_RU>
 </GameData>

@@ -5,7 +5,7 @@ rules)."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from ru import RU, RU_EXTRA, RU_UNIQUES, RU_CS
+from ru import RU, RU_EXTRA, RU_UNIQUES, RU_CS, RU_TERRACE
 import uniques
 from events_text import EVENTS
 sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import scenario_rules  # noqa: E402
@@ -51,7 +51,7 @@ F['YUAN'] = dict(prefix='TXT_KEY_LEADER_ALEXANDER_', leader_key='TXT_KEY_LEADER_
     })
 F['SUN'] = dict(prefix='TXT_KEY_LEADER_ELIZABETH_', leader_key='TXT_KEY_LEADER_ELIZABETH', civ='ENGLAND', trait_key='TXT_KEY_TRAIT_OCEAN_MOVEMENT',
     leader='Sun Quan', civ_long='Jiangdong (Sun Quan)', civ_short='Jiangdong', adj='Jiangdong', trait_short='The Yangtze Fleets',
-    trait='+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra Spy.',
+    trait='+2 [ICON_MOVES] Movement for all naval units and for embarked land units.',
     dawn="Sun Quan, in five years your brother Sun Ce has conquered everything south of the Yangtze from Kuaiji to Yuzhang, with a few thousand of your father's old soldiers and the friendship of Zhou Yu. This spring he will be killed, and Jiangdong will pass to you at eighteen. The old officers doubt you; the great families of Wu wait to see what you are worth; the Shanyue hold the hills; and upriver at Xiakou sits Huang Zu, whose men killed your father." + NL + "Keep Zhang Zhao at your side for the government and Zhou Yu for the army. Hold the river: it is your wall against the north and your road to the west. Avenge Sun Jian, and in time, the whole Yangtze may be yours.",
     pedia="Sun Quan (182-252) was the second son of Sun Jian, who was killed fighting Liu Biao's general Huang Zu in 191. He inherited Jiangdong from his brother Sun Ce in 200. With Liu Bei he defeated Cao Cao at Red Cliffs in 208; in 219 he took Jing from Liu Bei's general Guan Yu, and in 222 his general Lu Xun destroyed Liu Bei's army at Yiling." + NL + "He was King of Wu under Wei from 221 and proclaimed himself emperor in 229, the third of the three. He reigned for more than fifty years, the longest of any ruler of the period, but his last years were darkened by a bitter quarrel over the succession.",
     lines={
@@ -65,7 +65,7 @@ F['SUN'] = dict(prefix='TXT_KEY_LEADER_ELIZABETH_', leader_key='TXT_KEY_LEADER_E
     })
 F['LIUBIAO'] = dict(prefix='TXT_KEY_LEADER_RAMKHAMHAENG_', leader_key='TXT_KEY_LEADER_RAMKHAMHAENG', civ='SIAM', trait_key='TXT_KEY_TRAIT_CITY_STATE_BONUSES',
     leader='Liu Biao', civ_long='Jing (Liu Biao)', civ_short='Jing', adj='Jing', trait_short='Refuge of the Scholars',
-    trait='[ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly City-States increased by 50%.',
+    trait='[ICON_CULTURE] Culture from friendly City-States increased by 50%.',
     dawn="Governor Liu Biao, for ten years you have ruled Jing province from Xiangyang, and while the north tore itself apart your province has been at peace. Scholars and refugees by the tens of thousands have come down the Han river to you; your schools edit the classics; you have a hundred thousand armoured men and a great fleet on the Han and the Yangtze. Yuan Shao calls you his ally; you have sent him nothing." + NL + "But Changsha and the south are in revolt under Zhang Xian, the Sun of Jiangdong are at war with your general Huang Zu at Xiakou, and when the war in the north is decided, the winner will look south. Keep Jing whole, and choose your moment, if it comes.",
     pedia="Liu Biao (142-208), a member of the imperial clan and one of the 'Eight Gentlemen' of the scholarly opposition to the eunuchs, was appointed Inspector of Jing province in 190. He made Xiangyang his capital, defeated Sun Jian in 191, and for eighteen years kept Jing out of the wars of the north." + NL + "His court drew the scholars of the empire, among them Song Zhong, Wang Can and the young Zhuge Liang. He gave refuge to Liu Bei in 201 but never moved against Cao Cao. He died in 208 as Cao Cao marched south; his son Liu Cong surrendered Jing without a fight.",
     lines={
@@ -155,6 +155,10 @@ def emit(lang, FF, EXTRA, CSN):
         t = ('UNIT' if u in uniques.UNITS else 'BUILDING') + '_C200_' + u['key']
         name, help_, strategy, pedia = (u['name'], u['help'], u['strategy'], u['pedia']) if lang == 'en' else RU_UNIQUES[u['key']]
         rep(f'TXT_KEY_{t}', name); rep(f'TXT_KEY_{t}_HELP', help_); rep(f'TXT_KEY_{t}_STRATEGY', strategy); rep(f'TXT_KEY_CIV5_C200_{u["key"]}_TEXT', pedia)
+    # the Inca Terrace Farm stays with Yi as the Terraced Fields of Shu
+    terrace = uniques.TERRACE if lang == 'en' else RU_TERRACE
+    rep('TXT_KEY_IMPROVEMENT_TERRACE_FARM', terrace['name']); rep('TXT_KEY_BUILD_TERRACE_FARM', terrace['build'])
+    for key, text in terrace['texts'].items(): rep(key, text)
     return rows
 if __name__ == '__main__':
     rows_en = emit('en', F, EXTRA_EN, CS); rows_ru = emit('ru', RU, RU_EXTRA, RU_CS)

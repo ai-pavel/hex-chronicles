@@ -9,7 +9,7 @@
     <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Paraguayan" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Marshal Lopez, today, 13 December 1864, Paraguay declares war on the Empire of Brazil. The Brazilian army has entered the Banda Oriental to overthrow the Blanco government, Paraguays only friend on the Plata, and you warned Rio in August that you would not stand by. Your army is the largest in South America: thirty thousand men trained at Cerro Leon since March, the fortress of Humaita closing the river, a railway, an arsenal and a shipyard at Asuncion, steamers on the Paraguay.[NEWLINE][NEWLINE]Strike first. Colonel Barrios sails tomorrow for Mato Grosso, and Resquins horse rides for Dourados and Miranda. Then march south to the aid of Montevideo, across Corrientes if Mitre allows it and if he does not. Brazil has ten times your people and a fleet you cannot match; your soldiers will never surrender." />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="The Nation in Arms" />
-    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight as though they were at full strength even when damaged. +1 [ICON_CULTURE] Culture from each Fishing Boat and +2 [ICON_CULTURE] Culture from each Atoll." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight as though they were at full strength even when damaged. Infantry units move at double speed through Forest and Jungle (the Woodsman promotion)." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_3" Text="Very well." />
@@ -89,7 +89,7 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Brazilian" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Your Majesty, the Empire has sent its army into the Banda Oriental to protect the Brazilians of the Uruguayan frontier, and Admiral Tamandares squadron holds the Uruguay river and the Plata. Floress Colorados are our allies; Paysandu is under siege. And now the dictator of Paraguay has seized one of our steamers with the new governor of Mato Grosso aboard and declared war on the Empire.[NEWLINE][NEWLINE]Mato Grosso is all but undefended, and a months journey from Rio. Win the war in Uruguay quickly, raise the volunteers of the nation, bring the navy up the rivers to Humaita and Asuncion, and make allies of the Argentines. Brazil is large and slow to move; once it moves, it does not stop." />
     <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="Imperial Navy" />
-    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] Movement for all naval units. Receives 1 extra Spy." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] Movement for all naval units and for embarked land units." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Very well." />
@@ -245,7 +245,7 @@
     <Replace Tag="TXT_KEY_CIV_MONGOL_ADJECTIVE" Text="Colorado" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT" Text="General Flores, twenty months after you landed at Rincon de las Gallinas with a handful of men, the Cruzada Libertadora holds the north and the interior of the Banda Oriental. Salto has surrendered, Melo is yours, and with the Brazilian army and squadron at your side you are besieging Paysandu, where Leandro Gomezs garrison refuses to yield.[NEWLINE][NEWLINE]Take Paysandu, then march on Montevideo and drive the Blanco government out. Brazil is your ally, Argentina your friend; Paraguay has declared itself the Blancos protector. Win the Banda Oriental, and you may have to repay your allies in Paraguay." />
     <Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT" Text="The Cruzada Libertadora" />
-    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="Combat bonus (+30%) when fighting City-State units or attacking a City-State itself. All mounted units have +1 [ICON_MOVES] Movement." />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="All mounted units have +1 [ICON_MOVES] Movement and the Shock I promotion (+15% [ICON_STRENGTH] Combat Strength in open terrain)." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_3" Text="Very well." />
@@ -551,7 +551,7 @@
     <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Парагвайский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Маршал Лопес, сегодня, 13 декабря 1864 года, Парагвай объявляет войну Бразильской империи. Бразильская армия вошла в Восточную полосу, чтобы свергнуть правительство бланкос, единственного друга Парагвая на Ла-Плате, а вы ещё в августе предупредили Рио, что не останетесь в стороне. Ваша армия крупнейшая в Южной Америке: тридцать тысяч человек, обученных в Серро-Леоне с марта, крепость Умаита, запирающая реку, железная дорога, арсенал и верфь в Асунсьоне, пароходы на Парагвае.[NEWLINE][NEWLINE]Бейте первым. Завтра полковник Барриос отплывает в Мату-Гросу, а конница Рескина идёт на Дорадус и Миранду. Затем двигайтесь на юг на помощь Монтевидео, через Корриентес, разрешит это Митре или нет. У Бразилии в десять раз больше людей и флот, с которым вам не сравниться; ваши солдаты никогда не сдадутся." />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="Нация под ружьём" />
-    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Раненые отряды сражаются так, будто полностью здоровы. +1 [ICON_CULTURE] культуры от каждой рыболовецкой лодки и +2 [ICON_CULTURE] от каждого атолла." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Раненые отряды сражаются так, будто полностью здоровы. Пехота передвигается по лесу и джунглям вдвое быстрее." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_ODA_AGREE_SHORT_3" Text="Хорошо." />
@@ -631,7 +631,7 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Бразильский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ENGLAND_TEXT" Text="Ваше величество, Империя ввела армию в Восточную полосу, чтобы защитить бразильцев уругвайского пограничья, а эскадра адмирала Тамандаре держит реку Уругвай и Ла-Плату. Колорадос Флореса наши союзники; Пайсанду в осаде. И вот диктатор Парагвая захватил наш пароход с новым губернатором Мату-Гросу на борту и объявил Империи войну.[NEWLINE][NEWLINE]Мату-Гросу почти беззащитна и лежит в месяце пути от Рио. Быстро закончите войну в Уругвае, поднимите добровольцев нации, проведите флот вверх по рекам к Умаите и Асунсьону и сделайте аргентинцев союзниками. Бразилия велика и медленно поднимается; поднявшись, она не останавливается." />
     <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT_SHORT" Text="Императорский флот" />
-    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] к передвижению всех морских отрядов. Один дополнительный шпион." />
+    <Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT" Text="+2 [ICON_MOVES] к передвижению всех морских отрядов и погружённых на корабли сухопутных отрядов." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH_AGREE_SHORT_3" Text="Хорошо." />
@@ -787,7 +787,7 @@
     <Replace Tag="TXT_KEY_CIV_MONGOL_ADJECTIVE" Text="Колорадский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_MONGOLIA_TEXT" Text="Генерал Флорес, через двадцать месяцев после того, как вы с горсткой людей высадились у Ринкон-де-лас-Гальинас, Освободительный крестовый поход держит север и центр Восточной полосы. Сальто сдался, Мело ваш, и вместе с бразильской армией и эскадрой вы осаждаете Пайсанду, где гарнизон Леандро Гомеса отказывается сдаться.[NEWLINE][NEWLINE]Возьмите Пайсанду, затем идите на Монтевидео и выгоните правительство бланкос. Бразилия ваш союзник, Аргентина ваш друг; Парагвай объявил себя защитником бланкос. Выиграйте Восточную полосу, и, возможно, долг союзникам придётся платить в Парагвае." />
     <Replace Tag="TXT_KEY_TRAIT_TERROR_SHORT" Text="Освободительный крестовый поход" />
-    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="Бонус к боевой силе (+30%) в бою с отрядами городов-государств и при атаке города-государства. Все конные отряды получают +1 [ICON_MOVES] к передвижению." />
+    <Replace Tag="TXT_KEY_TRAIT_TERROR" Text="Все конные отряды получают +1 [ICON_MOVES] к передвижению и повышение «Натиск I» (+15% [ICON_STRENGTH] к боевой силе на открытой местности)." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_GENGHIS_AGREE_SHORT_3" Text="Хорошо." />

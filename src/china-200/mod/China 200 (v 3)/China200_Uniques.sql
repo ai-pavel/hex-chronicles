@@ -251,6 +251,18 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_MONGOL', 'BUILDINGCLASS_STABLE', 'BUILDING_C200_PASTURE');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_MONUMENT', 'BUILDING_C200_YISHE');
 
+-- Jiangdong (England): no spies in the Classical era; the +2 movement for ships and embarked land units is the ability.
+UPDATE Traits SET ExtraSpies = 0 WHERE Type = 'TRAIT_OCEAN_MOVEMENT';
+-- AI personalities: Cao Cao, the aggressor of 200, plays for war (stock Wu Zetian: offence 5, training 4, war 4); Sun Quan campaigned
+-- against Huang Zu (offence 3); Liu Zhang was a passive ruler behind his passes (offence 6, defence 5, war 5).
+UPDATE Leader_Flavors SET Flavor = 8 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND FlavorType = 'FLAVOR_MILITARY_TRAINING';
+UPDATE Leader_MajorCivApproachBiases SET Bias = 6 WHERE LeaderType = 'LEADER_WU_ZETIAN' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_ELIZABETH' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 4 WHERE LeaderType = 'LEADER_PACHACUTI' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_PACHACUTI' AND FlavorType = 'FLAVOR_DEFENSE';
+UPDATE Leader_MajorCivApproachBiases SET Bias = 3 WHERE LeaderType = 'LEADER_PACHACUTI' AND MajorCivApproachType = 'MAJOR_CIV_APPROACH_WAR';
+
 -- scenario rules (tools/scenario_rules.py): no Settlers or Archaeologists, no Great Scientists or free techs
 DELETE FROM Civilization_UnitClassOverrides WHERE UnitClassType IN ('UNITCLASS_SETTLER', 'UNITCLASS_ARCHAEOLOGIST');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) SELECT Type, 'UNITCLASS_SETTLER', NULL FROM Civilizations;

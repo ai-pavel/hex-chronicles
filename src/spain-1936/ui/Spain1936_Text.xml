@@ -93,7 +93,7 @@
     <Replace Tag="TXT_KEY_CIV_ZULU_ADJECTIVE" Text="Nationalist" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ZULU_TEXT" Text="General Franco, the rising has half failed. You command the Army of Africa, the only battle-hardened troops in Spain, but they are in Morocco, and the Republican fleet holds the Strait. In Seville, Cadiz and Cordoba a few thousand soldiers hold Andalusia for you; Mola holds the north, and between your two armies lies the whole of Republican Extremadura and New Castile.[NEWLINE][NEWLINE]Bring the Army of Africa across by air and by sea, march north to join Mola, relieve the Alcazar of Toledo and take Madrid before the Republic can build an army. Germany and Italy are willing to help; make sure the help comes to you." />
     <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT" Text="Army of Africa" />
-    <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS" Text="Melee units cost 50% less maintenance. All units require 25% less experience to earn their next promotion. The Legion and the Regulares are the veterans of the Rif." />
+    <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS" Text="Infantry and anti-aircraft units cost 50% less maintenance. All units require 25% less experience to earn their next promotion. The Legion and the Regulares are the veterans of the Rif." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_3" Text="Very well." />
@@ -253,7 +253,7 @@
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_ADJECTIVE" Text="Catalan" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="President Companys, in Barcelona the rising was crushed in two days by the Assault Guards, the Guardia Civil and the workers of the CNT, and General Goded is a prisoner. The Generalitat governs; the Central Committee of Antifascist Militias rules the streets, and the columns are already on the road to Zaragoza and Huesca.[NEWLINE][NEWLINE]Turn the factories of Barcelona into a war industry, take back Mallorca if you can, and hold Catalonia together between the government in Madrid, the anarchist committees and the Aragon front. Catalonias autonomy has never been so complete, nor so fragile." />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="Visca Catalunya" />
-    <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Units receive a combat bonus when fighting within their own territory. Founded cities start with additional territory." />
+    <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Land units receive +15% [ICON_STRENGTH] Combat Strength when fighting within their own territory. Infantry and anti-aircraft units receive the Drill I promotion (+15% [ICON_STRENGTH] Combat Strength in rough terrain)." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_3" Text="Very well." />
@@ -481,7 +481,7 @@
     <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="French" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_FRANCE_TEXT" Text="Prime Minister Blum, your Popular Front government is seven weeks old. The Spanish Republic, a Popular Front like yours, has asked Paris for aircraft and guns, and you were inclined to send them; but the Radicals in your own cabinet, the right-wing press and the British government warn that intervention could split France and spread the war to Europe.[NEWLINE][NEWLINE]Keep France out of the war. Your border at Perpignan and Hendaye, and your ports in Algeria, are the gates through which arms, volunteers and refugees will pass, or not. Trade with whom you will; nobody can make you fight." />
     <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT" Text="Non-Intervention" />
-    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="Museum and World Wonder theming bonuses are doubled in the capital. France stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="France stays out of the Spanish war: nobody can declare war on it and it declares war on nobody, but it trades and signs open borders with every side." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_3" Text="Very well." />
@@ -943,7 +943,7 @@
     <Replace Tag="TXT_KEY_CIV_ZULU_ADJECTIVE" Text="Националистический" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ZULU_TEXT" Text="Генерал Франко, мятеж удался наполовину. Вы командуете Африканской армией, единственными закалёнными в боях войсками Испании, но они в Марокко, а пролив держит республиканский флот. В Севилье, Кадисе и Кордове несколько тысяч солдат удерживают для вас Андалусию; Мола держит север, а между вашими армиями вся республиканская Эстремадура и Новая Кастилия.[NEWLINE][NEWLINE]Переправьте Африканскую армию по воздуху и по морю, идите на север на соединение с Молой, деблокируйте Алькасар в Толедо и возьмите Мадрид, пока у Республики нет армии. Германия и Италия готовы помочь; позаботьтесь, чтобы помощь шла к вам." />
     <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS_SHORT" Text="Африканская армия" />
-    <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS" Text="Содержание юнитов ближнего боя дешевле на 50%. Всем юнитам нужно на 25% меньше опыта для следующего повышения. Легион и регуларес ветераны Рифа." />
+    <Replace Tag="TXT_KEY_TRAIT_BUFFALO_HORNS" Text="Содержание пехоты и зенитных юнитов дешевле на 50%. Всем юнитам нужно на 25% меньше опыта для следующего повышения. Легион и регуларес ветераны Рифа." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_SHAKA_AGREE_SHORT_3" Text="Хорошо." />
@@ -1103,7 +1103,7 @@
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_ADJECTIVE" Text="Каталонский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_SHOSHONE_TEXT" Text="Президент Компанис, в Барселоне мятеж подавили за два дня штурмовая гвардия, гражданская гвардия и рабочие CNT, и генерал Годед в плену. Женералитат правит; улицами правит Центральный комитет антифашистских милиций, а колонны уже на дороге к Сарагосе и Уэске.[NEWLINE][NEWLINE]Превратите фабрики Барселоны в военную промышленность, верните Мальорку, если сможете, и удержите Каталонию единой между правительством в Мадриде, анархистскими комитетами и Арагонским фронтом. Никогда ещё автономия Каталонии не была такой полной и такой хрупкой." />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="Visca Catalunya" />
-    <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Юниты получают бонус к силе, сражаясь на своей территории. Основанные города сразу получают дополнительную территорию." />
+    <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Сухопутные юниты получают +15% [ICON_STRENGTH] к силе, сражаясь на своей территории. Пехота и зенитные юниты получают повышение «Муштра I» (+15% [ICON_STRENGTH] к силе на пересечённой местности)." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_3" Text="Хорошо." />
@@ -1331,7 +1331,7 @@
     <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Французский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_FRANCE_TEXT" Text="Господин премьер-министр, вашему правительству Народного фронта семь недель. Испанская Республика, такой же Народный фронт, просит у Парижа самолёты и орудия, и вы склонялись их дать; но радикалы в вашем же кабинете, правая печать и британское правительство предупреждают, что вмешательство расколет Францию и разнесёт войну по Европе.[NEWLINE][NEWLINE]Удержите Францию вне войны. Ваша граница у Перпиньяна и Андая и ваши порты в Алжире станут воротами, через которые пойдут или не пойдут оружие, добровольцы и беженцы. Торгуйте с кем хотите; заставить вас воевать никто не может." />
     <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE_SHORT" Text="Невмешательство" />
-    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="Бонусы тематических коллекций музеев и мировых чудес в столице удваиваются. Франция остаётся вне испанской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
+    <Replace Tag="TXT_KEY_TRAIT_ENHANCED_CULTURE" Text="Франция остаётся вне испанской войны: никто не может объявить ей войну, и она не объявляет войны никому, но торгует и открывает границы со всеми сторонами." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON_AGREE_SHORT_3" Text="Хорошо." />

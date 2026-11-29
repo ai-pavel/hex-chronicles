@@ -14,15 +14,23 @@ the war ends by conquest.
 
 | Side | Donor civ | Why | Capital | At start |
 |---|---|---|---|---|
-| Paraguay (Francisco Solano Lopez) | Japan | units fight at full strength when damaged: an army that never surrendered | Asuncion | the republic between the Paraguay and the Parana, Humaita, Fuerte Olimpo and Villa Occidental on the Chaco bank, the Trinchera de San Jose; the army trained at Cerro Leon, Barrios's river column before Coimbra, Resquin's horse at Concepcion, the river steamers |
-| Empire of Brazil (Pedro II) | England | +2 movement for naval units: the only real navy of the Plata | Porto Alegre | Rio Grande do Sul, Parana, Santa Catarina and the posts of southern Mato Grosso; the Army of the South and Tamandare's squadron in Uruguay and on the Plata |
+| Paraguay (Francisco Solano Lopez) | Japan | units fight at full strength when damaged, infantry moves double in forest and jungle: an army that never surrendered | Asuncion | the republic between the Paraguay and the Parana, Humaita, Fuerte Olimpo and Villa Occidental on the Chaco bank, the Trinchera de San Jose; the army trained at Cerro Leon, Barrios's river column before Coimbra, Resquin's horse at Concepcion, the river steamers |
+| Empire of Brazil (Pedro II) | England | +2 movement for ships and embarked armies: the only real navy of the Plata | Porto Alegre | Rio Grande do Sul, Parana, Santa Catarina and the posts of southern Mato Grosso; the Army of the South and Tamandare's squadron in Uruguay and on the Plata |
 | Argentina (Bartolome Mitre) | Morocco | gold from trade routes: the customs of Buenos Aires | Buenos Aires | Buenos Aires, Santa Fe, Entre Rios and Corrientes; a small army and two steamers; neutral |
-| Colorados (Venancio Flores) | Mongolia | +1 movement for mounted units: the horsemen of the Cruzada Libertadora | Salto | the north and the interior of the Banda Oriental; Flores's army besieging Paysandu |
+| Colorados (Venancio Flores) | Mongolia | +1 movement and Shock I for mounted units: the horsemen of the Cruzada Libertadora | Salto | the north and the interior of the Banda Oriental; Flores's army besieging Paysandu |
 | Blancos (Atanasio Aguirre) | Ethiopia | +20% against sides with more cities: a small government against an empire | Montevideo | Montevideo, the south and the towns of the Uruguay river; Leandro Gomez's garrison in Paysandu, Saa's and Munoz's horsemen |
 
 Brazil could have used the Brazil civilization, but its Carnival trait (tourism and Great Artists in Golden Ages) does nothing in a war
 scenario; England's naval movement is what decided the war on the rivers. Entre Rios and Urquiza are part of Argentina; their unreliability
 comes only through the Basualdo and Toledo events. There is no Bolivia and no city-state.
+
+The abilities are the donors' own, with the parts that would do nothing here replaced (`RULES` in `text/uniques.py`): Japan's culture
+from atolls and fishing boats (no atolls on the map, no sea resource in Paraguay) gives way to the Woodsman promotion for gun units, double
+movement in the forests and jungles of the Chaco, the Neembucu and the Cordillera; the Mongol bonus against city-states (there are none)
+gives way to Shock I for the Colorado horsemen, who held the open campo; England loses its extra spy, and Brazil's text names the +2
+movement for embarked land units, which matters on rivers crossed by embarking. Morocco's Kasbah belongs to the barbarians, who build
+nothing (it could never be built here, but its icon was on Argentina's load screen). Pedro II (Elizabeth) gets offence 6 (stock 3) and
+military training 6 (5): Brazil carried the land war to Humaita.
 
 Unique units and buildings (`text/uniques.py`, cloned from the stock rows by `ui/Paraguay1864_Uniques.sql`; the donors' own uniques are
 unhooked, and the event units stay the stock types the events name):

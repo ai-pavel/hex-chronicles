@@ -18,8 +18,8 @@ Guandu to 280; no event ends a side: the map decides who falls.
 |---|---|---|---|---|
 | Han Court (Cao Cao) | China | Great Generals 50% faster and stronger: Cao Cao wrote the oldest surviving commentary on Sunzi | Xu | Xu with Emperor Xian, the Central Plain, Yan, Xu and Yu provinces, Huainan, Nanyang, Luoyang and Guanzhong; Cao Cao's army at Guandu, Zhong Yao at Chang'an, Zhang Xiu at Wan, Zang Ba in Langya |
 | Hebei (Yuan Shao) | Greece | city-state influence lasts: four generations of the Three Excellencies and their clients, the Wuhuan chiefs he named | Ye | the four northern provinces, Ji, Qing (Yuan Tan), You (Yuan Xi) and Bing (Gao Gan); the main army at Liyang on the north bank of the Yellow River |
-| Jiangdong (Sun Quan) | England | +2 movement for ships: the Yangtze fleets | Wu | Wu, Kuaiji, Danyang, Yuzhang and Lujiang; the fleet at Chaisang; Sun Ce, who dies on the first turn, at Dantu |
-| Jing (Liu Biao) | Siam | more from friendly city-states: the refuge of the north's scholars | Xiangyang | Jing province, the Han and the middle Yangtze, Huang Zu's fleet at Xiakou, the army besieging rebel Changsha |
+| Jiangdong (Sun Quan) | England | +2 movement for ships and embarked armies: the Yangtze fleets | Wu | Wu, Kuaiji, Danyang, Yuzhang and Lujiang; the fleet at Chaisang; Sun Ce, who dies on the first turn, at Dantu |
+| Jing (Liu Biao) | Siam | +50% culture from friendly city-states: the refuge of the north's scholars | Xiangyang | Jing province, the Han and the middle Yangtze, Huang Zu's fleet at Xiakou, the army besieging rebel Changsha |
 | Yi (Liu Zhang) | Inca | hills cost nothing to enter: the basin ringed by mountains and its plank roads | Chengdu | the Sichuan basin and the Three Gorges |
 | Xiliang (Ma Teng) | Mongolia | +1 movement for mounted units: the Liang cavalry and their Qiang allies | Mei | western Guanzhong, Jicheng (Hanyang), Anding and Wudu |
 | Hanzhong (Zhang Lu) | Ethiopia | +20% against sides with more cities: a mountain valley state | Nanzheng | the Hanzhong valley with Xicheng and Shangyong, Yangping Pass |
@@ -34,6 +34,14 @@ war at Tong Pass; the Xiongnu lean to Yuan Shao. Barbarians: the Shanyue of Dany
 Taihang, the Xianbei beyond Dai and Yanmen, the Wuling Man, the Yi of Zhuti south of Bodao, the Di and Qiang of Wudu and Longxi, the Yellow
 Turbans of Runan and Qing, and Zhang Xian's rebels at Changsha; the Nanzhong rising of 223 appears as rebels by Bodao.
 
+The abilities are the donors' own, with their dead parts out of the texts and the database (`RULES` in `text/uniques.py`): England loses
+its extra spy (no spies in the Classical era), and Jiangdong's text names the +2 movement for embarked land units, which matters on a
+Yangtze crossed by embarking; Siam's +50% covers food, culture and faith from friendly city-states, but with no maritime or religious
+city-state only Song Jian's culture can arrive, so the text says culture. The AI personalities are the donor leaders', with three changes:
+Cao Cao (Wu Zetian) gets offence 8 (stock 5), military training 7 (4) and war bias 6 (4), the aggressor of 200; Sun Quan (Elizabeth)
+offence 6 (3), for the campaigns against Huang Zu; Liu Zhang (Pachacuti) offence 4 (6), defence 7 (5) and war bias 3 (5), a passive
+ruler behind his passes.
+
 Unique units and buildings (`text/uniques.py`, cloned from the stock rows by `ui/China200_Uniques.sql`; the donors' own uniques, the
 Mongol Khan among them, are unhooked; the event units stay the stock types the events name):
 
@@ -46,6 +54,11 @@ Mongol Khan among them, are unhooked; the event units stay the stock types the e
 | Yi | Dongzhou Soldiers (Swordsman, 60 production) | Dujiangyan Channels (Water Mill, +3 food) |
 | Xiliang | Xiliang Cavalry (Horseman, 15 strength, 90 production) | Horse Pasture (Stable, 80 production, no maintenance) |
 | Hanzhong | Ghost Soldiers (Spearman, Drill I, 50 production) | Charity Lodge (Monument, +1 food, no maintenance) |
+
+Of the donors' unique improvements only the Inca Terrace Farm can be built (Construction is known), and it stays with Yi as the
+**Terraced Fields of Shu**: the banked fields of the red hills around the Sichuan basin, with their own name, help and civilopedia text in
+English and Russian (`TERRACE` in `text/uniques.py`). It keeps the stock rules (hills only, no fresh water needed, +1 food and +1 more for
+each adjacent mountain) and the stock stepped-terrace model.
 
 **The Imperial Court** stands in Xu: +4 culture, +4 gold, +5 defence, +50 hit points and +25% Great General points. Nobody can build it; it
 passes to whoever takes Xu, and the events done in the Emperor's name go to its holder: the Chancellorship of 208 (a free policy), the Duke of

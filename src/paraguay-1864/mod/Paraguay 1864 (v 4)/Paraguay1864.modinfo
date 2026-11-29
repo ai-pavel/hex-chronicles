@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="3">
+<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="4">
   <Properties>
     <Name>Paraguay 1864</Name>
     <Teaser>The War of the Triple Alliance from 13 December 1864: Paraguay and the Blancos against the Empire of Brazil, Argentina and Flores's Colorados on a 64x113 map from Corumba to Buenos Aires, with navigable rivers.</Teaser>
@@ -33,8 +33,8 @@
     <File md5="BAA1899A14020F7D2ACE48215C0DF013" import="0">Paraguay1864_Production.xml</File>
     <File md5="CD1028EF54633038AF55507A55F05675" import="0">Paraguay1864_Events.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Paraguay1864_Events.xml</File>
-    <File md5="209F8FDAFC2735562FB884399C1C5144" import="0">Paraguay1864_Uniques.sql</File>
-    <File md5="4E4C95F86136EAB3BA9A53A3BA3406B2" import="0">Paraguay1864_Text.xml</File>
+    <File md5="B12130B4314F46DBD704812872F31D00" import="0">Paraguay1864_Uniques.sql</File>
+    <File md5="C991DF60498006B54C0F5C2EAF4021F0" import="0">Paraguay1864_Text.xml</File>
     <File md5="FFD99A5BDDA25819444F9441F63EF504" import="0">Paraguay1864_Leaders.xml</File>
     <File md5="AE27D868AF1D4430D46BE6768F2D7EBE" import="0">CREDITS.txt</File>
     <File md5="C09D0825A197544CE0F0EE0EB34E4F7A" import="1">PAR1864_Lopez_Scene.xml</File>
