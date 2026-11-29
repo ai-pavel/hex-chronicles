@@ -379,3 +379,6 @@ table.stats thead th.num { text-align: right; }
   .site-nav a { padding-left: 10px; padding-right: 10px; }
   .sort-by label { white-space: nowrap; }
 }
+.upcoming-note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; color: var(--muted); }
+.upcoming-note p { margin: .4em 0; }
+.upcoming-note strong { color: var(--text); }
