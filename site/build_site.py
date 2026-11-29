@@ -613,7 +613,7 @@ gtag('config', '{ga}');
   <a class="brand" href="{up}"><img src="{up}assets/favicon.svg" alt="" width="28" height="28">{html.escape(site["title"])}</a>
   <nav class="site-nav" aria-label="Sections">
     <a href="{up}#map">Map</a>
-    <a href="{up}#scenarios">Released</a>
+    <a href="{up}#scenarios">Scenarios</a>
 {UPCOMING_LINK.format(up=up)}
     <a href="{up}#links">Links</a>
     <a href="{up}#stats">Stats</a>
@@ -852,7 +852,7 @@ def index_page(site, mods, worldmap="", previews=()):
 </section>
 {worldmap}<section class="scenarios" id="scenarios" aria-labelledby="scenarios-title">
 <div class="section-head">
-  <h2 id="scenarios-title">Released</h2>
+  <h2 id="scenarios-title">Scenarios</h2>
   <div class="list-tools">
   <div class="sort-by" hidden>
     <label for="sort-by">Sort by</label>
