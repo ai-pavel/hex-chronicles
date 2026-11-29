@@ -28,16 +28,16 @@
   <Blocks />
   <Files>
     <File md5="E759361ACC11A8F46A7F5D0420C83B15" import="1">Hawaii1778.Civ5Map</File>
-    <File md5="FACC7D9B9747EDCF30A64858B563BDBD" import="0">Hawaii1778LoadScreen.lua</File>
+    <File md5="DF7F91CFF934083B011E1D5E7F5E9003" import="0">Hawaii1778LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Hawaii1778LoadScreen.xml</File>
-    <File md5="FC0F4448E0FAA2EBE0DEBB1A008C7FE2" import="0">Hawaii1778UnboundLoadScreen.lua</File>
+    <File md5="62E548CD59D78531073870618A0DA59C" import="0">Hawaii1778UnboundLoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Hawaii1778UnboundLoadScreen.xml</File>
     <File md5="00EC73AA5EB2E0832983253703CC3E73" import="0">Hawaii1778_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Hawaii1778_Scenario.xml</File>
     <File md5="6311988D7373A722942DC6A7C28BDAFD" import="0">Hawaii1778_Rules.xml</File>
-    <File md5="966B7E2563E33D71A70C6D19A404495F" import="0">Hawaii1778_Uniques.sql</File>
+    <File md5="EA87FE45E75D64FFEB3B6E645D2542D5" import="0">Hawaii1778_Uniques.sql</File>
     <File md5="086A1115A07BFC83A6110A5570CC111C" import="0">Hawaii1778_Policies.sql</File>
-    <File md5="9747B824A8E5956BF152668A8F661D23" import="0">Hawaii1778_Text.xml</File>
+    <File md5="1799FABF5FDFAF8D72DA8F3908E844CC" import="0">Hawaii1778_Text.xml</File>
     <File md5="C1EA3982761AFA14CB7ADC2126412B94" import="1">SocialPolicyPopup.lua</File>
     <File md5="E6E22CA4864C0EA26DB5640E008BBA18" import="1">SocialPolicyPopup.xml</File>
     <File md5="B756C9821BED89BF99AB0BEA3A86696B" import="0">CREDITS.txt</File>
@@ -94,7 +94,7 @@
     <File md5="FAB7761EC51EB369DC0FB9563821BE01" import="1">HI1778_Units45.dds</File>
     <File md5="6A1EB5728E2493B9AE3F32DCE11BC1EC" import="1">HI1778_Units64.dds</File>
     <File md5="F8E3DD95AA54ED6BCFAD31605B1680E3" import="1">HI1778_Units80.dds</File>
-    <File md5="0634CA05703D8F1C586D98417DFC1A88" import="1">Hawaii1778_Unbound.Civ5Map</File>
+    <File md5="3FACB62795FC171A1E029B8BA001AD3B" import="1">Hawaii1778_Unbound.Civ5Map</File>
     <File md5="D205AB8A74B4037592194058F3604082" import="1">HI1778_Scenario.dds</File>
     <File md5="16949E173357F15E3614E5A84E82F083" import="1">HI1778_Unbound.dds</File>
   </Files>

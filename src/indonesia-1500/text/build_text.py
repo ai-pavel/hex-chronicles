@@ -235,15 +235,15 @@ UNBOUND_TEXT = {
     'TXT_KEY_IDN1500_DESC': ('The archipelago before the Europeans, as history allows: development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Choose your kingdom and difficulty.',
                              'Архипелаг до прихода европейцев, как позволяет история: развитие до конца Средневековья, плюс астрономия и порох, победа только завоеванием. Выберите королевство и сложность.'),
     'TXT_KEY_IDN1500_UNBOUND_TITLE': ('Indonesia 1500: Unbound', 'Индонезия 1500: без границ'),
-    'TXT_KEY_IDN1500_UNBOUND_DESC': (f'The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your kingdom and difficulty.',
-                                     f'Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите королевство и сложность.'),
-    'TXT_KEY_IDN1500_UNBOUND_INTRO': ('The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
-                                      'Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_IDN1500_UNBOUND_DESC': (f'The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after {UNBOUND_TURNS} turns and goes on. Choose your kingdom and difficulty.',
+                                     f'Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за {UNBOUND_TURNS} ходов и идёт дальше. Выберите королевство и сложность.'),
+    'TXT_KEY_IDN1500_UNBOUND_INTRO': ('The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit.',
+                                      'Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет.'),
     'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL': ('Indonesia 1500', 'Индонезия 1500'),
     'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP': ('The calendar of Indonesia 1500: one turn is one year from 1500.', 'Календарь сценария «Индонезия 1500»: один ход равен одному году с 1500 года.'),
     'TXT_KEY_GAMESPEED_IDN1500_UNBOUND': ('Indonesia 1500: Unbound', 'Индонезия 1500: без границ'),
-    'TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP': ('The calendar of Indonesia 1500: Unbound, from 1500 to 2050: three years a turn at first, then two, one and half a year.',
-                                               'Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год: сначала три года за ход, потом два, один и полгода.'),
+    'TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP': ('The calendar of Indonesia 1500: Unbound, from 1500 to 2050 and on: three years a turn at first, then two, one and half a year.',
+                                               'Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год и дальше: сначала три года за ход, потом два, один и полгода.'),
 }
 for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN, CITY_STATES)
@@ -292,6 +292,6 @@ unbound.write_scenario_lua(UI, 'Indonesia1500', unbound.scenario_lua(
     'Indonesia 1500', 'IDN1500', cap_eras=['ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE'], cap_allow=['TECH_ASTRONOMY', 'TECH_GUNPOWDER']))
 unbound.load_screens(UI, title='Indonesia 1500', base='Indonesia1500', prefix='IDN1500', mod_id='5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53',
                      sides='the eight majors', choose='a kingdom', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_MEDIEVAL',
-                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
-                     turns_note='historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=[v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], unb_turns=0,
+                     turns_note='no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step')
 print(f'wrote Indonesia1500_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Indonesia1500_Rules.xml and Indonesia1500_Uniques.sql')

@@ -95,10 +95,10 @@ The second entry plays the same map, peoples, uniques and art with no historical
 - every era to the end of the tech tree: no tech cap;
 - the nine stock policy branches and the three ideologies instead of the Paradise Found branches;
 - religions as in the historical scenario (the cults of the islands), tourism and archaeology, the World Congress;
-- every victory: domination, science, culture, diplomacy and time (the best score in 2050);
+- domination, science, culture and diplomatic victory, and **no turn limit** (no time victory);
 - coal, oil (on land and offshore), aluminium and uranium on every island;
-- its own calendar, from 1400 to 2050 in 510 turns at Standard costs: four years a turn to 1560, two to 1800, one to 1950, half a
-  year to 2050.
+- its own calendar at Standard costs: four years a turn to 1560, two to 1800, one to 1950, half a year to 2050 (turn 510) and on
+  (the game repeats the last step).
 
 What stays: the islands have no horses, so the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the
 Lancer and the Cavalry keep their own techs.
@@ -106,8 +106,8 @@ Lancer and the Cavalry keep their own techs.
 How the two scenarios share one database: each load screen (`ui/Canarias1400LoadScreen.lua`, `ui/Canarias1400UnboundLoadScreen.lua`,
 written by `tools/unbound.py`) picks its own map file (`Canarias1400.Civ5Map`, `Canarias1400_Unbound.Civ5Map`: the same map, each
 header with its own victories, options and speed), a game speed of the mod's own (`GAMESPEED_CAN1400_HISTORICAL`: Quick costs, one
-year a turn as before; `GAMESPEED_CAN1400_UNBOUND`: Standard costs, the calendar above), the victories, the turn limit and the World
-Congress option. The game speed is kept in the save, and the scenario script and the policy screen read it to tell the two apart.
+year a turn as before; `GAMESPEED_CAN1400_UNBOUND`: Standard costs, the calendar above), the victories and the World
+Congress option, and no turn limit. The game speed is kept in the save, and the scenario script and the policy screen read it to tell the two apart.
 
 ## Map
 

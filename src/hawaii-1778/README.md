@@ -44,7 +44,7 @@ of Kauai when Cook anchored at Waimea in January 1778. City lists use the ahupua
 | Kauai | **Maa Slinger** (Archer): 30 production, withdraws from melee | **Loi Kalo** (Granary): +3 food, +1 food from Sugar |
 
 The Olohe, Pololu, Maa, Puuhonua, Loko Ia and Loi Kalo are SQL clones of stock rows (`text/uniques.py`, `ui/Hawaii1778_Uniques.sql`); the
-other four are the donors' own uniques renamed. Japan's, Zulu's and Ethiopia's uniques are unhooked. Since there is no iron on the map,
+other four are the donors' own uniques renamed. Japan's and Ethiopia's uniques are unhooked; the Zulu Impi stays, beyond the historical cap. Since there is no iron on the map,
 the Olohe is the only Swordsman anyone can build.
 
 ### Religion
@@ -80,19 +80,21 @@ The second entry plays the same map, chiefdoms, uniques and art with no historic
 - every era to the end of the tech tree: no tech cap;
 - the nine stock policy branches and the three ideologies instead of the Paradise Found branches;
 - religions (the Hawaiian gods), tourism and archaeology, the World Congress;
-- every victory: domination, science, culture, diplomacy and time (the best score in 2050);
+- domination, science, culture and diplomatic victory, and **no turn limit** (no time victory);
 - coal, oil (on land and offshore), aluminium and uranium for every chiefdom, a little on the islands of the city-states;
-- its own calendar, from 1778 to 2050 in 478 turns at Standard costs: one year a turn to 1928, half a year to 2008, a quarter to 2050.
+- its own calendar at Standard costs: one year a turn to 1928, then half a year, to 2050 (turn 394) and on (the game repeats the
+  last step);
+- iron and horses, in the Unbound map file only: two of each for Kona and Hilo, one for Maui, Oahu and Kauai, a horse on Molokai and
+  iron on Lanai (15 in all, placed like the late resources); the historical map has none.
 
-What stays: the islands have no iron and no horses, so the iron units are out of reach as before (the Olohe is still the only
-Swordsman), and the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the Lancer and the Cavalry keep
-their own techs.
+What stays: the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the Lancer and the Cavalry keep
+their own techs. Maui (Zulu) keeps the Impi, which needs Civil Service, beyond the historical cap.
 
 How the two scenarios share one database: each load screen (`ui/Hawaii1778LoadScreen.lua`, `ui/Hawaii1778UnboundLoadScreen.lua`,
 written by `tools/unbound.py`) picks its own map file (`Hawaii1778.Civ5Map`, `Hawaii1778_Unbound.Civ5Map`: the same map, each header
 with its own victories, options and speed), a game speed of the mod's own (`GAMESPEED_HI1778_HISTORICAL`: Quick costs, one year a turn
-as before; `GAMESPEED_HI1778_UNBOUND`: Standard costs, the calendar above), the victories, the turn limit and the World Congress
-option. The game speed is kept in the save, and the scenario script and the policy screen read it to tell the two apart.
+as before; `GAMESPEED_HI1778_UNBOUND`: Standard costs, the calendar above), the victories and the World Congress
+option, and no turn limit. The game speed is kept in the save, and the scenario script and the policy screen read it to tell the two apart.
 
 ## Map
 

@@ -451,12 +451,12 @@
     <Replace Tag="TXT_KEY_HI1778_INTRO" Text="The Hawaiian Islands in 1778, the year the first ships appear. Five chiefdoms, three lesser islands, no iron and no horses. Build your island, learn the sea, cross the channels, unite the archipelago. Win by conquest." />
     <Replace Tag="TXT_KEY_HI1778_DESC" Text="The Hawaiian Islands in 1778, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your chiefdom and difficulty." />
     <Replace Tag="TXT_KEY_HI1778_UNBOUND_TITLE" Text="Hawaii 1778: Unbound" />
-    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, 478 turns to 2050. Choose your chiefdom and difficulty." />
-    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, still no iron and no horses: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after 394 turns and goes on. Choose your chiefdom and difficulty." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, and this time iron and horses in the hills and on the plains: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit." />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL" Text="Hawaii 1778" />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP" Text="The calendar of Hawaii 1778: one turn is one year from 1778." />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND" Text="Hawaii 1778: Unbound" />
-    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="The calendar of Hawaii 1778: Unbound, from 1778 to 2050: one year a turn at first, then half a year and a quarter." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="The calendar of Hawaii 1778: Unbound, from 1778 to 2050 and on: one year a turn to 1928, then half a year." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Kane" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Ku" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Lono" />
@@ -1081,12 +1081,12 @@
     <Replace Tag="TXT_KEY_HI1778_INTRO" Text="Гавайские острова в 1778 году, в год появления первых кораблей. Пять вождеств, три малых острова, ни железа, ни лошадей. Обустрой свой остров, освой море, пересеки проливы, объедини архипелаг. Победа только завоеванием." />
     <Replace Tag="TXT_KEY_HI1778_DESC" Text="Гавайские острова в 1778 году, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите вождество и сложность." />
     <Replace Tag="TXT_KEY_HI1778_UNBOUND_TITLE" Text="Гавайи 1778: без границ" />
-    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, 478 ходов до 2050 года. Выберите вождество и сложность." />
-    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, по-прежнему ни железа, ни лошадей: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_DESC" Text="Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за 394 ходов и идёт дальше. Выберите вождество и сложность." />
+    <Replace Tag="TXT_KEY_HI1778_UNBOUND_INTRO" Text="Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, и на этот раз железо и лошади в горах и на равнинах: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет." />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL" Text="Гавайи 1778" />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP" Text="Календарь сценария «Гавайи 1778»: один ход равен одному году с 1778 года." />
     <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND" Text="Гавайи 1778: без границ" />
-    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год: сначала год за ход, потом полгода и четверть года." />
+    <Replace Tag="TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP" Text="Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год и дальше: сначала год за ход до 1928 года, потом полгода." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Кане" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Ку" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Лоно" />

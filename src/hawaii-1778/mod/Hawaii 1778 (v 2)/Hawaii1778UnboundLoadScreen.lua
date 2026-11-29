@@ -16,8 +16,8 @@ ksModID = "e7b3d1a5-1778-4c2e-9f40-8a6b2c5d7e91";
 ksMapFile = kbUnbound and "Hawaii1778_Unbound.Civ5Map" or "Hawaii1778.Civ5Map";
 ksSpeed = kbUnbound and "GAMESPEED_HI1778_UNBOUND" or "GAMESPEED_HI1778_HISTORICAL";
 ksText = kbUnbound and "TXT_KEY_HI1778_UNBOUND" or "TXT_KEY_HI1778";   -- _TITLE and _INTRO
-kiMaxTurns = kbUnbound and 478 or 0; -- historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050
-ktVictories = kbUnbound and { VICTORY_TIME = true, VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
+kiMaxTurns = kbUnbound and 0 or 0; -- no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step
+ktVictories = kbUnbound and { VICTORY_SPACE_RACE = true, VICTORY_DOMINATION = true, VICTORY_CULTURAL = true, VICTORY_DIPLOMATIC = true } or { VICTORY_DOMINATION = true };
 
 -- index = player slot in the scenario map; names and blurbs come from the mod's text file (EN + RU)
 ktScenario = {

@@ -621,12 +621,12 @@
     <Replace Tag="TXT_KEY_CAN1400_INTRO" Text="The Canary Islands in the year 1400. Seven islands, seven peoples, no boats. Build your island first; the sea comes later. Win by conquest." />
     <Replace Tag="TXT_KEY_CAN1400_DESC" Text="The Canary Islands before the conquest, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your island and difficulty." />
     <Replace Tag="TXT_KEY_CAN1400_UNBOUND_TITLE" Text="Canarias 1400: Unbound" />
-    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, 510 turns to 2050. Choose your island and difficulty." />
-    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after 510 turns and goes on. Choose your island and difficulty." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit." />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL" Text="Canarias 1400" />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP" Text="The calendar of Canarias 1400: one turn is one year from 1400." />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND" Text="Canarias 1400: Unbound" />
-    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="The calendar of Canarias 1400: Unbound, from 1400 to 2050: four years a turn at first, then two, one and half a year." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="The calendar of Canarias 1400: Unbound, from 1400 to 2050 and on: four years a turn at first, then two, one and half a year." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Achaman" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Magec" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Chaxiraxi" />
@@ -1428,12 +1428,12 @@
     <Replace Tag="TXT_KEY_CAN1400_INTRO" Text="Канарские острова в 1400 году. Семь островов, семь народов, ни одной лодки. Сначала обустрой свой остров; море придёт позже. Победа только завоеванием." />
     <Replace Tag="TXT_KEY_CAN1400_DESC" Text="Канарские острова до завоевания, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите остров и сложность." />
     <Replace Tag="TXT_KEY_CAN1400_UNBOUND_TITLE" Text="Канары 1400: без границ" />
-    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, 510 ходов до 2050 года. Выберите остров и сложность." />
-    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за 510 ходов и идёт дальше. Выберите остров и сложность." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет." />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL" Text="Канары 1400" />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP" Text="Календарь сценария «Канары 1400»: один ход равен одному году с 1400 года." />
     <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND" Text="Канары 1400: без границ" />
-    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год: сначала четыре года за ход, потом два, один и полгода." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год и дальше: сначала четыре года за ход, потом два, один и полгода." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Ачаман" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Магек" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Чаширакси" />

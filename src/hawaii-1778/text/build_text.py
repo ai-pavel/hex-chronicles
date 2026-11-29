@@ -203,21 +203,21 @@ def emit(lang, FF, WONDERS, EXTRA, CS):
     return rows
 # ---- the two scenarios of the mod (tools/unbound.py): the calendars, the entries in Mods > Scenarios, the load screens, the speeds
 CAL_HISTORICAL = ('GAMESPEED_QUICK', [(12, 300)])   # as before the Unbound scenario: Quick costs, one turn = one year from 1778
-CAL_UNBOUND = ('GAMESPEED_STANDARD', [(12, 150), (6, 160), (3, 168)])   # 1778-1928 one year a turn, to 2008 half a year, to 2050 a quarter
+CAL_UNBOUND = ('GAMESPEED_STANDARD', [(12, 150), (6, 244)])   # 1778-1928 one year a turn, then half a year to 2050 and on
 UNBOUND_END, UNBOUND_TURNS = unbound.calendar(1778, CAL_UNBOUND[1]); assert UNBOUND_END == 2050
 UNBOUND_TEXT = {
     'TXT_KEY_HI1778_DESC': ('The Hawaiian Islands in 1778, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your chiefdom and difficulty.',
                             'Гавайские острова в 1778 году, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите вождество и сложность.'),
     'TXT_KEY_HI1778_UNBOUND_TITLE': ('Hawaii 1778: Unbound', 'Гавайи 1778: без границ'),
-    'TXT_KEY_HI1778_UNBOUND_DESC': (f'The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your chiefdom and difficulty.',
-                                    f'Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите вождество и сложность.'),
-    'TXT_KEY_HI1778_UNBOUND_INTRO': ('The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, still no iron and no horses: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
-                                     'Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, по-прежнему ни железа, ни лошадей: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_HI1778_UNBOUND_DESC': (f'The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory but time, with no turn limit: the calendar reaches 2050 after {UNBOUND_TURNS} turns and goes on. Choose your chiefdom and difficulty.',
+                                    f'Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, кроме победы по времени, без предела ходов: календарь доходит до 2050 года за {UNBOUND_TURNS} ходов и идёт дальше. Выберите вождество и сложность.'),
+    'TXT_KEY_HI1778_UNBOUND_INTRO': ('The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, and this time iron and horses in the hills and on the plains: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory but time counts, and there is no turn limit.',
+                                     'Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, и на этот раз железо и лошади в горах и на равнинах: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени, и предела ходов нет.'),
     'TXT_KEY_GAMESPEED_HI1778_HISTORICAL': ('Hawaii 1778', 'Гавайи 1778'),
     'TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP': ('The calendar of Hawaii 1778: one turn is one year from 1778.', 'Календарь сценария «Гавайи 1778»: один ход равен одному году с 1778 года.'),
     'TXT_KEY_GAMESPEED_HI1778_UNBOUND': ('Hawaii 1778: Unbound', 'Гавайи 1778: без границ'),
-    'TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP': ('The calendar of Hawaii 1778: Unbound, from 1778 to 2050: one year a turn at first, then half a year and a quarter.',
-                                              'Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год: сначала год за ход, потом полгода и четверть года.'),
+    'TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP': ('The calendar of Hawaii 1778: Unbound, from 1778 to 2050 and on: one year a turn to 1928, then half a year.',
+                                              'Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год и дальше: сначала год за ход до 1928 года, потом полгода.'),
 }
 for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN, CITY_STATES)
@@ -267,6 +267,6 @@ unbound.write_scenario_lua(UI, 'Hawaii1778', unbound.scenario_lua(
     hist_closed_branches=unbound.STOCK_BRANCHES, unbound_closed_prefix='POLICY_BRANCH_HI1778_', wonders=paradise_policies.wonder_branches('HI1778')))
 unbound.load_screens(UI, title='Hawaii 1778', base='Hawaii1778', prefix='HI1778', mod_id='e7b3d1a5-1778-4c2e-9f40-8a6b2c5d7e91',
                      sides='the five chiefdoms', choose='a chiefdom', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_ANCIENT',
-                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
-                     turns_note='historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=[v for v in unbound.ALL_VICTORIES if v != 'VICTORY_TIME'], unb_turns=0,
+                     turns_note='no turn limit in either (no time victory); the Unbound calendar reaches 2050 and goes on with its last step')
 print(f'wrote Hawaii1778_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Hawaii1778_Rules.xml and Hawaii1778_Uniques.sql')

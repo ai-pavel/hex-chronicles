@@ -28,16 +28,16 @@
   <Blocks />
   <Files>
     <File md5="928C842B7FF0C2815C6D694E5AC1C789" import="1">Canarias1400.Civ5Map</File>
-    <File md5="890942B386CCE0E50A3B9E32CE7004A9" import="0">Canarias1400LoadScreen.lua</File>
+    <File md5="FE55C2FBF1FF573EEC0FFE3D47A323AB" import="0">Canarias1400LoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Canarias1400LoadScreen.xml</File>
-    <File md5="21EF30B12BDAC8F1CD11615C5FB7D4DB" import="0">Canarias1400UnboundLoadScreen.lua</File>
+    <File md5="8C4E9BD8FFE57F186C62FFA840A77D37" import="0">Canarias1400UnboundLoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">Canarias1400UnboundLoadScreen.xml</File>
     <File md5="55FDC56C45041C65245EDBEA212B5ED6" import="0">Canarias1400_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Canarias1400_Scenario.xml</File>
     <File md5="0D921E3CBB263766A4A382275D768DC4" import="0">Canarias1400_Rules.xml</File>
     <File md5="8528BBF49B1C93310CD2899C56AFC4D9" import="0">Canarias1400_Uniques.sql</File>
     <File md5="5BAD832C55998CD0E7860CE3E7060787" import="0">Canarias1400_Policies.sql</File>
-    <File md5="B5FAE69D4A6141999AEF22436238C172" import="0">Canarias1400_Text.xml</File>
+    <File md5="E42FABD0758DE194ACC809EABFF3D953" import="0">Canarias1400_Text.xml</File>
     <File md5="096A5000DA1A78558CC832A48655CF92" import="1">SocialPolicyPopup.lua</File>
     <File md5="4EE7ED2031B94F7357A329043E218F98" import="1">SocialPolicyPopup.xml</File>
     <File md5="D3CE6E4152A4FABA6FB173BBFFF1B95D" import="0">CREDITS.txt</File>
@@ -96,7 +96,7 @@
     <File md5="97C623AA535C24E6426728BDF6597202" import="1">CAN1400_Units45.dds</File>
     <File md5="963F84EB459685716DB39E9BC20AC340" import="1">CAN1400_Units64.dds</File>
     <File md5="88321A2908ADD6ACB7D9A4BCAABEF59E" import="1">CAN1400_Units80.dds</File>
-    <File md5="B6791769FF76C5862DD8BB88DAE98B83" import="1">Canarias1400_Unbound.Civ5Map</File>
+    <File md5="898FBFCB3326E980633E30FECC24BA96" import="1">Canarias1400_Unbound.Civ5Map</File>
     <File md5="825DBEBCBFCE090F2F1ADCB8D8A38AE7" import="1">CAN1400_Scenario.dds</File>
     <File md5="116FC927FC7A92CC96214E4FA94C204A" import="1">CAN1400_Unbound.dds</File>
   </Files>

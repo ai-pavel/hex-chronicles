@@ -80,8 +80,8 @@ embarked units cross after Optics.
 [b]Indonesia 1500[/b]: stock Brave New World rules and social policies, one turn = one year from 1500, development capped at the
 end of the Medieval era plus Astronomy and Gunpowder, the world religions renamed for the archipelago, domination victory only.
 [b]Indonesia 1500: Unbound[/b]: the same archipelago with no historical limit: every era to the end of the tech tree, coal,
-oil, aluminium and uranium on the map, the World Congress and every victory (domination, science, culture, diplomacy, and the
-best score in 2050). 430 turns from 1500 to 2050, three years a turn at first and half a year at the end.
+oil, aluminium and uranium on the map, the World Congress, domination, science, culture and diplomatic victory, and no turn
+limit. The calendar reaches 2050 after 430 turns, three years a turn at first and half a year at the end, and goes on.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
@@ -96,10 +96,10 @@ are imagined. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v3 (2026-11-28): a second scenario, Indonesia 1500: Unbound: no tech cap, the World Congress and every victory, coal, oil,
-aluminium and uranium on the map, its own calendar from 1500 to 2050. The historical scenario plays as before; its tech cap moved
-from the database to a script that reads the scenario's game speed. Polynesia's Moai goes to the barbarians instead of an
-unreachable tech, so Ternate never builds it.
+v3 (2026-11-28): a second scenario, Indonesia 1500: Unbound: no tech cap, the World Congress, coal, oil, aluminium and uranium
+on the map, every victory but time and no turn limit, its own calendar from 1500 to 2050 and on, the Danish Ski Infantry for
+Brunei. The historical scenario plays as before; its tech cap moved from the database to a script that reads the scenario's game
+speed. Polynesia's Moai goes to the barbarians instead of an unreachable tech, so Ternate never builds it.
 
 v2 (2026-11-28): the sides start without contact: nobody has met anybody, so the archipelago is explored as on the other island maps.
 
