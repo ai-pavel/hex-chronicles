@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="6">
+<Mod id="8c4f2a61-1936-4e0b-9d57-3a7e1b5c9f24" version="7">
   <Properties>
     <Name>Spain 1936</Name>
     <Teaser>The Spanish Civil War from 25 July 1936: the Republic, Catalonia, the Basques and the CNT-FAI against Franco and Mola on a 120x110 map of Iberia, the Balearics and Spanish Morocco.</Teaser>
@@ -57,14 +57,14 @@
     <File md5="0DE324D106AB23A72BBDC4A6F9833E2E" import="1">ESP1936_CivWhite32.dds</File>
     <File md5="6E0ABE5AC98C688FFC2EADEF3731FC72" import="1">ESP1936_CivWhite48.dds</File>
     <File md5="F856DCC30BC29CAEBA6410DAD5F0356B" import="1">ESP1936_CivWhite64.dds</File>
-    <File md5="56A02BF3C1DFB9CA4FAE1A7347CB41B8" import="1">ESP1936_DOM_Aguirre.dds</File>
-    <File md5="F24FDABAE745037F3E047071BF0258A3" import="1">ESP1936_DOM_Azana.dds</File>
-    <File md5="212EB55AA304EBCC3A38873DF594C2F3" import="1">ESP1936_DOM_Blum.dds</File>
-    <File md5="A64CBA817D28FEDECD175C0F68925AB7" import="1">ESP1936_DOM_Companys.dds</File>
-    <File md5="C4F7776B1915B972D0D1DE34D5510517" import="1">ESP1936_DOM_Durruti.dds</File>
-    <File md5="07F2EB86B873C63F95A02ECBAC14F0BF" import="1">ESP1936_DOM_Franco.dds</File>
-    <File md5="A2E531A1302F8730667F24FB6A1BFEC7" import="1">ESP1936_DOM_Mola.dds</File>
-    <File md5="25366E10535172A84F3029CFEA7880AB" import="1">ESP1936_DOM_Salazar.dds</File>
+    <File md5="D0FA27ECE175FB4ABD437C08EAD6F0DB" import="1">ESP1936_DOM_Aguirre.dds</File>
+    <File md5="28B034ABBAC193011EF59CE50D2E1543" import="1">ESP1936_DOM_Azana.dds</File>
+    <File md5="861B75875ADE9D94452BE5317062DC19" import="1">ESP1936_DOM_Blum.dds</File>
+    <File md5="00A2D8264AAC46515AE270A48214A94D" import="1">ESP1936_DOM_Companys.dds</File>
+    <File md5="99C7EEC6C5B6DA2036BF56C8BF8457C5" import="1">ESP1936_DOM_Durruti.dds</File>
+    <File md5="150ACA89F873DFECDD24B717DD49DF2A" import="1">ESP1936_DOM_Franco.dds</File>
+    <File md5="0F8C44D10521C38099035572B1E7FDF8" import="1">ESP1936_DOM_Mola.dds</File>
+    <File md5="326F82BCDAD8E37BA1A7AE63A9CD24D5" import="1">ESP1936_DOM_Salazar.dds</File>
     <File md5="AC6155F9A9B9EFA9845292F20C829641" import="1">ESP1936_Leaders128.dds</File>
     <File md5="CC4EFB66EBC351CE1A8CE7A70240F19A" import="1">ESP1936_Leaders256.dds</File>
     <File md5="997BF0850BE5EAE6B60FDA8A910364F0" import="1">ESP1936_Leaders64.dds</File>

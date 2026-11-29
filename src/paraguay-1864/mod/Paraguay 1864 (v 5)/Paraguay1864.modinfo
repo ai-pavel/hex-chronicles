@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="4">
+<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="5">
   <Properties>
     <Name>Paraguay 1864</Name>
     <Teaser>The War of the Triple Alliance from 13 December 1864: Paraguay and the Blancos against the Empire of Brazil, Argentina and Flores's Colorados on a 64x113 map from Corumba to Buenos Aires, with navigable rivers.</Teaser>
@@ -54,11 +54,11 @@
     <File md5="D58C116DA64A1EEB1542A322B41E9C00" import="1">PAR1864_CivWhite32.dds</File>
     <File md5="6C813A9BB8C1329ED7791CEF1134D36A" import="1">PAR1864_CivWhite48.dds</File>
     <File md5="B75360D3219232781613D93D29FB599B" import="1">PAR1864_CivWhite64.dds</File>
-    <File md5="CE46555B27EE9C33F8BB254FD82ED9C8" import="1">PAR1864_DOM_Aguirre.dds</File>
-    <File md5="30587DFEB1CC330FC7D38E8A059FFF76" import="1">PAR1864_DOM_Flores.dds</File>
-    <File md5="9371F4B16D61662ADE0BCAD69DCE22F1" import="1">PAR1864_DOM_Lopez.dds</File>
-    <File md5="3C82D42998E6098EA96BDCE94A467ACD" import="1">PAR1864_DOM_Mitre.dds</File>
-    <File md5="D6635310F3FE73CA7B7CF9C5FE9B1008" import="1">PAR1864_DOM_Pedro.dds</File>
+    <File md5="6CE94000ABDF3F729522E298BA51B631" import="1">PAR1864_DOM_Aguirre.dds</File>
+    <File md5="2485DEA25474B0396501D317DA166AE8" import="1">PAR1864_DOM_Flores.dds</File>
+    <File md5="F2D372DDC9C215F449C044CB417572F1" import="1">PAR1864_DOM_Lopez.dds</File>
+    <File md5="C2AD8D3FF80A4D6FD09723634FB3852B" import="1">PAR1864_DOM_Mitre.dds</File>
+    <File md5="A868BECB22D9FCBF504632508BDE2B35" import="1">PAR1864_DOM_Pedro.dds</File>
     <File md5="6D2768583CD577D46D32F43C2FB0C2F2" import="1">PAR1864_Leaders128.dds</File>
     <File md5="BC64CC4AE264F709DEFF1F8458D5E6E2" import="1">PAR1864_Leaders256.dds</File>
     <File md5="8A6588D62DD18496C404451B547211F1" import="1">PAR1864_Leaders64.dds</File>

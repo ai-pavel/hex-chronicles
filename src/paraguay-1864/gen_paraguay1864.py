@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Paraguay 1864'
-OUT_DIR = os.path.join(HERE, 'mod', 'Paraguay 1864 (v 4)')
+OUT_DIR = os.path.join(HERE, 'mod', 'Paraguay 1864 (v 5)')
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_MAP = os.path.join(OUT_DIR, 'Paraguay1864.Civ5Map')
 OUT_PNG = os.path.join(HERE, 'Paraguay1864_preview.png')
@@ -823,7 +823,7 @@ LEADER_ART = [('LEADER_ODA_NOBUNAGA', 'CIVILIZATION_JAPAN', 'Lopez'), ('LEADER_E
 art_files, scene_files = leader_art(HERE, OUT_DIR, 'PAR1864', 'Paraguay 1864', 'Paraguay1864_Leaders.xml', LEADER_ART)
 FILES_XML, LEADERS_DB = modinfo_files(OUT_DIR, 'Paraguay1864', UI_FILES, art_files, scene_files)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="4">
+<Mod id="5d2e9b47-1864-4c3a-8f61-7b0a3c9e2d15" version="5">
   <Properties>
     <Name>Paraguay 1864</Name>
     <Teaser>The War of the Triple Alliance from 13 December 1864: Paraguay and the Blancos against the Empire of Brazil, Argentina and Flores's Colorados on a {W}x{H} map from Corumba to Buenos Aires, with navigable rivers.</Teaser>

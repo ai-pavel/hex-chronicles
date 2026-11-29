@@ -32,4 +32,4 @@ def glyph(leader, raw, wht):
         M('-size', '512x512', 'xc:none', '-stroke', 'white', '-strokewidth', '70', '-draw', 'line 70,130 442,382', '-draw', 'line 442,130 70,382', wht)
     return mode is not None
 
-build(HERE, 'RUS1918', LEADERS, glyph)
+build(HERE, 'RUS1918', LEADERS, glyph, dom_left=True)   # the Dawn of Man faces clear of the load screen's text panel
