@@ -27,6 +27,12 @@ UNITS = [
          pedia="The maa was the Hawaiian sling, a cord of olona fibre with a pocket for a smooth beach stone; slingers opened every battle, and a volley of stones from a ridge was the first thing an invader met. Kauai, the oldest island, is the only one Kamehameha never took: his fleets of 1796 and 1804 were turned back by a storm and by disease."),
 ]
 BUILDINGS = [
+    dict(key='HEIAU', people='KONA', base='BUILDING_SHRINE', cls='BUILDINGCLASS_SHRINE', set="Cost = Cost",
+         extra=[("Building_DomainFreeExperiences", "INSERT INTO Building_DomainFreeExperiences (BuildingType, DomainType, Experience) VALUES ('BUILDING_HI1778_HEIAU', 'DOMAIN_LAND', 10)"),
+                ("Building_Flavors", "INSERT INTO Building_Flavors (BuildingType, FlavorType, Flavor) VALUES ('BUILDING_HI1778_HEIAU', 'FLAVOR_MILITARY_TRAINING', 5)")],
+         name='Heiau', help='Kona replacement for the Shrine. Land units trained in the city start with 10 experience, as well as the faith.',
+         strategy='The Heiau gives the faith of a Shrine and blesses the warriors who set out from it: every land unit built in the city starts with 10 experience, two thirds of the way to its first promotion. Raise one in the cities that train your Koa.',
+         pedia="A heiau was a Hawaiian temple: a platform or terraced enclosure of stacked lava stone carrying thatched houses for the priests and the offerings, a fence of carved wooden kii images of the gods and a tall anuu, the oracle tower wrapped in white kapa from which the high priest spoke with the god. The luakini heiau of the war god Kukailimoku were built by the ruling chiefs alone. In 1790-91, on the word of the prophet Kapoukahi that he would win the islands if he did, Kamehameha raised Puukohola Heiau above Kawaihae on the Kohala coast; his cousin Keoua was killed on arriving for its dedication, and Kamehameha ruled the whole Big Island."),
     dict(key='PUUHONUA', people='HILO', base='BUILDING_SHRINE', cls='BUILDINGCLASS_SHRINE', set="Happiness = 1", extra=[],
          name='Puuhonua', help='Hilo replacement for the Shrine. +1 [ICON_HAPPINESS_1] Happiness as well as the faith.',
          strategy='The Puuhonua gives the faith of a Shrine and a point of happiness: a place of refuge calms the city. Build it early in every city.',

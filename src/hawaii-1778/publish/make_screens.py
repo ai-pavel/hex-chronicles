@@ -4,7 +4,7 @@ generator's map preview) and the scenario text (text/build_text.py, text/uniques
 
   python3 src/hawaii-1778/publish/make_screens.py      -> publish/screens/*.jpg, 1920x1080
 
-One card per chiefdom (scene as background, emblem, leader, unique ability, unique unit and building, Kona has no building), one map card with the
+One card per chiefdom (scene as background, emblem, leader, unique ability, unique unit and building), one map card with the
 emblems and the city-states, one card with all the uniques. cover.jpg (the thumbnail) is made separately by ImageMagick."""
 import os, re, sys
 import numpy as np
@@ -73,7 +73,7 @@ def item_row(img, draw, x0, y, width, it, kind, fallback_glyph):
     return max(block(draw, (x0 + 145, y + 48), text, font(25), width - 145, INK2, 6), y + 130) + 22
 
 def people_card(n, key):
-    e = EN[key]; u = next(x for x in uniques.UNITS if x['people'] == key); b = next((x for x in uniques.BUILDINGS if x['people'] == key), None)   # Kona has none
+    e = EN[key]; u = next(x for x in uniques.UNITS if x['people'] == key); b = next((x for x in uniques.BUILDINGS if x['people'] == key), None)
     img = cover(Image.open(os.path.join(ART, 'src', f'{key}_scene.png')).convert('RGBA'), W, H)
     alpha = np.clip((np.arange(W) - 940) / 220, 0, 1) ** 1.5 * 0.86   # dark panel on the right; the chiefs stand in the left third
     mask = Image.fromarray((np.tile(alpha, (H, 1)) * 255).astype('uint8'), 'L')
@@ -114,7 +114,7 @@ def uniques_card():
     img = Image.new('RGBA', (W, H), NAVY + (255,)); draw = ImageDraw.Draw(img)
     t = font(60, 'b'); draw.text(((W - draw.textlength('Five chiefdoms, five ways of war and water', font=t)) / 2, 36), 'Five chiefdoms, five ways of war and water', font=t, fill=INK)
     for items, kind, y in ((uniques.UNITS, 'unit', 150), (uniques.BUILDINGS, 'building', 600)):
-        label(draw, (60, y), 'Unique units' if kind == 'unit' else 'Unique buildings'); col = W // len(items)   # five units, four buildings (Kona has none)
+        label(draw, (60, y), 'Unique units' if kind == 'unit' else 'Unique buildings'); col = W // len(items)   # five units, five buildings
         for i, it in enumerate(items):
             key = it['people']; cx = col * i + col // 2; ic = icon_of(it, kind); replaces, _ = describe(it)
             if ic: im = piece(ic, 190); img.paste(im, (cx - 95, y + 44), im)

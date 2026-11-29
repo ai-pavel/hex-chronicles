@@ -50,16 +50,17 @@ and military training 6 (5); Kahahana on Dido gets offence 5 (7) and defence 7 (
 
 | Chiefdom | Unit | Building |
 |---|---|---|
-| Kona | **Koa**: the Polynesian Maori Warrior under its Hawaiian name and icon; its free promotion is the Haa War Dance (the haa is the Hawaiian war dance) | none: the ability (Amphibious landings) |
+| Kona | **Koa**: the Polynesian Maori Warrior under its Hawaiian name and icon; its free promotion is the Haa War Dance (the haa is the Hawaiian war dance) | **Heiau** (Shrine): land units trained in the city start with 10 XP |
 | Hilo | **Olohe** (Swordsman): 13 strength, needs no iron | **Puuhonua** (Shrine): +1 happiness |
 | Maui | **Pololu** (Spearman): 12 strength, Shock I (+15% in open terrain) | **Halau**: the Zulu Ikanda under its Hawaiian name |
 | Oahu | **Peleleu**: the Carthaginian Quinquereme as the war canoe, with its own icon | **Loko Ia** (Lighthouse): no maintenance, +1 food from Fish |
 | Kauai | **Maa Slinger** (Archer): 30 production, withdraws from melee | **Loi Kalo** (Granary): +3 food, +1 food from Sugar |
 
-The Olohe, Pololu, Maa, Puuhonua, Loko Ia and Loi Kalo are SQL clones of stock rows (`text/uniques.py`, `ui/Hawaii1778_Uniques.sql`); the
+The Olohe, Pololu, Maa, Heiau, Puuhonua, Loko Ia and Loi Kalo are SQL clones of stock rows (`text/uniques.py`, `ui/Hawaii1778_Uniques.sql`); the
 other three are the donors' own uniques renamed. The unique units of Japan, the Zulus and Ethiopia, Ethiopia's Stele and Carthage's Forest
 Elephant are unhooked, and Polynesia's Moai belongs to the barbarians, who build nothing: no Rapa Nui heads on the Kona coast and no
-elephant on Oahu, in either scenario. Since there is no iron on the map, the Olohe is the only Swordsman anyone can build.
+elephant on Oahu, in either scenario. Since there is no iron on the map, the Olohe is the only Swordsman anyone can build. Kona and Hilo both replace the Shrine (Pottery,
+within the historical cap): the Heiau is the war god's temple of Puukohola, the Puuhonua the place of refuge.
 
 ### Religion
 
