@@ -528,9 +528,9 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH" Text="Akua" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH_HELP" Text="[COLOR_POSITIVE_TEXT]Akua[ENDCOLOR] increases the [ICON_PEACE] Faith of your people.[NEWLINE][NEWLINE]Adopting Akua allows you to build Shrines and Temples in half the usual time." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH_TEXT" Text="The akua were the gods of the islands: Kane the creator, Ku of war, Lono of harvest, Kanaloa of the sea, and the family aumakua that watched over each household. Their heiau rose on every coast, their kahuna read the omens, and the makahiki months of Lono closed the year with tribute and games." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES" Text="Heiau" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_HELP" Text="[COLOR_POSITIVE_TEXT]Heiau[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith from Shrines and Temples." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_TEXT" Text="Heiau" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES" Text="Lele" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_HELP" Text="[COLOR_POSITIVE_TEXT]Lele[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] Faith from Shrines and Temples." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_TEXT" Text="Lele" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE" Text="Makahiki" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_HELP" Text="[COLOR_POSITIVE_TEXT]Makahiki[ENDCOLOR][NEWLINE]20% discount on all purchases of religious units and buildings with [ICON_PEACE] Faith." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_TEXT" Text="Makahiki" />
@@ -1157,9 +1157,9 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH" Text="Акуа" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH_HELP" Text="[COLOR_POSITIVE_TEXT]Акуа[ENDCOLOR] умножает [ICON_PEACE] веру вашего народа.[NEWLINE][NEWLINE]Принятие ветки «Акуа» позволяет строить святилища и храмы вдвое быстрее." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_FAITH_TEXT" Text="Акуа были богами островов: Кане-творец, Ку войны, Лоно урожая, Каналоа моря и семейные аумакуа, хранившие каждый дом. Их хеиау стояли на каждом берегу, их кахуна читали знамения, а месяцы макахики, посвящённые Лоно, закрывали год данью и играми." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES" Text="Хеиау" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_HELP" Text="[COLOR_POSITIVE_TEXT]Хеиау[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] веры от святилищ и храмов." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_TEXT" Text="Хеиау" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES" Text="Леле" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_HELP" Text="[COLOR_POSITIVE_TEXT]Леле[ENDCOLOR][NEWLINE]+1 [ICON_PEACE] веры от святилищ и храмов." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_SHRINES_TEXT" Text="Леле" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE" Text="Макахики" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_HELP" Text="[COLOR_POSITIVE_TEXT]Макахики[ENDCOLOR][NEWLINE]Покупка религиозных юнитов и зданий за [ICON_PEACE] веру на 20% дешевле." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_MANDATE_TEXT" Text="Макахики" />
