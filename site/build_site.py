@@ -625,17 +625,15 @@ def map_section(mods, soon, svg):
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
 <h2 id="map-title">Map</h2>
-</div>
-<div class="map-head">
-<ul class="map-legend">
-  <li><span class="swatch released"></span><b>Released</b> {released}</li>
-{coming_line}
-</ul>
 <button type="button" class="map-toggle" aria-controls="map-frame" aria-expanded="true" hidden><span class="map-toggle-icon" aria-hidden="true">&#x23EC;&#xFE0E;</span>Hide map</button>
 </div>
 <div class="map-frame" id="map-frame">
 {svg}
 <div class="map-tip" role="tooltip" hidden></div>
+<ul class="map-legend">
+  <li><span class="swatch released"></span><b>Released</b> {released}</li>
+{coming_line}
+</ul>
 </div>
 </section>
 """

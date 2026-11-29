@@ -93,7 +93,7 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .map-toggle:hover { color: var(--text); }
 .map-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .map-frame[hidden] { display: none; }
-.map-legend { list-style: none; margin: 0; padding: 0 4px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .95rem; }
+.map-legend { list-style: none; margin: 12px 0 2px; padding: 0 4px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .95rem; }
 .map-legend b { color: var(--text); font-weight: 600; margin-right: .4em; }
 .swatch {
   display: inline-block; width: 13px; height: 15px; margin-right: 8px; vertical-align: -2px;
@@ -377,6 +377,5 @@ table.stats thead th.num { text-align: right; }
 @media (max-width: 600px) {
   .site-nav { flex-wrap: wrap; gap: 2px 0; margin-left: -10px; }
   .site-nav a { padding-left: 10px; padding-right: 10px; }
-  .map-head { flex-direction: column; align-items: flex-start; }
   .sort-by label { white-space: nowrap; }
 }
