@@ -644,7 +644,7 @@ def map_section(mods, soon, svg):
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
 <h2 id="map-title">Map</h2>
-<button type="button" class="map-toggle" aria-controls="map-frame" aria-expanded="true" hidden><span class="map-toggle-icon" aria-hidden="true">&#x23EC;&#xFE0E;</span>Hide map</button>
+<button type="button" class="map-toggle" aria-controls="map-frame" aria-expanded="true" hidden><svg class="map-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5 8 3.5l5 5M3 13 8 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Hide map</button>
 </div>
 <div class="map-frame" id="map-frame">
 {svg}

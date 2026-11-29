@@ -188,9 +188,9 @@ if (mapToggle && mapFrame) {
   const show = (visible, save) => {
     mapFrame.hidden = !visible;
     mapToggle.setAttribute("aria-expanded", String(visible));
-    // U+23EC / U+23EB DOWN- / UP-POINTING DOUBLE TRIANGLE with U+FE0E: the text glyphs, not the emoji
-    const icon = visible ? "\u23EC" : "\u23EB";
-    mapToggle.innerHTML = `<span class="map-toggle-icon" aria-hidden="true">${icon}\uFE0E</span>${visible ? "Hide map" : "Show map"}`;
+    // a double chevron drawn as SVG (phones draw the Unicode arrows as emoji): up to fold the map away, down to unfold it
+    const path = visible ? "M3 8.5 8 3.5l5 5M3 13 8 8l5 5" : "M3 3 8 8l5-5M3 7.5l5 5 5-5";
+    mapToggle.innerHTML = `<svg class="map-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${visible ? "Hide map" : "Show map"}`;
     if (save) {
       try { localStorage.setItem(KEY, visible ? "shown" : "hidden"); } catch { /* storage blocked: lasts for this page only */ }
     }

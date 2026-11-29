@@ -89,7 +89,8 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
   border-radius: 8px; padding: 9px 16px; min-height: 38px; cursor: pointer;
 }
 .map-toggle[hidden] { display: none; }
-.map-toggle-icon { margin-right: .45em; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", var(--sans); font-variant-emoji: text; }
+.map-toggle { display: inline-flex; align-items: center; }
+.map-toggle-icon { margin-right: .45em; flex: none; }
 .map-toggle:hover { color: var(--text); }
 .map-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .map-frame[hidden] { display: none; }
