@@ -596,7 +596,7 @@ gtag('config', '{ga}');
     <a href="{up}#map">Map</a>
     <a href="{up}#scenarios">Released</a>
 {UPCOMING_LINK.format(up=up)}
-    <a href="{up}#source">GitHub</a>
+    <a href="{up}#links">Links</a>
     <a href="{up}#stats">Stats</a>
     <a href="{up}#support">Support</a>
   </nav>
@@ -639,16 +639,24 @@ def map_section(mods, soon, svg):
 """
 
 
-def source_section(site):
-    """The source code section of the index page: the repository with the generators, texts and art of every mod."""
-    url = site.get("source", "").strip()
-    if not url:
+def links_section(site):
+    """The Links section of the index page: the Steam Workshop collection of all released mods and the repository with the generators,
+    texts and art of every mod. Left out if the site has neither link."""
+    collection = site.get("collection", "").strip()
+    source = site.get("source", "").strip()
+    if not (collection or source):
         return ""
-    return (f'<section class="source-section" id="source" aria-labelledby="source-title">\n'
-            f'<div class="section-head"><h2 id="source-title">GitHub</h2></div>\n'
-            f'<p class="lead">Every mod is built from scripts: the map generators, the texts in English and Russian, the events and the art. '
-            f'The code and the data files are open under the MIT licence.</p>\n'
-            f'<div class="support-links"><a class="button primary" href="{html.escape(url)}" rel="noopener">Source Code</a></div>\n'
+    buttons = ""
+    if collection:
+        buttons += f'<a class="button primary steam" href="{html.escape(collection)}" rel="noopener">Steam Collection</a>'
+    if source:
+        buttons += f'<a class="button primary" href="{html.escape(source)}" rel="noopener">GitHub</a>'
+    return (f'<section class="links-section" id="links" aria-labelledby="links-title">\n'
+            f'<div class="section-head"><h2 id="links-title">Links</h2></div>\n'
+            f'<p class="lead">All released mods are in one Steam Workshop collection: subscribe to all of them at once. '
+            f'Every mod is built from scripts: the map generators, the texts in English and Russian, the events and the art. '
+            f'The code and the data files are open on GitHub under the MIT licence.</p>\n'
+            f'<div class="support-links">{buttons}</div>\n'
             f'</section>\n')
 
 
@@ -850,7 +858,7 @@ def index_page(site, mods, worldmap="", previews=()):
 {chr(10).join(rows)}
 </ul>
 </section>
-{upcoming}{source_section(site)}{stats_section(mods)}{support_section()}"""
+{upcoming}{links_section(site)}{stats_section(mods)}{support_section()}"""
     return page(site, title=f'{site["title"]}: Civilization V scenario mods', description=site["tagline"] + ".",
                 body=body, depth=0, canonical="", image=f'mods/{mods[0]["slug"]}/cover.jpg')
 
