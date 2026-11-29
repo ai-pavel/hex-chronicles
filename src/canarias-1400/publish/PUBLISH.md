@@ -75,49 +75,29 @@ then Publish.
 
 ```
 [h1]Canarias 1400[/h1]
-The Canary Islands on the eve of the Castilian conquest. Seven islands, seven native peoples, every one starting from a
-Settler and a Warrior in the Ancient era at its historical seat of power. Pick an island, raise its menceyato and take the
-archipelago before the ships from Europe arrive.
+The Canary Islands on the eve of the Castilian conquest. Seven islands, seven native peoples, every one starting from a Settler and a Warrior in the Ancient era at its historical seat of power. Pick an island, raise its menceyato and take the archipelago before the ships from Europe arrive.
 
 [b]The peoples[/b]
-Guanches of Tenerife (Bencomo), Canarii of Gran Canaria (Tenesor Semidan), Benahoaritas of La Palma (Tanausu), Gomeros of
-La Gomera (Hautacuperche), Bimbaches of El Hierro (Armiche), Majos of Erbania / Fuerteventura (Guize) and Majos of
-Titerogaka / Lanzarote (Guadarfia). Each has its own ability, unique unit and building, city list, leader portrait,
-diplomacy scene and emblem.
+Guanches of Tenerife (Bencomo), Canarii of Gran Canaria (Tenesor Semidan), Benahoaritas of La Palma (Tanausu), Gomeros of La Gomera (Hautacuperche), Bimbaches of El Hierro (Armiche), Majos of Erbania / Fuerteventura (Guize) and Majos of Titerogaka / Lanzarote (Guadarfia). Each has its own ability, unique unit and building, city list, leader portrait, diplomacy scene and emblem.
 
 [b]The map[/b]
-160 x 83 hexes, 3 km per hex, built from the NOAA ETOPO 2022 relief model: the real coastlines, the volcanoes, the barrancos.
-One natural wonder per island at its real site (Teide, Roque Nublo, Caldera de Taburiente, Garajonay, Garoe, Tindaya,
-La Corona), strategic resources balanced per island, no horses. Shallow sills link the islands, so contact starts with Optics.
+160 x 83 hexes, 3 km per hex, built from the NOAA ETOPO 2022 relief model: the real coastlines, the volcanoes, the barrancos. One natural wonder per island at its real site (Teide, Roque Nublo, Caldera de Taburiente, Garajonay, Garoe, Tindaya, La Corona), strategic resources balanced per island, no horses. Shallow sills link the islands, so contact starts with Optics.
 
 [b]Two scenarios[/b]
-[b]Canarias 1400[/b]: stock Brave New World rules, one turn = one year from 1400, development capped at the Classical era, the
-Paradise Found policy tree in place of the nine stock branches, native cults in place of the world religions, domination
-victory only.
-[b]Canarias 1400: Unbound[/b]: the same islands and peoples with no historical limit: every era to the end of the tech tree,
-coal, oil, aluminium and uranium on every island, the nine stock policy branches and the ideologies, religions, tourism, the
-World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar reaches 2050 after 510
-turns, four years a turn at first and half a year at the end, and goes on.
+[b]Canarias 1400[/b]: stock Brave New World rules, one turn = one year from 1400, development capped at the Classical era, the Paradise Found policy tree in place of the nine stock branches, native cults in place of the world religions, domination victory only.
+[b]Canarias 1400: Unbound[/b]: the same islands and peoples with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on every island, the nine stock policy branches and the ideologies, religions, tourism, the World Congress, domination, science, culture and diplomatic victory, and no turn limit. The calendar reaches 2050 after 510 turns, four years a turn at first and half a year at the end, and goes on.
 
 [b]Requirements[/b]
-Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
-policies and will clash with other scenario mods.
+Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and policies and will clash with other scenario mods.
 
 [b]Known limits[/b]
 No events, no multiplayer. The AI plays the islands with the stock logic.
 
-Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; the leaders are imagined, no real person is
-depicted. Unit and building art: Firaxis.
+Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; the leaders are imagined, no real person is depicted. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v2 (2026-11-28): a second scenario, Canarias 1400: Unbound: no tech cap, the stock policies and ideologies, religions, the World
-Congress, every victory but time and no turn limit, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to
-2050 and on. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's
-game speed. In both scenarios: Lanzarote no longer crosses mountains after a Great General and gets +1 food from fishing boats
-instead, Morocco's Kasbah is gone (Fuerteventura could have built it in Unbound), and El Hierro and Lanzarote have more peaceful AI
-personalities.
+v2 (2026-11-28): a second scenario, Canarias 1400: Unbound: no tech cap, the stock policies and ideologies, religions, the World Congress, every victory but time and no turn limit, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to 2050 and on. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed. In both scenarios: Lanzarote no longer crosses mountains after a Great General and gets +1 food from fishing boats instead, Morocco's Kasbah is gone (Fuerteventura could have built it in Unbound), and El Hierro and Lanzarote have more peaceful AI personalities.
 
 v1 (2026-10-18): first release. Seven peoples, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

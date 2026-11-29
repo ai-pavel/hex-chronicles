@@ -64,68 +64,37 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 
 ```
 [h1]China 200[/h1]
-The Three Kingdoms from the eve of Guandu: China in Jian'an 5 (200 AD), one turn = one year. Seven sides and three city-states
-on a 64 x 68 map from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang, with the Yangtze navigable, the
-commandery seats of the Han, and 80 dated events from Guandu to 280 that arrive in their historical year
-whoever is playing.
+The Three Kingdoms from the eve of Guandu: China in Jian'an 5 (200 AD), one turn = one year. Seven sides and three city-states on a 64 x 68 map from Longxi and Chengdu to the Yellow Sea and from Dai and Ji to Guiyang, with the Yangtze navigable, the commandery seats of the Han, and 80 dated events from Guandu to 280 that arrive in their historical year whoever is playing.
 
 [b]The sides[/b]
-The Han Court of Cao Cao, who holds Emperor Xian at Xu, against Yuan Shao's Hebei, the four provinces of the north, across the
-Yellow River at Guandu. Sun Quan's Jiangdong on the lower Yangtze (Sun Ce dies on the first turn), Liu Biao's Jing on the Han and
-the middle Yangtze, Liu Zhang's Yi in the Sichuan basin, Ma Teng's Xiliang in the north-west and Zhang Lu's Hanzhong, the state of
-the Five Pecks of Rice church. Liu Bei is not a side: he serves Jing and then Yi as a Great General, and Yi carries his Shu-Han.
-City-states: the Southern Xiongnu, Han Sui and Song Jian. Barbarians: the Shanyue, the Black Mountain bands, the Xianbei,
-the Wuling Man and others.
+The Han Court of Cao Cao, who holds Emperor Xian at Xu, against Yuan Shao's Hebei, the four provinces of the north, across the Yellow River at Guandu. Sun Quan's Jiangdong on the lower Yangtze (Sun Ce dies on the first turn), Liu Biao's Jing on the Han and the middle Yangtze, Liu Zhang's Yi in the Sichuan basin, Ma Teng's Xiliang in the north-west and Zhang Lu's Hanzhong, the state of the Five Pecks of Rice church. Liu Bei is not a side: he serves Jing and then Yi as a Great General, and Yi carries his Shu-Han. City-states: the Southern Xiongnu, Han Sui and Song Jian. Barbarians: the Shanyue, the Black Mountain bands, the Xianbei, the Wuling Man and others.
 
 [b]The Imperial Court[/b]
-Xu holds the Emperor. The Imperial Court gives culture, gold and defence to whoever holds the city, and the events done in the
-Emperor's name, from the Chancellorship of 208 to the abdication of 220, go to its holder.
+Xu holds the Emperor. The Imperial Court gives culture, gold and defence to whoever holds the city, and the events done in the Emperor's name, from the Chancellorship of 208 to the abdication of 220, go to its holder.
 
 [b]Unique units and buildings[/b]
-Every side builds its own: the Tiger and Leopard Cavalry and the Tuntian Colony, the Xiandeng Crossbowmen and the Fortified Manor,
-the Mengchong and the Jiangdong Shipyard, the Louchuan tower ship and the Xiangyang Academy, the Dongzhou Soldiers and the
-Dujiangyan Channels, the Xiliang Cavalry and the Horse Pasture, the Ghost Soldiers and the Charity Lodge.
+Every side builds its own: the Tiger and Leopard Cavalry and the Tuntian Colony, the Xiandeng Crossbowmen and the Fortified Manor, the Mengchong and the Jiangdong Shipyard, the Louchuan tower ship and the Xiangyang Academy, the Dongzhou Soldiers and the Dujiangyan Channels, the Xiliang Cavalry and the Horse Pasture, the Ghost Soldiers and the Charity Lodge.
 
 [b]The map[/b]
-About 30 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Yangtze up to Chongqing and Yibin,
-the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are water one hex wide, joined to the sea: war boats
-reach Jiangling, Xiakou and Chaisang, and an army crosses the Yangtze by embarking. The Yellow River runs in its Eastern Han bed.
-The Qinling and the Taihang are walls of mountains with the old roads open through them: the Baoxie and Chencang roads, Jiange,
-the Wu Pass, and the Han roads join the commandery seats. 72 cities with populations from the 140 AD census, scaled for the wars of the 190s.
+About 30 km per hex, built from Natural Earth and NOAA ETOPO relief with the Koppen climate. The Yangtze up to Chongqing and Yibin, the Han up to Xiangyang, the Xiang up to Changsha and the Gan up to Nanchang are water one hex wide, joined to the sea: war boats reach Jiangling, Xiakou and Chaisang, and an army crosses the Yangtze by embarking. The Yellow River runs in its Eastern Han bed. The Qinling and the Taihang are walls of mountains with the old roads open through them: the Baoxie and Chencang roads, Jiange, the Wu Pass, and the Han roads join the commandery seats. 72 cities with populations from the 140 AD census, scaled for the wars of the 190s.
 
 [b]The rules[/b]
-All Ancient and Classical techs, research off: spearmen, swordsmen, crossbowmen, cavalry, trebuchets and river war boats. No
-Settlers, no Archaeologists, no Great Scientists. No world wonders, no religion, no happiness, no leagues. The top panel shows the
-Han reign year. Domination victory only, no turn limit.
+All Ancient and Classical techs, research off: spearmen, swordsmen, crossbowmen, cavalry, trebuchets and river war boats. No Settlers, no Archaeologists, no Great Scientists. No world wonders, no religion, no happiness, no leagues. The top panel shows the Han reign year. Domination victory only, no turn limit.
 
 [b]The events[/b]
-Baima, Wuchao and Guandu, the death of Sun Ce, Zhao Wei's rebellion, Liu Bei at Xinye, the fall of Ye, White Wolf Mountain, the
-three visits, Huang Zu, Changban, Red Cliffs, Jiangling, Tong Pass, Liu Bei in Yi, Ruxu, Chengdu, Xiaoyao Ford, Zhang Lu's
-surrender, Mount Dingjun, the flood at Fan, Lü Meng in white, the deaths of Cao Cao and Liu Bei, the end of the Han and the three
-emperors, Yiling, the southern campaign, the Northern Expeditions, Wuzhang, Xiangping, the Gaoping tombs, Hefei New City and
-Jin; no event announces a side's fall, the map decides it. Dates and outcomes follow the Sanguozhi and the Zizhi tongjian, not the novel; event texts are
-neutral and factual. No event gives or takes a city.
+Baima, Wuchao and Guandu, the death of Sun Ce, Zhao Wei's rebellion, Liu Bei at Xinye, the fall of Ye, White Wolf Mountain, the three visits, Huang Zu, Changban, Red Cliffs, Jiangling, Tong Pass, Liu Bei in Yi, Ruxu, Chengdu, Xiaoyao Ford, Zhang Lu's surrender, Mount Dingjun, the flood at Fan, Lü Meng in white, the deaths of Cao Cao and Liu Bei, the end of the Han and the three emperors, Yiling, the southern campaign, the Northern Expeditions, Wuzhang, Xiangping, the Gaoping tombs, Hefei New City and Jin; no event announces a side's fall, the map decides it. Dates and outcomes follow the Sanguozhi and the Zizhi tongjian, not the novel; event texts are neutral and factual. No event gives or takes a city.
 
 [b]Requirements[/b]
-Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. English and Russian text.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone.
+Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player. English and Russian text. Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone.
 
 [b]Known limits and simplifications[/b]
-At 30 km per hex some commandery seats are represented by a neighbouring town, and Ma Teng's base Huaili, next to Chang'an, by
-Mei. Liu Bei serves as a Great General rather than a side. The modern coast and lakes are used. No multiplayer. The AI plays
-with the stock logic.
+At 30 km per hex some commandery seats are represented by a neighbouring town, and Ma Teng's base Huaili, next to Chang'an, by Mei. Liu Bei serves as a Great General rather than a side. The modern coast and lakes are used. No multiplayer. The AI plays with the stock logic.
 
-Leader scenes: AI repaintings of public-domain portraits from Wikimedia Commons (Sancai Tuhui, Qing editions of the Sanguo
-yanyi); unit and building icons AI-generated. The leaders are historical figures, their dialogue is invented. Map data: Natural
-Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
+Leader scenes: AI repaintings of public-domain portraits from Wikimedia Commons (Sancai Tuhui, Qing editions of the Sanguo yanyi); unit and building icons AI-generated. The leaders are historical figures, their dialogue is invented. Map data: Natural Earth, NOAA ETOPO 2022, Koppen-Geiger. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
 
-v2 (2026-11-28): the map is cropped to the theatre of the war (64 x 68 hexes of about 30 km): Buwei, Qiongdu, Korea and the city-states of Liaodong, the
-Wuhuan, the Qiang, Hexi, Nanzhong and Jiaozhou are gone, and the events that used them are reworked; roads run along the ten historical
-passes and between the commandery seats; cities stand at least four hexes apart (a few key towns move a hex); no event announces a
-side's surrender or fall any more (Liu Cong, Zhang Lu, Shu, Wu): the map decides. 80 dated events. Saved games of v1 do not carry over.
+v2 (2026-11-28): the map is cropped to the theatre of the war (64 x 68 hexes of about 30 km): Buwei, Qiongdu, Korea and the city-states of Liaodong, the Wuhuan, the Qiang, Hexi, Nanzhong and Jiaozhou are gone, and the events that used them are reworked; roads run along the ten historical passes and between the commandery seats; cities stand at least four hexes apart (a few key towns move a hex); no event announces a side's surrender or fall any more (Liu Cong, Zhang Lu, Shu, Wu): the map decides. 80 dated events. Saved games of v1 do not carry over.
 
-v1 (2026-11-28): first release. Seven sides and nine city-states with their own unique units and buildings, the Imperial Court,
-navigable rivers, 84 dated events from 200 to 280.
+v1 (2026-11-28): first release. Seven sides and nine city-states with their own unique units and buildings, the Imperial Court, navigable rivers, 84 dated events from 200 to 280.
 ```
