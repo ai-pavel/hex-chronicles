@@ -438,6 +438,16 @@
     <Replace Tag="TXT_KEY_GL1250_WAVE_4_TEXT" Text="The coldest years anyone remembers. The drift ice reaches round Cape Farewell, the north-east coast is all but empty of game, and many camps of the north and the east are abandoned. Only the south-west, where the sea stays open, still feeds its people well." />
     <Replace Tag="TXT_KEY_GL1250_WAVE_5_TITLE" Text="The Long Winter" />
     <Replace Tag="TXT_KEY_GL1250_WAVE_5_TEXT" Text="The cold holds. The ice lies far out from the east coast and deep into Baffin Bay; in the north the last walrus grounds are deserted. The life of the Inuit has moved to the south-west, where it will stay." />
+    <Replace Tag="TXT_KEY_GL1250_DESC" Text="Four Thule peoples on the coasts of Greenland, 1250 to 1721, as history allows: the Ancient era without bronze, pantheons only, the Little Ice Age, domination or the best score in 1722. Choose your people and difficulty." />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_TITLE" Text="Greenland 1250: Unbound" />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_DESC" Text="The same coasts and peoples with no historical limits: every era to the end of the tech tree, founded religions, the World Congress, domination, science, culture and diplomatic victory and no turn limit. The Little Ice Age still comes. Choose your people and difficulty." />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_INTRO" Text="Greenland about 1250, and nothing to stop you. Four Thule peoples, three older or smaller peoples, the inland ice between them and the Little Ice Age ahead: outlast the cold, found your faith, master the sea and carry your people through every era to the space age. Every victory but time counts; there is no turn limit." />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_HISTORICAL" Text="Greenland 1250" />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_HISTORICAL_HELP" Text="The calendar of Greenland 1250: one turn is two years from 1250." />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_UNBOUND" Text="Greenland 1250: Unbound" />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_UNBOUND_HELP" Text="The calendar of Greenland 1250: Unbound, from 1250 to 2050 and on: five years a turn at first, then three, two, one and half a year." />
+    <Replace Tag="TXT_KEY_WORLDSIZE_GL1250_HISTORICAL" Text="Greenland 1250" />
+    <Replace Tag="TXT_KEY_WORLDSIZE_GL1250_HISTORICAL_HELP" Text="The Small world of Greenland 1250 without religion slots: pantheons only." />
     <Replace Tag="TXT_KEY_BELIEF_GOD_SEA_SHORT" Text="Sedna, Mother of the Sea" />
     <Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT" Text="Hunting Taboos" />
     <Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA_SHORT" Text="The Aurora Players" />
@@ -907,6 +917,16 @@
     <Replace Tag="TXT_KEY_GL1250_WAVE_4_TEXT" Text="Самые холодные годы на людской памяти. Дрейфующий лёд обходит мыс Фарвель, северо-восточный берег почти пуст, многие стойбища севера и востока брошены. Только юго-запад, где море не замерзает, ещё хорошо кормит своих людей." />
     <Replace Tag="TXT_KEY_GL1250_WAVE_5_TITLE" Text="Долгая зима" />
     <Replace Tag="TXT_KEY_GL1250_WAVE_5_TEXT" Text="Холод держится. Лёд лежит далеко от восточного берега и глубоко в море Баффина; на севере опустели последние моржовые лежбища. Жизнь инуитов переместилась на юго-запад и останется там." />
+    <Replace Tag="TXT_KEY_GL1250_DESC" Text="Четыре народа туле на берегах Гренландии, 1250-1721 годы, как позволяет история: древность без бронзы, только пантеоны, малый ледниковый период, победа завоеванием или по очкам в 1722 году. Выберите народ и сложность." />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_TITLE" Text="Гренландия 1250: без границ" />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_DESC" Text="Те же берега и народы без исторических ограничений: все эпохи до конца дерева технологий, основанные религии, Всемирный конгресс, победы завоеванием, наукой, культурой и дипломатией и никакого предела ходов. Малый ледниковый период всё равно придёт. Выберите народ и сложность." />
+    <Replace Tag="TXT_KEY_GL1250_UNBOUND_INTRO" Text="Гренландия около 1250 года, и ничто вас не остановит. Четыре народа туле, три древних или малых народа, материковый лёд между ними и малый ледниковый период впереди: переживите холод, обретите веру, покорите море и проведите свой народ через все эпохи до космической. Годится любая победа, кроме победы по времени; предела ходов нет." />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_HISTORICAL" Text="Гренландия 1250" />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_HISTORICAL_HELP" Text="Календарь сценария «Гренландия 1250»: один ход равен двум годам с 1250 года." />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_UNBOUND" Text="Гренландия 1250: без границ" />
+    <Replace Tag="TXT_KEY_GAMESPEED_GL1250_UNBOUND_HELP" Text="Календарь сценария «Гренландия 1250: без границ», с 1250 по 2050 год и дальше: сначала пять лет за ход, потом три, два, один и полгода." />
+    <Replace Tag="TXT_KEY_WORLDSIZE_GL1250_HISTORICAL" Text="Гренландия 1250" />
+    <Replace Tag="TXT_KEY_WORLDSIZE_GL1250_HISTORICAL_HELP" Text="Малый мир сценария «Гренландия 1250» без мест для религий: только пантеоны." />
     <Replace Tag="TXT_KEY_BELIEF_GOD_SEA_SHORT" Text="Седна, мать морских зверей" />
     <Replace Tag="TXT_KEY_BELIEF_GODDESS_HUNT_SHORT" Text="Охотничьи запреты" />
     <Replace Tag="TXT_KEY_BELIEF_DANCE_AURORA_SHORT" Text="Играющие в небе" />

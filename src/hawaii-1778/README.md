@@ -3,9 +3,14 @@
 The Hawaiian Islands on the eve of contact, as a Civilization V (Brave New World) scenario built with the Canarias 1400 pipeline.
 Five chiefdoms start from a Settler and a Warrior (the Koa for Kona) in the Ancient era at their historical seats, from scratch: canoes
 and crossings come with Sailing and Optics. Three lesser islands are city-states. Stock
-rules, normal barbarians, Standard speed, **one turn = one year from 1778**, development capped at the Classical era (plus Guilds, for trading posts), the Paradise Found policy tree, domination
+rules, normal barbarians, Quick costs, **one turn = one year from 1778**, development capped at the Classical era (plus Guilds, for trading posts), the Paradise Found policy tree, domination
 victory only (no tourism to speak of before the Renaissance, so no cultural victory; no time victory, so the game does not end at the turn limit). No iron
 and no horses: the islands had neither.
+
+The mod has two scenarios, two entries in Mods > Single Player > Scenarios: **Hawaii 1778**, the historical one described here, and
+**Hawaii 1778: Unbound**, the same islands and chiefdoms with no historical limit (see [Unbound](#hawaii-1778-unbound)). In the
+historical scenario the tech cap is not in the database, which the two share: `ui/Hawaii1778_Scenario.lua` refuses the Medieval and
+later techs but Guilds (`GameEvents.PlayerCanEverResearch`, `PlayerCanResearch`, `GoodyHutCanResearch`) in the historical scenario only.
 
 ![Hawaii 1778 map preview](Hawaii1778_preview.png)
 
@@ -52,17 +57,42 @@ font and stays.
 
 ## Social policies
 
-The nine stock policy branches are replaced by the three of Firaxis' Paradise Found scenario, with the same effects and icons
-(`tools/paradise_policies.py`), under their Hawaiian names; the three ideologies stay but
-are unreachable. The stock policy screen expects the nine stock branches, so the mod carries its own
-(`ui/SocialPolicyPopup.lua/.xml`, built from the game's file by `tools/build_policy_screen.py`), with the Paradise Found branch
-panels from the Polynesia DLC and the stock Piety and Commerce panels.
+In the historical scenario the nine stock policy branches give way to the three of Firaxis' Paradise Found scenario, with the same
+effects and icons (`tools/paradise_policies.py`), under their Hawaiian names, plus a faith and a trade branch made from the stock Piety
+and Commerce policies; the three ideologies are unreachable. Both sets are in the database and the scenario script closes the other
+one (`GameEvents.PlayerCanAdoptPolicyBranch`, which the AI and free policies go through too): the historical scenario plays with these
+five branches, Unbound with the nine stock ones and the ideologies. The stock policy screen expects the nine stock branches, so the mod
+carries its own (`ui/SocialPolicyPopup.lua/.xml`, built from the game's file by `tools/build_policy_screen.py`) with both sets of boxes,
+the Paradise Found panels from the Polynesia DLC over the stock ones; it shows the set of the running scenario. The Hanging Gardens, the
+Pyramids and the Statue of Zeus need Ceremony, The Arts and Honor in the historical scenario and Tradition, Liberty and Honor in Unbound
+(`GameEvents.PlayerCanConstruct`).
 
 | Branch | Policies |
 |---|---|
 | **Ceremony** (−33% unhappiness from population in the capital) | Kapu: policies 10% cheaper. Hookupu: gold gifts to city-states give 25% more influence. Heenalu: +1 happiness per city. Awa: +10 happiness. Luau: +2 happiness per luxury type. |
 | **The Arts** (+2 culture from Monuments and Temples) | Hula: golden ages need 25% less happiness. Oli: +100% science from Libraries and Observatories. Kapa: +2 culture per city. Pohaku: +1 culture from Moai. Kii: half of the excess happiness becomes culture. |
 | **Honor** (+15 XP for new land units) | Poi: +1 movement embarked. Alii: Great Generals appear twice as fast. Mana: Great People appear twice as fast. Kahuna Healing: melee units get Medic. Haa: triple culture from kills. |
+
+## Hawaii 1778: Unbound
+
+The second entry plays the same map, chiefdoms, uniques and art with no historical limit:
+
+- every era to the end of the tech tree: no tech cap;
+- the nine stock policy branches and the three ideologies instead of the Paradise Found branches;
+- religions (the Hawaiian gods), tourism and archaeology, the World Congress;
+- every victory: domination, science, culture, diplomacy and time (the best score in 2050);
+- coal, oil (on land and offshore), aluminium and uranium for every chiefdom, a little on the islands of the city-states;
+- its own calendar, from 1778 to 2050 in 478 turns at Standard costs: one year a turn to 1928, half a year to 2008, a quarter to 2050.
+
+What stays: the islands have no iron and no horses, so the iron units are out of reach as before (the Olohe is still the only
+Swordsman), and the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the Lancer and the Cavalry keep
+their own techs.
+
+How the two scenarios share one database: each load screen (`ui/Hawaii1778LoadScreen.lua`, `ui/Hawaii1778UnboundLoadScreen.lua`,
+written by `tools/unbound.py`) picks its own map file (`Hawaii1778.Civ5Map`, `Hawaii1778_Unbound.Civ5Map`: the same map, each header
+with its own victories, options and speed), a game speed of the mod's own (`GAMESPEED_HI1778_HISTORICAL`: Quick costs, one year a turn
+as before; `GAMESPEED_HI1778_UNBOUND`: Standard costs, the calendar above), the victories, the turn limit and the World Congress
+option. The game speed is kept in the save, and the scenario script and the policy screen read it to tell the two apart.
 
 ## Map
 
@@ -76,10 +106,13 @@ Leahi (Rock of Gibraltar), Waimea Canyon (Grand Mesa), Kalaupapa (Mt. Kailash), 
 
 Resources are placed by the generator: taro and breadfruit (Bananas), sweet potato (Wheat), pigs and fowl (Deer), stone, fish, whales,
 pearls and crabs; sandalwood (Incense), salt, olena (Dye) and sugarcane as luxuries. Ancient ruins are placed by the generator.
+Coal, oil (on land and offshore), aluminium and uranium come last, after the ruins, at seeded random spots of fitting terrain: one or
+two of each for every chiefdom (the Big Island halved between Kona and Hilo), a few on the islands of the city-states (34 in all),
+hidden in the historical scenario.
 
 **Crossings.** Shallow sills (coast tiles) run along the shortest crossing between every pair of neighbouring islands, including the
 long Kauai channel, so embarked units and canoes can cross once Optics is known; the real channels are deep ocean, which would need the
-disabled Astronomy. Set `CROSSINGS = []` in the generator for the strictly bathymetric version.
+Astronomy, out of reach in the historical scenario. Set `CROSSINGS = []` in the generator for the strictly bathymetric version.
 
 ## Art
 
@@ -93,14 +126,15 @@ in `art/cut/`.
 
 ## Installing
 
-Copy `mod/Hawaii 1778 (v 1)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
-button: choose a chiefdom and a difficulty.
+Copy `mod/Hawaii 1778 (v 2)` to the Civilization V `MODS` folder, enable it in the Mods menu and start it from the scenario
+button: choose Hawaii 1778 or Hawaii 1778: Unbound, a chiefdom and a difficulty.
 
 ## Files
 
 - `gen_hawaii1778.py`: map, starts, city-states, wonders, resources, ruins, scenario header and `.modinfo`. Input: `data/etopo_hi.tif` from `tools/fetch_data.py`.
-- `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text and the database rows (city lists, city-states, colours, calendar, tech cap), the SQL for the uniques and for the policy tree (`ui/Hawaii1778_Policies.sql`) and the policy screen (`ui/SocialPolicyPopup.lua/.xml`).
-- `ui/Hawaii1778LoadScreen.lua/.xml`: scenario entry with chiefdom and difficulty choice.
+- `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text and the database rows (city lists, city-states, colours, start year), the SQL for the uniques, the two game speeds and the policy tree (`ui/Hawaii1778_Policies.sql`) and the policy screen (`ui/SocialPolicyPopup.lua/.xml`).
+- `ui/Hawaii1778LoadScreen.lua/.xml`, `ui/Hawaii1778UnboundLoadScreen.lua/.xml`: the two scenario entries with chiefdom and difficulty choice (the Lua written by `text/build_text.py` through `tools/unbound.py`).
+- `ui/Hawaii1778_Scenario.lua/.xml`: the limits of the historical scenario (tech cap, policy sets, the wonders of the branches), written by `text/build_text.py` through `tools/unbound.py`.
 - `art/generate_art.py`, `art/build_art.py`, `art/src/`, `art/cut/`: generated art, its build and the processed pieces.
 
 Rebuild: `python3 tools/build.py hawaii-1778` from the repo root (art, text, map, checks, package and the copy into `MODS`; `--no-art` skips the art, `--screens` also redraws the page images).

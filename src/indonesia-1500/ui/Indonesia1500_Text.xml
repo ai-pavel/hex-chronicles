@@ -109,7 +109,7 @@
     <Replace Tag="TXT_KEY_CIV_ARABIA_ADJECTIVE" Text="Demak" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_ARABIA_TEXT" Text="Raden Patah, lord of Demak on the north coast of Java. Javanese tradition makes you a son of the king of Majapahit and a Chinese princess, raised among the Muslim teachers of Ampel and given the swampy coast of Glagah Wangi, which you made into a port. Now the great mosque of Demak stands on its four teak pillars, and the harbour masters from Cirebon to Gresik look to you rather than to Daha.[NEWLINE][NEWLINE]The old kingdom in the interior is weak but not yet dead. Build the fleet, carry the faith along the trade routes, take the rice of the Brantas and the pepper of the west, and make the north coast the master of Java." />
     <Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2_SHORT" Text="The Nine Saints" />
-    <Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2" Text="Caravans gain 50% extended range. Your trade routes spread the home city&#x27;s religion twice as effectively." />
+    <Replace Tag="TXT_KEY_TRAIT_LAND_TRADE_GOLD2" Text="Caravans gain 50% extended range. Your trade routes spread the home citys religion twice as effectively." />
     <Replace Tag="TXT_KEY_IDN1500_BLURB_DEMAK" Text="Raden Patah, lord of Demak on the north coast of Java. Javanese tradition makes you a son of the king of Majapahit and a Chinese princess, raised among the Muslim teachers of Ampel and given the swampy coast of Glagah Wangi, which you made into a port. Now the great mosque of Demak stands on its four teak pillars, and the harbour masters from Cirebon to Gresik look to you rather than to Daha.[NEWLINE][NEWLINE]The old kingdom in the interior is weak but not yet dead. Build the fleet, carry the faith along the trade routes, take the rice of the Brantas and the pepper of the west, and make the north coast the master of Java." />
     <Replace Tag="TXT_KEY_CITY_NAME_IDN1500_DEMAK_0" Text="Jepara" />
     <Replace Tag="TXT_KEY_CITY_NAME_IDN1500_DEMAK_1" Text="Semarang" />
@@ -140,7 +140,7 @@
     <Replace Tag="TXT_KEY_LEADER_HARUN_DECLAREWAR_3" Text="So be it." />
     <Replace Tag="TXT_KEY_LEADER_HARUN_DEFEATED_1" Text="Demak falls. The faith will outlive us both." />
     <Replace Tag="TXT_KEY_LEADER_HARUN_DEFEATED_2" Text="You hold the coast. You do not hold its people." />
-    <Replace Tag="TXT_KEY_LEADER_HARUN_DEFEATED_3" Text="It is God&#x27;s will." />
+    <Replace Tag="TXT_KEY_LEADER_HARUN_DEFEATED_3" Text="It is Gods will." />
     <Replace Tag="TXT_KEY_LEADER_HARUN_DEMANDTRIBUTE_ANGRY" Text="Tribute." />
     <Replace Tag="TXT_KEY_LEADER_HARUN_DEMANDTRIBUTE_HAPPY" Text="Pay." />
     <Replace Tag="TXT_KEY_LEADER_HARUN_DEMANDTRIBUTE_NEUTRAL" Text="A gift would keep the peace." />
@@ -445,7 +445,7 @@
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DECLAREWAR_3" Text="So be it." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_1" Text="Aceh falls. The gate will have another keeper, but not for long." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_2" Text="You hold the harbour. The hills are still ours." />
-    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_3" Text="It is God&#x27;s will." />
+    <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEFEATED_3" Text="It is Gods will." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_ANGRY" Text="Tribute." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_HAPPY" Text="Pay." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_DEMANDTRIBUTE_NEUTRAL" Text="A gift would keep the peace." />
@@ -520,7 +520,7 @@
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WARBLUFF_6" Text="Think again." />
     <Replace Tag="TXT_KEY_LEADER_SULEIMAN_WINWAR_1" Text="The gate is held. Go home." />
     <Replace Tag="TXT_KEY_LEADER_HARALD" Text="Bolkiah" />
-    <Replace Tag="TXT_KEY_LEADER_HARALD_PEDIA" Text="Bolkiah, the fifth sultan of Brunei, reigned in the late fifteenth and early sixteenth centuries. Bruneian tradition, written down in the royal genealogy of the Batu Tarsilah in 1807, makes him a great seafarer, Nakhoda Ragam, who extended Brunei&#x27;s rule over the coasts of Borneo and the Sulu islands as far as Manila; how far that rule really reached is uncertain.[NEWLINE][NEWLINE]Antonio Pigafetta, who came to Brunei with the survivors of Magellan&#x27;s fleet in 1521, described a city built over the water with twenty-five thousand hearths, a king who received them in a palace reached on elephants, and a great trade in camphor. Bolkiah&#x27;s tomb is at Kota Batu, the old capital on the bay." />
+    <Replace Tag="TXT_KEY_LEADER_HARALD_PEDIA" Text="Bolkiah, the fifth sultan of Brunei, reigned in the late fifteenth and early sixteenth centuries. Bruneian tradition, written down in the royal genealogy of the Batu Tarsilah in 1807, makes him a great seafarer, Nakhoda Ragam, who extended Bruneis rule over the coasts of Borneo and the Sulu islands as far as Manila; how far that rule really reached is uncertain.[NEWLINE][NEWLINE]Antonio Pigafetta, who came to Brunei with the survivors of Magellans fleet in 1521, described a city built over the water with twenty-five thousand hearths, a king who received them in a palace reached on elephants, and a great trade in camphor. Bolkiahs tomb is at Kota Batu, the old capital on the bay." />
     <Replace Tag="TXT_KEY_CIV_DENMARK_DESC" Text="The Sultanate of Brunei" />
     <Replace Tag="TXT_KEY_CIV_DENMARK_SHORT_DESC" Text="Brunei" />
     <Replace Tag="TXT_KEY_CIV_DENMARK_ADJECTIVE" Text="Bruneian" />
@@ -616,10 +616,10 @@
     <Replace Tag="TXT_KEY_LEADER_HARALD_WARBLUFF_1" Text="Do not threaten Brunei." />
     <Replace Tag="TXT_KEY_LEADER_HARALD_WARBLUFF_2" Text="Careful." />
     <Replace Tag="TXT_KEY_LEADER_HARALD_WARBLUFF_3" Text="Think again." />
-    <Replace Tag="TXT_KEY_LEADER_HARALD_WINWAR_1" Text="The northern seas are Brunei&#x27;s. Go home." />
+    <Replace Tag="TXT_KEY_LEADER_HARALD_WINWAR_1" Text="The northern seas are Bruneis. Go home." />
     <Replace Tag="TXT_KEY_LEADER_HARALD_WINWAR_2" Text="Brunei stands." />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Dewaraja" />
-    <Replace Tag="TXT_KEY_LEADER_CATHERINE_PEDIA" Text="Dewaraja was Datu of Luwu in the late fifteenth and early sixteenth centuries, the most powerful ruler of the oldest Bugis kingdom of South Sulawesi and the earliest whose reign is confirmed outside Luwu&#x27;s own tradition. The chronicles of Bone and Wajo remember his wars against the rising agricultural kingdoms of the south: he was defeated by Bone at Celluq, and the state umbrella he lost there was kept in Bone as a trophy.[NEWLINE][NEWLINE]Luwu&#x27;s wealth came from iron. Archaeological work at Malangke and around Lake Matano (Bulbeck and Caldwell, Land of Iron, 2000) has shown a large trade in iron from the fourteenth century on, the nickel-rich ore prized for keris blades. Luwu was later overtaken by Bone and Gowa, and accepted Islam in 1605." />
+    <Replace Tag="TXT_KEY_LEADER_CATHERINE_PEDIA" Text="Dewaraja was Datu of Luwu in the late fifteenth and early sixteenth centuries, the most powerful ruler of the oldest Bugis kingdom of South Sulawesi and the earliest whose reign is confirmed outside Luwus own tradition. The chronicles of Bone and Wajo remember his wars against the rising agricultural kingdoms of the south: he was defeated by Bone at Celluq, and the state umbrella he lost there was kept in Bone as a trophy.[NEWLINE][NEWLINE]Luwus wealth came from iron. Archaeological work at Malangke and around Lake Matano (Bulbeck and Caldwell, Land of Iron, 2000) has shown a large trade in iron from the fourteenth century on, the nickel-rich ore prized for keris blades. Luwu was later overtaken by Bone and Gowa, and accepted Islam in 1605." />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_DESC" Text="The Kingdom of Luwu" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Luwu" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Luwu" />
@@ -846,6 +846,14 @@
     <Replace Tag="TXT_KEY_FEATURE_SRI_PADA" Text="Rinjani" />
     <Replace Tag="TXT_KEY_IDN1500_TITLE" Text="Indonesia 1500" />
     <Replace Tag="TXT_KEY_IDN1500_INTRO" Text="The islands between the Indian Ocean and the Pacific in 1500, a decade before the Portuguese reach Malacca. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: the old Hindu-Buddhist courts of the interior against the new Muslim ports of the coast. Win by conquest." />
+    <Replace Tag="TXT_KEY_IDN1500_DESC" Text="The archipelago before the Europeans, as history allows: development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Choose your kingdom and difficulty." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_TITLE" Text="Indonesia 1500: Unbound" />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory, 430 turns to 2050. Choose your kingdom and difficulty." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL" Text="Indonesia 1500" />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP" Text="The calendar of Indonesia 1500: one turn is one year from 1500." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND" Text="Indonesia 1500: Unbound" />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="The calendar of Indonesia 1500: Unbound, from 1500 to 2050: three years a turn at first, then two, one and half a year." />
     <Replace Tag="TXT_KEY_RELIGION_HINDUISM" Text="Siwa-Buddha" />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Tantrayana" />
     <Replace Tag="TXT_KEY_RELIGION_ISLAM" Text="Islam" />
@@ -913,9 +921,9 @@
     <Replace Tag="TXT_KEY_UNIT_VENETIAN_GALLEASS_STRATEGY" Text="The Penjajap replaces the Galleass: a stronger ranged attack and more staying power at a higher price. Use it to keep the strait clear and to bombard coastal cities." />
     <Replace Tag="TXT_KEY_CIV5_VENETIAN_GALLEASS_TEXT" Text="The penjajap was a Malay war galley: long, narrow and fast, with one or two masts and rows of oars or paddles, and light guns at the bow and stern. Portuguese writers of the sixteenth century met them in the fleets of Malacca and later of Johor and Aceh, and used the word themselves for the oared warships of the straits." />
     <Replace Tag="TXT_KEY_UNIT_VENETIAN_MERCHANT" Text="Shahbandar" />
-    <Replace Tag="TXT_KEY_UNIT_HELP_VENETIAN_MERCHANT" Text="This Malaccan unique Great Person replaces the Great Merchant. Besides the ability to Conduct a Trade Mission, the Shahbandar can buy a City-State outright, bringing it under Malacca&#x27;s control as a Puppet." />
-    <Replace Tag="TXT_KEY_UNIT_VENETIAN_MERCHANT_STRATEGY" Text="The Shahbandar is a unique Great Merchant. Besides the normal Great Merchant abilities, he can acquire a City-State outright, bringing it under Malacca&#x27;s control as a puppet. He is expended when used in this way." />
-    <Replace Tag="TXT_KEY_CIV5_VENETIAN_MERCHANT_TEXT" Text="The shahbandar, from the Persian for &#x27;lord of the port&#x27;, was the harbour master of a Malay port. Malacca had four, according to Tomé Pires, each chosen from the merchants he served: one for the Gujaratis, one for the other traders of India, Bengal, Pegu and Pasai, one for the Javanese and the men of the eastern islands, and one for the Chinese and the Ryukyuans. They received the captains, assigned warehouses, saw the goods weighed and spoke for their merchants to the bendahara and the sultan." />
+    <Replace Tag="TXT_KEY_UNIT_HELP_VENETIAN_MERCHANT" Text="This Malaccan unique Great Person replaces the Great Merchant. Besides the ability to Conduct a Trade Mission, the Shahbandar can buy a City-State outright, bringing it under Malaccas control as a Puppet." />
+    <Replace Tag="TXT_KEY_UNIT_VENETIAN_MERCHANT_STRATEGY" Text="The Shahbandar is a unique Great Merchant. Besides the normal Great Merchant abilities, he can acquire a City-State outright, bringing it under Malaccas control as a puppet. He is expended when used in this way." />
+    <Replace Tag="TXT_KEY_CIV5_VENETIAN_MERCHANT_TEXT" Text="The shahbandar, from the Persian for lord of the port, was the harbour master of a Malay port. Malacca had four, according to Tomé Pires, each chosen from the merchants he served: one for the Gujaratis, one for the other traders of India, Bengal, Pegu and Pasai, one for the Javanese and the men of the eastern islands, and one for the Chinese and the Ryukyuans. They received the captains, assigned warehouses, saw the goods weighed and spoke for their merchants to the bendahara and the sultan." />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_GAJAH" Text="Gajah Perang" />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_GAJAH_HELP" Text="Aceh replacement for the Knight. Stronger than the Knight (25 [ICON_STRENGTH] instead of 20) but slower, with a bonus against mounted units. Needs no [ICON_RES_HORSE] Horses." />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_GAJAH_STRATEGY" Text="The Gajah Perang is the heavy cavalry of Sumatra: slow but powerful, able to move after attacking, and dangerous to any horseman. Keep it away from Pikemen and do not waste it on city walls." />
@@ -926,8 +934,8 @@
     <Replace Tag="TXT_KEY_CIV5_DENMARK_BERSERKER_TEXT" Text="Pahlawan is the Malay word for a hero or champion. The warriors of Brunei fought from their boats and went ashore with sword and shield; the raids along the coasts of Borneo and the Sulu Sea that Bruneian tradition credits to Sultan Bolkiah, Nakhoda Ragam, were their work." />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_TOWARANI" Text="To Warani" />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_TOWARANI_HELP" Text="Luwu replacement for the Longswordsman. +1 [ICON_STRENGTH] Combat Strength (22 instead of 21) and the Shock I promotion: +15% in open terrain." />
-    <Replace Tag="TXT_KEY_UNIT_IDN1500_TOWARANI_STRATEGY" Text="The To Warani is a stronger Longswordsman, at its best in the open. With Luwu&#x27;s double iron it can be fielded in numbers: use it to break the armies of the Bugis south." />
-    <Replace Tag="TXT_KEY_CIV5_IDN1500_TOWARANI_TEXT" Text="To warani, &#x27;the brave ones&#x27; in Bugis, were the warriors and champions of the rulers of South Sulawesi. Luwu armed its own from its iron, smelted from the ores of the hills around Lake Matano and forged into blades and spearheads that were traded across the archipelago." />
+    <Replace Tag="TXT_KEY_UNIT_IDN1500_TOWARANI_STRATEGY" Text="The To Warani is a stronger Longswordsman, at its best in the open. With Luwus double iron it can be fielded in numbers: use it to break the armies of the Bugis south." />
+    <Replace Tag="TXT_KEY_CIV5_IDN1500_TOWARANI_TEXT" Text="To warani, the brave ones in Bugis, were the warriors and champions of the rulers of South Sulawesi. Luwu armed its own from its iron, smelted from the ores of the hills around Lake Matano and forged into blades and spearheads that were traded across the archipelago." />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_KORAKORA" Text="Kora-kora" />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_KORAKORA_HELP" Text="Ternate replacement for the Galleass. +1 [ICON_MOVES] Movement and 25% cheaper (75 [ICON_PRODUCTION] instead of 100)." />
     <Replace Tag="TXT_KEY_UNIT_IDN1500_KORAKORA_STRATEGY" Text="The Kora-kora is a fast, cheap Galleass. Build them in numbers to rule the straits between the clove islands and to strike the coasts of your rivals before they can gather a fleet." />
@@ -946,8 +954,8 @@
     <Replace Tag="TXT_KEY_CIV5_IDN1500_PARIT_TEXT" Text="Parit means a ditch or moat. The Batutulis inscription of 1533 records that Sri Baduga Maharaja had a moat dug around Pakuan Pajajaran, his capital on a ridge between the Ciliwung and Cisadane rivers near modern Bogor. The earthworks of the ruined city were still traced by Dutch travellers at the end of the seventeenth century." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_GUDANG" Text="Gudang" />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_GUDANG_HELP" Text="Malacca replacement for the Market. +2 [ICON_GOLD] Gold instead of +1, as well as the +25% [ICON_GOLD] Gold of the Market." />
-    <Replace Tag="TXT_KEY_BUILDING_IDN1500_GUDANG_STRATEGY" Text="The Gudang turns Malacca&#x27;s trade into treasure. Build it first in every city you hold." />
-    <Replace Tag="TXT_KEY_CIV5_IDN1500_GUDANG_TEXT" Text="Gudang means a storehouse; the English word godown comes from it. In Malacca the merchants of every nation kept their goods in warehouses where pepper, cloth, porcelain and spices waited for the monsoon to turn. Tin from the Peninsula, cast into small ingots and coins, served as the city&#x27;s money." />
+    <Replace Tag="TXT_KEY_BUILDING_IDN1500_GUDANG_STRATEGY" Text="The Gudang turns Malaccas trade into treasure. Build it first in every city you hold." />
+    <Replace Tag="TXT_KEY_CIV5_IDN1500_GUDANG_TEXT" Text="Gudang means a storehouse; the English word godown comes from it. In Malacca the merchants of every nation kept their goods in warehouses where pepper, cloth, porcelain and spices waited for the monsoon to turn. Tin from the Peninsula, cast into small ingots and coins, served as the citys money." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KUTA" Text="Kuta" />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KUTA_HELP" Text="Aceh replacement for the Castle. +1 [ICON_CULTURE] Culture as well as the defence of the Castle. No maintenance." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KUTA_STRATEGY" Text="The Kuta strengthens a city like a Castle and adds culture. Build it in the frontier cities and the pepper ports." />
@@ -955,11 +963,11 @@
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KAMPONG" Text="Kampong Ayer" />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KAMPONG_HELP" Text="Brunei replacement for the Lighthouse. No maintenance, and +1 [ICON_PRODUCTION] Production on sea tiles in addition to the +1 [ICON_FOOD] Food." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_KAMPONG_STRATEGY" Text="The Kampong Ayer makes every sea tile worth working: the coastal cities of Brunei grow and build from the water. Build it everywhere on the coast." />
-    <Replace Tag="TXT_KEY_CIV5_IDN1500_KAMPONG_TEXT" Text="Kampong Ayer, the &#x27;water village&#x27;, is the town of houses on stilts in the Brunei river that was for centuries the city of Brunei itself. Antonio Pigafetta, who saw it with the survivors of Magellan&#x27;s fleet in 1521, wrote that the whole city was built in the water except the houses of the king and certain chiefs, and that it had twenty-five thousand hearths." />
+    <Replace Tag="TXT_KEY_CIV5_IDN1500_KAMPONG_TEXT" Text="Kampong Ayer, the water village, is the town of houses on stilts in the Brunei river that was for centuries the city of Brunei itself. Antonio Pigafetta, who saw it with the survivors of Magellans fleet in 1521, wrote that the whole city was built in the water except the houses of the king and certain chiefs, and that it had twenty-five thousand hearths." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_PANRE" Text="Panre Bessi" />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_PANRE_HELP" Text="Luwu replacement for the Forge. +2 [ICON_PRODUCTION] Production from Iron instead of +1, as well as the +15% [ICON_PRODUCTION] Production of land units." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_PANRE_STRATEGY" Text="The Panre Bessi makes the iron of Luwu work twice: more production from every iron tile, on top of the doubled iron of the kingdom. Build it in every city with iron near it." />
-    <Replace Tag="TXT_KEY_CIV5_IDN1500_PANRE_TEXT" Text="Panre bessi, &#x27;iron-smith&#x27; in Bugis, was the craftsman at the heart of Luwu&#x27;s power. The smiths of Luwu worked the nickel-rich iron of the Lake Matano hills into blades whose pale pattern was prized for keris across the archipelago; Javanese keris makers knew the pattern metal as pamor Luwu." />
+    <Replace Tag="TXT_KEY_CIV5_IDN1500_PANRE_TEXT" Text="Panre bessi, iron-smith in Bugis, was the craftsman at the heart of Luwus power. The smiths of Luwu worked the nickel-rich iron of the Lake Matano hills into blades whose pale pattern was prized for keris across the archipelago; Javanese keris makers knew the pattern metal as pamor Luwu." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_DUSUN" Text="Dusun Cengkeh" />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_DUSUN_HELP" Text="Ternate replacement for the Market. +1 [ICON_GOLD] Gold from Spices and Citrus, as well as the yields of the Market." />
     <Replace Tag="TXT_KEY_BUILDING_IDN1500_DUSUN_STRATEGY" Text="The Dusun Cengkeh pays for itself wherever the spice trees grow. Build it in every city with Spices or Citrus near it." />
@@ -1810,6 +1818,14 @@
     <Replace Tag="TXT_KEY_FEATURE_SRI_PADA" Text="Ринджани" />
     <Replace Tag="TXT_KEY_IDN1500_TITLE" Text="Индонезия 1500" />
     <Replace Tag="TXT_KEY_IDN1500_INTRO" Text="Острова между Индийским и Тихим океанами в 1500 году, за десять лет до прихода португальцев в Малакку. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: старые индуистско-буддийские дворы внутренних земель против новых мусульманских портов побережья. Победа только завоеванием." />
+    <Replace Tag="TXT_KEY_IDN1500_DESC" Text="Архипелаг до прихода европейцев, как позволяет история: развитие до конца Средневековья, плюс астрономия и порох, победа только завоеванием. Выберите королевство и сложность." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_TITLE" Text="Индонезия 1500: без границ" />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_DESC" Text="Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, 430 ходов до 2050 года. Выберите королевство и сложность." />
+    <Replace Tag="TXT_KEY_IDN1500_UNBOUND_INTRO" Text="Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL" Text="Индонезия 1500" />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP" Text="Календарь сценария «Индонезия 1500»: один ход равен одному году с 1500 года." />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND" Text="Индонезия 1500: без границ" />
+    <Replace Tag="TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP" Text="Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год: сначала три года за ход, потом два, один и полгода." />
     <Replace Tag="TXT_KEY_RELIGION_HINDUISM" Text="Шива-Будда" />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Тантраяна" />
     <Replace Tag="TXT_KEY_RELIGION_ISLAM" Text="Ислам" />

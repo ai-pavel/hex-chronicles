@@ -15,7 +15,7 @@ or step by step:
 python3 src/hawaii-1778/art/build_art.py            # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/hawaii-1778/text/build_text.py          # only if the text or rules changed
 python3 src/hawaii-1778/gen_hawaii1778.py           # only if the map changed (needs data/, see the root README)
-python3 tools/pack_civ5mod.py src/hawaii-1778       # copies the textures into mod/, checks every MD5, writes dist/Hawaii 1778 (v 1).civ5mod
+python3 tools/pack_civ5mod.py src/hawaii-1778       # copies the textures into mod/, checks every MD5, writes dist/Hawaii 1778 (v 2).civ5mod
 python3 src/hawaii-1778/publish/make_screens.py     # the seven 1920x1080 page images in publish/screens/ (map, one per chiefdom, uniques)
 ```
 
@@ -28,14 +28,14 @@ new metadata; `git checkout -- src/hawaii-1778/art` before committing unless the
 - The mod id `e7b3d1a5-1778-4c2e-9f40-8a6b2c5d7e91` never changes: Steam and the game's save files are keyed on it.
 - Each release bumps `version="N"` in the modinfo (the `MODINFO` template in `gen_hawaii1778.py`) and the folder name
   `Hawaii 1778 (v N)`; the game ignores a new build under an old version number.
-- Tag the release commit: `git tag hawaii-1778-v1`.
+- Tag the release commit: `git tag hawaii-1778-v2`.
 
 ## 3. Steam Workshop (the main channel)
 
 Uploads go only through ModBuddy, part of the free *Sid Meier's Civilization V SDK* (Steam, Library, Tools), Windows only;
 a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself.
 
-1. Copy `dist/Hawaii 1778 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Hawaii 1778 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Hawaii 1778`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*,
    *Leaders*, visibility *Public*.
@@ -44,7 +44,8 @@ a Parallels VM on the Mac works. ModBuddy is needed only as the uploader: the Wo
 5. Later versions: the same wizard, *Update mod*, with the new package; Steam keeps the item id.
 
 If the wizard refuses the hand-built package, rebuild it as a ModBuddy project as described in the Canarias guide, with this
-mod's id, files and the five `UpdateDatabase` actions in the modinfo's order.
+mod's id, files, the five `UpdateDatabase` actions in the modinfo's order, the two *Custom* entry points, the *InGameUIAddin*
+`Hawaii1778_Scenario.xml` and the two `Custom_Background_` properties.
 
 ## 4. Outside Steam
 
@@ -81,14 +82,18 @@ portrait, diplomacy scene and emblem.
 coasts to leeward, snow on Mauna Kea. One natural wonder per island (Mauna Kea, Kilauea, Haleakala, Leahi, Waimea Canyon,
 Kalaupapa, Keahiakawelo). No iron and no horses: the islands had neither, so the Olohe is the only swordsman you will see.
 
-[b]The rules[/b]
-Stock Brave New World rules, one turn = one year from 1778, development capped at the Classical era (plus Guilds for trading
-posts), the Paradise Found policy tree in place of the nine stock branches, native cults in place of the world religions,
-domination victory only.
+[b]Two scenarios[/b]
+[b]Hawaii 1778[/b]: stock Brave New World rules, one turn = one year from 1778, development capped at the Classical era (plus
+Guilds for trading posts), the Paradise Found policy tree in place of the nine stock branches, native cults in place of the
+world religions, domination victory only.
+[b]Hawaii 1778: Unbound[/b]: the same islands and chiefdoms with no historical limit: every era to the end of the tech tree,
+coal, oil, aluminium and uranium for every chiefdom (still no iron and no horses), the nine stock policy branches and the
+ideologies, religions, tourism, the World Congress and every victory (domination, science, culture, diplomacy, and the best
+score in 2050). 478 turns from 1778 to 2050, one year a turn at first and a quarter at the end.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
+Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
 policies and will clash with other scenario mods (including Canarias 1400 from the same author).
 
 [b]Known limits[/b]
@@ -98,6 +103,10 @@ Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; 
 depicted. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World
+Congress and every victory, coal, oil, aluminium and uranium on the map, its own calendar from 1778 to 2050. The historical
+scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed.
 
 v1 (2026-10-18): first release. Five chiefdoms, three city-states, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

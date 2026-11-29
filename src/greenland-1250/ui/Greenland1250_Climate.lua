@@ -1,6 +1,7 @@
 ----------------------------------------------------------------
--- Greenland 1250: the Little Ice Age. One turn = two years from 1250.
--- Five waves, at the start of the turns of 1300, 1350, 1450, 1550 and 1650. Each wave
+-- Greenland 1250: the Little Ice Age, in both scenarios of the mod.
+-- Five waves, at the start of the first turn of 1300, 1350, 1450, 1550 and 1650 or later (the
+-- historical calendar is two years a turn, the Unbound one five years a turn at first). Each wave
 --   turns a share of the northern and eastern tundra into snow (the northernmost first),
 --   lays sea ice on a band of the sea: the pack of Baffin Bay moves south, the drift ice of the
 --   east coast grows out from the shore (from 1450 also round Cape Farewell),
@@ -37,10 +38,6 @@ local kWaves = {
 		loss = { 3,90, 10,102, 48,84, 48,86 } },
 }
 -- @@DATA END
-
-local START_YEAR = 1250
-local YEARS_PER_TURN = 2
-local function TurnOf(year) return (year - START_YEAR) / YEARS_PER_TURN end
 
 local function Key(k) return "GL1250_LIA_WAVE_" .. k end
 local function AlreadyFired(k)
@@ -105,9 +102,9 @@ local function Apply(k, wave)
 end
 
 local function ProcessTurn()
-	local turn = Game.GetGameTurn()
+	local year = Game.GetGameTurnYear()
 	for k, wave in ipairs(kWaves) do
-		if turn >= TurnOf(wave.year) and not AlreadyFired(k) then
+		if year >= wave.year and not AlreadyFired(k) then
 			MarkFired(k)
 			local ok, err = pcall(Apply, k, wave)
 			if not ok then print("Greenland 1250: climate wave failed: " .. tostring(err)) end

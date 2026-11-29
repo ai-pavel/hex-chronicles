@@ -15,7 +15,7 @@ or step by step:
 python3 src/indonesia-1500/art/build_art.py            # the DDS textures into art/out (not committed)
 python3 src/indonesia-1500/text/build_text.py          # only if the text or rules changed
 python3 src/indonesia-1500/gen_indonesia1500.py        # only if the map changed (needs data/, see the root README)
-python3 tools/pack_civ5mod.py src/indonesia-1500       # checks every MD5, writes dist/Indonesia 1500 (v 2).civ5mod
+python3 tools/pack_civ5mod.py src/indonesia-1500       # checks every MD5, writes dist/Indonesia 1500 (v 3).civ5mod
 python3 src/indonesia-1500/publish/make_screens.py     # cover.jpg and the ten 1920x1080 page images in publish/screens/
 ```
 
@@ -27,13 +27,13 @@ modinfo still has a placeholder author.
 - The mod id `5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53` never changes: Steam and the game's save files are keyed on it.
 - Each release bumps `version="N"` in the modinfo (the `MODINFO` template in `gen_indonesia1500.py`) and the folder name
   `Indonesia 1500 (v N)`; the game ignores a new build under an old version number.
-- Tag the release commit: `git tag indonesia-1500-v1`.
+- Tag the release commit: `git tag indonesia-1500-v3`.
 
 ## 3. Steam Workshop
 
 Uploads go only through ModBuddy (the free *Sid Meier's Civilization V SDK*, Windows only; a Parallels VM on the Mac works).
 
-1. Copy `dist/Indonesia 1500 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Indonesia 1500 (v 3).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Indonesia 1500`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*,
    *Leaders*, visibility *Public*.
@@ -76,13 +76,16 @@ Ten natural wonders at their real sites (Krakatau, Bromo, Dieng, Lake Toba, Keli
 Ledang, Kinabalu). Pepper, gold, iron and horses where history had them. Shallow sills across the deep eastern straits let
 embarked units cross after Optics.
 
-[b]The rules[/b]
-Stock Brave New World rules and social policies, one turn = one year from 1500, development capped at the end of the Medieval
-era plus Astronomy and Gunpowder, the world religions renamed for the archipelago, domination victory only.
+[b]Two scenarios[/b]
+[b]Indonesia 1500[/b]: stock Brave New World rules and social policies, one turn = one year from 1500, development capped at the
+end of the Medieval era plus Astronomy and Gunpowder, the world religions renamed for the archipelago, domination victory only.
+[b]Indonesia 1500: Unbound[/b]: the same archipelago with no historical limit: every era to the end of the tech tree, coal,
+oil, aluminium and uranium on the map, the World Congress and every victory (domination, science, culture, diplomacy, and the
+best score in 2050). 430 turns from 1500 to 2050, three years a turn at first and half a year at the end.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and religions and
+Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and religions and
 will clash with other scenario mods.
 
 [b]Known limits[/b]
@@ -92,6 +95,11 @@ Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; 
 are imagined. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v3 (2026-11-28): a second scenario, Indonesia 1500: Unbound: no tech cap, the World Congress and every victory, coal, oil,
+aluminium and uranium on the map, its own calendar from 1500 to 2050. The historical scenario plays as before; its tech cap moved
+from the database to a script that reads the scenario's game speed. Polynesia's Moai goes to the barbarians instead of an
+unreachable tech, so Ternate never builds it.
 
 v2 (2026-11-28): the sides start without contact: nobody has met anybody, so the archipelago is explored as on the other island maps.
 

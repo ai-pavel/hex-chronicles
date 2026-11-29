@@ -290,24 +290,8 @@
     <Row><MinorCivType>MINOR_CIV_IDN1500_BANDA</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_IDN1500_BANDA</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
   </MinorCivilization_Flavors>
-  <!-- Development stops at the end of the Medieval era, with two exceptions: Astronomy (caravels, jong and ocean crossing) and Gunpowder (musketmen). No Printing Press, no World Congress, no Navigation. The other techs stay in the tree but cannot be researched. -->
-  <Technologies>
-    <Update><Where Era="ERA_RENAISSANCE" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_INDUSTRIAL" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_MODERN" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_POSTMODERN" /><Set Disable="true" /></Update>
-    <Update><Where Era="ERA_FUTURE" /><Set Disable="true" /></Update>
-    <Update><Where Type="TECH_ASTRONOMY" /><Set Disable="false" /></Update>
-    <Update><Where Type="TECH_GUNPOWDER" /><Set Disable="false" /></Update>
-  </Technologies>
-  <!-- Calendar (Standard and Quick speeds): one turn = one year from 1500; the game ends by time in 1800 (turn 300). -->
+  <!-- Both scenarios start in 1500. The calendars are the two game speeds of the mod (Indonesia1500_Uniques.sql); the tech cap of the historical scenario is in Indonesia1500_Scenario.lua. -->
   <Defines>
     <Update><Where Name="START_YEAR" /><Set Value="1500" /></Update>
   </Defines>
-  <GameSpeed_Turns>
-    <Delete GameSpeedType="GAMESPEED_STANDARD" />
-    <Row><GameSpeedType>GAMESPEED_STANDARD</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>300</TurnsPerIncrement></Row>
-    <Delete GameSpeedType="GAMESPEED_QUICK" />
-    <Row><GameSpeedType>GAMESPEED_QUICK</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>300</TurnsPerIncrement></Row>
-  </GameSpeed_Turns>
 </GameData>

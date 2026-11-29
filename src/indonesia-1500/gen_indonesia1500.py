@@ -6,12 +6,15 @@ Eight majors with founded cities in the Medieval era: Majapahit (Indonesia), Dem
 Real geography from NOAA ETOPO 2022 (land, relief, bathymetry) on an equirectangular grid of 30 km hexes, climate from Koppen-Geiger,
 rivers from Natural Earth, ten natural wonders at their real sites, resources at their historical sources, shallow sills across
 the deep eastern straits.  One turn = one year from 1500; development stops at the end of the Medieval era plus Astronomy and Gunpowder.
+Two scenarios in the mod (tools/unbound.py): the historical one and "Indonesia 1500: Unbound" with no historical limit; each has its
+own map file, the same map with its own header, and the map carries coal, oil, aluminium and uranium, hidden in the historical scenario.
 """
 import os, sys, json
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from hexgrid import hexdist, rnd  # noqa: E402
-from civ5map import bitset, cfix, pow2, relbits, team_records, tile_bytes, write_map  # noqa: E402
+from civ5map import bitset, cfix, md5, pow2, relbits, team_records, tile_bytes, write_map  # noqa: E402
+import unbound  # noqa: E402
 from scenario_map import etopo_sampler, koppen_sampler, trace_rivers, river_test, unit_records  # noqa: E402
 from island_map import (IslandMap, pick, place_huts, plot_records, copy_files, leader_art, modinfo_files, draw_preview,  # noqa: E402
                         NONE, TERRAINS, FEATURES, WONDERS, GRASS, PLAINS, DESERT, TUNDRA, SNOW, COAST, OCEAN, JUNGLE, MARSH, FOREST)
@@ -21,9 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('HEX_DATA', os.path.join(HERE, '..', '..', 'data'))        # tools/fetch_data.py
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 MOD_NAME = 'Indonesia 1500'; MOD_ID = '5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53'
-OUT_DIR = os.path.join(HERE, 'mod', 'Indonesia 1500 (v 2)'); os.makedirs(OUT_DIR, exist_ok=True)
-SPEED = 'GAMESPEED_QUICK'   # as in the other island mods; one turn = one year on Standard and Quick
-OUT_MAP = os.path.join(OUT_DIR, 'Indonesia1500.Civ5Map'); OUT_PNG = os.path.join(HERE, 'Indonesia1500_preview.png')
+OUT_DIR = os.path.join(HERE, 'mod', 'Indonesia 1500 (v 3)'); os.makedirs(OUT_DIR, exist_ok=True)
+# the two scenarios: map file, game speed (the mod's own, text/build_text.py), victories, options
+OUT_MAP = os.path.join(OUT_DIR, 'Indonesia1500.Civ5Map'); OUT_MAP_UNBOUND = os.path.join(OUT_DIR, 'Indonesia1500_Unbound.Civ5Map'); OUT_PNG = os.path.join(HERE, 'Indonesia1500_preview.png')
 PREFIX = 'IDN1500'
 
 # ============================================================== grid: equirectangular, 30 km hexes, 160 x 80
@@ -288,8 +291,11 @@ BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_WALLS', 'BUILDING
 BID = {b: i for i, b in enumerate(BUILDINGS)}
 POLICIES = ['POLICY_TRADITION']
 IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
-VICTORIES = ['VICTORY_DOMINATION']   # no time victory: the game does not end at the turn limit
-GAMEOPTIONS = ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES']
+# historical: domination only, no time victory (the game does not end at the turn limit); Unbound: every victory, the World Congress on
+HEADERS = [(OUT_MAP, 'GAMESPEED_IDN1500_HISTORICAL', ['VICTORY_DOMINATION'], ['GAMEOPTION_NO_TUTORIAL', 'GAMEOPTION_NO_LEAGUES'],
+            'one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder. Domination victory only.'),
+           (OUT_MAP_UNBOUND, 'GAMESPEED_IDN1500_UNBOUND', unbound.ALL_VICTORIES, ['GAMEOPTION_NO_TUTORIAL'],
+            'Unbound: from 1500 to 2050, every era, coal, oil, aluminium and uranium, every victory.')]
 P = NP; CS = NCS; T = P + CS
 unit_data, tile_units = unit_records(units, UID, PROMOS, CIVIL, set(), city_at)
 ccap = pow2(len(cities) + 1); crec = bytearray()
@@ -315,15 +321,21 @@ for i, (key, mtype, trait, site) in enumerate(CITY_STATES):
     player_data += struct.pack('<IIIIBB2s', 0, 0, cs_tiles[i][0], cs_tiles[i][1], P + i, 0, b'\0\0')
 improvement = place_huts(geo, is_land, elev, wonder, resource, owner, [c[2] for c in cities], IMPROVEMENTS)
 plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
-write_map(OUT_MAP, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_LARGE', speed=SPEED, year=1500,
-          description=('The archipelago in 1500, a decade before the first European ships: Majapahit, Demak, Sunda, Malacca, Aceh, Brunei, Luwu and Ternate with eighteen '
-                       'city-states, from Aceh to the Bird\'s Head at 30 km per hex from NOAA ETOPO 2022 relief. Medieval start with founded cities, ten natural wonders, '
-                       'one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder. Domination victory only.'),
-          terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
-          tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
-          improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
-          unit_data=unit_data, city_data=city_data, victories=VICTORIES, options=GAMEOPTIONS,
-          scenario=rel + influence + visibility + team_data + player_data + plot_data)
+# the late strategic resources over the whole archipelago, after the ruins so that nothing placed before moves: coal on grass and plains
+# hills, oil in the swamps, the jungle flats and offshore, aluminium on plains hills, uranium anywhere; never within a hex of a city
+LATE = {0: dict(COAL=(14, 5), OIL=(10, 5), OIL_SEA=(8, 5), ALUMINUM=(10, 5), URANIUM=(6, 3))}
+late, _ = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, [c[2] for c in cities], LATE,
+                                  salt='late', clear=1, mind=5)
+print('  late strategic resources (hidden in the historical scenario):', late)
+for path, speed, victories, options, rules in HEADERS:
+    write_map(path, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_LARGE', speed=speed, year=1500,
+              description=('The archipelago in 1500, a decade before the first European ships: Majapahit, Demak, Sunda, Malacca, Aceh, Brunei, Luwu and Ternate with eighteen '
+                           'city-states, from Aceh to the Bird\'s Head at 30 km per hex from NOAA ETOPO 2022 relief. Medieval start with founded cities, ten natural wonders, ' + rules),
+              terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
+              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
+              improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
+              unit_data=unit_data, city_data=city_data, victories=victories, options=options,
+              scenario=rel + influence + visibility + team_data + player_data + plot_data)
 land_n = int(is_land.sum())
 print(f'wrote {OUT_MAP} {os.path.getsize(OUT_MAP)} bytes; land {land_n} ({land_n/(W*H):.1%}) mountains {int((elev==2).sum())} hills {int((elev==1).sum())} '
       f'jungle {int((feature==JUNGLE).sum())} forest {int((feature==FOREST).sum())} marsh {int((feature==MARSH).sum())} river tiles {int((river & 7 > 0).sum())} coast {int((terrain==COAST).sum())}')
@@ -332,18 +344,21 @@ json.dump(dict(W=W, H=H, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1]
 draw_preview(OUT_PNG, geo, terrain, feature, elev, wonder, resource, PLAYERS, capitals, wonder_tiles, CITY_STATES, cs_tiles)
 
 # ============================================================== mod wrapper
-UI_FILES = ['Indonesia1500LoadScreen.lua', 'Indonesia1500LoadScreen.xml', 'Indonesia1500_Rules.xml', 'Indonesia1500_Uniques.sql', 'Indonesia1500_Text.xml']
+UI_FILES = ['Indonesia1500LoadScreen.lua', 'Indonesia1500LoadScreen.xml', 'Indonesia1500UnboundLoadScreen.lua', 'Indonesia1500UnboundLoadScreen.xml',
+            'Indonesia1500_Scenario.lua', 'Indonesia1500_Scenario.xml', 'Indonesia1500_Rules.xml', 'Indonesia1500_Uniques.sql', 'Indonesia1500_Text.xml']
 missing = [fn for fn in UI_FILES if not os.path.exists(os.path.join(HERE, 'ui', fn))]
 if missing: print('  !! ui files missing, mod wrapper skipped:', missing); sys.exit(0)
 art_files = copy_files(HERE, OUT_DIR, UI_FILES, [])
+ENTRY_IMAGES = unbound.entry_images(os.path.join(HERE, 'publish', 'cover.jpg'), OUT_DIR, 'IDN1500', keep=60)   # the pictures of the two entries in Mods > Scenarios
 scene_files = leader_art(HERE, OUT_DIR, PREFIX, MOD_NAME, 'Indonesia1500_Leaders.xml', PLAYERS, DONOR_LEADER, art_files)
 files_xml, leaders_db = modinfo_files(OUT_DIR, 'Indonesia1500', UI_FILES, [], art_files, scene_files)
+files_xml += ''.join(f'\n    <File md5="{md5(os.path.join(OUT_DIR, fn))}" import="1">{fn}</File>' for fn in [os.path.basename(OUT_MAP_UNBOUND)] + ENTRY_IMAGES)
 MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
-<Mod id="{MOD_ID}" version="2">
+<Mod id="{MOD_ID}" version="3">
   <Properties>
     <Name>Indonesia 1500</Name>
-    <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade.</Teaser>
-    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, with eighteen city-states from Pasai to Banda. Medieval start with founded cities, ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Start it from Mods, Single Player, Scenarios.</Description>
+    <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade. Two scenarios: historical and Unbound.</Teaser>
+    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, with eighteen city-states from Pasai to Banda. Medieval start with founded cities, ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -357,6 +372,8 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
     <ReloadLeaderSystem>{1 if art_files else 0}</ReloadLeaderSystem>
     <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
     <ReloadUnitSystem>0</ReloadUnitSystem>
+    <Custom_Background_TXT_KEY_IDN1500_TITLE>{ENTRY_IMAGES[0]}</Custom_Background_TXT_KEY_IDN1500_TITLE>
+    <Custom_Background_TXT_KEY_IDN1500_UNBOUND_TITLE>{ENTRY_IMAGES[1]}</Custom_Background_TXT_KEY_IDN1500_UNBOUND_TITLE>
   </Properties>
   <Dependencies>
     <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
@@ -376,8 +393,16 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   </Actions>
   <EntryPoints>
     <EntryPoint type="Custom" file="Indonesia1500LoadScreen.xml">
-      <Name>Indonesia 1500</Name>
-      <Description>The archipelago before the Europeans. Choose your kingdom and difficulty.</Description>
+      <Name>TXT_KEY_IDN1500_TITLE</Name>
+      <Description>TXT_KEY_IDN1500_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="Custom" file="Indonesia1500UnboundLoadScreen.xml">
+      <Name>TXT_KEY_IDN1500_UNBOUND_TITLE</Name>
+      <Description>TXT_KEY_IDN1500_UNBOUND_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Indonesia1500_Scenario.xml">
+      <Name>Indonesia 1500 rules</Name>
+      <Description>The limits of the historical scenario: the tech cap.</Description>
     </EntryPoint>
   </EntryPoints>
 </Mod>

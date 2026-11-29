@@ -2,13 +2,15 @@
 """Hawaii 1778 text and database rows: the five chiefdoms on top of their donor civilizations (names, leaders, unique-ability
 text, Dawn of Man, civilopedia, diplomacy dialogue, city lists), the three city-states, natural wonder names, unique units and
 buildings, load-screen blurbs, EN + RU.  Writes ui/Hawaii1778_Text.xml, ui/Hawaii1778_Rules.xml (city lists, city-states,
-colours, calendar, tech cap) and ui/Hawaii1778_Uniques.sql."""
+colours, start year), the SQL of the uniques, the game speeds and the policy tree, the policy screen, and the files of the two
+scenarios (tools/unbound.py): the historical rules script ui/Hawaii1778_Scenario.lua and the load screens ui/Hawaii1778LoadScreen.lua
+and ui/Hawaii1778UnboundLoadScreen.lua."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); UI = os.path.join(HERE, '..', 'ui')
 sys.path.insert(0, HERE)
 from ru import RU, RU_WONDERS, RU_EXTRA, RU_UNIQUES, RU_RENAMES, RU_CS, RU_RELIGIONS
 import uniques
-sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import paradise_policies, build_policy_screen
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import paradise_policies, build_policy_screen, unbound
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -199,13 +201,32 @@ def emit(lang, FF, WONDERS, EXTRA, CS):
             for key in u['rename']: rep(key, name)
             for key, text in (u.get('texts', {}) if lang == 'en' else RU_RENAMES.get(u['key'], {})).items(): rep(key, text)   # help, strategy, civilopedia of the donor's unique
     return rows
+# ---- the two scenarios of the mod (tools/unbound.py): the calendars, the entries in Mods > Scenarios, the load screens, the speeds
+CAL_HISTORICAL = ('GAMESPEED_QUICK', [(12, 300)])   # as before the Unbound scenario: Quick costs, one turn = one year from 1778
+CAL_UNBOUND = ('GAMESPEED_STANDARD', [(12, 150), (6, 160), (3, 168)])   # 1778-1928 one year a turn, to 2008 half a year, to 2050 a quarter
+UNBOUND_END, UNBOUND_TURNS = unbound.calendar(1778, CAL_UNBOUND[1]); assert UNBOUND_END == 2050
+UNBOUND_TEXT = {
+    'TXT_KEY_HI1778_DESC': ('The Hawaiian Islands in 1778, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your chiefdom and difficulty.',
+                            'Гавайские острова в 1778 году, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите вождество и сложность.'),
+    'TXT_KEY_HI1778_UNBOUND_TITLE': ('Hawaii 1778: Unbound', 'Гавайи 1778: без границ'),
+    'TXT_KEY_HI1778_UNBOUND_DESC': (f'The same islands and chiefdoms with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your chiefdom and difficulty.',
+                                    f'Те же острова и вождества без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите вождество и сложность.'),
+    'TXT_KEY_HI1778_UNBOUND_INTRO': ('The Hawaiian Islands in 1778, and nothing to stop you. Five chiefdoms, three lesser islands, still no iron and no horses: unite the archipelago, cross the ocean and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
+                                     'Гавайские острова в 1778 году, и ничто вас не остановит. Пять вождеств, три малых острова, по-прежнему ни железа, ни лошадей: объедините архипелаг, пересеките океан и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_GAMESPEED_HI1778_HISTORICAL': ('Hawaii 1778', 'Гавайи 1778'),
+    'TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP': ('The calendar of Hawaii 1778: one turn is one year from 1778.', 'Календарь сценария «Гавайи 1778»: один ход равен одному году с 1778 года.'),
+    'TXT_KEY_GAMESPEED_HI1778_UNBOUND': ('Hawaii 1778: Unbound', 'Гавайи 1778: без границ'),
+    'TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP': ('The calendar of Hawaii 1778: Unbound, from 1778 to 2050: one year a turn at first, then half a year and a quarter.',
+                                              'Календарь сценария «Гавайи 1778: без границ», с 1778 по 2050 год: сначала год за ход, потом полгода и четверть года.'),
+}
+for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN, CITY_STATES)
 rows_ru = emit('ru', RU, RU_WONDERS, RU_EXTRA, [(k, m, t, RU_CS[k][0], RU_CS[k][1]) for k, m, t, n, c in CITY_STATES])
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Hawaii 1778: the five chiefdoms on their donor civilizations, city-states, natural wonders, uniques, load screen (EN + RU). -->\n<GameData>\n  <Language_en_US>\n'
        + '\n'.join(rows_en) + '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
 open(os.path.join(UI, 'Hawaii1778_Text.xml'), 'w', encoding='utf-8').write(xml)
 
-# ---- database rows: city lists, city-states, colours, tech cap, calendar
+# ---- database rows: city lists, city-states, colours, start year
 def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Hawaii 1778 database rows: Hawaiian city lists for the five donor civilizations, three city-states, colours, tech cap, one turn = one year from 1778. -->', '<GameData>', '  <Civilization_CityNames>']
 for k, f in EN.items():
@@ -231,15 +252,21 @@ for key, mtype, trait, name, city in CITY_STATES:
     for fl, v in (('FLAVOR_CITY_DEFENSE', 8), ('FLAVOR_DEFENSE', 8), ('FLAVOR_GROWTH', 5), ('FLAVOR_GOLD', 5), ('FLAVOR_PRODUCTION', 5)):
         lx.append(f'    <Row><MinorCivType>{mtype}</MinorCivType><FlavorType>{fl}</FlavorType><Flavor>{v}</Flavor></Row>')
 lx += ['  </MinorCivilization_Flavors>',
-       '  <!-- Development stops at the end of the Classical era: no pikes, crossbows or castles, no Astronomy, no caravels, no Printing Press and no World Congress. The techs stay in the tree but cannot be researched. -->',
-       '  <Technologies>'] + [f'    <Update><Where Era="{era}" /><Set Disable="true" /></Update>' for era in ('ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE')] + ['    <Update><Where Type="TECH_GUILDS" /><Set Disable="false" /></Update>   <!-- the one Medieval technology: trading posts, the gold of the islands -->', '  </Technologies>',
-
-       '  <!-- Calendar (Standard and Quick speeds): one turn = one year from 1778 on Standard speed; the game ends by time in 2078 (turn 300). -->',
-       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1778" /></Update>', '  </Defines>',
-       '  <GameSpeed_Turns>'] + sum([[f'    <Delete GameSpeedType="{sp}" />', f'    <Row><GameSpeedType>{sp}</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>300</TurnsPerIncrement></Row>'] for sp in ('GAMESPEED_STANDARD', 'GAMESPEED_QUICK')], []) + [
-       '  </GameSpeed_Turns>', '</GameData>', '']
+       '  <!-- Both scenarios start in 1778. The calendars are the two game speeds of the mod (Hawaii1778_Uniques.sql); the tech cap of the historical scenario is in Hawaii1778_Scenario.lua. -->',
+       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1778" /></Update>', '  </Defines>', '</GameData>', '']
 open(os.path.join(UI, 'Hawaii1778_Rules.xml'), 'w', encoding='utf-8').write('\n'.join(lx))
-open(os.path.join(UI, 'Hawaii1778_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql())
+open(os.path.join(UI, 'Hawaii1778_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql() + '\n' + unbound.speeds_sql('HI1778', CAL_HISTORICAL, CAL_UNBOUND))
 open(os.path.join(UI, 'Hawaii1778_Policies.sql'), 'w', encoding='utf-8').write(paradise_policies.sql('HI1778'))
-build_policy_screen.build(UI, [(f'HI1778_{k}', n, tex, f'TXT_KEY_POLICY_BRANCH_HI1778_{k}_HELP', f'TXT_KEY_POLICY_BRANCH_HI1778_{k}_CAP') for (k, tex), n in zip(paradise_policies.BRANCHES, ('Ceremony', 'Arts', 'Honor', 'Faith', 'Trade'))], 'Hawaii 1778:')
+build_policy_screen.build(UI, [(f'HI1778_{k}', n, tex, f'TXT_KEY_POLICY_BRANCH_HI1778_{k}_HELP', f'TXT_KEY_POLICY_BRANCH_HI1778_{k}_CAP') for (k, tex), n in zip(paradise_policies.BRANCHES, ('PfCeremony', 'PfArts', 'PfHonor', 'PfFaith', 'PfTrade'))],
+                          'Hawaii 1778:', 'GAMESPEED_HI1778_HISTORICAL')
+# the historical scenario: research stops at the end of the Classical era but for Guilds (trading posts): no pikes, crossbows or
+# castles, no Astronomy, no caravels, no Printing Press and no World Congress; the Paradise Found branches instead of the stock ones.
+# Unbound: everything, with the stock branches.
+unbound.write_scenario_lua(UI, 'Hawaii1778', unbound.scenario_lua(
+    'Hawaii 1778', 'HI1778', cap_eras=['ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE'], cap_allow=['TECH_GUILDS'],
+    hist_closed_branches=unbound.STOCK_BRANCHES, unbound_closed_prefix='POLICY_BRANCH_HI1778_', wonders=paradise_policies.wonder_branches('HI1778')))
+unbound.load_screens(UI, title='Hawaii 1778', base='Hawaii1778', prefix='HI1778', mod_id='e7b3d1a5-1778-4c2e-9f40-8a6b2c5d7e91',
+                     sides='the five chiefdoms', choose='a chiefdom', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_ANCIENT',
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
+                     turns_note='historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
 print(f'wrote Hawaii1778_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Hawaii1778_Rules.xml and Hawaii1778_Uniques.sql')

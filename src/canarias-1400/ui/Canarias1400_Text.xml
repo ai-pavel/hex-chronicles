@@ -3,7 +3,7 @@
 <GameData>
   <Language_en_US>
     <Replace Tag="TXT_KEY_LEADER_POCATELLO" Text="Bencomo" />
-    <Replace Tag="TXT_KEY_LEADER_POCATELLO_PEDIA" Text="Bencomo (c. 1438-1494) was mencey of Taoro, the richest of the nine Guanche kingdoms of Tenerife, and the soul of the resistance to the Castilian conquest. In May 1494 his warriors ambushed Alonso Fernandez de Lugo&#x27;s army in the ravine of Acentejo and destroyed it, the worst defeat the conquerors suffered in the Canaries.[NEWLINE][NEWLINE]He fell in November of the same year at the battle of Aguere, when Lugo returned with a larger army. Tenerife, the last island to resist, submitted in 1496. The scenario places him a century early, as the embodiment of the Guanche menceys." />
+    <Replace Tag="TXT_KEY_LEADER_POCATELLO_PEDIA" Text="Bencomo (c. 1438-1494) was mencey of Taoro, the richest of the nine Guanche kingdoms of Tenerife, and the soul of the resistance to the Castilian conquest. In May 1494 his warriors ambushed Alonso Fernandez de Lugos army in the ravine of Acentejo and destroyed it, the worst defeat the conquerors suffered in the Canaries.[NEWLINE][NEWLINE]He fell in November of the same year at the battle of Aguere, when Lugo returned with a larger army. Tenerife, the last island to resist, submitted in 1496. The scenario places him a century early, as the embodiment of the Guanche menceys." />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_DESC" Text="The Menceyatos of Tenerife" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_SHORT_DESC" Text="Guanches" />
     <Replace Tag="TXT_KEY_CIV_SHOSHONE_ADJECTIVE" Text="Guanche" />
@@ -90,7 +90,7 @@
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_WINWAR_1" Text="The island is ours again. Remember this." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_WINWAR_2" Text="Go home. Achinet has spoken." />
     <Replace Tag="TXT_KEY_LEADER_RAMESSES" Text="Tenesor Semidan" />
-    <Replace Tag="TXT_KEY_LEADER_RAMESSES_PEDIA" Text="Tenesor Semidan (died c. 1496) was the last guanarteme of Galdar, the northern kingdom of Gran Canaria. Captured in 1482 and taken to Castile, he was baptised as Fernando Guanarteme and returned to persuade his people to end a resistance that had lasted five years; he later fought beside the Castilians on Tenerife.[NEWLINE][NEWLINE]Pre-conquest Gran Canaria was the most stratified society of the islands: a king, a high priest, a council of nobles, collective granaries such as the Cenobio de Valeron and the painted cave of Galdar. The scenario borrows his name for the island&#x27;s rulers a century earlier." />
+    <Replace Tag="TXT_KEY_LEADER_RAMESSES_PEDIA" Text="Tenesor Semidan (died c. 1496) was the last guanarteme of Galdar, the northern kingdom of Gran Canaria. Captured in 1482 and taken to Castile, he was baptised as Fernando Guanarteme and returned to persuade his people to end a resistance that had lasted five years; he later fought beside the Castilians on Tenerife.[NEWLINE][NEWLINE]Pre-conquest Gran Canaria was the most stratified society of the islands: a king, a high priest, a council of nobles, collective granaries such as the Cenobio de Valeron and the painted cave of Galdar. The scenario borrows his name for the islands rulers a century earlier." />
     <Replace Tag="TXT_KEY_CIV_EGYPT_DESC" Text="The Guanartemato of Tamaran" />
     <Replace Tag="TXT_KEY_CIV_EGYPT_SHORT_DESC" Text="Canarii" />
     <Replace Tag="TXT_KEY_CIV_EGYPT_ADJECTIVE" Text="Canarian" />
@@ -184,7 +184,7 @@
     <Replace Tag="TXT_KEY_LEADER_RAMESSES_WARBLUFF_6" Text="Think again." />
     <Replace Tag="TXT_KEY_LEADER_RAMESSES_WINWAR_1" Text="The island is at peace again." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE" Text="Tanausu" />
-    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Tanausu (died 1493) was the chief of Acero, the canton of the Caldera de Taburiente on La Palma, and the last Benahoarita leader to resist the Castilians. He held the caldera against Alonso Fernandez de Lugo until he was taken by treachery during a truce in May 1493.[NEWLINE][NEWLINE]Shipped to Castile, he refused all food and died at sea. The Benahoaritas were goat-herding cave dwellers organised in twelve cantons; their name for the island, Benahoare, means &#x27;my land&#x27;." />
+    <Replace Tag="TXT_KEY_LEADER_SELASSIE_PEDIA" Text="Tanausu (died 1493) was the chief of Acero, the canton of the Caldera de Taburiente on La Palma, and the last Benahoarita leader to resist the Castilians. He held the caldera against Alonso Fernandez de Lugo until he was taken by treachery during a truce in May 1493.[NEWLINE][NEWLINE]Shipped to Castile, he refused all food and died at sea. The Benahoaritas were goat-herding cave dwellers organised in twelve cantons; their name for the island, Benahoare, means my land." />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_DESC" Text="The Cantons of Benahoare" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_SHORT_DESC" Text="Benahoaritas" />
     <Replace Tag="TXT_KEY_CIV_ETHIOPIA_ADJECTIVE" Text="Benahoarita" />
@@ -270,7 +270,7 @@
     <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_1" Text="The island is free. Go." />
     <Replace Tag="TXT_KEY_LEADER_SELASSIE_WINWAR_2" Text="Acero holds. It always holds." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI" Text="Hautacuperche" />
-    <Replace Tag="TXT_KEY_LEADER_PACHACUTI_PEDIA" Text="Hautacuperche (died 1488) was a Gomero of the canton of Mulagua who led the rebellion of 1488 against Hernan Peraza the Younger, the Castilian lord of La Gomera, killing him at the cave of Guahedum. The island had been nominally Castilian since the 1440s under a pact between the cantons and the Perazas.[NEWLINE][NEWLINE]The rising was crushed within weeks by Pedro de Vera; Hautacuperche died in the fighting and hundreds of Gomeros were executed or sold. The Gomeros&#x27; whistled language, the silbo, is still spoken on the island." />
+    <Replace Tag="TXT_KEY_LEADER_PACHACUTI_PEDIA" Text="Hautacuperche (died 1488) was a Gomero of the canton of Mulagua who led the rebellion of 1488 against Hernan Peraza the Younger, the Castilian lord of La Gomera, killing him at the cave of Guahedum. The island had been nominally Castilian since the 1440s under a pact between the cantons and the Perazas.[NEWLINE][NEWLINE]The rising was crushed within weeks by Pedro de Vera; Hautacuperche died in the fighting and hundreds of Gomeros were executed or sold. The Gomeros whistled language, the silbo, is still spoken on the island." />
     <Replace Tag="TXT_KEY_CIV_INCA_DESC" Text="The Four Cantons of Gomera" />
     <Replace Tag="TXT_KEY_CIV_INCA_SHORT_DESC" Text="Gomeros" />
     <Replace Tag="TXT_KEY_CIV_INCA_ADJECTIVE" Text="Gomero" />
@@ -354,14 +354,14 @@
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_WARBLUFF_3" Text="You would regret it." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_WINWAR_1" Text="The island is ours. Go." />
     <Replace Tag="TXT_KEY_LEADER_BOUDICCA" Text="Armiche" />
-    <Replace Tag="TXT_KEY_LEADER_BOUDICCA_PEDIA" Text="Armiche was the king of El Hierro when Jean de Bethencourt&#x27;s Normans arrived in 1405. Lured to a meeting by a Bimbache interpreter under promise of safe conduct, he and his people were seized and most were sold as slaves; the island was then settled by Normans and Castilians.[NEWLINE][NEWLINE]The Bimbaches, perhaps a thousand people, lived from goats, shellfish and a little barley on an island without springs; the Garoe, a laurel tree on which the mist condensed, was their main water source and became the island&#x27;s emblem." />
+    <Replace Tag="TXT_KEY_LEADER_BOUDICCA_PEDIA" Text="Armiche was the king of El Hierro when Jean de Bethencourts Normans arrived in 1405. Lured to a meeting by a Bimbache interpreter under promise of safe conduct, he and his people were seized and most were sold as slaves; the island was then settled by Normans and Castilians.[NEWLINE][NEWLINE]The Bimbaches, perhaps a thousand people, lived from goats, shellfish and a little barley on an island without springs; the Garoe, a laurel tree on which the mist condensed, was their main water source and became the islands emblem." />
     <Replace Tag="TXT_KEY_CIV_CELTS_DESC" Text="The Kingdom of Esero" />
     <Replace Tag="TXT_KEY_CIV_CELTS_SHORT_DESC" Text="Bimbaches" />
     <Replace Tag="TXT_KEY_CIV_CELTS_ADJECTIVE" Text="Bimbache" />
-    <Replace Tag="TXT_KEY_CIV5_DAWN_CELTS_TEXT" Text="Armiche, king of the Bimbaches on Esero, the smallest and westernmost of the islands, the last land before the edge of the world. Your people have no rivers; they drink the water that the sacred tree Garoe gathers from the clouds, and they guard it as the island&#x27;s life.[NEWLINE][NEWLINE]Esero is small, but it is yours alone. Keep the Garoe green, keep the people together, and make the farthest island a place the gods remember." />
+    <Replace Tag="TXT_KEY_CIV5_DAWN_CELTS_TEXT" Text="Armiche, king of the Bimbaches on Esero, the smallest and westernmost of the islands, the last land before the edge of the world. Your people have no rivers; they drink the water that the sacred tree Garoe gathers from the clouds, and they guard it as the islands life.[NEWLINE][NEWLINE]Esero is small, but it is yours alone. Keep the Garoe green, keep the people together, and make the farthest island a place the gods remember." />
     <Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE_SHORT" Text="Water of the Garoe" />
     <Replace Tag="TXT_KEY_TRAIT_FAITH_FROM_NATURE" Text="+1 [ICON_PEACE] Faith in every city with an adjacent unimproved Forest tile; +2 with three or more." />
-    <Replace Tag="TXT_KEY_CAN1400_BLURB_ELHIERRO" Text="Armiche, king of the Bimbaches on Esero, the smallest and westernmost of the islands, the last land before the edge of the world. Your people have no rivers; they drink the water that the sacred tree Garoe gathers from the clouds, and they guard it as the island&#x27;s life.[NEWLINE][NEWLINE]Esero is small, but it is yours alone. Keep the Garoe green, keep the people together, and make the farthest island a place the gods remember." />
+    <Replace Tag="TXT_KEY_CAN1400_BLURB_ELHIERRO" Text="Armiche, king of the Bimbaches on Esero, the smallest and westernmost of the islands, the last land before the edge of the world. Your people have no rivers; they drink the water that the sacred tree Garoe gathers from the clouds, and they guard it as the islands life.[NEWLINE][NEWLINE]Esero is small, but it is yours alone. Keep the Garoe green, keep the people together, and make the farthest island a place the gods remember." />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_ELHIERRO_0" Text="Tigulahe" />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_ELHIERRO_1" Text="Isora" />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_ELHIERRO_2" Text="Erese" />
@@ -438,7 +438,7 @@
     <Replace Tag="TXT_KEY_LEADER_BOUDICCA_WARBLUFF_3" Text="Think again." />
     <Replace Tag="TXT_KEY_LEADER_BOUDICCA_WINWAR_1" Text="Esero is free." />
     <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR" Text="Guize" />
-    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_PEDIA" Text="Guize was king of Maxorata, the northern of the two Majo kingdoms of Fuerteventura, at the time of Jean de Bethencourt&#x27;s conquest. He and Ayoze, king of Jandia, submitted and were baptised in January 1405 after two years of raids and a famine; both kept a place in the Norman settlement.[NEWLINE][NEWLINE]The Majos of Fuerteventura and Lanzarote were related peoples who lived from goats, barley and shellfish on the driest islands of the archipelago; the wall across the isthmus of La Pared that divided the two kingdoms gave the island its later Castilian name." />
+    <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_PEDIA" Text="Guize was king of Maxorata, the northern of the two Majo kingdoms of Fuerteventura, at the time of Jean de Bethencourts conquest. He and Ayoze, king of Jandia, submitted and were baptised in January 1405 after two years of raids and a famine; both kept a place in the Norman settlement.[NEWLINE][NEWLINE]The Majos of Fuerteventura and Lanzarote were related peoples who lived from goats, barley and shellfish on the driest islands of the archipelago; the wall across the isthmus of La Pared that divided the two kingdoms gave the island its later Castilian name." />
     <Replace Tag="TXT_KEY_CIV_MOROCCO_DESC" Text="The Kingdoms of Maxorata and Jandia" />
     <Replace Tag="TXT_KEY_CIV_MOROCCO_SHORT_DESC" Text="Majos of Erbania" />
     <Replace Tag="TXT_KEY_CIV_MOROCCO_ADJECTIVE" Text="Majo" />
@@ -525,7 +525,7 @@
     <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_1" Text="Erbania is free." />
     <Replace Tag="TXT_KEY_LEADER_AHMAD_ALMANSUR_WINWAR_2" Text="Go home." />
     <Replace Tag="TXT_KEY_LEADER_DIDO" Text="Guadarfia" />
-    <Replace Tag="TXT_KEY_LEADER_DIDO_PEDIA" Text="Guadarfia was king of Lanzarote when Jean de Bethencourt and Gadifer de La Salle landed in 1402. His people, perhaps three hundred after decades of slave raids, made a pact with the Normans; after a betrayal by Bethencourt&#x27;s own men he rose against them, was defeated and baptised as Luis in 1404.[NEWLINE][NEWLINE]Lanzarote had been known to Europeans since Lancelotto Malocello&#x27;s visit of about 1312, which gave the island its European name; its native name was Titerogaka. The royal seat was at Zonzamas, whose ruins survive near Teguise." />
+    <Replace Tag="TXT_KEY_LEADER_DIDO_PEDIA" Text="Guadarfia was king of Lanzarote when Jean de Bethencourt and Gadifer de La Salle landed in 1402. His people, perhaps three hundred after decades of slave raids, made a pact with the Normans; after a betrayal by Bethencourts own men he rose against them, was defeated and baptised as Luis in 1404.[NEWLINE][NEWLINE]Lanzarote had been known to Europeans since Lancelotto Malocellos visit of about 1312, which gave the island its European name; its native name was Titerogaka. The royal seat was at Zonzamas, whose ruins survive near Teguise." />
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_DESC" Text="The Kingdom of Titerogaka" />
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_SHORT_DESC" Text="Majos of Titerogaka" />
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Majo" />
@@ -619,6 +619,14 @@
     <Replace Tag="TXT_KEY_FEATURE_VOLCANO" Text="La Corona" />
     <Replace Tag="TXT_KEY_CAN1400_TITLE" Text="Canarias 1400" />
     <Replace Tag="TXT_KEY_CAN1400_INTRO" Text="The Canary Islands in the year 1400. Seven islands, seven peoples, no boats. Build your island first; the sea comes later. Win by conquest." />
+    <Replace Tag="TXT_KEY_CAN1400_DESC" Text="The Canary Islands before the conquest, as history allows: development capped at the Classical era, the Paradise Found policies, domination victory only. Choose your island and difficulty." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_TITLE" Text="Canarias 1400: Unbound" />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="The same islands and peoples with no historical limits: every era to the end of the tech tree, the stock policies and ideologies, religions, the World Congress and every victory, 510 turns to 2050. Choose your island and difficulty." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="The Canary Islands in the year 1400, and nothing to stop you. Seven islands, seven peoples: build your island, take to the sea and carry your people through every era to the space age. Every victory counts; the game ends in 2050." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL" Text="Canarias 1400" />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP" Text="The calendar of Canarias 1400: one turn is one year from 1400." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND" Text="Canarias 1400: Unbound" />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="The calendar of Canarias 1400: Unbound, from 1400 to 2050: four years a turn at first, then two, one and half a year." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Achaman" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Magec" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Chaxiraxi" />
@@ -670,7 +678,7 @@
     <Replace Tag="TXT_KEY_POLICY_CAN1400_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Petroglyphs[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital." />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_STONECARVING_TEXT" Text="Petroglyphs" />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_HONOR" Text="Guayres" />
-    <Replace Tag="TXT_KEY_POLICY_CAN1400_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Guayres[ENDCOLOR] improves the effectiveness of one&#x27;s army in a variety of ways.[NEWLINE][NEWLINE]Adopting Guayres gives +15 XP to all land combat units constructed from this point forward in the game." />
+    <Replace Tag="TXT_KEY_POLICY_CAN1400_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Guayres[ENDCOLOR] improves the effectiveness of ones army in a variety of ways.[NEWLINE][NEWLINE]Adopting Guayres gives +15 XP to all land combat units constructed from this point forward in the game." />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_HONOR_TEXT" Text="The guayres and sigones were the warrior nobility of the islands, the menceyes their kings. Honor means warriors trained in the stone-throwing and stick-fighting of their youth, wounds dressed with the obsidian tabona, and the magado club that answered every landing on the beaches." />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_POI" Text="Mariscadores" />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_POI_HELP" Text="[COLOR_POSITIVE_TEXT]Mariscadores[ENDCOLOR][NEWLINE]+1 [ICON_MOVES] Movement for embarked units." />
@@ -697,7 +705,7 @@
     <Replace Tag="TXT_KEY_POLICY_CAN1400_MANDATE_HELP" Text="[COLOR_POSITIVE_TEXT]Almogarén[ENDCOLOR][NEWLINE]20% discount on all purchases of religious units and buildings with [ICON_PEACE] Faith." />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_MANDATE_TEXT" Text="Almogarén" />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_THEOCRACY" Text="Faycán" />
-    <Replace Tag="TXT_KEY_POLICY_CAN1400_THEOCRACY_HELP" Text="[COLOR_POSITIVE_TEXT]Faycán[ENDCOLOR][NEWLINE]Temples increase a city&#x27;s [ICON_GOLD] Gold output by 25%." />
+    <Replace Tag="TXT_KEY_POLICY_CAN1400_THEOCRACY_HELP" Text="[COLOR_POSITIVE_TEXT]Faycán[ENDCOLOR][NEWLINE]Temples increase a citys [ICON_GOLD] Gold output by 25%." />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_THEOCRACY_TEXT" Text="Faycán" />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_TOLERANCE" Text="Chaxiraxi" />
     <Replace Tag="TXT_KEY_POLICY_CAN1400_TOLERANCE_HELP" Text="[COLOR_POSITIVE_TEXT]Chaxiraxi[ENDCOLOR][NEWLINE]Cities with a majority religion also get the Pantheon belief bonus of the second most popular religion." />
@@ -733,7 +741,7 @@
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_THE_ARTS_TITLE" Text="{1_PlayerName:textkey} the Artful of {2_CivName:textkey}" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR" Text="Guayres" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_CAP" Text="GUAYRES" />
-    <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Guayres[ENDCOLOR] improves the effectiveness of one&#x27;s army in a variety of ways.[NEWLINE][NEWLINE]Adopting Guayres gives +15 XP to all land combat units constructed from this point forward in the game." />
+    <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Guayres[ENDCOLOR] improves the effectiveness of ones army in a variety of ways.[NEWLINE][NEWLINE]Adopting Guayres gives +15 XP to all land combat units constructed from this point forward in the game." />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_HONOR_TITLE" Text="{1_PlayerName:textkey} the Great of {2_CivName:textkey}" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH" Text="Achamán" />
     <Replace Tag="TXT_KEY_POLICY_BRANCH_CAN1400_FAITH_CAP" Text="ACHAMÁN" />
@@ -750,7 +758,7 @@
     <Replace Tag="TXT_KEY_UNIT_CAN1400_TIRADOR" Text="Tirador" />
     <Replace Tag="TXT_KEY_UNIT_CAN1400_TIRADOR_HELP" Text="Canarii replacement for the Archer. +1 [ICON_STRENGTH] Combat Strength and +1 [ICON_RANGE_STRENGTH] Ranged Combat Strength for the same cost." />
     <Replace Tag="TXT_KEY_UNIT_CAN1400_TIRADOR_STRATEGY" Text="The Tirador is the Canarii Archer: stronger at range and in defence, same price. Put it behind your Warriors and on hills, where its stones reach two tiles. It upgrades to the Composite Bowman." />
-    <Replace Tag="TXT_KEY_CIV5_CAN1400_TIRADOR_TEXT" Text="Every chronicler of the conquest remarked on the Canarii&#x27;s skill with thrown stones: they could hit a chosen target at a distance, parry stones in flight, and a volley from a hillside could stop an armoured column. Stone throwing was trained from childhood and was the first weapon of every island, but the Canarii of Gran Canaria were the acknowledged masters." />
+    <Replace Tag="TXT_KEY_CIV5_CAN1400_TIRADOR_TEXT" Text="Every chronicler of the conquest remarked on the Canariis skill with thrown stones: they could hit a chosen target at a distance, parry stones in flight, and a volley from a hillside could stop an armoured column. Stone throwing was trained from childhood and was the first weapon of every island, but the Canarii of Gran Canaria were the acknowledged masters." />
     <Replace Tag="TXT_KEY_UNIT_CAN1400_MAGADO" Text="Magado" />
     <Replace Tag="TXT_KEY_UNIT_CAN1400_MAGADO_HELP" Text="Benahoarita replacement for the Warrior. +1 [ICON_STRENGTH] Combat Strength and the Cover I promotion: +25% defence against ranged attacks." />
     <Replace Tag="TXT_KEY_UNIT_CAN1400_MAGADO_STRATEGY" Text="The Magado is the Benahoarita Warrior: tougher, and hard to soften up with archers. It is the unit to garrison a ravine or a city with; it upgrades to the Swordsman." />
@@ -1418,6 +1426,14 @@
     <Replace Tag="TXT_KEY_FEATURE_VOLCANO" Text="Ла-Корона" />
     <Replace Tag="TXT_KEY_CAN1400_TITLE" Text="Канары 1400" />
     <Replace Tag="TXT_KEY_CAN1400_INTRO" Text="Канарские острова в 1400 году. Семь островов, семь народов, ни одной лодки. Сначала обустрой свой остров; море придёт позже. Победа только завоеванием." />
+    <Replace Tag="TXT_KEY_CAN1400_DESC" Text="Канарские острова до завоевания, как позволяет история: развитие до конца античности, институты Paradise Found, победа только завоеванием. Выберите остров и сложность." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_TITLE" Text="Канары 1400: без границ" />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_DESC" Text="Те же острова и народы без исторических ограничений: все эпохи до конца дерева технологий, обычные институты и идеологии, религии, Всемирный конгресс и все победы, 510 ходов до 2050 года. Выберите остров и сложность." />
+    <Replace Tag="TXT_KEY_CAN1400_UNBOUND_INTRO" Text="Канарские острова в 1400 году, и ничто вас не остановит. Семь островов, семь народов: обустройте свой остров, выйдите в море и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL" Text="Канары 1400" />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_HISTORICAL_HELP" Text="Календарь сценария «Канары 1400»: один ход равен одному году с 1400 года." />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND" Text="Канары 1400: без границ" />
+    <Replace Tag="TXT_KEY_GAMESPEED_CAN1400_UNBOUND_HELP" Text="Календарь сценария «Канары 1400: без границ», с 1400 по 2050 год: сначала четыре года за ход, потом два, один и полгода." />
     <Replace Tag="TXT_KEY_RELIGION_BUDDHISM" Text="Ачаман" />
     <Replace Tag="TXT_KEY_RELIGION_CATHOLICISM" Text="Магек" />
     <Replace Tag="TXT_KEY_RELIGION_CONFUCIANISM" Text="Чаширакси" />

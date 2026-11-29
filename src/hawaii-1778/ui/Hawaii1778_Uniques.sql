@@ -100,7 +100,23 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_CARTHAGE', 'BUILDINGCLASS_LIGHTHOUSE', 'BUILDING_HI1778_LOKOIA');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_ETHIOPIA', 'BUILDINGCLASS_GRANARY', 'BUILDING_HI1778_LOIKALO');
 
--- No horses in the islands: every mounted unit, every unit that needs Horses and the stables move to a technology nobody can research,
+-- No horses in the islands: every mounted unit, every unit that needs Horses and the stables move to Astronomy, which the historical scenario never reaches,
 -- so that neither the chiefdoms nor the barbarians ever field them.
-UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE CombatClass = 'UNITCOMBAT_MOUNTED' OR Type IN (SELECT UnitType FROM Unit_ResourceQuantityRequirements WHERE ResourceType = 'RESOURCE_HORSE');
+-- Only the units of the techs before Astronomy move there; the later ones (Lancer, Cavalry) keep their own tech for the Unbound scenario.
+UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE (CombatClass = 'UNITCOMBAT_MOUNTED' OR Type IN (SELECT UnitType FROM Unit_ResourceQuantityRequirements WHERE ResourceType = 'RESOURCE_HORSE'))
+    AND (PrereqTech IS NULL OR PrereqTech IN (SELECT Type FROM Technologies WHERE GridX < (SELECT GridX FROM Technologies WHERE Type = 'TECH_ASTRONOMY')));
 UPDATE Buildings SET PrereqTech = 'TECH_ASTRONOMY' WHERE BuildingClass = 'BUILDINGCLASS_STABLE';
+
+-- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_HI1778_HISTORICAL with the calendar of the historical scenario and
+-- GAMESPEED_HI1778_UNBOUND with the calendar of the Unbound one; each load screen picks its speed, and the scenario script reads it
+-- to tell the two scenarios apart. The stock speeds stay as they are.
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_QUICK';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_HI1778_HISTORICAL', Description = 'TXT_KEY_GAMESPEED_HI1778_HISTORICAL', Help = 'TXT_KEY_GAMESPEED_HI1778_HISTORICAL_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_HISTORICAL', 12, 300);
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_STANDARD';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_HI1778_UNBOUND', Description = 'TXT_KEY_GAMESPEED_HI1778_UNBOUND', Help = 'TXT_KEY_GAMESPEED_HI1778_UNBOUND_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 12, 150);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 6, 160);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_HI1778_UNBOUND', 3, 168);

@@ -18,7 +18,7 @@ python3 src/greenland-1250/art/build_art.py             # the DDS textures into 
 python3 src/greenland-1250/text/build_text.py           # the text, the rules and the uniques into ui/
 python3 src/greenland-1250/gen_greenland1250.py         # the map, the Little Ice Age data in ui/Greenland1250_Climate.lua, the mod folder
 python3 tools/city_spacing.py --check src/greenland-1250
-python3 tools/pack_civ5mod.py src/greenland-1250        # checks every MD5, writes dist/Greenland 1250 (v 1).civ5mod
+python3 tools/pack_civ5mod.py src/greenland-1250        # checks every MD5, writes dist/Greenland 1250 (v 2).civ5mod
 python3 src/greenland-1250/publish/make_screens.py      # cover.jpg and the six 1920x1080 page images in publish/screens/
 ```
 
@@ -30,13 +30,13 @@ modinfo still has a placeholder author.
 - The mod id `3f8a2d61-1250-4e7b-b5c9-6d0e1a4c9f27` never changes: Steam and the game's save files are keyed on it.
 - Each release bumps `version="N"` in the modinfo (the `MODINFO` template in `gen_greenland1250.py`) and the folder name
   `Greenland 1250 (v N)` (`OUT_DIR` in the generator); the game ignores a new build under an old version number.
-- Tag the release commit: `git tag greenland-1250-v1`.
+- Tag the release commit: `git tag greenland-1250-v2`.
 
 ## 3. Steam Workshop
 
 Uploads go only through ModBuddy (the free *Sid Meier's Civilization V SDK*, Windows only; a Parallels VM on the Mac works).
 
-1. Copy `dist/Greenland 1250 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Greenland 1250 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop*, *Upload new mod*, pick the `.civ5mod`.
 3. Title `Greenland 1250`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*,
    *Leaders*, visibility *Public*.
@@ -89,6 +89,12 @@ Faith and pantheons (renamed for the Inuit world: Sedna, the helping spirits, hu
 Liberty and Honor; Piety closed. Sailing lets land units take to the coast. Domination victory, or the best score when the game ends
 in 1722.
 
+[b]Greenland 1250: Unbound[/b]
+A second scenario on the same map, with no historical limit: every era to the end of the tech tree, founded religions, coal, oil,
+aluminium and uranium off the inland ice, tourism, the World Congress, domination, science, culture and diplomatic victory, and no
+turn limit. Its calendar runs from 1250 to 2050 in 535 turns, five years a turn at first and half a year at the end, and goes on.
+The Little Ice Age comes all the same.
+
 [b]The Little Ice Age[/b]
 Five waves, in 1300, 1350, 1450, 1550 and 1650: snow covers the northern and eastern tundra, the pack ice of Baffin Bay and the drift ice
 of the east coast push south, and the seals, walrus and whales leave the north. The centre of life shifts to the south-west, as it did
@@ -96,13 +102,18 @@ in history. The water along the shore never freezes, so no camp is cut off from 
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and will clash with other
+Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations and will clash with other
 scenario mods.
 
 Relief: NOAA ETOPO 2022 (public domain). All art is AI-generated with FLUX.2-dev; no portraits of Thule people exist, so the leaders,
 their names and their faces are invented. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v2 (2026-11-28): a second scenario, Greenland 1250: Unbound: no tech cap, founded religions, the World Congress, every victory but
+time and no turn limit, coal, oil, aluminium and uranium off the inland ice, its own calendar from 1250 to 2050; the Little Ice
+Age in both. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game
+speed, and its map uses the Small world without religion slots.
 
 v1 (2026-11-28): first release. Four Thule peoples with founded camps and Settlers, three city-states, no contact at the start, Ancient
 era without bronze or iron working, pantheons only, five waves of the Little Ice Age, generated leader art.

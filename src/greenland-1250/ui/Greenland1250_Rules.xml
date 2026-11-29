@@ -114,14 +114,8 @@
     <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_GOLD</FlavorType><Flavor>5</Flavor></Row>
     <Row><MinorCivType>MINOR_CIV_GL1250_SCORESBY</MinorCivType><FlavorType>FLAVOR_PRODUCTION</FlavorType><Flavor>5</Flavor></Row>
   </MinorCivilization_Flavors>
-  <!-- Calendar (Standard and Quick speeds): one turn = two years from 1250; turn 236 is 1722, the first after 1721, and the game ends there by time (the load screen also sets the turn limit). -->
+  <!-- Both scenarios start in 1250. The calendars are the two game speeds of the mod (Greenland1250_Uniques.sql): the historical one is two years a turn, turn 236 is 1722, the first after 1721, and the game ends there by time; the tech cap of the historical scenario is in Greenland1250_Scenario.lua. -->
   <Defines>
     <Update><Where Name="START_YEAR" /><Set Value="1250" /></Update>
   </Defines>
-  <GameSpeed_Turns>
-    <Delete GameSpeedType="GAMESPEED_STANDARD" />
-    <Row><GameSpeedType>GAMESPEED_STANDARD</GameSpeedType><MonthIncrement>24</MonthIncrement><TurnsPerIncrement>236</TurnsPerIncrement></Row>
-    <Delete GameSpeedType="GAMESPEED_QUICK" />
-    <Row><GameSpeedType>GAMESPEED_QUICK</GameSpeedType><MonthIncrement>24</MonthIncrement><TurnsPerIncrement>236</TurnsPerIncrement></Row>
-  </GameSpeed_Turns>
 </GameData>

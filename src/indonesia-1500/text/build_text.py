@@ -2,12 +2,15 @@
 """Indonesia 1500 text and database rows: the eight kingdoms on top of their donor civilizations (names, leaders, unique-ability
 text, Dawn of Man, civilopedia, diplomacy dialogue, city lists), the eighteen city-states, natural wonder names, religions, unique
 units and buildings, load-screen blurbs, EN + RU.  Writes ui/Indonesia1500_Text.xml, ui/Indonesia1500_Rules.xml (city lists,
-city-states, colours, calendar, tech cap) and ui/Indonesia1500_Uniques.sql."""
+city-states, colours, start year), ui/Indonesia1500_Uniques.sql (uniques and game speeds), and the files of the two scenarios
+(tools/unbound.py): the historical rules script ui/Indonesia1500_Scenario.lua and the load screens ui/Indonesia1500LoadScreen.lua
+and ui/Indonesia1500UnboundLoadScreen.lua."""
 import os, html, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); UI = os.path.join(HERE, '..', 'ui')
 sys.path.insert(0, HERE)
 from ru import RU, RU_WONDERS, RU_EXTRA, RU_UNIQUES, RU_RENAMES, RU_CS, RU_RELIGIONS
 import uniques
+sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools')); import unbound
 XMLDIR = os.environ.get('HEX_XML', os.path.join(HERE, '..', '..', '..', 'data', 'xml'))   # tools/extract_game_xml.py
 DIALOG_KEYS = [l.strip() for l in open(os.path.join(XMLDIR, 'LEADER_DIALOG_KEYS.txt')) if l.strip()]
 KEYS = lambda prefix: [k for k in DIALOG_KEYS if k.startswith(prefix)]
@@ -224,13 +227,32 @@ def emit(lang, FF, WONDERS, EXTRA, CS):
             for key in u['rename']: rep(key, name)
             for key, text in (u.get('texts', {}) if lang == 'en' else RU_RENAMES.get(u['key'], {})).items(): rep(key, text)   # help, strategy, civilopedia of the donor's unique
     return rows
+# ---- the two scenarios of the mod (tools/unbound.py): the calendars, the entries in Mods > Scenarios, the load screens, the speeds
+CAL_HISTORICAL = ('GAMESPEED_QUICK', [(12, 300)])   # as before the Unbound scenario: Quick costs, one turn = one year from 1500
+CAL_UNBOUND = ('GAMESPEED_STANDARD', [(36, 50), (24, 100), (12, 120), (6, 160)])   # 1500-1650 three years a turn, to 1850 two, to 1970 one, to 2050 half a year
+UNBOUND_END, UNBOUND_TURNS = unbound.calendar(1500, CAL_UNBOUND[1]); assert UNBOUND_END == 2050
+UNBOUND_TEXT = {
+    'TXT_KEY_IDN1500_DESC': ('The archipelago before the Europeans, as history allows: development capped at the end of the Medieval era plus Astronomy and Gunpowder, domination victory only. Choose your kingdom and difficulty.',
+                             'Архипелаг до прихода европейцев, как позволяет история: развитие до конца Средневековья, плюс астрономия и порох, победа только завоеванием. Выберите королевство и сложность.'),
+    'TXT_KEY_IDN1500_UNBOUND_TITLE': ('Indonesia 1500: Unbound', 'Индонезия 1500: без границ'),
+    'TXT_KEY_IDN1500_UNBOUND_DESC': (f'The same kingdoms and city-states with no historical limits: every era to the end of the tech tree, the World Congress and every victory, {UNBOUND_TURNS} turns to 2050. Choose your kingdom and difficulty.',
+                                     f'Те же королевства и города-государства без исторических ограничений: все эпохи до конца дерева технологий, Всемирный конгресс и все победы, {UNBOUND_TURNS} ходов до 2050 года. Выберите королевство и сложность.'),
+    'TXT_KEY_IDN1500_UNBOUND_INTRO': ('The archipelago in 1500, and no Europeans to cut its history short. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: take the straits, unite the islands and carry your people through every era to the space age. Every victory counts; the game ends in 2050.',
+                                      'Архипелаг в 1500 году, и никаких европейцев, чтобы оборвать его историю. Восемь королевств и султанатов, восемнадцать городов-государств, торговля пряностями и муссон: возьмите проливы, объедините острова и проведите свой народ через все эпохи до космической. Годится любая победа; игра кончается в 2050 году.'),
+    'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL': ('Indonesia 1500', 'Индонезия 1500'),
+    'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP': ('The calendar of Indonesia 1500: one turn is one year from 1500.', 'Календарь сценария «Индонезия 1500»: один ход равен одному году с 1500 года.'),
+    'TXT_KEY_GAMESPEED_IDN1500_UNBOUND': ('Indonesia 1500: Unbound', 'Индонезия 1500: без границ'),
+    'TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP': ('The calendar of Indonesia 1500: Unbound, from 1500 to 2050: three years a turn at first, then two, one and half a year.',
+                                               'Календарь сценария «Индонезия 1500: без границ», с 1500 по 2050 год: сначала три года за ход, потом два, один и полгода.'),
+}
+for k, (en, ru) in UNBOUND_TEXT.items(): EXTRA_EN[k] = en; RU_EXTRA[k] = ru
 rows_en = emit('en', EN, WONDERS_EN, EXTRA_EN, CITY_STATES)
 rows_ru = emit('ru', RU, RU_WONDERS, RU_EXTRA, [(k, m, t, RU_CS[k][0], RU_CS[k][1]) for k, m, t, n, c in CITY_STATES])
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Indonesia 1500: the eight kingdoms on their donor civilizations, city-states, natural wonders, religions, uniques, load screen (EN + RU). -->\n<GameData>\n  <Language_en_US>\n'
        + '\n'.join(rows_en) + '\n  </Language_en_US>\n  <Language_RU_RU>\n' + '\n'.join(rows_ru) + '\n  </Language_RU_RU>\n</GameData>\n')
 open(os.path.join(UI, 'Indonesia1500_Text.xml'), 'w', encoding='utf-8').write(xml)
 
-# ---- database rows: city lists, city-states, colours, tech cap, calendar
+# ---- database rows: city lists, city-states, colours, start year
 def rgb(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 lx = ['<?xml version="1.0" encoding="utf-8"?>', '<!-- Indonesia 1500 database rows: city lists of the archipelago for the eight donor civilizations, eighteen city-states, colours, tech cap, one turn = one year from 1500. -->', '<GameData>', '  <Civilization_CityNames>']
 for k, f in EN.items():
@@ -260,14 +282,16 @@ for key, mtype, trait, name, city in CITY_STATES:
     for fl, v in (('FLAVOR_CITY_DEFENSE', 8), ('FLAVOR_DEFENSE', 8), ('FLAVOR_GROWTH', 5), ('FLAVOR_GOLD', 5), ('FLAVOR_PRODUCTION', 5)):
         lx.append(f'    <Row><MinorCivType>{mtype}</MinorCivType><FlavorType>{fl}</FlavorType><Flavor>{v}</Flavor></Row>')
 lx += ['  </MinorCivilization_Flavors>',
-       '  <!-- Development stops at the end of the Medieval era, with two exceptions: Astronomy (caravels, jong and ocean crossing) and Gunpowder (musketmen). No Printing Press, no World Congress, no Navigation. The other techs stay in the tree but cannot be researched. -->',
-       '  <Technologies>'] + [f'    <Update><Where Era="{era}" /><Set Disable="true" /></Update>' for era in ('ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE')] + [
-       '    <Update><Where Type="TECH_ASTRONOMY" /><Set Disable="false" /></Update>',
-       '    <Update><Where Type="TECH_GUNPOWDER" /><Set Disable="false" /></Update>', '  </Technologies>',
-       '  <!-- Calendar (Standard and Quick speeds): one turn = one year from 1500; the game ends by time in 1800 (turn 300). -->',
-       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1500" /></Update>', '  </Defines>',
-       '  <GameSpeed_Turns>'] + sum([[f'    <Delete GameSpeedType="{sp}" />', f'    <Row><GameSpeedType>{sp}</GameSpeedType><MonthIncrement>12</MonthIncrement><TurnsPerIncrement>300</TurnsPerIncrement></Row>'] for sp in ('GAMESPEED_STANDARD', 'GAMESPEED_QUICK')], []) + [
-       '  </GameSpeed_Turns>', '</GameData>', '']
+       '  <!-- Both scenarios start in 1500. The calendars are the two game speeds of the mod (Indonesia1500_Uniques.sql); the tech cap of the historical scenario is in Indonesia1500_Scenario.lua. -->',
+       '  <Defines>', '    <Update><Where Name="START_YEAR" /><Set Value="1500" /></Update>', '  </Defines>', '</GameData>', '']
 open(os.path.join(UI, 'Indonesia1500_Rules.xml'), 'w', encoding='utf-8').write('\n'.join(lx))
-open(os.path.join(UI, 'Indonesia1500_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql())
+open(os.path.join(UI, 'Indonesia1500_Uniques.sql'), 'w', encoding='utf-8').write(uniques.sql() + '\n' + unbound.speeds_sql('IDN1500', CAL_HISTORICAL, CAL_UNBOUND))
+# the historical scenario: development stops at the end of the Medieval era, with two exceptions: Astronomy (caravels, jong and ocean
+# crossing) and Gunpowder (musketmen); no Printing Press, no World Congress, no Navigation. Unbound: everything.
+unbound.write_scenario_lua(UI, 'Indonesia1500', unbound.scenario_lua(
+    'Indonesia 1500', 'IDN1500', cap_eras=['ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_POSTMODERN', 'ERA_FUTURE'], cap_allow=['TECH_ASTRONOMY', 'TECH_GUNPOWDER']))
+unbound.load_screens(UI, title='Indonesia 1500', base='Indonesia1500', prefix='IDN1500', mod_id='5b1e7c3a-1500-4d2f-9a86-0c4e2b7f1d53',
+                     sides='the eight majors', choose='a kingdom', civs=[(f'CIVILIZATION_{DONOR[k]["civ"]}', k) for k in EN], era='ERA_MEDIEVAL',
+                     hist_victories=['VICTORY_DOMINATION'], hist_turns=0, unb_victories=unbound.ALL_VICTORIES, unb_turns=UNBOUND_TURNS,
+                     turns_note='historical: no turn limit (no time victory); Unbound: the end of its calendar, 2050')
 print(f'wrote Indonesia1500_Text.xml ({len(rows_en)} EN + {len(rows_ru)} RU rows), Indonesia1500_Rules.xml and Indonesia1500_Uniques.sql')

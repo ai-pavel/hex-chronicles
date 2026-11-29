@@ -14,7 +14,7 @@ or step by step:
 python3 src/canarias-1400/art/build_art.py          # the 47 DDS textures into art/out (not committed; ~25 s)
 python3 src/canarias-1400/text/build_text.py        # only if the text or rules changed
 python3 src/canarias-1400/gen_canarias1400.py       # only if the map changed (needs data/, see the root README)
-python3 tools/pack_civ5mod.py src/canarias-1400     # copies the textures into mod/, checks every MD5, writes dist/Canarias 1400 (v 1).civ5mod
+python3 tools/pack_civ5mod.py src/canarias-1400     # copies the textures into mod/, checks every MD5, writes dist/Canarias 1400 (v 2).civ5mod
 python3 src/canarias-1400/publish/make_screens.py   # the nine 1920x1080 page images in publish/screens/ (map, one per people, uniques)
 ```
 
@@ -27,7 +27,7 @@ new metadata; `git checkout -- src/canarias-1400/art` before committing unless t
 - The mod id `c4a2e9d1-1400-4b7f-8e63-5d1a9f0c2b77` never changes: Steam and the game's save files are keyed on it.
 - Each release bumps `version="N"` in the modinfo (the `MODINFO` template in `gen_canarias1400.py`) and the folder name
   `Canarias 1400 (v N)`; the game ignores a new build under an old version number.
-- Tag the release commit: `git tag canarias-1400-v1`.
+- Tag the release commit: `git tag canarias-1400-v2`.
 
 ## 3. Steam Workshop (the main channel)
 
@@ -36,7 +36,7 @@ only, so this needs Windows (a Parallels VM on the Mac works) with Steam logged 
 own the game. ModBuddy is needed only as the uploader: the Workshop item is the `.civ5mod` package itself, and the
 publish wizard takes a ready package, so the project does not have to be rebuilt in ModBuddy.
 
-1. Copy `dist/Canarias 1400 (v 1).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
+1. Copy `dist/Canarias 1400 (v 2).civ5mod`, `publish/cover.jpg` and `publish/screens/` to the Windows side.
 2. ModBuddy, Tools, *Publish to Steam Workshop* (the Workshop window), *Upload new mod*, pick the `.civ5mod`.
 3. Title `Canarias 1400`, preview image `cover.jpg`, the description below, tags *Scenario*, *Map*, *Civilizations*,
    *Leaders*, visibility *Public*.
@@ -47,11 +47,12 @@ publish wizard takes a ready package, so the project does not have to be rebuilt
    change notes.
 
 If the wizard refuses the hand-built package, fall back to a ModBuddy project: New Project, *Empty Mod*, set the project's
-`<Guid>` in the `.civ5proj` to the mod id above, *Add Existing Item* for every file in `mod/Canarias 1400 (v 1)/` except the
+`<Guid>` in the `.civ5proj` to the mod id above, *Add Existing Item* for every file in `mod/Canarias 1400 (v 2)/` except the
 `.modinfo` (files the modinfo lists with `import="1"` get *Import into VFS* = True), copy Name, Teaser, Description, Authors,
 Special Thanks and the flags from the modinfo into Project Properties, add the Gods & Kings and Brave New World
-dependencies under *Associations*, the five `UpdateDatabase` actions in the modinfo's order under *Actions* and the
-*Custom* entry point `Canarias1400LoadScreen.xml` under *Content*; Build, Deploy, compare the generated modinfo with ours,
+dependencies under *Associations*, the five `UpdateDatabase` actions in the modinfo's order under *Actions*, the
+*Custom* entry points `Canarias1400LoadScreen.xml` and `Canarias1400UnboundLoadScreen.xml` and the *InGameUIAddin*
+`Canarias1400_Scenario.xml` under *Content*, and the two `Custom_Background_` properties; Build, Deploy, compare the generated modinfo with ours,
 then Publish.
 
 ## 4. Outside Steam
@@ -89,13 +90,18 @@ diplomacy scene and emblem.
 One natural wonder per island at its real site (Teide, Roque Nublo, Caldera de Taburiente, Garajonay, Garoe, Tindaya,
 La Corona), strategic resources balanced per island, no horses. Shallow sills link the islands, so contact starts with Optics.
 
-[b]The rules[/b]
-Stock Brave New World rules, one turn = one year from 1400, development capped at the Classical era, the Paradise Found
-policy tree in place of the nine stock branches, native cults in place of the world religions, domination victory only.
+[b]Two scenarios[/b]
+[b]Canarias 1400[/b]: stock Brave New World rules, one turn = one year from 1400, development capped at the Classical era, the
+Paradise Found policy tree in place of the nine stock branches, native cults in place of the world religions, domination
+victory only.
+[b]Canarias 1400: Unbound[/b]: the same islands and peoples with no historical limit: every era to the end of the tech tree,
+coal, oil, aluminium and uranium on every island, the nine stock policy branches and the ideologies, religions, tourism, the
+World Congress and every victory (domination, science, culture, diplomacy, and the best score in 2050). 510 turns from 1400 to
+2050, four years a turn at first and half a year at the end.
 
 [b]Requirements[/b]
 Civilization V with Gods & Kings and Brave New World. Windows and Mac. Single player.
-Start the scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
+Start either scenario from Mods -> Single Player -> Scenarios. Enable this mod alone; it replaces civilizations, religions and
 policies and will clash with other scenario mods.
 
 [b]Known limits[/b]
@@ -105,6 +111,10 @@ Relief: NOAA ETOPO 2022 (public domain). Leader art: generated with FLUX.2-dev; 
 depicted. Unit and building art: Firaxis.
 
 [b]Changelog[/b]
+
+v2 (2026-11-28): a second scenario, Canarias 1400: Unbound: no tech cap, the stock policies and ideologies, religions, the World
+Congress and every victory, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to 2050. The historical
+scenario plays as before; its limits moved from the database to a script that reads the scenario's game speed.
 
 v1 (2026-10-18): first release. Seven peoples, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

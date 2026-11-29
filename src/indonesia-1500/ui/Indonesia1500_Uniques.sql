@@ -214,10 +214,26 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_RUSSIA', 'BUILDINGCLASS_FORGE', 'BUILDING_IDN1500_PANRE');
 INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClassType, BuildingType) VALUES ('CIVILIZATION_POLYNESIA', 'BUILDINGCLASS_MARKET', 'BUILDING_IDN1500_DUSUN');
 
--- Polynesia's Moai goes to Navigation, which nobody can research: Ternate builds the Dusun Cengkeh instead.
-UPDATE Builds SET PrereqTech = 'TECH_NAVIGATION' WHERE Type = 'BUILD_MOAI';
+-- Polynesia's Moai goes to the barbarians, who build nothing: Ternate builds the Dusun Cengkeh instead, in both scenarios (the
+-- Navigation it needed before is within reach of the Unbound scenario).
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_MOAI';
 
 
 -- Venice gives its Merchant on Optics; Optics is known at the start, and the trait would fire while the scenario loads, before
 -- Malacca has a capital, and crash the game. The Shahbandar comes with Guilds instead.
 UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';
+
+-- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_IDN1500_HISTORICAL with the calendar of the historical scenario and
+-- GAMESPEED_IDN1500_UNBOUND with the calendar of the Unbound one; each load screen picks its speed, and the scenario script reads it
+-- to tell the two scenarios apart. The stock speeds stay as they are.
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_QUICK';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_IDN1500_HISTORICAL', Description = 'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL', Help = 'TXT_KEY_GAMESPEED_IDN1500_HISTORICAL_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_IDN1500_HISTORICAL', 12, 300);
+CREATE TEMP TABLE tmp_gs AS SELECT * FROM GameSpeeds WHERE Type = 'GAMESPEED_STANDARD';
+UPDATE tmp_gs SET ID = (SELECT MAX(ID) + 1 FROM GameSpeeds), Type = 'GAMESPEED_IDN1500_UNBOUND', Description = 'TXT_KEY_GAMESPEED_IDN1500_UNBOUND', Help = 'TXT_KEY_GAMESPEED_IDN1500_UNBOUND_HELP';
+INSERT INTO GameSpeeds SELECT * FROM tmp_gs; DROP TABLE tmp_gs;
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_IDN1500_UNBOUND', 36, 50);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_IDN1500_UNBOUND', 24, 100);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_IDN1500_UNBOUND', 12, 120);
+INSERT INTO GameSpeed_Turns (GameSpeedType, MonthIncrement, TurnsPerIncrement) VALUES ('GAMESPEED_IDN1500_UNBOUND', 6, 160);
