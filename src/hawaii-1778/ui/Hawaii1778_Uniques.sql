@@ -41,6 +41,7 @@ INSERT INTO Unit_FreePromotions (UnitType, PromotionType) VALUES ('UNIT_HI1778_M
 -- replace the donors' unique units
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_JAPAN';
 DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ETHIOPIA';
+DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = 'CIVILIZATION_ZULU';
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_JAPAN', 'UNITCLASS_SWORDSMAN', 'UNIT_HI1778_OLOHE');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ZULU', 'UNITCLASS_SPEARMAN', 'UNIT_HI1778_POLOLU');
 INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('CIVILIZATION_ETHIOPIA', 'UNITCLASS_ARCHER', 'UNIT_HI1778_MAA');

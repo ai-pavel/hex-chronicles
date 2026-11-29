@@ -35,7 +35,7 @@
     <File md5="00EC73AA5EB2E0832983253703CC3E73" import="0">Hawaii1778_Scenario.lua</File>
     <File md5="C554AE61D779AF6C6B96FB5947E0B05A" import="0">Hawaii1778_Scenario.xml</File>
     <File md5="6311988D7373A722942DC6A7C28BDAFD" import="0">Hawaii1778_Rules.xml</File>
-    <File md5="EA87FE45E75D64FFEB3B6E645D2542D5" import="0">Hawaii1778_Uniques.sql</File>
+    <File md5="326E08EA4EA1515DD0DE02F07C88F55E" import="0">Hawaii1778_Uniques.sql</File>
     <File md5="086A1115A07BFC83A6110A5570CC111C" import="0">Hawaii1778_Policies.sql</File>
     <File md5="1799FABF5FDFAF8D72DA8F3908E844CC" import="0">Hawaii1778_Text.xml</File>
     <File md5="C1EA3982761AFA14CB7ADC2126412B94" import="1">SocialPolicyPopup.lua</File>
