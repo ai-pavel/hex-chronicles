@@ -29,7 +29,7 @@ src = open(os.path.join(MOD, 'text', 'build_text.py'), encoding='utf-8').read()
 EN = {}
 for key in PEOPLES:
     block = src[src.index(f"\n '{key}': dict(leader="):]
-    EN[key] = {f: re.search(rf"\b{f}='([^']*)'", block).group(1) for f in ('leader', 'civ_long', 'civ_short', 'trait_short', 'trait')}
+    EN[key] = {f: re.search(rf"\b{f}=(['\"])(.*?)\1", block).group(2) for f in ('leader', 'civ_long', 'civ_short', 'trait_short', 'trait')}   # either quote (Demak's trait has an apostrophe)
 
 def clean(s): return re.sub(r'\s+\)', ')', re.sub(r'\s+', ' ', re.sub(r'\[ICON_[A-Z_0-9]+\]\s*', '', s))).replace(' ,', ',').strip()
 def describe(it):

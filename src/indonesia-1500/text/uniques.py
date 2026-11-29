@@ -85,7 +85,7 @@ BUILDINGS = [
 DONOR_CIVS = {'MAJAPAHIT': 'CIVILIZATION_INDONESIA', 'DEMAK': 'CIVILIZATION_ARABIA', 'SUNDA': 'CIVILIZATION_INCA', 'MALACCA': 'CIVILIZATION_VENICE',
               'ACEH': 'CIVILIZATION_OTTOMAN', 'BRUNEI': 'CIVILIZATION_DENMARK', 'LUWU': 'CIVILIZATION_RUSSIA', 'TERNATE': 'CIVILIZATION_POLYNESIA'}
 # donor uniques that are unhooked (the others keep their rows: the Kris Swordsman, the Venetian Galleass and Merchant, the Berserker,
-# the Candi; the Inca Terrace Farm stays)
+# the Candi; the Inca Terrace Farm stays with Sunda as the Sawah, renamed in build_text.py)
 DROP_UNITS = [('CIVILIZATION_DENMARK', 'UNIT_DANISH_SKI_INFANTRY'), ('CIVILIZATION_ARABIA', 'UNIT_ARABIAN_CAMELARCHER'), ('CIVILIZATION_INCA', 'UNIT_INCAN_SLINGER'), ('CIVILIZATION_OTTOMAN', 'UNIT_OTTOMAN_JANISSARY'),
               ('CIVILIZATION_OTTOMAN', 'UNIT_OTTOMAN_SIPAHI'), ('CIVILIZATION_RUSSIA', 'UNIT_RUSSIAN_COSSACK'), ('CIVILIZATION_POLYNESIA', 'UNIT_POLYNESIAN_MAORI_WARRIOR')]
 DROP_BUILDINGS = [('CIVILIZATION_ARABIA', 'BUILDING_BAZAAR'), ('CIVILIZATION_RUSSIA', 'BUILDING_KREPOST')]
@@ -137,5 +137,10 @@ def sql():
             "UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_MOAI';", ""]
     out += ["", "-- Venice gives its Merchant on Optics; Optics is known at the start, and the trait would fire while the scenario loads, before",
             "-- Malacca has a capital, and crash the game. The Shahbandar comes with Guilds instead.",
-            "UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';", ""]
+            "UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';", "",
+            "-- Ternate (Polynesia): the combat bonus near Moai can never fire (the Moai is the barbarians'); it is taken out with it.",
+            "UPDATE Traits SET NearbyImprovementCombatBonus = 0, NearbyImprovementBonusRange = 0, CombatBonusImprovement = NULL WHERE Type = 'TRAIT_WAYFINDING';", "",
+            "-- AI personality: the Bugis of Luwu (Catherine) were seafarers more than scholars.",
+            "UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_CATHERINE' AND FlavorType = 'FLAVOR_NAVAL';",
+            "UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_CATHERINE' AND FlavorType = 'FLAVOR_SCIENCE';", ""]
     return '\n'.join(out)

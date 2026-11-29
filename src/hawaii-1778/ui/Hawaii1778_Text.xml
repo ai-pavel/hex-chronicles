@@ -9,7 +9,7 @@
     <Replace Tag="TXT_KEY_CIV_POLYNESIA_ADJECTIVE" Text="Kona" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_POLYNESIA_TEXT" Text="Kamehameha, nephew of the king of Hawaii, raised at Kawaihae in the shadow of the volcanoes. The prophecy at your birth said you would kill the chiefs and rule the islands; your uncle Kalaniopuu has died and the Big Island is divided between you and your cousin Keoua. Beyond the channel lie Maui, Oahu and Kauai, each with a king of its own.[NEWLINE][NEWLINE]Your people are the finest seafarers on earth and the war canoes of Kona are many. Build the heiau of Puukohola, win the Big Island, then cross the channels one by one. The islands have never had one ruler. Be the first." />
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT" Text="Voyagers of the Long Canoe" />
-    <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Can embark and cross Ocean from the start; +1 sight for embarked units. Units receive +10% [ICON_STRENGTH] Combat Strength near Kii statues." />
+    <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Can embark and cross Ocean from the start; +1 sight for embarked units. Melee and gunpowder units are Amphibious: no combat penalty for attacking from the sea or across a river." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_KONA" Text="Kamehameha, nephew of the king of Hawaii, raised at Kawaihae in the shadow of the volcanoes. The prophecy at your birth said you would kill the chiefs and rule the islands; your uncle Kalaniopuu has died and the Big Island is divided between you and your cousin Keoua. Beyond the channel lie Maui, Oahu and Kauai, each with a king of its own.[NEWLINE][NEWLINE]Your people are the finest seafarers on earth and the war canoes of Kona are many. Build the heiau of Puukohola, win the Big Island, then cross the channels one by one. The islands have never had one ruler. Be the first." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_KONA_0" Text="Kawaihae" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_KONA_1" Text="Kailua" />
@@ -95,7 +95,7 @@
     <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Hilo" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your fathers kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="Warriors of the Lua" />
-    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight at full strength when damaged. +1 [ICON_CULTURE] Culture from Fishing Boats and +2 from Atolls." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Units fight at full strength when damaged. +1 [ICON_CULTURE] Culture from Fishing Boats and +1 [ICON_PEACE] Faith from unimproved Jungle." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_HILO" Text="Keoua Kuahuula, son of the late king Kalaniopuu, lord of Hilo, Puna and Kau on the windward side of the Big Island. Your fathers kingdom has been cut in two: the war god and the west went to your cousin Kamehameha, the land and the east to you. The rain falls on your valleys, the lava flows through your districts, and your warriors are the best in the islands.[NEWLINE][NEWLINE]Kona will come for you. Hold Hilo, make the lava fields of Kau a trap, and remember that the gods of Kilauea are yours. The Big Island has room for one king, and your father was the last one." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_0" Text="Hilo" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_1" Text="Waiohinu" />
@@ -275,7 +275,7 @@
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Oahu" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyones gift." />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Bays of the Gathering Place" />
-    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="All coastal cities receive a free Harbor. Units may cross Mountains after the first Great General is earned, taking 50 HP damage if they end a turn on a Mountain." />
+    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="All coastal cities receive a free Harbor. +1 [ICON_GOLD] Gold from Fishing Boats." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_OAHU" Text="Kahahana, king of Oahu, raised at the court of Maui and placed on the throne by Kahekili, who now wants his price. Your island is the richest of them all: the fishponds of Puuloa, the taro of Nuuanu, the bays of Waikiki and Waianae, and the gathering place of every canoe in the archipelago.[NEWLINE][NEWLINE]Kahekili will not wait long. Build harbours in every bay, fill the fishponds, keep the priests of Kaneohe on your side, and make Oahu too strong to be anyones gift." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_0" Text="Waikiki" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_1" Text="Kou" />
@@ -491,13 +491,13 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_LUAU_TEXT" Text="Luau" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS" Text="The Arts" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_HELP" Text="[COLOR_POSITIVE_TEXT]The Arts[ENDCOLOR] improves the cultural output of your empire allowing you to adopt more policies.[NEWLINE][NEWLINE]Adopting The Arts increases [ICON_CULTURE] Culture from Monuments and Temples by 2 each." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_TEXT" Text="Art is a physical work of the imagination that lifts an everyday object above its use. Bark cloth clothes a body; beaten and printed as kapa it becomes art. The hula, the chants of the oli that carried genealogy and knowledge, the carved kii and the stone images of the heiau all sanctified their objects with mana." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_TEXT" Text="Art is a physical work of the imagination that lifts an everyday object above its use. Bark cloth clothes a body; beaten and printed as kapa it becomes art. The hula, the chants of the oli that carried genealogy and knowledge, the carved images of the gods and the stone platforms of the heiau all sanctified their objects with mana." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA" Text="Hula" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA_HELP" Text="[COLOR_POSITIVE_TEXT]Hula[ENDCOLOR][NEWLINE]Amount of [ICON_HAPPINESS_1] Happiness required to start a [ICON_GOLDEN_AGE] Golden Age reduced by 25%." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA_TEXT" Text="Hula" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI" Text="Kii" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_HELP" Text="[COLOR_POSITIVE_TEXT]Kii[ENDCOLOR][NEWLINE]50% of excess [ICON_HAPPINESS_1] Happiness added each turn to the amount of [ICON_CULTURE] Culture that may be spent on Social Policies." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_TEXT" Text="Kii" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI" Text="Noeau" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_HELP" Text="[COLOR_POSITIVE_TEXT]Noeau[ENDCOLOR][NEWLINE]50% of excess [ICON_HAPPINESS_1] Happiness added each turn to the amount of [ICON_CULTURE] Culture that may be spent on Social Policies." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_TEXT" Text="Noeau" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO" Text="Oli" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO_HELP" Text="[COLOR_POSITIVE_TEXT]Oli[ENDCOLOR][NEWLINE]Increases [ICON_RESEARCH] Science output from Libraries and Observatories by 100%." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO_TEXT" Text="Oli" />
@@ -505,7 +505,7 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_TAPACLOTH_HELP" Text="[COLOR_POSITIVE_TEXT]Kapa[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] Culture in every City." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_TAPACLOTH_TEXT" Text="Kapa" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING" Text="Pohaku" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Pohaku[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] Culture from each improvement that already yields Culture." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Pohaku[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_TEXT" Text="Pohaku" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR" Text="Honor" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Honor[ENDCOLOR] improves the effectiveness of ones army in a variety of ways.[NEWLINE][NEWLINE]Adopting Honor gives +15 XP to all land combat units constructed from this point forward in the game." />
@@ -588,6 +588,7 @@
     <Replace Tag="TXT_KEY_CITYSTATE_HI_NIIHAU" Text="Niihau" />
     <Replace Tag="TXT_KEY_CITY_HI_NIIHAU" Text="Puuwai" />
     <Replace Tag="TXT_KEY_UNIT_POLYNESIAN_MAORI_WARRIOR" Text="Koa" />
+    <Replace Tag="TXT_KEY_PROMOTION_HAKA_WAR_DANCE" Text="Haa War Dance" />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_HELP" Text="Ancient Era unit that strikes fear into nearby enemies, making them less effective in combat. Only Kona may build it. Replaces the Warrior." />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_STRATEGY" Text="The Koa works like a Great General in reverse: instead of strengthening friendly units it weakens the enemy units next to it. Build plenty early, the promotion stays with them as they are upgraded." />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_TEXT" Text="The koa were the professional warriors of the Hawaiian chiefs, trained from boyhood in lua and in the spear, the club and the sling, and named after the hard koa wood of their weapons and canoes. The koa of Kona and Kohala, led by Kamehamehas uncles and by the twins Kamanawa and Kameeiamoku, won him the Big Island and then the whole archipelago." />
@@ -607,12 +608,6 @@
     <Replace Tag="TXT_KEY_UNIT_HI1778_MAA_HELP" Text="Kauai replacement for the Archer. 25% cheaper (30 [ICON_PRODUCTION]) and may withdraw from melee attacks." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_MAA_STRATEGY" Text="The Maa slinger is a cheap skirmisher: it shoots two tiles, falls back when charged and costs little to lose. Screen your spearmen with them and bleed any landing on the beaches of Kauai." />
     <Replace Tag="TXT_KEY_CIV5_HI1778_MAA_TEXT" Text="The maa was the Hawaiian sling, a cord of olona fibre with a pocket for a smooth beach stone; slingers opened every battle, and a volley of stones from a ridge was the first thing an invader met. Kauai, the oldest island, is the only one Kamehameha never took: his fleets of 1796 and 1804 were turned back by a storm and by disease." />
-    <Replace Tag="TXT_KEY_IMPROVEMENT_MOAI" Text="Kii" />
-    <Replace Tag="TXT_KEY_BUILD_MOAI" Text="Kii" />
-    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP" Text="Kii can only be built on the coast. If built next to another Kii it provides additional [ICON_CULTURE] Culture." />
-    <Replace Tag="TXT_KEY_BUILD_MOAI_HELP" Text="Adds a Kii (+1 [ICON_CULTURE] Culture) to the tile. Create a line of Kii along the coast for additional culture." />
-    <Replace Tag="TXT_KEY_BUILD_MOAI_REC" Text="It will permit the tile to generate [ICON_CULTURE] Culture." />
-    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT" Text="The kii were the carved images of the gods: wooden figures with the grimacing mouths and crested heads of Ku and Lono that stood on the platforms of the heiau and in rows along the shore, and the smaller stone kii of the fishing shrines. The rebuilt heiau and the puuhonua of Honaunau on the Kona coast still carry them." />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA" Text="Puuhonua" />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA_HELP" Text="Hilo replacement for the Shrine. +1 [ICON_HAPPINESS_1] Happiness as well as the faith." />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA_STRATEGY" Text="The Puuhonua gives the faith of a Shrine and a point of happiness: a place of refuge calms the city. Build it early in every city." />
@@ -639,7 +634,7 @@
     <Replace Tag="TXT_KEY_CIV_POLYNESIA_ADJECTIVE" Text="Конский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_POLYNESIA_TEXT" Text="Камеамеа, племянник короля Гавайи, выросший в Каваихае в тени вулканов. Пророчество при твоём рождении сказало, что ты убьёшь вождей и будешь править островами; твой дядя Каланиопуу умер, и Большой остров поделён между тобой и твоим двоюродным братом Кеоуа. За проливом лежат Мауи, Оаху и Кауаи, и у каждого свой король.[NEWLINE][NEWLINE]Твой народ это лучшие мореходы на земле, а боевых каноэ Коны много. Построй хеиау Пуукохола, выиграй Большой остров, затем пересекай проливы один за другим. У островов никогда не было одного правителя. Стань первым." />
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT" Text="Мореходы длинного каноэ" />
-    <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Могут садиться на суда и пересекать океан с самого начала; +1 к обзору погружённых юнитов. Юниты получают +10% [ICON_STRENGTH] боевой силы рядом со статуями кии." />
+    <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Могут садиться на суда и пересекать океан с самого начала; +1 к обзору погружённых юнитов. Юниты ближнего боя и юниты с огнестрельным оружием атакуют с моря и через реку без штрафа." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_KONA" Text="Камеамеа, племянник короля Гавайи, выросший в Каваихае в тени вулканов. Пророчество при твоём рождении сказало, что ты убьёшь вождей и будешь править островами; твой дядя Каланиопуу умер, и Большой остров поделён между тобой и твоим двоюродным братом Кеоуа. За проливом лежат Мауи, Оаху и Кауаи, и у каждого свой король.[NEWLINE][NEWLINE]Твой народ это лучшие мореходы на земле, а боевых каноэ Коны много. Построй хеиау Пуукохола, выиграй Большой остров, затем пересекай проливы один за другим. У островов никогда не было одного правителя. Стань первым." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_KONA_0" Text="Каваихае" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_KONA_1" Text="Каилуа" />
@@ -725,7 +720,7 @@
     <Replace Tag="TXT_KEY_CIV_JAPAN_ADJECTIVE" Text="Хилоский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_JAPAN_TEXT" Text="Кеоуа Куахуула, сын покойного короля Каланиопуу, владыка Хило, Пуны и Кау на наветренной стороне Большого острова. Королевство твоего отца разрезано надвое: бог войны и запад достались твоему двоюродному брату Камеамеа, земля и восток тебе. Дождь льёт на твои долины, лава течёт через твои округа, а твои воины лучшие на островах.[NEWLINE][NEWLINE]Кона придёт за тобой. Удержи Хило, преврати лавовые поля Кау в ловушку и помни, что боги Килауэа на твоей стороне. На Большом острове есть место для одного короля, и последним был твой отец." />
     <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED_SHORT" Text="Воины луа" />
-    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Юниты сражаются в полную силу, будучи ранеными. +1 [ICON_CULTURE] культуры с рыбацких лодок и +2 с атоллов." />
+    <Replace Tag="TXT_KEY_TRAIT_FIGHT_WELL_DAMAGED" Text="Юниты сражаются в полную силу, будучи ранеными. +1 [ICON_CULTURE] культуры с рыбацких лодок и +1 [ICON_PEACE] веры с неулучшенных джунглей." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_HILO" Text="Кеоуа Куахуула, сын покойного короля Каланиопуу, владыка Хило, Пуны и Кау на наветренной стороне Большого острова. Королевство твоего отца разрезано надвое: бог войны и запад достались твоему двоюродному брату Камеамеа, земля и восток тебе. Дождь льёт на твои долины, лава течёт через твои округа, а твои воины лучшие на островах.[NEWLINE][NEWLINE]Кона придёт за тобой. Удержи Хило, преврати лавовые поля Кау в ловушку и помни, что боги Килауэа на твоей стороне. На Большом острове есть место для одного короля, и последним был твой отец." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_0" Text="Хило" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_HILO_1" Text="Ваиохину" />
@@ -905,7 +900,7 @@
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Оахуский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Кахахана, король Оаху, выросший при дворе Мауи и посаженный на трон Кахекили, который теперь хочет свою цену. Твой остров богаче всех: рыбные пруды Пуулоа, таро Нууану, бухты Ваикики и Ваианаэ и место встречи всех каноэ архипелага.[NEWLINE][NEWLINE]Кахекили долго ждать не будет. Построй гавани в каждой бухте, наполни рыбные пруды, удержи жрецов Канеохе на своей стороне и сделай Оаху слишком сильным, чтобы быть чьим-то подарком." />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Бухты места встреч" />
-    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Все прибрежные города получают бесплатную гавань. После первого великого полководца юниты могут пересекать горы, теряя 50 ОЗ, если заканчивают ход на горе." />
+    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Все прибрежные города получают бесплатную гавань. +1 [ICON_GOLD] золота с рыбацких лодок." />
     <Replace Tag="TXT_KEY_HI1778_BLURB_OAHU" Text="Кахахана, король Оаху, выросший при дворе Мауи и посаженный на трон Кахекили, который теперь хочет свою цену. Твой остров богаче всех: рыбные пруды Пуулоа, таро Нууану, бухты Ваикики и Ваианаэ и место встречи всех каноэ архипелага.[NEWLINE][NEWLINE]Кахекили долго ждать не будет. Построй гавани в каждой бухте, наполни рыбные пруды, удержи жрецов Канеохе на своей стороне и сделай Оаху слишком сильным, чтобы быть чьим-то подарком." />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_0" Text="Ваикики" />
     <Replace Tag="TXT_KEY_CITY_NAME_HI1778_OAHU_1" Text="Коу" />
@@ -1121,13 +1116,13 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_LUAU_TEXT" Text="Луау" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS" Text="Искусства" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_HELP" Text="[COLOR_POSITIVE_TEXT]Искусства[ENDCOLOR] повышает культуру державы и позволяет принимать больше институтов.[NEWLINE][NEWLINE]Принятие ветки «Искусства» даёт +2 [ICON_CULTURE] культуры от каждого монумента и храма." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_TEXT" Text="Искусство это воплощённая работа воображения, которая поднимает обычную вещь над её пользой. Ткань из луба одевает тело; отбитая и расписанная как капа, она становится искусством. Хула, песнопения оли, хранившие родословные и знания, резные кии и каменные изображения хеиау наполняли свои предметы маной." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_THE_ARTS_TEXT" Text="Искусство это воплощённая работа воображения, которая поднимает обычную вещь над её пользой. Ткань из луба одевает тело; отбитая и расписанная как капа, она становится искусством. Хула, песнопения оли, хранившие родословные и знания, резные изображения богов и каменные площадки хеиау наполняли свои предметы маной." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA" Text="Хула" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA_HELP" Text="[COLOR_POSITIVE_TEXT]Хула[ENDCOLOR][NEWLINE]Для начала [ICON_GOLDEN_AGE] золотого века нужно на 25% меньше [ICON_HAPPINESS_1] счастья." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HULA_TEXT" Text="Хула" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI" Text="Кии" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_HELP" Text="[COLOR_POSITIVE_TEXT]Кии[ENDCOLOR][NEWLINE]50% избыточного [ICON_HAPPINESS_1] счастья каждый ход добавляется к [ICON_CULTURE] культуре для институтов." />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_TEXT" Text="Кии" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI" Text="Ноэау" />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_HELP" Text="[COLOR_POSITIVE_TEXT]Ноэау[ENDCOLOR][NEWLINE]50% избыточного [ICON_HAPPINESS_1] счастья каждый ход добавляется к [ICON_CULTURE] культуре для институтов." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_TIKI_TEXT" Text="Ноэау" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO" Text="Оли" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO_HELP" Text="[COLOR_POSITIVE_TEXT]Оли[ENDCOLOR][NEWLINE]+100% [ICON_RESEARCH] науки от библиотек и обсерваторий." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_RONGO_TEXT" Text="Оли" />
@@ -1135,7 +1130,7 @@
     <Replace Tag="TXT_KEY_POLICY_HI1778_TAPACLOTH_HELP" Text="[COLOR_POSITIVE_TEXT]Капа[ENDCOLOR][NEWLINE]+2 [ICON_CULTURE] культуры в каждом городе." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_TAPACLOTH_TEXT" Text="Капа" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING" Text="Похаку" />
-    <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Похаку[ENDCOLOR][NEWLINE]+1 [ICON_CULTURE] культуры с каждого улучшения, которое уже даёт культуру." />
+    <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_HELP" Text="[COLOR_POSITIVE_TEXT]Похаку[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] культуры в [ICON_CAPITAL] столице." />
     <Replace Tag="TXT_KEY_POLICY_HI1778_STONECARVING_TEXT" Text="Похаку" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR" Text="Честь" />
     <Replace Tag="TXT_KEY_POLICY_HI1778_HONOR_HELP" Text="[COLOR_POSITIVE_TEXT]Честь[ENDCOLOR] делает войско сильнее на разные лады.[NEWLINE][NEWLINE]Принятие ветки «Честь» даёт +15 опыта всем сухопутным боевым юнитам, созданным с этого момента." />
@@ -1218,6 +1213,7 @@
     <Replace Tag="TXT_KEY_CITYSTATE_HI_NIIHAU" Text="Ниихау" />
     <Replace Tag="TXT_KEY_CITY_HI_NIIHAU" Text="Пууваи" />
     <Replace Tag="TXT_KEY_UNIT_POLYNESIAN_MAORI_WARRIOR" Text="Коа" />
+    <Replace Tag="TXT_KEY_PROMOTION_HAKA_WAR_DANCE" Text="Боевой танец хаа" />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_HELP" Text="Юнит древней эры, который наводит страх на врагов рядом и ослабляет их в бою. Только Кона может его строить. Заменяет воина." />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_STRATEGY" Text="Коа действует как великий полководец наоборот: не усиливает своих, а ослабляет вражеские юниты рядом с собой. Стройте их побольше в начале, повышение остаётся при улучшении." />
     <Replace Tag="TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_TEXT" Text="Коа были профессиональными воинами гавайских вождей, с детства обученными луа, копью, палице и праще, и названными по твёрдому дереву коа, из которого делали их оружие и каноэ. Коа Коны и Кохалы, которых вели дядья Камеамеа и близнецы Каманава и Камееиамоку, добыли ему Большой остров, а затем и весь архипелаг." />
@@ -1237,12 +1233,6 @@
     <Replace Tag="TXT_KEY_UNIT_HI1778_MAA_HELP" Text="Замена лучника у Кауаи. На 25% дешевле (30 [ICON_PRODUCTION]) и может отступать от атак ближнего боя." />
     <Replace Tag="TXT_KEY_UNIT_HI1778_MAA_STRATEGY" Text="Пращник маа это дешёвый застрельщик: стреляет на две клетки, отходит, когда на него бросаются, и его не жалко потерять. Прикрывайте ими копейщиков и изматывайте любую высадку на берегах Кауаи." />
     <Replace Tag="TXT_KEY_CIV5_HI1778_MAA_TEXT" Text="Маа это гавайская праща, шнур из волокна олона с карманом для гладкого пляжного камня; пращники открывали каждую битву, и залп камней с хребта был первым, что встречал захватчик. Кауаи, старейший остров, единственный, который Камеамеа так и не взял: его флоты 1796 и 1804 годов повернули назад шторм и болезнь." />
-    <Replace Tag="TXT_KEY_IMPROVEMENT_MOAI" Text="Кии" />
-    <Replace Tag="TXT_KEY_BUILD_MOAI" Text="Кии" />
-    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP" Text="Кии можно строить только на побережье. Рядом с другим кии он даёт дополнительную [ICON_CULTURE] культуру." />
-    <Replace Tag="TXT_KEY_BUILD_MOAI_HELP" Text="Ставит на клетку кии (+1 [ICON_CULTURE] культуры). Ряд кии вдоль берега даёт дополнительную культуру." />
-    <Replace Tag="TXT_KEY_BUILD_MOAI_REC" Text="Клетка начнёт приносить [ICON_CULTURE] культуру." />
-    <Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT" Text="Кии были резными изображениями богов: деревянные фигуры с оскаленными ртами и гребнями Ку и Лоно стояли на площадках хеиау и рядами вдоль берега, а малые каменные кии хранили рыбацкие святилища. Восстановленные хеиау и пуухонуа Хонаунау на побережье Коны несут их и сейчас." />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA" Text="Пуухонуа" />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA_HELP" Text="Замена святилища у Хило. +1 [ICON_HAPPINESS_1] счастья в дополнение к вере." />
     <Replace Tag="TXT_KEY_BUILDING_HI1778_PUUHONUA_STRATEGY" Text="Пуухонуа даёт веру святилища и очко счастья: место убежища успокаивает город. Стройте его рано в каждом городе." />

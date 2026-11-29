@@ -81,7 +81,7 @@ EN = {
     ["Peace. The rice must be planted.", "Agreed.", "A truce, then."],
     ["Do not threaten Majapahit.", "Careful.", "Think again."])),
  'DEMAK': dict(leader='Raden Patah', civ_long='The Sultanate of Demak', civ_short='Demak', adj='Demak', trait_short='The Nine Saints',
-   trait="Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively.",
+   trait="Caravans gain 50% extended range. Your trade routes spread the home city's religion twice as effectively. Oil Resources provide double quantity.",
    dawn="Raden Patah, lord of Demak on the north coast of Java. Javanese tradition makes you a son of the king of Majapahit and a Chinese princess, raised among the Muslim teachers of Ampel and given the swampy coast of Glagah Wangi, which you made into a port. Now the great mosque of Demak stands on its four teak pillars, and the harbour masters from Cirebon to Gresik look to you rather than to Daha." + NL + "The old kingdom in the interior is weak but not yet dead. Build the fleet, carry the faith along the trade routes, take the rice of the Brantas and the pepper of the west, and make the north coast the master of Java.",
    pedia="Raden Patah (died c. 1518) is remembered in Javanese tradition as the founder of Demak, the first Muslim kingdom of Java, and as a son of the last king of Majapahit. Tomé Pires, in Malacca about 1513, knew the lord of Demak as Pate Rodim, the most powerful of the Muslim lords of the north coast, with a large fleet and vassals as far as Palembang; the identification with Raden Patah is usual but not certain." + NL + "The Great Mosque of Demak, traditionally founded in 1479, was said to have been built by the Wali Songo, the nine saints who spread Islam in Java. In 1513 a fleet from Demak and Jepara under Pati Unus attacked the Portuguese in Malacca, and by the 1520s Demak had overthrown the court of Majapahit at Daha.",
    cities=['Jepara', 'Semarang', 'Pati', 'Juwana', 'Rembang', 'Lasem', 'Kendal', 'Kaliwungu', 'Pekalongan', 'Tegal', 'Pemalang', 'Jipang', 'Sela', 'Brebes'],
@@ -149,7 +149,7 @@ EN = {
     ["Peace. The fleet needs mending.", "Agreed.", "A truce."],
     ["Do not threaten Brunei.", "Careful.", "Think again."])),
  'LUWU': dict(leader='Dewaraja', civ_long='The Kingdom of Luwu', civ_short='Luwu', adj='Luwu', trait_short='Land of Iron',
-   trait='Strategic Resources provide +1 [ICON_PRODUCTION] Production, and Horse and Iron Resources provide double quantity.',
+   trait='Strategic Resources provide +1 [ICON_PRODUCTION] Production, and Horse, Iron and Uranium Resources provide double quantity.',
    dawn="Dewaraja, Datu of Luwu, eldest of the Bugis kingdoms, whose rulers descend from the gods of the La Galigo. From your capital on the swamps of Malangke the boats of Luwu carry the iron of Lake Matano down the Gulf of Bone and out to Java, and every keris smith in the islands wants it. The rice lands of Bone, Wajo and Soppeng in the south once all answered to you." + NL + "The south is restless: Bone grows bold, and Gowa is rising on the far coast. Forge the iron into arms, keep the younger kingdoms in their place, and remind them who stands at the head of the Bugis world.",
    pedia="Dewaraja was Datu of Luwu in the late fifteenth and early sixteenth centuries, the most powerful ruler of the oldest Bugis kingdom of South Sulawesi and the earliest whose reign is confirmed outside Luwu's own tradition. The chronicles of Bone and Wajo remember his wars against the rising agricultural kingdoms of the south: he was defeated by Bone at Celluq, and the state umbrella he lost there was kept in Bone as a trophy." + NL + "Luwu's wealth came from iron. Archaeological work at Malangke and around Lake Matano (Bulbeck and Caldwell, Land of Iron, 2000) has shown a large trade in iron from the fourteenth century on, the nickel-rich ore prized for keris blades. Luwu was later overtaken by Bone and Gowa, and accepted Islam in 1605.",
    cities=['Ware', 'Cenrana', 'Bua', 'Wotu', 'Matano', 'Nuha', 'Rongkong', 'Masamba', 'Baebunta', 'Sabbang', 'Larompong', 'Suli', 'Bajo', 'Ussu'],
@@ -183,6 +183,10 @@ RELIGIONS_EN = {'HINDUISM': 'Siwa-Buddha', 'BUDDHISM': 'Tantrayana', 'ISLAM': 'I
 RELIGION_KEY = {r: 'TXT_KEY_RELIGION_' + ('CATHOLICISM' if r == 'CHRISTIANITY' else r) for r in RELIGIONS_EN}
 EXTRA_EN = {'TXT_KEY_IDN1500_TITLE': 'Indonesia 1500',
             'TXT_KEY_IDN1500_INTRO': 'The islands between the Indian Ocean and the Pacific in 1500, a decade before the Portuguese reach Malacca. Eight kingdoms and sultanates, eighteen city-states, the spice trade and the monsoon: the old Hindu-Buddhist courts of the interior against the new Muslim ports of the coast. Win by conquest.'}
+# the Inca Terrace Farm stays with Sunda (the donor) under the name of the Javanese rice terraces, in both scenarios
+EXTRA_EN.update({'TXT_KEY_IMPROVEMENT_TERRACE_FARM': 'Sawah', 'TXT_KEY_BUILD_TERRACE_FARM': 'Sawah',
+                 'TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_HELP': 'Sawah can only be built on hills and need no fresh water. Next to a mountain they provide additional food. Only Sunda may build them.',
+                 'TXT_KEY_CIV5_IMPROVEMENTS_TERRACE_FARM_TEXT': 'Sawah are the irrigated rice fields of Java and Bali, terraced into the volcanic slopes and watered by channels from the mountain streams. Old Javanese inscriptions name them from the ninth century on; in the Sundanese highlands of the Parahyangan they grew beside the dry hill fields (huma) that fed Pakuan, the capital of Sunda.'})
 MOODS = ('_NEUTRAL', '_HAPPY', '_ANGRY')
 
 def dialog_line(suf, f):

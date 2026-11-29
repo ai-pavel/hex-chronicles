@@ -26,7 +26,7 @@ the meteorite iron); orange specks: ancient ruins.*
 | Coast | People, leader | Donor civ | Ability as flavoured | Unique |
 |---|---|---|---|---|
 | The far north-west: Smith Sound, the North Water, Cape York (capital Uummannaq at Thule) | Avanersuaq, Aqqaluk | Shoshone | **The Thule Route**: founded cities start with more territory, combat bonus in own territory | **Qimusseq**, the dog sledge (Scout): 3 moves, strength 6, ignores terrain costs |
-| Disko Bay, from the Uummannaq fjord to Ilulissat and Disko Island (capital Sermermiut) | Disko Bay, Malik | Polynesia | **Whalers of the Bay**: land units embark and cross open sea from the start | **Qajaq**, the kayak (Trireme): 5 moves, 20% cheaper |
+| Disko Bay, from the Uummannaq fjord to Ilulissat and Disko Island (capital Sermermiut) | Disko Bay, Malik | Polynesia | **Whalers of the Bay**: land units embark and cross open sea from the start, +1 sight embarked | **Qajaq**, the kayak (Trireme): 5 moves, 20% cheaper |
 | The West Coast, from Sisimiut to Nuuk and the southern fjords (capital Nuuk) | The West Coast, Nukappiaq | Inca | **Caribou Trails**: hills cost no extra movement, improvements on hills free and half upkeep elsewhere | **Qaggiq**, the feast house (Monument): +1 faith, no maintenance |
 | The South-East, Ammassalik (capital Ammassalik) | The South-East, Kunuk | Carthage | **The Umiak Coast**: a free Harbor in every coastal city (a connection over water) | **Umiaq**, the open skin boat (Work Boat): 5 moves, 25% cheaper |
 
@@ -38,7 +38,9 @@ each coast; nothing in the scenario refers to the Norse.
 The donors' own uniques are unhooked: the Pathfinder and the Comanche Riders of the Shoshone, the Maori Warrior of Polynesia, the
 Slinger of the Inca, the Forest Elephant and the Quinquereme of Carthage. The Moai and the Terrace Farm are given to the barbarians,
 who build nothing, so nobody has them (both would need Construction anyway). Carthage's crossing of mountains after a Great General is
-switched off, so that the inland ice stays closed. No donor trait gives a free unit, so nothing fires while the scenario loads (the
+switched off, so that the inland ice stays closed, and so is Polynesia's combat bonus next to Moai (Disko Bay could never use it).
+The AI personalities are the donor leaders', except Kunuk of the South-East (Dido): offence 4 (stock 7) and defence 6 (5), the poorest
+and most isolated people of the coast rather than its bully. No donor trait gives a free unit, so nothing fires while the scenario loads (the
 crash of an early Indonesia build). Every side and city-state uses the Shoshone's city and unit art.
 
 City-states, all three unknown at the start:

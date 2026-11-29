@@ -5,7 +5,8 @@
 
 UNITS = [
     dict(key='KOA', people='KONA', base=None, unit_type='UNIT_POLYNESIAN_MAORI_WARRIOR', rename=['TXT_KEY_UNIT_POLYNESIAN_MAORI_WARRIOR'], name='Koa', help='', strategy='', pedia='',
-         texts={'TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_HELP': 'Ancient Era unit that strikes fear into nearby enemies, making them less effective in combat. Only Kona may build it. Replaces the Warrior.',
+         texts={'TXT_KEY_PROMOTION_HAKA_WAR_DANCE': 'Haa War Dance',   # the free promotion of the Koa: the haa is the Hawaiian war dance (the haka is Maori)
+                'TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_HELP': 'Ancient Era unit that strikes fear into nearby enemies, making them less effective in combat. Only Kona may build it. Replaces the Warrior.',
                 'TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_STRATEGY': 'The Koa works like a Great General in reverse: instead of strengthening friendly units it weakens the enemy units next to it. Build plenty early, the promotion stays with them as they are upgraded.',
                 'TXT_KEY_CIV5_POLYNESIAN_MAORI_WARRIOR_TEXT': "The koa were the professional warriors of the Hawaiian chiefs, trained from boyhood in lua and in the spear, the club and the sling, and named after the hard koa wood of their weapons and canoes. The koa of Kona and Kohala, led by Kamehameha's uncles and by the twins Kamanawa and Kameeiamoku, won him the Big Island and then the whole archipelago."}),
     dict(key='OLOHE', people='HILO', base='UNIT_SWORDSMAN', cls='UNITCLASS_SWORDSMAN', set="Combat = Combat - 1", promos=[], noresource=True,
@@ -26,11 +27,6 @@ UNITS = [
          pedia="The maa was the Hawaiian sling, a cord of olona fibre with a pocket for a smooth beach stone; slingers opened every battle, and a volley of stones from a ridge was the first thing an invader met. Kauai, the oldest island, is the only one Kamehameha never took: his fleets of 1796 and 1804 were turned back by a storm and by disease."),
 ]
 BUILDINGS = [
-    dict(key='KII', people='KONA', base=None, improvement='IMPROVEMENT_MOAI', build='BUILD_MOAI', rename=['TXT_KEY_IMPROVEMENT_MOAI', 'TXT_KEY_BUILD_MOAI'], name='Kii', help='', strategy='', pedia='',
-         texts={'TXT_KEY_CIV5_IMPROVEMENTS_MOAI_HELP': 'Kii can only be built on the coast. If built next to another Kii it provides additional [ICON_CULTURE] Culture.',
-                'TXT_KEY_BUILD_MOAI_HELP': 'Adds a Kii (+1 [ICON_CULTURE] Culture) to the tile. Create a line of Kii along the coast for additional culture.',
-                'TXT_KEY_BUILD_MOAI_REC': 'It will permit the tile to generate [ICON_CULTURE] Culture.',
-                'TXT_KEY_CIV5_IMPROVEMENTS_MOAI_TEXT': "The kii were the carved images of the gods: wooden figures with the grimacing mouths and crested heads of Ku and Lono that stood on the platforms of the heiau and in rows along the shore, and the smaller stone kii of the fishing shrines. The rebuilt heiau and the puuhonua of Honaunau on the Kona coast still carry them."}),
     dict(key='PUUHONUA', people='HILO', base='BUILDING_SHRINE', cls='BUILDINGCLASS_SHRINE', set="Happiness = 1", extra=[],
          name='Puuhonua', help='Hilo replacement for the Shrine. +1 [ICON_HAPPINESS_1] Happiness as well as the faith.',
          strategy='The Puuhonua gives the faith of a Shrine and a point of happiness: a place of refuge calms the city. Build it early in every city.',
@@ -55,6 +51,29 @@ DONOR_CIVS = {'KONA': 'CIVILIZATION_POLYNESIA', 'HILO': 'CIVILIZATION_JAPAN', 'M
 # donors whose own uniques are unhooked entirely (the others keep theirs under new names)
 DROP_UNIT_OVERRIDES = ['CIVILIZATION_JAPAN', 'CIVILIZATION_ETHIOPIA', 'CIVILIZATION_ZULU']   # the Zulu Impi needs Civil Service, which is beyond the cap
 DROP_BUILDING_OVERRIDES = ['CIVILIZATION_ETHIOPIA']
+# single donor uniques unhooked while the donor keeps its others: Carthage's Forest Elephant (the Quinquereme stays, as the Peleleu)
+DROP_UNITS = [('CIVILIZATION_CARTHAGE', 'UNIT_CARTHAGINIAN_FOREST_ELEPHANT')]
+# the donors' traits and AI, in both scenarios (one database serves the historical and the Unbound scenario)
+RULES = """
+-- Polynesia's Moai goes to the barbarians, who build nothing: no Rapa Nui heads on the Kona coast, in either scenario.
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_MOAI';
+-- Kona (Polynesia): the combat bonus near Moai goes with it; instead melee and gunpowder units are Amphibious (the landings of
+-- Kamehameha's war canoes at Kepaniwai and Nuuanu).
+UPDATE Traits SET NearbyImprovementCombatBonus = 0, NearbyImprovementBonusRange = 0, CombatBonusImprovement = NULL WHERE Type = 'TRAIT_WAYFINDING';
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_WAYFINDING', 'UNITCOMBAT_MELEE', 'PROMOTION_AMPHIBIOUS');
+INSERT INTO Trait_FreePromotionUnitCombats (TraitType, UnitCombatType, PromotionType) VALUES ('TRAIT_WAYFINDING', 'UNITCOMBAT_GUN', 'PROMOTION_AMPHIBIOUS');
+-- Hilo (Japan): there are no atolls on the map; the culture from atolls becomes faith from the unimproved rainforest of Puna and Hilo (Pele).
+DELETE FROM Trait_UnimprovedFeatureYieldChanges WHERE TraitType = 'TRAIT_FIGHT_WELL_DAMAGED';
+INSERT INTO Trait_UnimprovedFeatureYieldChanges (TraitType, FeatureType, YieldType, Yield) VALUES ('TRAIT_FIGHT_WELL_DAMAGED', 'FEATURE_JUNGLE', 'YIELD_FAITH', 1);
+-- Oahu (Carthage): no crossing of the mountains after a Great General (Hannibal's Alps); gold from the fishing grounds instead.
+UPDATE Traits SET CrossesMountainsAfterGreatGeneral = 0 WHERE Type = 'TRAIT_PHOENICIAN_HERITAGE';
+INSERT INTO Trait_ImprovementYieldChanges (TraitType, ImprovementType, YieldType, Yield) VALUES ('TRAIT_PHOENICIAN_HERITAGE', 'IMPROVEMENT_FISHING_BOATS', 'YIELD_GOLD', 1);
+-- AI personalities: Kamehameha (stock offence 4) is the conqueror of the islands; Kahahana on Dido is a defender, not a raider.
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_KAMEHAMEHA' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_KAMEHAMEHA' AND FlavorType = 'FLAVOR_MILITARY_TRAINING';
+UPDATE Leader_Flavors SET Flavor = 5 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_DEFENSE';
+"""
 UNIT_CHILD_TABLES = [('Unit_AITypes', 'UnitAIType'), ('Unit_Flavors', 'FlavorType, Flavor'), ('Unit_ClassUpgrades', 'UnitClassType'), ('Unit_FreePromotions', 'PromotionType'),
                      ('Unit_Builds', 'BuildType'), ('Unit_ResourceQuantityRequirements', 'ResourceType, Cost'), ('UnitGameplay2DScripts', 'SelectionSound, FirstSelectionSound')]
 BUILDING_CHILD_TABLES = [('Building_Flavors', 'FlavorType, Flavor'), ('Building_YieldChanges', 'YieldType, Yield'), ('Building_ResourceYieldChanges', 'ResourceType, YieldType, Yield'),
@@ -65,7 +84,8 @@ BUILDING_CHILD_TABLES = [('Building_Flavors', 'FlavorType, Flavor'), ('Building_
 
 def sql():
     out = ["-- Hawaii 1778: unique units and buildings of the five chiefdoms, cloned from the stock rows at load time (generated by text/build_text.py).",
-           "-- Japan's and Ethiopia's uniques are unhooked; Polynesia, Zulu and Carthage keep theirs under Hawaiian names (text only).", ""]
+           "-- Japan's, Ethiopia's and the Zulu units are unhooked, and Carthage's Forest Elephant; Polynesia's Maori Warrior, the Zulu Ikanda and Carthage's",
+           "-- Quinquereme stay under Hawaiian names (text only). Polynesia's Moai goes to the barbarians.", ""]
     for u in UNITS:
         if not u['base']: continue
         t = f"UNIT_HI1778_{u['key']}"
@@ -80,6 +100,7 @@ def sql():
         out.append("")
     out.append("-- replace the donors' unique units")
     for civ in DROP_UNIT_OVERRIDES: out.append(f"DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = '{civ}';")
+    for civ, unit in DROP_UNITS: out.append(f"DELETE FROM Civilization_UnitClassOverrides WHERE CivilizationType = '{civ}' AND UnitType = '{unit}';")
     for u in UNITS:
         if u['base']: out.append(f"INSERT INTO Civilization_UnitClassOverrides (CivilizationType, UnitClassType, UnitType) VALUES ('{DONOR_CIVS[u['people']]}', '{u['cls']}', 'UNIT_HI1778_{u['key']}');")
     out.append("")
@@ -103,5 +124,5 @@ def sql():
             "-- Only the units of the techs before Astronomy move there; the later ones (Lancer, Cavalry) keep their own tech for the Unbound scenario.",
             "UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE (CombatClass = 'UNITCOMBAT_MOUNTED' OR Type IN (SELECT UnitType FROM Unit_ResourceQuantityRequirements WHERE ResourceType = 'RESOURCE_HORSE'))",
             "    AND (PrereqTech IS NULL OR PrereqTech IN (SELECT Type FROM Technologies WHERE GridX < (SELECT GridX FROM Technologies WHERE Type = 'TECH_ASTRONOMY')));",
-            "UPDATE Buildings SET PrereqTech = 'TECH_ASTRONOMY' WHERE BuildingClass = 'BUILDINGCLASS_STABLE';", ""]
+            "UPDATE Buildings SET PrereqTech = 'TECH_ASTRONOMY' WHERE BuildingClass = 'BUILDINGCLASS_STABLE';", RULES]
     return '\n'.join(out)

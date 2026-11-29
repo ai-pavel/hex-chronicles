@@ -115,7 +115,9 @@ depicted. Unit and building art: Firaxis.
 v2 (2026-11-28): a second scenario, Canarias 1400: Unbound: no tech cap, the stock policies and ideologies, religions, the World
 Congress, every victory but time and no turn limit, coal, oil, aluminium and uranium on the map, its own calendar from 1400 to
 2050 and on. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's
-game speed.
+game speed. In both scenarios: Lanzarote no longer crosses mountains after a Great General and gets +1 food from fishing boats
+instead, Morocco's Kasbah is gone (Fuerteventura could have built it in Unbound), and El Hierro and Lanzarote have more peaceful AI
+personalities.
 
 v1 (2026-10-18): first release. Seven peoples, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

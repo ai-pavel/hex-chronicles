@@ -223,6 +223,13 @@ UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type =
 -- Malacca has a capital, and crash the game. The Shahbandar comes with Guilds instead.
 UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';
 
+-- Ternate (Polynesia): the combat bonus near Moai can never fire (the Moai is the barbarians'); it is taken out with it.
+UPDATE Traits SET NearbyImprovementCombatBonus = 0, NearbyImprovementBonusRange = 0, CombatBonusImprovement = NULL WHERE Type = 'TRAIT_WAYFINDING';
+
+-- AI personality: the Bugis of Luwu (Catherine) were seafarers more than scholars.
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_CATHERINE' AND FlavorType = 'FLAVOR_NAVAL';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_CATHERINE' AND FlavorType = 'FLAVOR_SCIENCE';
+
 -- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_IDN1500_HISTORICAL with the calendar of the historical scenario and
 -- GAMESPEED_IDN1500_UNBOUND with the calendar of the Unbound one; each load screen picks its speed, and the scenario script reads it
 -- to tell the two scenarios apart. The stock speeds stay as they are.

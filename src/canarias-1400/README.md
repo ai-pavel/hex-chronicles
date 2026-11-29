@@ -24,17 +24,25 @@ Each people is a stock civilization renamed, with its unique ability kept and re
 | La Gomera | Gomeros, Hautacuperche | Inca | Paths of the Whistlers: hills cost no movement, cheap improvements |
 | El Hierro (Esero) | Bimbaches, Armiche | Celts | Water of the Garoe: faith from unimproved forest |
 | Fuerteventura (Erbania) | Majos of Erbania, Guize | Morocco | Walls of Erbania: gold and culture from trade routes |
-| Lanzarote (Titerogaka) | Majos of Titerogaka, Guadarfia | Carthage | Harbours of the Majos: free harbour in every coastal city |
+| Lanzarote (Titerogaka) | Majos of Titerogaka, Guadarfia | Carthage | Harbours of the Majos: free harbour in every coastal city, food from fishing boats |
 
 The leaders are the names of the conquest era (1402-1496), used a century early as the faces of their peoples; the
 civilopedia entries say who they were. City lists use the native cantons, menceyatos and toponyms. The leaders have their own
 portraits, diplomacy scenes, Dawn of Man images and emblems (see Art).
+
+The abilities are the donors' own, in both scenarios, but for one part: Carthage's crossing of mountains after a Great General
+(Hannibal's Alps) is switched off for Lanzarote, which gets +1 food from Fishing Boats instead (the fish and shellfish of the Majo
+shore). The AI personalities are the donor leaders', with two changes in the islands' spirit: Armiche of El Hierro (Boudicca) gets
+offence 4 (stock 7) and defence 7 (6), the Bimbaches being the smallest and most peaceful people of the archipelago; Guadarfia of
+Lanzarote (Dido) gets offence 5 (7), defence 7 (5) and naval 4 (7), a people without boats that lived under the slave raids.
 
 ### Unique units and buildings
 
 The donors' own unique units and buildings are unhooked and replaced by Ancient-era ones of the islands. They are SQL clones of the
 stock Spearman, Archer, Warrior, Scout, Work Boat, Monument, Granary, Walls, Shrine, Circus and Water Mill (3D models, techs and
 upgrade paths stay), with their own stats, promotions, icons and civilopedia text (`text/uniques.py`, `ui/Canarias1400_Uniques.sql`).
+Of the donors' unique improvements only the Inca Terrace Farm stays, as La Gomera's Bancales; Morocco's Kasbah belongs to the barbarians,
+who build nothing, so Fuerteventura does not get it in Unbound either, and Polynesia's Moai is nobody's (Polynesia is not in the game).
 
 ![Unit and building icons](art/preview_uniques.png)
 
@@ -82,11 +90,12 @@ historical scenario and Tradition, Liberty and Honor in Unbound (`GameEvents.Pla
 
 | Branch | Policies |
 |---|---|
-| **Beñesmen** (−33% unhappiness from population in the capital) | Guañameñe: policies 10% cheaper. Tagoror: gold gifts to city-states give 25% more influence. Lucha: +1 happiness per city. Gofio: +10 happiness. Guatatiboa: +2 happiness per luxury type. |
-| **Pintaderas** (+2 culture from Monuments and Temples) | Tajaraste: golden ages need 25% less happiness. Harimaguadas: +100% science from Libraries and Observatories. Tamarco: +2 culture per city. Petroglyphs: +1 culture from Moai. Tara: half of the excess happiness becomes culture. |
+| **Beñesmen** (−33% unhappiness from population in the capital) | Guañameñe: policies 10% cheaper. Tagoror: +1 production in every city. Lucha: +1 happiness per city. Gofio: +10 happiness. Guatatiboa: +2 happiness per luxury type. |
+| **Pintaderas** (+2 culture from Monuments and Temples) | Tajaraste: golden ages need 25% less happiness. Harimaguadas: +100% science from Libraries and Observatories. Tamarco: +2 culture per city. Petroglyphs: +3 culture in the capital. Tara: half of the excess happiness becomes culture. |
 | **Guayres** (+15 XP for new land units) | Mariscadores: +1 movement embarked. Menceyes: Great Generals appear twice as fast. Guatimac: Great People appear twice as fast. Tabona: melee units get Medic. Magado: triple culture from kills. |
 
-Two of them do nothing here: Tagoror (there are no city-states on the map) and Petroglyphs (only Polynesia builds Moai).
+Two of them differ from Paradise Found, whose effects would do nothing here: Tagoror (gold gifts to city-states, and there are no
+city-states on the map) and Petroglyphs (culture from improvements that already yield culture, the Moai).
 
 ## Canarias 1400: Unbound
 

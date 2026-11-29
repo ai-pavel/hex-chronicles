@@ -9,7 +9,7 @@ policies come after the stock ones.  The mechanics are the scenario's own, the n
 caller's (EN + RU), the icons are the Polynesia DLC's and the stock policy atlases.  sql(prefix) writes the database changes (run
 after the mod's rules, before its text); text_rows(prefix, names, lang, pedia) gives the text file rows; BRANCHES lists the
 (key, box texture) pairs for build_policy_screen.build; wonder_branches(prefix) the wonders whose branch depends on the scenario,
-for the scenario script.  VARIANTS swaps the effect of a policy for one scenario (Canarias has no city-states and no Moai).
+for the scenario script.  VARIANTS swaps the effect of a policy for one scenario (Canarias has no city-states and no Moai, Hawaii no Moai).
 
 Effects (unchanged from the scenario):
   CEREMONY  opener: -33% unhappiness from population in the capital.  Tapu: policy cost -10%.  Powhiri: gold gifts to
@@ -86,6 +86,10 @@ VARIANTS = {
     'CAN1400': {
         'POWHIRI': ({}, [('Policy_CityYieldChanges', {'YieldType': 'YIELD_PRODUCTION', 'Yield': 1})],
                     ("[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] Production in every City.", "[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+1 [ICON_PRODUCTION] производства в каждом городе.")),
+        'STONECARVING': ({}, [('Policy_BuildingClassCultureChanges', {'BuildingClassType': 'BUILDINGCLASS_PALACE', 'CultureChange': 3})],
+                         ("[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.", "[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] культуры в [ICON_CAPITAL] столице.")),
+    },
+    'HI1778': {   # the Moai belongs to the barbarians there, so no improvement yields culture inside the historical cap
         'STONECARVING': ({}, [('Policy_BuildingClassCultureChanges', {'BuildingClassType': 'BUILDINGCLASS_PALACE', 'CultureChange': 3})],
                          ("[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.", "[COLOR_POSITIVE_TEXT]{name}[ENDCOLOR][NEWLINE]+3 [ICON_CULTURE] культуры в [ICON_CAPITAL] столице.")),
     },

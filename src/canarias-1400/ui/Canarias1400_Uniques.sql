@@ -209,6 +209,21 @@ UPDATE Units SET PrereqTech = 'TECH_ASTRONOMY' WHERE (CombatClass = 'UNITCOMBAT_
     AND (PrereqTech IS NULL OR PrereqTech IN (SELECT Type FROM Technologies WHERE GridX < (SELECT GridX FROM Technologies WHERE Type = 'TECH_ASTRONOMY')));
 UPDATE Buildings SET PrereqTech = 'TECH_ASTRONOMY' WHERE BuildingClass = 'BUILDINGCLASS_STABLE';
 
+-- Morocco's Kasbah goes to the barbarians, who build nothing: no Moroccan fortress on the deserts of Fuerteventura in Unbound (it
+-- needs Chivalry, beyond the historical cap). The Inca Terrace Farm stays, as La Gomera's Bancales; nobody here has the Moai.
+UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_KASBAH';
+-- Lanzarote (Carthage): no crossing of the mountains after a Great General (Hannibal's Alps); food from the fishing grounds of the
+-- Majo shore instead, next to the free harbours.
+UPDATE Traits SET CrossesMountainsAfterGreatGeneral = 0 WHERE Type = 'TRAIT_PHOENICIAN_HERITAGE';
+INSERT INTO Trait_ImprovementYieldChanges (TraitType, ImprovementType, YieldType, Yield) VALUES ('TRAIT_PHOENICIAN_HERITAGE', 'IMPROVEMENT_FISHING_BOATS', 'YIELD_FOOD', 1);
+-- AI personalities: the Bimbaches of El Hierro (Boudicca) were the smallest and most peaceful people of the islands; the Majos of
+-- Lanzarote (Dido) had no boats and lived under the slave raids, defenders rather than sea raiders.
+UPDATE Leader_Flavors SET Flavor = 4 WHERE LeaderType = 'LEADER_BOUDICCA' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_BOUDICCA' AND FlavorType = 'FLAVOR_DEFENSE';
+UPDATE Leader_Flavors SET Flavor = 5 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 7 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_DEFENSE';
+UPDATE Leader_Flavors SET Flavor = 4 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_NAVAL';
+
 -- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_CAN1400_HISTORICAL with the calendar of the historical scenario and
 -- GAMESPEED_CAN1400_UNBOUND with the calendar of the Unbound one; each load screen picks its speed, and the scenario script reads it
 -- to tell the two scenarios apart. The stock speeds stay as they are.

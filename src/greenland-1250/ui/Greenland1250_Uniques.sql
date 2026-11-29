@@ -83,6 +83,11 @@ UPDATE Resources SET TechReveal = 'TECH_MINING', TechCityTrade = 'TECH_MINING' W
 DELETE FROM HandicapInfo_Goodies WHERE GoodyType = 'GOODY_PROPHET_FAITH';
 -- Carthage's trait lets units cross mountains after a Great General: the inland ice (snow mountains) must stay impassable.
 UPDATE Traits SET CrossesMountainsAfterGreatGeneral = 0 WHERE Type = 'TRAIT_PHOENICIAN_HERITAGE';
+-- Polynesia's trait gives a combat bonus next to Moai, which nobody can build here (see above): it is taken out for Disko Bay.
+UPDATE Traits SET NearbyImprovementCombatBonus = 0, NearbyImprovementBonusRange = 0, CombatBonusImprovement = NULL WHERE Type = 'TRAIT_WAYFINDING';
+-- AI personality: the people of the South-East coast (Dido) were the poorest and most isolated group, not the bully of the coast.
+UPDATE Leader_Flavors SET Flavor = 4 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_OFFENSE';
+UPDATE Leader_Flavors SET Flavor = 6 WHERE LeaderType = 'LEADER_DIDO' AND FlavorType = 'FLAVOR_DEFENSE';
 -- No donor trait gives a free unit (FreeUnit / FreeUnitPrereqTech are empty for all four), so nothing fires while the scenario loads.
 
 -- Two game speeds of the mod's own (tools/unbound.py): GAMESPEED_GL1250_HISTORICAL with the calendar of the historical scenario and

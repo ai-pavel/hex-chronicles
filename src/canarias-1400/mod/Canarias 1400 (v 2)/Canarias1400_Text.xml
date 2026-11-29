@@ -531,7 +531,7 @@
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Majo" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Guadarfia, king of Titerogaka, the first island that every ship from the north reaches. Your people live between the lava fields of the volcanoes and the sea, in a land where it almost never rains and where strangers have already come to take slaves more than once.[NEWLINE][NEWLINE]The sea brought the raiders; it can bring trade as well. Build harbours in every bay, fortify Zonzamas, and make Titerogaka the gate of the archipelago rather than its victim." />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Harbours of the Majos" />
-    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="All coastal cities receive a free Harbor. Units may cross Mountains after the first Great General is earned, taking 50 HP damage if they end a turn on a Mountain." />
+    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="All coastal cities receive a free Harbor. +1 [ICON_FOOD] Food from Fishing Boats." />
     <Replace Tag="TXT_KEY_CAN1400_BLURB_LANZAROTE" Text="Guadarfia, king of Titerogaka, the first island that every ship from the north reaches. Your people live between the lava fields of the volcanoes and the sea, in a land where it almost never rains and where strangers have already come to take slaves more than once.[NEWLINE][NEWLINE]The sea brought the raiders; it can bring trade as well. Build harbours in every bay, fortify Zonzamas, and make Titerogaka the gate of the archipelago rather than its victim." />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_LANZAROTE_0" Text="Zonzamas" />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_LANZAROTE_1" Text="Acatife" />
@@ -1338,7 +1338,7 @@
     <Replace Tag="TXT_KEY_CIV_CARTHAGE_ADJECTIVE" Text="Махосский" />
     <Replace Tag="TXT_KEY_CIV5_DAWN_CARTHAGE_TEXT" Text="Гуадарфия, король Титерогаки, первого острова, которого достигает каждый корабль с севера. Твой народ живёт между лавовыми полями вулканов и морем, на земле, где почти никогда не идёт дождь и куда чужаки уже не раз приходили за рабами.[NEWLINE][NEWLINE]Море принесло налётчиков; оно может принести и торговлю. Построй гавани в каждой бухте, укрепи Сонсамас, и сделай Титерогаку воротами архипелага, а не его жертвой." />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Гавани махос" />
-    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Все прибрежные города получают бесплатную гавань. После первого великого полководца юниты могут пересекать горы, теряя 50 ОЗ, если заканчивают ход на горе." />
+    <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Все прибрежные города получают бесплатную гавань. +1 [ICON_FOOD] еды с рыбацких лодок." />
     <Replace Tag="TXT_KEY_CAN1400_BLURB_LANZAROTE" Text="Гуадарфия, король Титерогаки, первого острова, которого достигает каждый корабль с севера. Твой народ живёт между лавовыми полями вулканов и морем, на земле, где почти никогда не идёт дождь и куда чужаки уже не раз приходили за рабами.[NEWLINE][NEWLINE]Море принесло налётчиков; оно может принести и торговлю. Построй гавани в каждой бухте, укрепи Сонсамас, и сделай Титерогаку воротами архипелага, а не его жертвой." />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_LANZAROTE_0" Text="Сонсамас" />
     <Replace Tag="TXT_KEY_CITY_NAME_CAN1400_LANZAROTE_1" Text="Акатифе" />

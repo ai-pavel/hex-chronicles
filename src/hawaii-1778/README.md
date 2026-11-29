@@ -21,15 +21,28 @@ white dots resources, light blue the coast and the sills between islands.*
 
 | Island | Chiefdom, leader | Donor civ | Ability as flavoured |
 |---|---|---|---|
-| Hawaii, Kona and Kohala | Kona, Kamehameha | Polynesia | Voyagers of the Long Canoe: cross ocean from the start, +10% combat near Kii |
-| Hawaii, Hilo, Puna and Kau | Hilo, Keoua Kuahuula | Japan | Warriors of the Lua: full strength when damaged, culture from fishing boats |
+| Hawaii, Kona and Kohala | Kona, Kamehameha | Polynesia | Voyagers of the Long Canoe: cross ocean from the start, melee and gunpowder units Amphibious |
+| Hawaii, Hilo, Puna and Kau | Hilo, Keoua Kuahuula | Japan | Warriors of the Lua: full strength when damaged, culture from fishing boats, faith from rainforest |
 | Maui with Lanai and Kahoolawe | Maui, Kahekili | Zulu | The Tattooed King: cheap melee upkeep, faster promotions |
-| Oahu | Oahu, Kahahana | Carthage | Bays of the Gathering Place: free harbour in every coastal city |
+| Oahu | Oahu, Kahahana | Carthage | Bays of the Gathering Place: free harbour in every coastal city, gold from fishing boats |
 | Kauai with Niihau | Kauai, Kamakahelei | Ethiopia | The Unconquered Island: +20% combat against bigger civilizations |
 | Molokai, Lanai, Niihau | city-states | | religious, maritime, maritime |
 
 The Big Island is split as it was in 1782: Kamehameha's west against his cousin Keoua's east. Kamakahelei was the ruling chiefess
 of Kauai when Cook anchored at Waimea in January 1778. City lists use the ahupuaa and districts of each island.
+
+The abilities are the donors' own, with the parts that do not fit the islands replaced (the same in both scenarios, `text/uniques.py`):
+
+- **Kona**: Polynesia's combat bonus near Moai goes with the Moai (see below); instead melee and gunpowder units have the Amphibious
+  promotion, no penalty for attacking from the sea or across a river: the landings of Kamehameha's war canoes at Kepaniwai and Nuuanu.
+  Ocean embarking and +1 sight for embarked units stay.
+- **Hilo**: Japan's +2 culture from Atolls (there are none in the islands) becomes +1 faith from unimproved Jungle, the rainforest of
+  Puna and Hilo under Kilauea; +1 culture from Fishing Boats stays.
+- **Oahu**: Carthage's crossing of mountains after a Great General (Hannibal's Alps) is switched off; Oahu gets +1 gold from Fishing
+  Boats instead, next to the free harbours.
+
+The AI personalities are the donor leaders', with two changes: Kamehameha, the conqueror of the islands, gets offence 7 (stock 4)
+and military training 6 (5); Kahahana on Dido gets offence 5 (7) and defence 7 (5), a king who held his island rather than raided.
 
 ### Unique units and buildings
 
@@ -37,15 +50,16 @@ of Kauai when Cook anchored at Waimea in January 1778. City lists use the ahupua
 
 | Chiefdom | Unit | Building |
 |---|---|---|
-| Kona | **Koa**: the Polynesian Maori Warrior under its Hawaiian name and icon | **Kii**: the Moai improvement under its Hawaiian name and icon |
+| Kona | **Koa**: the Polynesian Maori Warrior under its Hawaiian name and icon; its free promotion is the Haa War Dance (the haa is the Hawaiian war dance) | none: the ability (Amphibious landings) |
 | Hilo | **Olohe** (Swordsman): 13 strength, needs no iron | **Puuhonua** (Shrine): +1 happiness |
 | Maui | **Pololu** (Spearman): 12 strength, Shock I (+15% in open terrain) | **Halau**: the Zulu Ikanda under its Hawaiian name |
 | Oahu | **Peleleu**: the Carthaginian Quinquereme as the war canoe, with its own icon | **Loko Ia** (Lighthouse): no maintenance, +1 food from Fish |
 | Kauai | **Maa Slinger** (Archer): 30 production, withdraws from melee | **Loi Kalo** (Granary): +3 food, +1 food from Sugar |
 
 The Olohe, Pololu, Maa, Puuhonua, Loko Ia and Loi Kalo are SQL clones of stock rows (`text/uniques.py`, `ui/Hawaii1778_Uniques.sql`); the
-other four are the donors' own uniques renamed. Japan's, Zulu's and Ethiopia's uniques are unhooked. Since there is no iron on the map,
-the Olohe is the only Swordsman anyone can build.
+other three are the donors' own uniques renamed. The unique units of Japan, the Zulus and Ethiopia, Ethiopia's Stele and Carthage's Forest
+Elephant are unhooked, and Polynesia's Moai belongs to the barbarians, who build nothing: no Rapa Nui heads on the Kona coast and no
+elephant on Oahu, in either scenario. Since there is no iron on the map, the Olohe is the only Swordsman anyone can build.
 
 ### Religion
 
@@ -70,8 +84,11 @@ Pyramids and the Statue of Zeus need Ceremony, The Arts and Honor in the histori
 | Branch | Policies |
 |---|---|
 | **Ceremony** (−33% unhappiness from population in the capital) | Kapu: policies 10% cheaper. Hookupu: gold gifts to city-states give 25% more influence. Heenalu: +1 happiness per city. Awa: +10 happiness. Luau: +2 happiness per luxury type. |
-| **The Arts** (+2 culture from Monuments and Temples) | Hula: golden ages need 25% less happiness. Oli: +100% science from Libraries and Observatories. Kapa: +2 culture per city. Pohaku: +1 culture from Moai. Kii: half of the excess happiness becomes culture. |
+| **The Arts** (+2 culture from Monuments and Temples) | Hula: golden ages need 25% less happiness. Oli: +100% science from Libraries and Observatories. Kapa: +2 culture per city. Pohaku: +3 culture in the capital. Noeau: half of the excess happiness becomes culture. |
 | **Honor** (+15 XP for new land units) | Poi: +1 movement embarked. Alii: Great Generals appear twice as fast. Mana: Great People appear twice as fast. Kahuna Healing: melee units get Medic. Haa: triple culture from kills. |
+
+Pohaku is the one change to Paradise Found: its Stone Carving (+1 culture from each improvement that already yields culture) would have
+nothing to work on without the Moai, so it gives +3 culture in the capital instead, as in Canarias 1400.
 
 ## Hawaii 1778: Unbound
 
@@ -88,7 +105,7 @@ The second entry plays the same map, chiefdoms, uniques and art with no historic
   iron on Lanai (15 in all, placed like the late resources); the historical map has none.
 
 What stays: the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the Lancer and the Cavalry keep
-their own techs. Maui (Zulu) does not get the Impi, in either scenario.
+their own techs. Maui (Zulu) does not get the Impi and Oahu (Carthage) not the Forest Elephant, in either scenario.
 
 How the two scenarios share one database: each load screen (`ui/Hawaii1778LoadScreen.lua`, `ui/Hawaii1778UnboundLoadScreen.lua`,
 written by `tools/unbound.py`) picks its own map file (`Hawaii1778.Civ5Map`, `Hawaii1778_Unbound.Civ5Map`: the same map, each header
