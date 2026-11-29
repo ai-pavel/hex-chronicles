@@ -316,7 +316,6 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .site-nav a:hover { color: var(--text); background: var(--surface); }
 .site-nav a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 #map, #scenarios { scroll-margin-top: 16px; }
-@media (max-width: 420px) { .site-nav { margin-left: -12px; } }
 
 /* Support: donation links and crypto addresses (site/donations.json) */
 .support-section { padding-bottom: 56px; }
@@ -373,3 +372,11 @@ table.stats tfoot th, table.stats tfoot td { font-weight: 700; border-bottom: no
 table.stats .when { text-align: left; color: var(--muted); }
 table.stats .num { text-align: right; color: var(--muted); width: 1%; padding-right: 4px; }
 table.stats thead th.num { text-align: right; }
+
+/* phones: the menu wraps instead of widening the page, the map legend sits above its button, Sort by stays on one line */
+@media (max-width: 600px) {
+  .site-nav { flex-wrap: wrap; gap: 2px 0; margin-left: -10px; }
+  .site-nav a { padding-left: 10px; padding-right: 10px; }
+  .map-head { flex-direction: column; align-items: flex-start; }
+  .sort-by label { white-space: nowrap; }
+}
