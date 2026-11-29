@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Indonesia 1500: the archipelago and the Malay Peninsula a decade before the first European ships, for Civilization V (Brave New World).
 
-Eight majors with founded cities in the Medieval era: Majapahit (Indonesia), Demak (Arabia), Sunda (Inca), Malacca (Venice), Aceh
-(Ottomans), Brunei (Denmark), Luwu (Russia) and Ternate (Polynesia); eighteen city-states.  A sandbox: no events, no Europeans.
+Eight majors, each starting from a Settler and a Warrior in the Ancient era at its historical seat of power: Majapahit (Indonesia),
+Demak (Arabia), Sunda (Inca), Malacca (Venice), Aceh (Ottomans), Brunei (Denmark), Luwu (Russia) and Ternate (Polynesia); eighteen
+city-states with their cities.  A sandbox: no events, no Europeans.
 Real geography from NOAA ETOPO 2022 (land, relief, bathymetry) on an equirectangular grid of 30 km hexes, climate from Koppen-Geiger,
 rivers from Natural Earth, ten natural wonders at their real sites, resources at their historical sources, shallow sills across
 the deep eastern straits.  One turn = one year from 1500; development stops at the end of the Medieval era plus Astronomy and Gunpowder.
@@ -152,16 +153,16 @@ NATURAL_WONDERS = [(name, name, w, site, coast) for _, name, w, site, coast in N
 wonder_tiles = geo.place_wonders(NATURAL_WONDERS, island, SITE_ISLAND, is_land, wonder, feature, elev, terrain,
                                  ((DESERT, SNOW, TUNDRA), ('CRATER', 'GEYSER', 'LAKE_VICTORIA', 'FOUNTAIN_YOUTH', 'SOLOMONS_MINES')))
 
-# ============================================================== players, cities, city-states
-PLAYERS = [  # slot order; cities: (name, lon, lat, population); the first is the capital
-    dict(key='MAJAPAHIT', civ='CIVILIZATION_INDONESIA', leader='Ranawijaya', name='Majapahit', cities=[('Daha', 112.01, -7.82, 6), ('Tuban', 112.05, -6.90, 3)]),
-    dict(key='DEMAK', civ='CIVILIZATION_ARABIA', leader='Raden Patah', name='Demak', cities=[('Demak', 110.64, -6.89, 5), ('Cirebon', 108.55, -6.71, 3)]),
-    dict(key='SUNDA', civ='CIVILIZATION_INCA', leader='Sri Baduga Maharaja', name='Sunda', cities=[('Pakuan', 106.81, -6.62, 5), ('Banten', 106.15, -6.04, 3)]),
-    dict(key='MALACCA', civ='CIVILIZATION_VENICE', leader='Mahmud Shah', name='Malacca', cities=[('Malacca', 102.25, 2.19, 8)]),
-    dict(key='ACEH', civ='CIVILIZATION_OTTOMAN', leader='Ali Mughayat Syah', name='Aceh', cities=[('Banda Aceh', 95.32, 5.55, 3)]),
-    dict(key='BRUNEI', civ='CIVILIZATION_DENMARK', leader='Bolkiah', name='Brunei', cities=[('Brunei', 114.97, 4.88, 5)]),
-    dict(key='LUWU', civ='CIVILIZATION_RUSSIA', leader='Dewaraja', name='Luwu', cities=[('Malangke', 120.33, -2.90, 4)]),
-    dict(key='TERNATE', civ='CIVILIZATION_POLYNESIA', leader='Bayan Sirrullah', name='Ternate', cities=[('Ternate', 127.36, 0.78, 3)]),
+# ============================================================== players, starts, city-states
+PLAYERS = [  # slot order; start: (seat of power, lon, lat), where the Settler and the Warrior stand (the first name of the side's city list)
+    dict(key='MAJAPAHIT', civ='CIVILIZATION_INDONESIA', leader='Ranawijaya', name='Majapahit', start=('Daha', 112.01, -7.82)),
+    dict(key='DEMAK', civ='CIVILIZATION_ARABIA', leader='Raden Patah', name='Demak', start=('Demak', 110.64, -6.89)),
+    dict(key='SUNDA', civ='CIVILIZATION_INCA', leader='Sri Baduga Maharaja', name='Sunda', start=('Pakuan', 106.81, -6.62)),
+    dict(key='MALACCA', civ='CIVILIZATION_VENICE', leader='Mahmud Shah', name='Malacca', start=('Malacca', 102.25, 2.19)),   # Venice trains no Settlers; this one founds Malacca
+    dict(key='ACEH', civ='CIVILIZATION_OTTOMAN', leader='Ali Mughayat Syah', name='Aceh', start=('Banda Aceh', 95.32, 5.55)),
+    dict(key='BRUNEI', civ='CIVILIZATION_DENMARK', leader='Bolkiah', name='Brunei', start=('Brunei', 114.97, 4.88)),
+    dict(key='LUWU', civ='CIVILIZATION_RUSSIA', leader='Dewaraja', name='Luwu', start=('Malangke', 120.33, -2.90)),
+    dict(key='TERNATE', civ='CIVILIZATION_POLYNESIA', leader='Bayan Sirrullah', name='Ternate', start=('Ternate', 127.36, 0.78)),
 ]
 DONOR_LEADER = {'MAJAPAHIT': 'LEADER_GAJAH_MADA', 'DEMAK': 'LEADER_HARUN_AL_RASHID', 'SUNDA': 'LEADER_PACHACUTI', 'MALACCA': 'LEADER_ENRICO_DANDOLO',
                 'ACEH': 'LEADER_SULEIMAN', 'BRUNEI': 'LEADER_HARALD', 'LUWU': 'LEADER_CATHERINE', 'TERNATE': 'LEADER_KAMEHAMEHA'}
@@ -178,37 +179,37 @@ CITY_STATES = [  # key, minor civ type, trait, (EN city, lon, lat)
 ]
 CITY_STATES = [(k, f'MINOR_CIV_{PREFIX}_{k}', trait, site) for k, trait, site in CITY_STATES]
 NP = len(PLAYERS); NCS = len(CITY_STATES)
-# every city on the nearest fitting land tile to its real site, coastal if one is near, at least 3 hexes from every other city
-cities = []   # (name, owner, (x, y), population, is_capital)
-def place_city(name, lon, lat):
-    taken = [c[2] for c in cities]
+# every start and city-state on the nearest fitting land tile to its real site, coastal if one is near, at least 4 hexes from every other
+# (tools/city_spacing.py), so that each Settler can found its capital where it stands
+sites = []
+def place_site(name, lon, lat):
     def ok(x, y, coast):
-        if not is_land[y, x] or elev[y, x] == 2 or wonder[y, x] != NONE or any(hexdist((x, y), t) < 3 for t in taken): return False
+        if not is_land[y, x] or elev[y, x] == 2 or wonder[y, x] != NONE or any(hexdist((x, y), t) < 4 for t in sites): return False
         return not coast or any(not is_land[b, a] for a, b in neighbors(x, y))
     for coast, radius in ((True, 1), (False, 1), (True, 2), (False, 3)):
         t = find_tile(lon, lat, lambda x, y: ok(x, y, coast), radius)
-        if t: return t
+        if t: sites.append(t); return t
     raise SystemExit('no tile for ' + name)
-for i, p in enumerate(PLAYERS):
-    for j, (name, lon, lat, pop) in enumerate(p['cities']): cities.append((name, i, place_city(name, lon, lat), pop, j == 0))
-for i, (key, mtype, trait, (name, lon, lat)) in enumerate(CITY_STATES): cities.append((name, 32 + i, place_city(name, lon, lat), 3, True))
+starts = [place_site(*p['start']) for p in PLAYERS]
+cities = []   # the city-states: (name, owner, (x, y), population)
+for i, (key, mtype, trait, (name, lon, lat)) in enumerate(CITY_STATES): cities.append((name, 32 + i, place_site(name, lon, lat), 3))
 city_at = {c[2]: k for k, c in enumerate(cities)}
 owner = np.full((H, W), NONE, np.uint8)
-for name, pl, t, pop, cap in cities:
-    feature[t[1], t[0]] = NONE
-    if terrain[t[1], t[0]] in (DESERT, TUNDRA, SNOW): terrain[t[1], t[0]] = PLAINS
-for r in (1, 2):   # the ring next to each city first, so that a neighbour does not take it
-    for name, pl, t, pop, cap in cities:
-        for xx, yy in ring(t, r if pl < 32 or r == 1 else 1 + (pop >= 3)):
+for x, y in sites:   # a plain hex to found on: no jungle, forest or marsh, no desert or snow
+    feature[y, x] = NONE
+    if terrain[y, x] in (DESERT, TUNDRA, SNOW): terrain[y, x] = PLAINS
+for r in (1, 2):   # the ring next to each city-state first, so that a neighbour does not take it
+    for name, pl, t, pop in cities:
+        for xx, yy in ring(t, r):
             if owner[yy, xx] == NONE and (is_land[yy, xx] or any(is_land[b, a] for a, b in neighbors(xx, yy))): owner[yy, xx] = pl
-capitals = [c[2] for c in cities if c[1] < 32 and c[4]]
-cs_tiles = [c[2] for c in cities if c[1] >= 32]
-print('  capitals:', {p['key']: t for p, t in zip(PLAYERS, capitals)})
+cs_tiles = [c[2] for c in cities]
+assert all(is_land[y, x] and elev[y, x] < 2 and wonder[y, x] == NONE and feature[y, x] == NONE and terrain[y, x] in (GRASS, PLAINS) for x, y in starts)
+print('  starts:', {p['key']: t for p, t in zip(PLAYERS, starts)})
 
 # ============================================================== resources at their historical sources
 def put(res, lon, lat, amt=1, radius=2, water=False, on_city=False):
     def ok(x, y):
-        if resource[y, x] != NONE or wonder[y, x] != NONE or ((x, y) in city_at and not on_city): return False
+        if resource[y, x] != NONE or wonder[y, x] != NONE or ((x, y) in sites and not on_city): return False
         if water: return not is_land[y, x]
         return is_land[y, x] and elev[y, x] < 2 and terrain[y, x] != SNOW
     t = find_tile(lon, lat, ok, radius)
@@ -247,7 +248,7 @@ for res_, lon, lat in [('PEARLS', 134.5, -6.0), ('PEARLS', 120.9, 5.85), ('PEARL
 # scattered bonus resources: sago and fruit (bananas) in the jungle, deer in the forest, stone in the hills, fish on the coast
 for y in range(H):
     for x in range(W):
-        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in city_at: continue
+        if resource[y, x] != NONE or wonder[y, x] != NONE or (x, y) in sites: continue
         r = rnd(x, y, 'scatter')
         if is_land[y, x]:
             if elev[y, x] == 2 or terrain[y, x] in (SNOW, TUNDRA): continue
@@ -259,35 +260,20 @@ for y in range(H):
 print('  resources:', {r.split('_', 1)[1]: int((resource == i).sum()) for i, r in enumerate(RESOURCES) if (resource == i).any()})
 
 # ============================================================== units and scenario data
-UNITS = ['UNIT_SETTLER', 'UNIT_WORKER', 'UNIT_SPEARMAN', 'UNIT_COMPOSITE_BOWMAN', 'UNIT_TRIREME']
+# as in Canarias 1400 and Hawaii 1778: each major starts from a Settler and a Warrior on its start hex (one military and one civilian
+# unit, which the engine allows on a tile; no side's Warrior class is replaced here), the city-states with a Warrior and a Worker
+UNITS = ['UNIT_SETTLER', 'UNIT_WARRIOR', 'UNIT_WORKER']
 UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}
 PROMOS = ['PROMOTION_DRILL_1']; CIVIL = {'SETTLER', 'WORKER'}
 units = []
 def add(tp, pl, t): units.append(dict(type=tp, owner=pl, x=t[0], y=t[1], promos=[]))
-def sea_next(t):
-    for nb in neighbors(*t):
-        if not is_land[nb[1], nb[0]]: return nb
-# at most one military and one civilian unit per tile (the engine crashes on a stack): the spearman garrisons the capital with the settler,
-# the bowman and the worker stand on a free land tile next to it
-def land_next(t):
-    for nb in sorted(neighbors(*t), key=lambda n: (elev[n[1], n[0]] == 2, n)):
-        if is_land[nb[1], nb[0]] and elev[nb[1], nb[0]] != 2 and wonder[nb[1], nb[0]] == NONE and nb not in city_at and \
-           all((u['x'], u['y']) != nb for u in units): return nb
-for i, p in enumerate(PLAYERS):
-    cap = capitals[i]; side = land_next(cap)
-    add('SPEARMAN', i, cap)
-    if p['key'] != 'MALACCA': add('SETTLER', i, cap)   # Venice cannot found cities
-    if side: add('COMPOSITE_BOWMAN', i, side); add('WORKER', i, side)
-    s = sea_next(cap)
-    if s: add('TRIREME', i, s)
-for c in cities:
-    if c[1] < 32 and not c[4]: add('SPEARMAN', c[1], c[2])
-for i, t in enumerate(cs_tiles): add('SPEARMAN', 32 + i, t); add('WORKER', 32 + i, t)
+for i, s in enumerate(starts): add('SETTLER', i, s); add('WARRIOR', i, s)
+for i, t in enumerate(cs_tiles): add('WARRIOR', 32 + i, t); add('WORKER', 32 + i, t)
 from collections import Counter  # noqa: E402
 stack = Counter(((u['x'], u['y']), u['type'] in CIVIL) for u in units)
 assert all(n == 1 for n in stack.values()), [k for k, n in stack.items() if n > 1]   # one military and one civilian unit per tile at most
-TECHS = sorted(t for t, e in json.load(open(f'{XMLDIR}/TECH_ERAS.json')).items() if e in ('ERA_ANCIENT', 'ERA_CLASSICAL'))   # the Medieval start knows them
-BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_WALLS', 'BUILDING_GRANARY', 'BUILDING_SHRINE', 'BUILDING_LIGHTHOUSE']
+TECHS = ['TECH_AGRICULTURE']    # everyone's free tech anyway; the list must not be empty
+BUILDINGS = ['BUILDING_PALACE', 'BUILDING_MONUMENT', 'BUILDING_WALLS']
 BID = {b: i for i, b in enumerate(BUILDINGS)}
 POLICIES = ['POLICY_TRADITION']
 IMPROVEMENTS = ['IMPROVEMENT_FARM', 'IMPROVEMENT_GOODY_HUT']
@@ -301,10 +287,8 @@ unit_data, tile_units = unit_records(units, UID, PROMOS, CIVIL, set(), city_at)
 ccap = pow2(len(cities) + 1); crec = bytearray()
 for i in range(ccap):
     if i < len(cities):
-        name, pl, t, pop, cap = cities[i]; coastal = any(not is_land[b, a] for a, b in neighbors(*t))
-        b = ['BUILDING_MONUMENT'] + (['BUILDING_PALACE', 'BUILDING_GRANARY', 'BUILDING_SHRINE'] if cap and pl < 32 else []) + (['BUILDING_WALLS'] if cap else []) + \
-            (['BUILDING_LIGHTHOUSE'] if coastal and pop >= 5 else [])
-        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset(b, BID, 64)
+        name, pl, t, pop = cities[i]   # a city-state: size 3, a Monument and Walls, as on Hawaii
+        crec += cfix(name, 64) + struct.pack('<BBHI', pl, 0, pop, 100000) + bitset(['BUILDING_MONUMENT', 'BUILDING_WALLS'], BID, 64)
     else: crec += bytes(136)
 city_data = struct.pack('<I', len(cities)) + bytes(crec)
 rel = relbits([], T) * 5           # nobody has met anybody: the archipelago is explored, as on the other island maps
@@ -314,23 +298,23 @@ team_data = team_records(T, TECHS)
 player_data = b''
 for i, p in enumerate(PLAYERS):
     player_data += bitset([], {n: k for k, n in enumerate(POLICIES)}, 32)
-    player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(f"PLAYERCOLOR_{PREFIX}_{p['key']}", 64) + cfix('ERA_MEDIEVAL', 64) + cfix('HANDICAP_PRINCE', 64)
-    player_data += struct.pack('<IIIIBB2s', 0, 100, capitals[i][0], capitals[i][1], i, 1, b'\0\0')
+    player_data += cfix(p['leader'], 64) + cfix(p['name'], 64) + cfix(p['civ'], 64) + cfix(f"PLAYERCOLOR_{PREFIX}_{p['key']}", 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_PRINCE', 64)
+    player_data += struct.pack('<IIIIBB2s', 0, 0, starts[i][0], starts[i][1], i, 1, b'\0\0')
 for i, (key, mtype, trait, site) in enumerate(CITY_STATES):
-    player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_MEDIEVAL', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
+    player_data += bytes(32) + cfix('', 64) + cfix('', 64) + cfix(mtype, 64) + cfix('PLAYERCOLOR_MINOR_WHITE', 64) + cfix('ERA_ANCIENT', 64) + cfix('HANDICAP_CHIEFTAIN', 64)
     player_data += struct.pack('<IIIIBB2s', 0, 0, cs_tiles[i][0], cs_tiles[i][1], P + i, 0, b'\0\0')
-improvement = place_huts(geo, is_land, elev, wonder, resource, owner, [c[2] for c in cities], IMPROVEMENTS)
+improvement = place_huts(geo, is_land, elev, wonder, resource, owner, sites, IMPROVEMENTS)
 plot_data = plot_records(geo, city_at, tile_units, owner, improvement)
 # the late strategic resources over the whole archipelago, after the ruins so that nothing placed before moves: coal on grass and plains
-# hills, oil in the swamps, the jungle flats and offshore, aluminium on plains hills, uranium anywhere; never within a hex of a city
+# hills, oil in the swamps, the jungle flats and offshore, aluminium on plains hills, uranium anywhere; never within a hex of a start or a city
 LATE = {0: dict(COAL=(14, 5), OIL=(10, 5), OIL_SEA=(8, 5), ALUMINUM=(10, 5), URANIUM=(6, 3))}
-late, _ = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, [c[2] for c in cities], LATE,
+late, _ = unbound.late_strategics(W, H, neighbors, is_land, terrain, elev, feature, wonder, resource, resamt, improvement, RID, sites, LATE,
                                   salt='late', clear=1, mind=5)
 print('  late strategic resources (hidden in the historical scenario):', late)
 for path, speed, victories, options, rules in HEADERS:
     write_map(path, width=W, height=H, players=P, city_states=CS, name=MOD_NAME, world_size='WORLDSIZE_LARGE', speed=speed, year=1500,
               description=('The archipelago in 1500, a decade before the first European ships: Majapahit, Demak, Sunda, Malacca, Aceh, Brunei, Luwu and Ternate with eighteen '
-                           'city-states, from Aceh to the Bird\'s Head at 30 km per hex from NOAA ETOPO 2022 relief. Medieval start with founded cities, ten natural wonders, ' + rules),
+                           'city-states, from Aceh to the Bird\'s Head at 30 km per hex from NOAA ETOPO 2022 relief. Each kingdom starts from a Settler in the Ancient era, ten natural wonders, ' + rules),
               terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
               tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
               improvements=IMPROVEMENTS, units=UNITS, techs=TECHS, policies=POLICIES, buildings=BUILDINGS, promotions=PROMOS,
@@ -339,9 +323,9 @@ for path, speed, victories, options, rules in HEADERS:
 land_n = int(is_land.sum())
 print(f'wrote {OUT_MAP} {os.path.getsize(OUT_MAP)} bytes; land {land_n} ({land_n/(W*H):.1%}) mountains {int((elev==2).sum())} hills {int((elev==1).sum())} '
       f'jungle {int((feature==JUNGLE).sum())} forest {int((feature==FOREST).sum())} marsh {int((feature==MARSH).sum())} river tiles {int((river & 7 > 0).sum())} coast {int((terrain==COAST).sum())}')
-json.dump(dict(W=W, H=H, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1])) for c in cities}, wonders={k: list(v) for k, v in wonder_tiles.items()}),
+json.dump(dict(W=W, H=H, starts={p['key']: list(s) for p, s in zip(PLAYERS, starts)}, cities={c[0]: dict(x=c[2][0], y=c[2][1], owner=int(c[1])) for c in cities}, wonders={k: list(v) for k, v in wonder_tiles.items()}),
           open(os.path.join(HERE, 'map_layout.json'), 'w'), indent=1)
-draw_preview(OUT_PNG, geo, terrain, feature, elev, wonder, resource, PLAYERS, capitals, wonder_tiles, CITY_STATES, cs_tiles)
+draw_preview(OUT_PNG, geo, terrain, feature, elev, wonder, resource, PLAYERS, starts, wonder_tiles, CITY_STATES, cs_tiles)
 
 # ============================================================== mod wrapper
 UI_FILES = ['Indonesia1500LoadScreen.lua', 'Indonesia1500LoadScreen.xml', 'Indonesia1500UnboundLoadScreen.lua', 'Indonesia1500UnboundLoadScreen.xml',
@@ -358,7 +342,7 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   <Properties>
     <Name>Indonesia 1500</Name>
     <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade. Two scenarios: historical and Unbound.</Teaser>
-    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, with eighteen city-states from Pasai to Banda. Medieval start with founded cities, ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
+    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, each starting from a Settler and a Warrior in the Ancient era at its seat of power, with eighteen city-states from Pasai to Banda. Ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>

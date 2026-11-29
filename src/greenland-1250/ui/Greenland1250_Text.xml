@@ -11,19 +11,20 @@
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="The Thule Route" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Founded cities start with additional territory. Units receive a combat bonus when fighting within their own territory." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_AVANERSUAQ" Text="Aqqaluk, leader of the people who have come over the ice from the west. Your grandparents crossed Smith Sound from the land of the musk ox, with their dogs and sledges, their skin boats and their harpoons; now your winter houses of stone and turf stand along the shore of Avanersuaq, the great north, beside the North Water, where the sea stays open all winter and the walrus and the seals come up to breathe. At Cape York lie the iron stones that fell from the sky, and your people chip blades from them that no other people has.[NEWLINE][NEWLINE]The Tuniit, the old people of this land, still hunt in Inglefield Land to the north. To the south the coast runs on further than anyone has gone. Take the sledges along the ice foot, find the best hunting places before the others do, and keep the north, whatever the cold may bring." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_0" Text="Qaanaaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_1" Text="Siorapaluk" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_2" Text="Pituffik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_3" Text="Savissivik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_4" Text="Moriusaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_5" Text="Kiatak" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_6" Text="Qeqertat" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_7" Text="Natsilivik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_8" Text="Iterlak" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_9" Text="Appat" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10" Text="Narsaarsuk" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11" Text="Neqi" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12" Text="Anoritooq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_0" Text="Uummannaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_1" Text="Qaanaaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_2" Text="Siorapaluk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_3" Text="Pituffik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_4" Text="Savissivik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_5" Text="Moriusaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_6" Text="Kiatak" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_7" Text="Qeqertat" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_8" Text="Natsilivik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_9" Text="Iterlak" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10" Text="Appat" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11" Text="Narsaarsuk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12" Text="Neqi" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_13" Text="Anoritooq" />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_3" Text="Good." />
@@ -110,21 +111,22 @@
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT" Text="Whalers of the Bay" />
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Land units can embark and move over the open sea from the start; embarked units have +1 sight." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_DISKO" Text="Malik, leader of the whalers of Disko Bay. Every spring the bowhead whales come into the bay, and your umiaks go out to meet them; every summer the great icefjord sends out its icebergs, white mountains drifting past your camps, and the halibut and the seals follow the ice. The bay is the richest hunting ground of the coast, and the kayak hunters of Sermermiut are the best on the sea.[NEWLINE][NEWLINE]North of you lie the deep fjords of Uummannaq and the islands where the narwhals pass; south of you the coast opens towards the caribou lands. Put your hunters on the water, where the other peoples cannot follow, and make the bay the heart of the coast." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_0" Text="Qasigiannguit" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_1" Text="Qeqertarsuaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_2" Text="Aasiaat" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_3" Text="Qilakitsoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_4" Text="Saqqaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_5" Text="Qullissat" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_6" Text="Nuussuaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_7" Text="Ikerasak" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_8" Text="Illorsuit" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_9" Text="Niaqornat" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_10" Text="Oqaatsut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_11" Text="Kangerluk" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_12" Text="Akunnaaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_13" Text="Upernavik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_14" Text="Ikamiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_0" Text="Sermermiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_1" Text="Qasigiannguit" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_2" Text="Qeqertarsuaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_3" Text="Aasiaat" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_4" Text="Qilakitsoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_5" Text="Saqqaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_6" Text="Qullissat" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_7" Text="Nuussuaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_8" Text="Ikerasak" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_9" Text="Illorsuit" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_10" Text="Niaqornat" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_11" Text="Oqaatsut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_12" Text="Kangerluk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_13" Text="Akunnaaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_14" Text="Upernavik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_15" Text="Ikamiut" />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_3" Text="Good." />
@@ -209,21 +211,22 @@
     <Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT" Text="Caribou Trails" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD" Text="Units ignore terrain costs when moving into any tile with Hills. No maintenance costs for improvements in Hills; half cost elsewhere." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_WEST" Text="Nukappiaq, young leader of the people of the long west coast, from Sisimiut to the deep fjords of Nuuk and beyond. Here the land is wider than anywhere in Greenland: behind the coast lie hills and valleys where the caribou herds move in autumn, lakes full of char, and fjords that reach a hundred kilometres into the land. In the summer your families go up the fjords with the umiaks and set their tents on the rings of stones their fathers left.[NEWLINE][NEWLINE]The coast runs south towards the warmest corner of Greenland, the grassy inner fjords of the far south, and nobody has settled it yet. Gather the people in the feast house, follow the caribou over the hills, and fill the long coast with your camps." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_0" Text="Sisimiut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_1" Text="Maniitsoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_2" Text="Kangaamiut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_3" Text="Paamiut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_4" Text="Qoornoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_5" Text="Kapisillit" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_6" Text="Itinnera" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_7" Text="Atammik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_8" Text="Napasoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_9" Text="Qaqortoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_10" Text="Narsaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_11" Text="Nanortalik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_12" Text="Alluitsoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_13" Text="Arsuk" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_14" Text="Qassimiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_0" Text="Nuuk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_1" Text="Sisimiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_2" Text="Maniitsoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_3" Text="Kangaamiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_4" Text="Paamiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_5" Text="Qoornoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_6" Text="Kapisillit" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_7" Text="Itinnera" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_8" Text="Atammik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_9" Text="Napasoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_10" Text="Qaqortoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_11" Text="Narsaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_12" Text="Nanortalik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_13" Text="Alluitsoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_14" Text="Arsuk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_15" Text="Qassimiut" />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_3" Text="Good." />
@@ -306,21 +309,22 @@
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="The Umiak Coast" />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Every coastal city gets a free Harbor, which connects it to the capital over water." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_SOUTHEAST" Text="Kunuk, elder of the people of Ammassalik, on the hard east coast of Greenland. Your side of the land looks out over a sea choked with drift ice; the mountains fall straight into the fjords, and the hunting is good only where the current keeps the water open. Your people live in a few great houses of stone and turf, many families under one roof, and travel the coast in the umiak, the women rowing, the old men steering.[NEWLINE][NEWLINE]Far to the north is Scoresby Sund; far to the south the coast turns round Cape Farewell to the west. Keep the umiaks on the water, settle wherever a fjord gives shelter, and hold the east coast against the cold." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0" Text="Kulusuk" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1" Text="Kuummiut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_2" Text="Tiniteqilaaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_3" Text="Sermiligaaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_4" Text="Isortoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_5" Text="Ikateq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_6" Text="Umivik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_7" Text="Timmiarmiut" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_8" Text="Aappilattoq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_9" Text="Kangerlussuatsiaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_10" Text="Tasiusaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_11" Text="Ikerasassuaq" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12" Text="Pikiitsi" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13" Text="Imaarsivik" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14" Text="Nunakitit" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0" Text="Ammassalik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1" Text="Kulusuk" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_2" Text="Kuummiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_3" Text="Tiniteqilaaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_4" Text="Sermiligaaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_5" Text="Isortoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_6" Text="Ikateq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_7" Text="Umivik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_8" Text="Timmiarmiut" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_9" Text="Aappilattoq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_10" Text="Kangerlussuatsiaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_11" Text="Tasiusaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12" Text="Ikerasassuaq" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13" Text="Pikiitsi" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14" Text="Imaarsivik" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_15" Text="Nunakitit" />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_1" Text="Agreed." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_2" Text="Yes." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_3" Text="Good." />
@@ -490,19 +494,20 @@
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE_SHORT" Text="Путь туле" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_EXPANSE" Text="Основанные города сразу получают дополнительную территорию. Отряды получают бонус к силе в бою на своей территории." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_AVANERSUAQ" Text="Аккалук, вождь людей, пришедших по льду с запада. Ваши деды перешли пролив Смита из земли овцебыков с собаками и нартами, с кожаными лодками и гарпунами; теперь ваши зимние дома из камня и дёрна стоят на берегу Аванерсуака, великого севера, у Северной Воды, где море всю зиму не замерзает и моржи и тюлени поднимаются дышать. У мыса Йорк лежат железные камни, упавшие с неба, и ваши люди откалывают от них лезвия, каких нет ни у кого.[NEWLINE][NEWLINE]Туниит, древний народ этой земли, ещё охотятся на Земле Инглфилда к северу. На юг берег уходит дальше, чем кто-либо заходил. Ведите нарты вдоль ледяной кромки, найдите лучшие охотничьи места раньше других и удержите север, какой бы холод ни пришёл." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_0" Text="Каанаак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_1" Text="Сиорапалук" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_2" Text="Питуффик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_3" Text="Сависсивик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_4" Text="Мориусак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_5" Text="Киатак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_6" Text="Кекертат" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_7" Text="Натсиливик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_8" Text="Итерлак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_9" Text="Аппат" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10" Text="Нарсаарсук" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11" Text="Неки" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12" Text="Аноритоок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_0" Text="Уумманнак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_1" Text="Каанаак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_2" Text="Сиорапалук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_3" Text="Питуффик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_4" Text="Сависсивик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_5" Text="Мориусак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_6" Text="Киатак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_7" Text="Кекертат" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_8" Text="Натсиливик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_9" Text="Итерлак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10" Text="Аппат" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11" Text="Нарсаарсук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12" Text="Неки" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_13" Text="Аноритоок" />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_POCATELLO_AGREE_SHORT_3" Text="Хорошо." />
@@ -589,21 +594,22 @@
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING_SHORT" Text="Китобои залива" />
     <Replace Tag="TXT_KEY_TRAIT_WAYFINDING" Text="Наземные отряды с самого начала могут грузиться на воду и ходить по открытому морю; погружённые отряды получают +1 к обзору." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_DISKO" Text="Малик, вождь китобоев залива Диско. Каждую весну в залив приходят гренландские киты, и ваши умиаки выходят им навстречу; каждое лето ледяной фьорд выталкивает айсберги, белые горы, плывущие мимо ваших стойбищ, а за льдом идут палтус и тюлени. Залив богаче любых других охотничьих мест побережья, а каячники Сермермиута лучшие на море.[NEWLINE][NEWLINE]К северу лежат глубокие фьорды Уумманнака и острова, где проходят нарвалы; к югу берег открывается к землям карибу. Выводите охотников на воду, куда другие народы за вами не пойдут, и сделайте залив сердцем побережья." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_0" Text="Касигианнгуит" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_1" Text="Кекертарсуак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_2" Text="Аасиаат" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_3" Text="Килакитсок" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_4" Text="Саккак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_5" Text="Куллиссат" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_6" Text="Нууссуак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_7" Text="Икерасак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_8" Text="Иллорсуит" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_9" Text="Ниакорнат" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_10" Text="Окаатсут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_11" Text="Кангерлук" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_12" Text="Акуннаак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_13" Text="Упернавик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_14" Text="Икамиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_0" Text="Сермермиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_1" Text="Касигианнгуит" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_2" Text="Кекертарсуак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_3" Text="Аасиаат" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_4" Text="Килакитсок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_5" Text="Саккак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_6" Text="Куллиссат" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_7" Text="Нууссуак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_8" Text="Икерасак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_9" Text="Иллорсуит" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_10" Text="Ниакорнат" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_11" Text="Окаатсут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_12" Text="Кангерлук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_13" Text="Акуннаак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_14" Text="Упернавик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_DISKO_15" Text="Икамиут" />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_KAMEHAMEHA_AGREE_SHORT_3" Text="Хорошо." />
@@ -688,21 +694,22 @@
     <Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD_SHORT" Text="Тропы карибу" />
     <Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD" Text="Отряды не тратят лишних очков передвижения на холмы. Улучшения на холмах не требуют содержания, остальные стоят вдвое дешевле." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_WEST" Text="Нукаппиак, молодой вождь людей длинного западного побережья, от Сисимиута до глубоких фьордов Нуука и дальше. Здесь земля шире, чем где-либо в Гренландии: за берегом лежат холмы и долины, по которым осенью идут стада карибу, озёра, полные гольца, и фьорды, уходящие на сотню километров в глубь суши. Летом ваши семьи поднимаются на умиаках вверх по фьордам и ставят палатки на каменные круги, оставленные отцами.[NEWLINE][NEWLINE]Берег уходит на юг, к самому тёплому углу Гренландии, травянистым внутренним фьордам крайнего юга, и никто ещё не поселился там. Собирайте людей в доме праздников, идите за карибу через холмы и наполните длинный берег своими стойбищами." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_0" Text="Сисимиут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_1" Text="Маниитсок" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_2" Text="Кангаамиут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_3" Text="Паамиут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_4" Text="Коорнок" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_5" Text="Каписиллит" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_6" Text="Итиннера" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_7" Text="Атаммик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_8" Text="Напасок" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_9" Text="Какорток" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_10" Text="Нарсак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_11" Text="Нанорталик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_12" Text="Аллуитсок" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_13" Text="Арсук" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_14" Text="Кассимиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_0" Text="Нуук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_1" Text="Сисимиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_2" Text="Маниитсок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_3" Text="Кангаамиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_4" Text="Паамиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_5" Text="Коорнок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_6" Text="Каписиллит" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_7" Text="Итиннера" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_8" Text="Атаммик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_9" Text="Напасок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_10" Text="Какорток" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_11" Text="Нарсак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_12" Text="Нанорталик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_13" Text="Аллуитсок" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_14" Text="Арсук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_WEST_15" Text="Кассимиут" />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_PACHACUTI_AGREE_SHORT_3" Text="Хорошо." />
@@ -785,21 +792,22 @@
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE_SHORT" Text="Берег умиаков" />
     <Replace Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" Text="Каждый прибрежный город получает бесплатную гавань, которая связывает его со столицей по воде." />
     <Replace Tag="TXT_KEY_GL1250_BLURB_SOUTHEAST" Text="Кунук, старейшина людей Аммассалика на суровом восточном берегу Гренландии. Ваша сторона земли смотрит на море, забитое дрейфующим льдом; горы обрываются прямо во фьорды, и охота хороша только там, где течение держит воду открытой. Ваши люди живут в немногих больших домах из камня и дёрна, по многу семей под одной крышей, и ходят вдоль берега на умиаках: женщины гребут, старики правят.[NEWLINE][NEWLINE]Далеко на севере лежит Скорсби-Сунн; далеко на юге берег поворачивает у мыса Фарвель на запад. Держите умиаки на воде, селитесь там, где фьорд даёт укрытие, и удержите восточный берег против холода." />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0" Text="Кулусук" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1" Text="Куумиут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_2" Text="Тинитекилаак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_3" Text="Сермилигаак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_4" Text="Исорток" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_5" Text="Икатек" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_6" Text="Умивик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_7" Text="Тиммиармиут" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_8" Text="Ааппилатток" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_9" Text="Кангерлуссуатсиак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_10" Text="Тасиусак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_11" Text="Икерасассуак" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12" Text="Пикиитси" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13" Text="Имаарсивик" />
-    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14" Text="Нунакитит" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0" Text="Аммассалик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1" Text="Кулусук" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_2" Text="Куумиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_3" Text="Тинитекилаак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_4" Text="Сермилигаак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_5" Text="Исорток" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_6" Text="Икатек" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_7" Text="Умивик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_8" Text="Тиммиармиут" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_9" Text="Ааппилатток" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_10" Text="Кангерлуссуатсиак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_11" Text="Тасиусак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12" Text="Икерасассуак" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13" Text="Пикиитси" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14" Text="Имаарсивик" />
+    <Replace Tag="TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_15" Text="Нунакитит" />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_1" Text="Согласен." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_2" Text="Да." />
     <Replace Tag="TXT_KEY_LEADER_DIDO_AGREE_SHORT_3" Text="Хорошо." />

@@ -20,10 +20,10 @@ import build_text, uniques   # noqa: E402  (pure data; build_text writes nothing
 pages = Pages(MOD, 'Greenland 1250', 'Greenland1250')
 LAYOUT = json.load(open(os.path.join(MOD, 'map_layout.json')))
 SIDES = [('AVANERSUAQ', 'Shoshone'), ('DISKO', 'Polynesia'), ('WEST', 'Inca'), ('SOUTHEAST', 'Carthage')]
-START = {'AVANERSUAQ': 'Uummannaq at Thule on the North Water, with two Settlers, a Worker and the dog sledge. The iron of the Cape York meteorites lies to the south-east, the Tuniit of Inglefield Land to the north.',
-         'DISKO': 'Sermermiut beside the Ilulissat icefjord, with a Settler, a Worker and a Scout; the bowhead whales in the bay, Disko Island across it, the narwhal fjords of Uummannaq to the north.',
-         'WEST': 'Nuuk at the mouth of its fjord, with a Settler, a Worker and a Scout; the caribou lands of Kangerlussuaq to the north, the empty grassy fjords and the hot springs of the far south.',
-         'SOUTHEAST': 'Ammassalik on the east coast behind the drift ice, with two Settlers, a Worker and a Scout; Scoresby Sund far to the north, Cape Farewell far to the south.'}
+START = {'AVANERSUAQ': 'Uummannaq at Thule on the North Water, from a Settler and a Warrior. The iron of the Cape York meteorites lies to the south-east, the Tuniit of Inglefield Land to the north.',
+         'DISKO': 'Sermermiut beside the Ilulissat icefjord, from a Settler and a Warrior; the bowhead whales in the bay, Disko Island across it, the narwhal fjords of Uummannaq to the north.',
+         'WEST': 'Nuuk at the mouth of its fjord, from a Settler and a Warrior; the caribou lands of Kangerlussuaq to the north, the empty grassy fjords and the hot springs of the far south.',
+         'SOUTHEAST': 'Ammassalik on the east coast behind the drift ice, from a Settler and a Warrior; Scoresby Sund far to the north, Cape Farewell far to the south.'}
 F = {k: dict(build_text.EN[k], dawn=build_text.EN[k]['dawn'].split('[NEWLINE]')[0]) for k, _ in SIDES}   # the first paragraph of the Dawn of Man
 CITY_STATES = ', '.join(name for key, mtype, trait, name, city in build_text.CITY_STATES)
 CLIMATE = LAYOUT['climate']; RES = LAYOUT['resources']
@@ -45,7 +45,7 @@ def map_card():
     img = Image.new('RGBA', (W, H), BG + (255,)); draw = ImageDraw.Draw(img)
     t = font(68, 'b'); draw.text(((W - draw.textlength('Greenland 1250', font=t)) / 2, 22), 'Greenland 1250', font=t, fill=INK)
     s = (f"{LAYOUT['W']} x {LAYOUT['H']} hexes from Cape Farewell to Peary Land, about 27.5 km per hex. Pale blue: the inland ice, impassable; white on the sea: "
-         'the pack and drift ice. Gold squares: the capitals of the four peoples, coloured their land; white circles: the city-states; magenta: the natural wonders; dots: resources.')
+         'the pack and drift ice. Gold squares: the starting positions of the four peoples; white circles: the city-states; magenta: the natural wonders; dots: resources.')
     for i, l in enumerate(wrap(draw, s, font(23), 1700)): draw.text(((W - draw.textlength(l, font=font(23))) / 2, 104 + i * 30), l, font=font(23), fill=INK2)
     m = pages.preview(); h = 880; m = m.resize((round(m.width * h / m.height), h), Image.LANCZOS)
     img.paste(m, (80, 180))

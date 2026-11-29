@@ -1,27 +1,25 @@
 {
  "W": 57,
  "H": 114,
+ "starts": {
+  "AVANERSUAQ": [
+   2,
+   86
+  ],
+  "DISKO": [
+   12,
+   45
+  ],
+  "WEST": [
+   8,
+   24
+  ],
+  "SOUTHEAST": [
+   32,
+   28
+  ]
+ },
  "cities": {
-  "Uummannaq": {
-   "x": 2,
-   "y": 86,
-   "owner": 0
-  },
-  "Sermermiut": {
-   "x": 12,
-   "y": 45,
-   "owner": 1
-  },
-  "Nuuk": {
-   "x": 8,
-   "y": 24,
-   "owner": 2
-  },
-  "Ammassalik": {
-   "x": 32,
-   "y": 28,
-   "owner": 3
-  },
   "Inuarfissuaq": {
    "x": 5,
    "y": 96,

@@ -72,7 +72,7 @@ inland ice closed to all of them, and the Little Ice Age coming. One turn = two 
 [b]The peoples[/b]
 Avanersuaq in the far north-west, by the North Water, with the iron of the Cape York meteorites and its dog sledges; Disko Bay of the
 whalers and the kayaks, at the Ilulissat icefjord; the West Coast of the caribou fjords from Sisimiut to Nuuk, with its feast house; the
-South-East of Ammassalik behind the drift ice, with its umiaks. Each starts with a camp and Settlers, and has its own ability, unique,
+South-East of Ammassalik behind the drift ice, with its umiaks. Each starts from a Settler and a Warrior, and has its own ability, unique,
 city list, leader portrait, diplomacy scene and emblem. The Late Dorset, the Tuniit of Inuit tradition, of Inglefield Land and of the
 north-east, and the Inuit of Scoresby Sund are city-states. Nobody knows anybody at the start, and nothing of the map is revealed.
 
@@ -114,7 +114,9 @@ v2 (2026-11-28): a second scenario, Greenland 1250: Unbound: no tech cap, founde
 time and no turn limit, coal, oil, aluminium and uranium off the inland ice, its own calendar from 1250 to 2050; the Little Ice
 Age in both. The historical scenario plays as before; its limits moved from the database to a script that reads the scenario's game
 speed, and its map uses the Small world without religion slots. Disko Bay's dead combat bonus near Moai is taken out and its
-trait text names the +1 sight of embarked units; the South-East has a less aggressive AI personality.
+trait text names the +1 sight of embarked units; the South-East has a less aggressive AI personality. Both scenarios now start as
+Canarias 1400 and Hawaii 1778 do: each people from a Settler and a Warrior at its historical seat (Uummannaq, Sermermiut, Nuuk,
+Ammassalik), with no founded camp, Worker, scout or second Settler; the city-states keep their camps.
 
 v1 (2026-11-28): first release. Four Thule peoples with founded camps and Settlers, three city-states, no contact at the start, Ancient
 era without bronze or iron working, pantheons only, five waves of the Little Ice Age, generated leader art.

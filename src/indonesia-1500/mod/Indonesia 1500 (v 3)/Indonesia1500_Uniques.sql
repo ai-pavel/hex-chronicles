@@ -219,9 +219,8 @@ INSERT INTO Civilization_BuildingClassOverrides (CivilizationType, BuildingClass
 UPDATE Improvements SET CivilizationType = 'CIVILIZATION_BARBARIAN' WHERE Type = 'IMPROVEMENT_MOAI';
 
 
--- Venice gives its Merchant on Optics; Optics is known at the start, and the trait would fire while the scenario loads, before
--- Malacca has a capital, and crash the game. The Shahbandar comes with Guilds instead.
-UPDATE Traits SET FreeUnitPrereqTech = 'TECH_GUILDS' WHERE Type = 'TRAIT_SUPER_CITY_STATE';
+-- Venice keeps its stock trait: the Shahbandar (its Merchant) comes with Optics, which nobody knows at the Ancient start, so it
+-- appears in the capital that Malacca's starting Settler has founded.
 
 -- Ternate (Polynesia): the combat bonus near Moai can never fire (the Moai is the barbarians'); it is taken out with it.
 UPDATE Traits SET NearbyImprovementCombatBonus = 0, NearbyImprovementBonusRange = 0, CombatBonusImprovement = NULL WHERE Type = 'TRAIT_WAYFINDING';

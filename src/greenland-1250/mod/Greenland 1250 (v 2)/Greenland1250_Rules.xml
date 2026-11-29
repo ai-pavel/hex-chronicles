@@ -16,6 +16,7 @@
     <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_10</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_11</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_12</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_SHOSHONE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_AVANERSUAQ_13</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_POLYNESIA" />
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_1</CityName></Row>
@@ -32,6 +33,7 @@
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_13</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_14</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_POLYNESIA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_DISKO_15</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_INCA" />
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_1</CityName></Row>
@@ -48,6 +50,7 @@
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_13</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_14</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_INCA</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_WEST_15</CityName></Row>
     <Delete CivilizationType="CIVILIZATION_CARTHAGE" />
     <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_0</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_1</CityName></Row>
@@ -64,6 +67,7 @@
     <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_12</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_13</CityName></Row>
     <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_14</CityName></Row>
+    <Row><CivilizationType>CIVILIZATION_CARTHAGE</CivilizationType><CityName>TXT_KEY_CITY_NAME_GL1250_SOUTHEAST_15</CityName></Row>
   </Civilization_CityNames>
   <Colors>
     <Row><Type>COLOR_PLAYER_GL1250_AVANERSUAQ_ICON</Type><Red>0.949</Red><Green>0.933</Green><Blue>0.894</Blue><Alpha>1</Alpha></Row>

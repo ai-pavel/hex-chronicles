@@ -4,8 +4,8 @@ About **1250** the Thule people, the ancestors of the Inuit, cross Smith Sound f
 sledges, kayaks, umiaks and the toggling harpoon for seal and whale they spread south and east along the coasts within a few
 generations, and the Late Dorset, who had the island before them, disappear. A Civilization V (Brave New World) sandbox of these
 prehistoric peoples on the ice-free coast and in the fjords, the inland ice closed to all of them, from **1250 to 1721** (the year Hans
-Egede lands), **one turn = two years**. Four Thule peoples start with a founded camp and Settlers; three older or smaller peoples are
-city-states. **Nobody knows anybody** at the start and nothing of the map is revealed. Research is on but stops at the end of the
+Egede lands), **one turn = two years**. Four Thule peoples each start from a Settler and a Warrior at their historical seat, as in
+Canarias 1400 and Hawaii 1778; three older or smaller peoples are city-states. **Nobody knows anybody** at the start and nothing of the map is revealed. Research is on but stops at the end of the
 Ancient era, without bronze or iron working; faith founds **pantheons only**. The history is the climate: **five waves of the Little
 Ice Age** (1300 to 1650) bring snow to the northern and eastern tundra, push the sea ice south and drive the game from the north, and
 the centre of life moves to the south-west. Domination victory, or the best score at the turn limit in 1722.
@@ -17,8 +17,8 @@ and **Greenland 1250: Unbound**, the same coasts and peoples with no historical 
 ![Map preview](Greenland1250_preview.png)
 
 *Generator preview: pale blue the inland ice (impassable snow mountains), the three trails over it a darker blue, brown tundra, light grey snow, green grassland and teal
-marsh in the far south-west; white on the sea the pack and drift ice; triangles mountains, dots hills. Gold squares: the four capitals,
-their land tinted in the side's colour; white circles: the city-states; magenta: the natural wonders; white dots: resources (brown:
+marsh in the far south-west; white on the sea the pack and drift ice; triangles mountains, dots hills. Gold squares: the starting positions
+of the four peoples; white circles: the city-states; magenta: the natural wonders; white dots: resources (brown:
 the meteorite iron); orange specks: ancient ruins.*
 
 ## Sides
@@ -30,8 +30,9 @@ the meteorite iron); orange specks: ancient ruins.*
 | The West Coast, from Sisimiut to Nuuk and the southern fjords (capital Nuuk) | The West Coast, Nukappiaq | Inca | **Caribou Trails**: hills cost no extra movement, improvements on hills free and half upkeep elsewhere | **Qaggiq**, the feast house (Monument): +1 faith, no maintenance |
 | The South-East, Ammassalik (capital Ammassalik) | The South-East, Kunuk | Carthage | **The Umiak Coast**: a free Harbor in every coastal city (a connection over water) | **Umiaq**, the open skin boat (Work Boat): 5 moves, 25% cheaper |
 
-Each people starts with its capital (population 2, the Palace), a Warrior and a Settler in it, a Worker and a scout (Avanersuaq: its
-dog sledge) on a land hex next to it; Avanersuaq and the South-East, the two harsh coasts, have a second Settler. The leaders and their
+Each people starts from a Settler and a Warrior on one hex at the historical centre of its group (Uummannaq, Sermermiut, Nuuk,
+Ammassalik, each the first name of its city list), an open coastal tundra hex where the capital can be founded at once; nothing else,
+so Avanersuaq's dog sledge comes only when it is built. The city-states start with their cities (size 2) and a Warrior. The leaders and their
 names are invented (no ruler of the Thule people is known by name); the civilopedia says so. City lists use Greenlandic place names of
 each coast; nothing in the scenario refers to the Norse.
 
@@ -134,12 +135,12 @@ scenario script reads it to tell the two apart.
 - **Resources** (renamed stock resources): seals (Crab, 47, more to the north), fish (16, most in the south-west), whales (9: the
   bowheads of Disko Bay and the North Water, Ammassalik, Scoresby Sund), narwhal (Pearls, 5: Inglefield Bredning, Smith Sound, Melville
   Bay, the Uummannaq fjord, Scoresby Sund), walrus ivory (Ivory, 6), soapstone (Marble, 4: the Nuuk fjords, Maniitsoq, Uummannaq,
-  Ammassalik), caribou (Deer, 18, the west coast), musk oxen (Sheep, 14, the north and north-east), iron (3). Every capital has a luxury
+  Ammassalik), caribou (Deer, 18, the west coast), musk oxen (Sheep, 14, the north and north-east), iron (3). Every start has a luxury
   within five hexes. Coal (8), oil (8, on land and offshore), aluminium (4) and uranium (4) come last, at seeded random spots of
-  fitting terrain on the land nearest each capital, never on the inland ice, a trail or a hex of a climate wave; hidden in the
+  fitting terrain on the land nearest each start, never on the inland ice, a trail or a hex of a climate wave; hidden in the
   historical scenario.
 - 49 ancient ruins on the unowned ice-free land.
-- City spacing: at least 4 hexes between any two cities (the closest pair is 10 apart).
+- City spacing: at least 4 hexes between any two starts or cities.
 
 ## The Little Ice Age
 
@@ -167,7 +168,7 @@ Lua's data block, so the waves are the same in every game:
 - **Game**: 60% of the seals, walrus and whales north of 72 N on the east coast and 73 N on the west (22 of 37), the northernmost first;
   a fishing boat or camp on them goes too.
 - **Never**: ice on a hex next to land (every coastal city keeps the water along its shore, so no harbour is closed), in Scoresby Sund,
-  on a resource or a wonder; snow on a city, a resource or a wonder. At the time of the wave the Lua also skips any hex that holds a
+  on a resource or a wonder; snow on a start hex, a city, a resource or a wonder. At the time of the wave the Lua also skips any hex that holds a
   unit, a city or an improvement.
 - **Once only**: each wave is marked in the save data (Modding.OpenSaveData) before it is applied; a game loaded after a wave's turn
   catches up at the next turn start, and applying a wave twice changes nothing. The script touches no diplomacy.
@@ -192,7 +193,7 @@ summer tents on rings of stones, the umiak and the kayak of skin, clothing of ca
 
 ## Files
 
-- `gen_greenland1250.py`: terrain, sides, cities, units, resources, wonders, ruins, the Little Ice Age waves (into the Lua), the
+- `gen_greenland1250.py`: terrain, sides, starts, city-states, units, resources, wonders, ruins, the Little Ice Age waves (into the Lua), the
   scenario records with no contact, previews, `map_layout.json` and the mod wrapper (`.modinfo`).
 - `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text, the database rows (`ui/Greenland1250_Rules.xml`: city lists,
   colours, art style, city-states, start year) and the SQL of the uniques, the rules, the two game speeds and the world size of the

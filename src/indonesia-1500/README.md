@@ -2,7 +2,8 @@
 
 The archipelago and the Malay Peninsula in 1500, a decade before the first European ships, as a Civilization V (Brave New World)
 scenario built with the Canarias 1400 and Hawaii 1778 pipeline. A sandbox: no scripted events and no Europeans. Eight kingdoms and
-sultanates start in the **Medieval era with their cities already founded**; eighteen more polities are city-states. Stock rules and
+sultanates each start from **a Settler and a Warrior in the Ancient era** at their historical seat of power, as in Canarias 1400 and
+Hawaii 1778; eighteen more polities are city-states with their cities. Stock rules and
 stock social policies, normal barbarians, **one turn = one year from 1500**, development capped at the end of the Medieval era plus
 Astronomy (ocean crossing, the jong) and Gunpowder, domination victory only (no time victory, so the game does not end at the turn limit).
 
@@ -14,24 +15,27 @@ scenario only. Quick costs, as before.
 
 ![Indonesia 1500 map preview](Indonesia1500_preview.png)
 
-*Generator preview: gold squares are the capitals of the eight majors, white circles the city-states, magenta squares the natural
+*Generator preview: gold squares are the starting positions of the eight majors, white circles the city-states, magenta squares the natural
 wonders, white dots resources, light blue the coast and the sills between islands.*
 
 ## Sides
 
 | Island and region | Side, leader | Donor civ | Ability as flavoured |
 |---|---|---|---|
-| East Java (Daha, Tuban) | Majapahit, Ranawijaya | Indonesia | Nusantara: the donor's Spice Islanders unchanged (the first three cities on other islands get two unique luxuries each and cannot be razed) |
-| Central Java, north coast (Demak, Cirebon) | Demak, Raden Patah | Arabia | The Nine Saints: trade routes spread the religion with double pressure, caravans +50% range, double oil |
-| West Java (Pakuan, Banten) | Sunda, Sri Baduga Maharaja | Inca | Tatar Parahyangan: units ignore hills, cheap improvements in the uplands |
-| Malay Peninsula and the Strait (Malacca) | Malacca, Mahmud Shah | Venice | Bandar of the Winds: double trade routes, cannot found or annex cities (conquests become puppets), the Shahbandar can buy a city-state |
+| East Java (Daha) | Majapahit, Ranawijaya | Indonesia | Nusantara: the donor's Spice Islanders unchanged (the first three cities on other islands get two unique luxuries each and cannot be razed) |
+| Central Java, north coast (Demak) | Demak, Raden Patah | Arabia | The Nine Saints: trade routes spread the religion with double pressure, caravans +50% range, double oil |
+| West Java (Pakuan) | Sunda, Sri Baduga Maharaja | Inca | Tatar Parahyangan: units ignore hills, cheap improvements in the uplands |
+| Malay Peninsula and the Strait (Malacca) | Malacca, Mahmud Shah | Venice | Bandar of the Winds: double trade routes, trains no Settlers and cannot annex cities (conquests become puppets), the Shahbandar can buy a city-state |
 | Northern tip of Sumatra (Banda Aceh) | Aceh, Ali Mughayat Syah | Ottomans | Lords of the Northern Gate: melee ships may capture the ships they defeat, cheap naval upkeep |
 | North-west Borneo (Brunei) | Brunei, Bolkiah | Denmark | The Fleets of Nakhoda Ragam: embarked units move faster and land cheaply, free pillage |
 | South Sulawesi, Gulf of Bone (Malangke) | Luwu, Dewaraja | Russia | Land of Iron: double iron, horses and uranium, production from strategic resources |
 | North Maluku (Ternate, the Halmahera coast) | Ternate, Bayan Sirrullah | Polynesia | Lord of the Four Mountains: embark and cross ocean from the start |
 
-Each major starts with its cities (population 3 to 8), a Worker, a Spearman, a Composite Bowman, a Trireme and, except Malacca (Venice
-cannot found cities), a Settler. All Ancient and Classical technologies are known.
+Each major starts from a Settler and a Warrior, both on its start hex at the historical seat of power: Daha, Demak, Pakuan, Malacca,
+Banda Aceh, Brunei, Malangke and Ternate, each the first name of its side's city list, on a flat hex without jungle or marsh where the
+capital can be founded at once. No technology beyond Agriculture, which everyone has. Malacca (Venice) cannot train Settlers, but its
+starting Settler founds Malacca as any other; the city-states start with their cities (size 3, Monument and Walls), a Warrior and a
+Worker. Starts and city-states stand at least four hexes apart.
 
 The abilities are the donors' own and work the same in both scenarios. Demak's double oil (Arabia) and Luwu's double uranium (Russia)
 only come into play in Unbound, where those resources can be revealed; the trait texts name them. Ternate's donor trait (Polynesia) also
@@ -83,7 +87,7 @@ The second entry plays the same map, kingdoms, city-states, uniques and art with
 - its own calendar at Standard costs: three years a turn to 1650, two to 1850, one to 1970, half a year to 2050 (turn 430) and on
   (the game repeats the last step).
 
-Malacca (Venice) still gets its Shahbandar with Guilds, as in the historical scenario: Optics is known at the start. Brunei (Denmark)
+Malacca (Venice) gets its Shahbandar with Optics, as in the stock game, in both scenarios. Brunei (Denmark)
 does not get the Danish Ski Infantry, in either scenario. Ternate has no unique improvement: Polynesia's Moai stays
 with the barbarians in both scenarios.
 
@@ -137,7 +141,7 @@ button: choose Indonesia 1500 or Indonesia 1500: Unbound, a side and a difficult
 
 ## Files
 
-- `gen_indonesia1500.py`: map, cities, city-states, wonders, resources, ruins, scenario header and `.modinfo`. Inputs: `data/etopo_id.tif`, Natural Earth rivers and Koppen-Geiger from `tools/fetch_data.py`.
+- `gen_indonesia1500.py`: map, starts, city-states, wonders, resources, ruins, scenario header and `.modinfo`. Inputs: `data/etopo_id.tif`, Natural Earth rivers and Koppen-Geiger from `tools/fetch_data.py`.
 - `text/build_text.py`, `text/ru.py`, `text/uniques.py`: EN + RU text and the database rows (city lists, city-states, colours, start year) and the SQL for the uniques and the two game speeds.
 - `ui/Indonesia1500LoadScreen.lua/.xml`, `ui/Indonesia1500UnboundLoadScreen.lua/.xml`: the two scenario entries with side and difficulty choice (the Lua written by `text/build_text.py` through `tools/unbound.py`).
 - `ui/Indonesia1500_Scenario.lua/.xml`: the tech cap of the historical scenario, written by `text/build_text.py` through `tools/unbound.py`.

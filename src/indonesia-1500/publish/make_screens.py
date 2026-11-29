@@ -98,7 +98,7 @@ def people_card(n, key):
 def map_card():
     img = Image.new('RGBA', (W, H), NAVY + (255,)); draw = ImageDraw.Draw(img)
     t = font(72, 'b'); draw.text(((W - draw.textlength('Indonesia 1500', font=t)) / 2, 24), 'Indonesia 1500', font=t, fill=INK)
-    s = 'The archipelago in real relief, 160 x 80 hexes, 30 km per hex. Gold: the capitals of the eight sides. White circles: city-states. Magenta: natural wonders.'
+    s = 'The archipelago in real relief, 160 x 80 hexes, 30 km per hex. Gold: starting positions. White circles: city-states. Magenta: natural wonders.'
     draw.text(((W - draw.textlength(s, font=font(24))) / 2, 112), s, font=font(24), fill=INK2)
     m = Image.open(os.path.join(MOD, 'Indonesia1500_preview.png')).convert('RGBA'); m = m.resize((1800, round(m.height * 1800 / m.width)), Image.LANCZOS)
     img.paste(m, (60, 160))
