@@ -60,7 +60,7 @@ Uploads go only through ModBuddy (the free *Sid Meier's Civilization V SDK*, Win
 ```
 [h1]Indonesia 1500[/h1]
 The archipelago and the Malay Peninsula in 1500, a decade before the first European ships. Eight kingdoms and sultanates each
-start from a Settler and a Warrior in the Ancient era at their historical seat of power; eighteen more polities are city-states.
+start from a Settler and a Spearman in the Ancient era at their historical seat of power; eighteen more polities are city-states.
 A sandbox in the style of Canarias 1400 and Hawaii 1778: no scripted events, the whole archipelago to win.
 
 [b]The sides[/b]
@@ -101,8 +101,8 @@ on the map, every victory but time and no turn limit, its own calendar from 1500
 as before; its tech cap moved from the database to a script that reads the scenario's game speed. Polynesia's Moai goes to the
 barbarians instead of an unreachable tech, so Ternate never builds it, and Ternate's dead combat bonus near Moai is taken out. The
 Inca Terrace Farm is Sunda's Sawah; the trait texts of Demak and Luwu now name their double oil and uranium (Unbound), and Luwu
-has a more seafaring AI personality. Both scenarios now start as Canarias 1400 and Hawaii 1778 do: each side from a Settler and
-a Warrior in the Ancient era at its historical seat (Daha, Demak, Pakuan, Malacca, Banda Aceh, Brunei, Malangke, Ternate), with
+has a more seafaring AI personality. Both scenarios now start from scratch like Canarias 1400 and Hawaii 1778: each side from a Settler and
+a Spearman in the Ancient era at its historical seat (Daha, Demak, Pakuan, Malacca, Banda Aceh, Brunei, Malangke, Ternate), with
 no founded cities and no Classical technologies; the city-states keep their cities. Malacca's Shahbandar comes with Optics again.
 
 v2 (2026-11-28): the sides start without contact: nobody has met anybody, so the archipelago is explored as on the other island maps.

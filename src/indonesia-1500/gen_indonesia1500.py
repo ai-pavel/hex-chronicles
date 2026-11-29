@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Indonesia 1500: the archipelago and the Malay Peninsula a decade before the first European ships, for Civilization V (Brave New World).
 
-Eight majors, each starting from a Settler and a Warrior in the Ancient era at its historical seat of power: Majapahit (Indonesia),
+Eight majors, each starting from a Settler and a Spearman in the Ancient era at its historical seat of power: Majapahit (Indonesia),
 Demak (Arabia), Sunda (Inca), Malacca (Venice), Aceh (Ottomans), Brunei (Denmark), Luwu (Russia) and Ternate (Polynesia); eighteen
 city-states with their cities.  A sandbox: no events, no Europeans.
 Real geography from NOAA ETOPO 2022 (land, relief, bathymetry) on an equirectangular grid of 30 km hexes, climate from Koppen-Geiger,
@@ -260,14 +260,14 @@ for y in range(H):
 print('  resources:', {r.split('_', 1)[1]: int((resource == i).sum()) for i, r in enumerate(RESOURCES) if (resource == i).any()})
 
 # ============================================================== units and scenario data
-# as in Canarias 1400 and Hawaii 1778: each major starts from a Settler and a Warrior on its start hex (one military and one civilian
+# as in Canarias 1400 and Hawaii 1778: each major starts from a Settler and a Spearman on its start hex (one military and one civilian
 # unit, which the engine allows on a tile; no side's Warrior class is replaced here), the city-states with a Warrior and a Worker
-UNITS = ['UNIT_SETTLER', 'UNIT_WARRIOR', 'UNIT_WORKER']
+UNITS = ['UNIT_SETTLER', 'UNIT_SPEARMAN', 'UNIT_WARRIOR', 'UNIT_WORKER']
 UID = {u.split('_', 1)[1]: i for i, u in enumerate(UNITS)}
 PROMOS = ['PROMOTION_DRILL_1']; CIVIL = {'SETTLER', 'WORKER'}
 units = []
 def add(tp, pl, t): units.append(dict(type=tp, owner=pl, x=t[0], y=t[1], promos=[]))
-for i, s in enumerate(starts): add('SETTLER', i, s); add('WARRIOR', i, s)
+for i, s in enumerate(starts): add('SETTLER', i, s); add('SPEARMAN', i, s)   # the majors: a Settler and a Spearman (the city-states keep a Warrior)
 for i, t in enumerate(cs_tiles): add('WARRIOR', 32 + i, t); add('WORKER', 32 + i, t)
 from collections import Counter  # noqa: E402
 stack = Counter(((u['x'], u['y']), u['type'] in CIVIL) for u in units)
@@ -342,7 +342,7 @@ MODINFO = f'''<?xml version="1.0" encoding="utf-8"?>
   <Properties>
     <Name>Indonesia 1500</Name>
     <Teaser>The archipelago in 1500, before the first European ships: eight kingdoms and sultanates, eighteen city-states, the spice trade. Two scenarios: historical and Unbound.</Teaser>
-    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, each starting from a Settler and a Warrior in the Ancient era at its seat of power, with eighteen city-states from Pasai to Banda. Ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
+    <Description>The archipelago and the Malay Peninsula in 1500, on a {W}x{H} hex map (30 km per hex) built from NOAA ETOPO 2022 relief: Majapahit, Demak and Sunda on Java, Malacca, Aceh, Brunei, Luwu and Ternate, each starting from a Settler and a Spearman in the Ancient era at its seat of power, with eighteen city-states from Pasai to Banda. Ten natural wonders at their real sites (Krakatau, Bromo, Lake Toba, Puncak Jaya and more), pepper, gold, iron and horses where history had them. Two scenarios: Indonesia 1500, with stock rules, one turn = one year, development capped at the end of the Medieval era plus Astronomy and Gunpowder and domination victory only; and Indonesia 1500: Unbound, the same archipelago with no historical limit: every era to the end of the tech tree, coal, oil, aluminium and uranium on the map, the World Congress and every victory, from 1500 to 2050. Start them from Mods, Single Player, Scenarios.</Description>
     <Authors>cryptoboy2283</Authors>
     <SpecialThanks>NOAA ETOPO 2022, Natural Earth, Koppen-Geiger, Civ5MapImage, Black Forest Labs FLUX (leader art)</SpecialThanks>
     <AffectsSavedGames>1</AffectsSavedGames>
