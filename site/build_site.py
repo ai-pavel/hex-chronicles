@@ -855,17 +855,20 @@ def index_page(site, mods, worldmap="", previews=()):
                 body=body, depth=0, canonical="", image=f'mods/{mods[0]["slug"]}/cover.jpg')
 
 
-def mod_page(site, mod, zip_size, shots):
+def mod_page(site, mod, zip_size, shots, preview=False):
+    """A mod's page; with preview, a scenario not out yet: its cover, images and description, a Coming soon button in place of
+    the downloads, no version line, no changelog and no install box."""
     slug = mod["slug"]
     sections = []
     for heading, paras in mod["sections"]:
+        if preview and heading == "Changelog": continue
         sections.append(f"<h2>{html.escape(heading)}</h2>\n" + "\n".join(f"<p>{p}</p>" for p in paras))
     gallery = "\n".join(
         f'  <a href="screens/{name}" data-lightbox><img src="screens/thumb-{name}" width="{w}" height="{h}" '
         f'alt="{html.escape(mod["title"])}, page image {n}" loading="lazy"></a>'
         for n, (name, (w, h)) in enumerate(shots, 1))
     def day(iso): return datetime.datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %b %Y") if iso else ""
-    first, current = mod.get("first_release_date") or mod["released"], mod["released"]
+    first, current = mod.get("first_release_date") or mod.get("released"), mod.get("released")
     released = f' · released {day(first)}' if first else ""
     if current and current != first:                        # a later version: when it came out
         released += f' · updated {day(current)}'
@@ -875,30 +878,18 @@ def mod_page(site, mod, zip_size, shots):
              '        <span class="button disabled" aria-disabled="true">Steam Workshop<span>coming soon</span></span>')
     install_steam = ("<p>With the Steam version there is nothing to copy: subscribe on the Workshop page and the mod "
                      "appears in the Mods menu.</p>" if mod.get("steam") else "")
-    body = f"""<nav class="crumbs"><a href="../../">All mods</a></nav>
-<article class="mod">
-  <div class="mod-head">
-    <img class="cover" src="cover.jpg" width="1024" height="1024" alt="{html.escape(mod["title"])} cover">
-    <div class="mod-intro">
-      <h1>{html.escape(mod["title"])}</h1>
-      <p class="period">{html.escape(mod["period"])}</p>
-      {"".join(f"<p>{p}</p>" for p in mod["lead"])}
-      <div class="actions">
+    if preview:
+        actions = """      <div class="actions">
+        <span class="button soon big" aria-disabled="true">Coming soon</span>
+      </div>"""
+    else:
+        actions = f"""      <div class="actions">
         <a class="button primary" href="{mod["zip_name"]}" download data-track="download" data-mod="{slug}">
           Download .zip<span>v{mod["version"]} · {human_size(zip_size)}</span></a>
 {steam}
       </div>
-      <p class="meta">Version {mod["version"]}{released}</p>
-    </div>
-  </div>
-  <section class="gallery">
-{gallery}
-  </section>
-  <div class="columns">
-    <div class="text">
-{chr(10).join(sections)}
-    </div>
-    <aside class="install">
+      <p class="meta">Version {mod["version"]}{released}</p>"""
+    install = "" if preview else f"""    <aside class="install">
       <h2>Install without Steam</h2>
       <ol>
         <li>Unzip <code>{html.escape(mod["zip_name"])}</code>: inside is <code>{html.escape(mod["package"].name)}</code>.</li>
@@ -912,7 +903,26 @@ def mod_page(site, mod, zip_size, shots):
       </ol>
       {install_steam}
     </aside>
+"""
+    body = f"""<nav class="crumbs"><a href="../../">All mods</a></nav>
+<article class="mod">
+  <div class="mod-head">
+    <img class="cover" src="cover.jpg" width="1024" height="1024" alt="{html.escape(mod["title"])} cover">
+    <div class="mod-intro">
+      <h1>{html.escape(mod["title"])}</h1>
+      <p class="period">{html.escape(mod["period"])}</p>
+      {"".join(f"<p>{p}</p>" for p in mod["lead"])}
+{actions}
+    </div>
   </div>
+  <section class="gallery">
+{gallery}
+  </section>
+  <div class="columns">
+    <div class="text">
+{chr(10).join(sections)}
+    </div>
+{install}  </div>
 </article>
 <dialog class="lightbox" aria-label="Images">
   <div class="track"></div>
@@ -923,7 +933,7 @@ def mod_page(site, mod, zip_size, shots):
 </dialog>
 """
     description = mod["teaser"]
-    return page(site, title=f'{mod["title"]}: Civilization V scenario mod', description=description, body=body,
+    return page(site, title=f'{mod["title"]}: Civilization V scenario mod' + (", coming soon" if preview else ""), description=description, body=body,
                 depth=2, canonical=f"mods/{slug}/", image=f"mods/{slug}/cover.jpg")
 
 
@@ -1012,6 +1022,19 @@ def build(config):
         if mod.get("preview") and mod not in previews: mod.pop("preview"); print(f'{mod["title"]}: no map preview yet, no page')
     for mod in previews:
         dest = PUBLIC / "mods" / mod["slug"]; dest.mkdir(parents=True)
+        if mod.get("full"):     # the finished scenario before its release: cover, page images and description, no download
+            pub = ROOT / "src" / mod["slug"] / "publish"
+            title, mod["lead"], mod["sections"] = parse_description(read_description(mod["slug"]))
+            for name, width, q in (("cover.jpg", 1024, 88), ("cover-640.jpg", 640, 84), ("cover-192.jpg", 192, 80)):
+                resized(pub / "cover.jpg", dest / name, width, quality=q)
+            (dest / "screens").mkdir()
+            shots = []
+            for shot in sorted((pub / "screens").glob("*.jpg")):
+                resized(shot, dest / "screens" / shot.name, 1920, quality=86)
+                shots.append((shot.name, resized(shot, dest / "screens" / f"thumb-{shot.name}", 640, quality=80)))
+            (dest / "index.html").write_text(mod_page(site, mod, 0, shots, preview=True), encoding="utf-8")
+            print(f'{mod["title"]}: coming soon, {len(shots)} images, no download')
+            continue
         src = ROOT / "src" / mod["slug"] / mod["preview"]
         for name, width in (("cover.jpg", 1024), ("cover-640.jpg", 640), ("cover-192.jpg", 192)):
             square_cover(src, dest / name, width)
