@@ -79,7 +79,7 @@ The second entry plays the same map, kingdoms, city-states, uniques and art with
   (the game repeats the last step).
 
 Malacca (Venice) still gets its Shahbandar with Guilds, as in the historical scenario: Optics is known at the start. Brunei (Denmark)
-keeps the Danish Ski Infantry, which the historical cap never reaches. Ternate has no unique improvement: Polynesia's Moai stays
+does not get the Danish Ski Infantry, in either scenario. Ternate has no unique improvement: Polynesia's Moai stays
 with the barbarians in both scenarios.
 
 How the two scenarios share one database: each load screen (`ui/Indonesia1500LoadScreen.lua`, `ui/Indonesia1500UnboundLoadScreen.lua`,

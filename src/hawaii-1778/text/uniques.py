@@ -53,7 +53,7 @@ BUILDINGS = [
 ]
 DONOR_CIVS = {'KONA': 'CIVILIZATION_POLYNESIA', 'HILO': 'CIVILIZATION_JAPAN', 'MAUI': 'CIVILIZATION_ZULU', 'OAHU': 'CIVILIZATION_CARTHAGE', 'KAUAI': 'CIVILIZATION_ETHIOPIA'}
 # donors whose own uniques are unhooked entirely (the others keep theirs under new names)
-DROP_UNIT_OVERRIDES = ['CIVILIZATION_JAPAN', 'CIVILIZATION_ETHIOPIA']   # the Zulu Impi stays with Maui: it needs Civil Service, beyond the historical cap, and comes in Unbound
+DROP_UNIT_OVERRIDES = ['CIVILIZATION_JAPAN', 'CIVILIZATION_ETHIOPIA', 'CIVILIZATION_ZULU']   # the Zulu Impi needs Civil Service, which is beyond the cap
 DROP_BUILDING_OVERRIDES = ['CIVILIZATION_ETHIOPIA']
 UNIT_CHILD_TABLES = [('Unit_AITypes', 'UnitAIType'), ('Unit_Flavors', 'FlavorType, Flavor'), ('Unit_ClassUpgrades', 'UnitClassType'), ('Unit_FreePromotions', 'PromotionType'),
                      ('Unit_Builds', 'BuildType'), ('Unit_ResourceQuantityRequirements', 'ResourceType, Cost'), ('UnitGameplay2DScripts', 'SelectionSound, FirstSelectionSound')]

@@ -97,9 +97,9 @@ are imagined. Unit and building art: Firaxis.
 [b]Changelog[/b]
 
 v3 (2026-11-28): a second scenario, Indonesia 1500: Unbound: no tech cap, the World Congress, coal, oil, aluminium and uranium
-on the map, every victory but time and no turn limit, its own calendar from 1500 to 2050 and on, the Danish Ski Infantry for
-Brunei. The historical scenario plays as before; its tech cap moved from the database to a script that reads the scenario's game
-speed. Polynesia's Moai goes to the barbarians instead of an unreachable tech, so Ternate never builds it.
+on the map, every victory but time and no turn limit, its own calendar from 1500 to 2050 and on. The historical scenario plays
+as before; its tech cap moved from the database to a script that reads the scenario's game speed. Polynesia's Moai goes to the
+barbarians instead of an unreachable tech, so Ternate never builds it.
 
 v2 (2026-11-28): the sides start without contact: nobody has met anybody, so the archipelago is explored as on the other island maps.
 

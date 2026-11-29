@@ -106,8 +106,8 @@ depicted. Unit and building art: Firaxis.
 
 v2 (2026-11-28): a second scenario, Hawaii 1778: Unbound: no tech cap, the stock policies and ideologies, religions, the World
 Congress, every victory but time and no turn limit, iron and horses (in the Unbound map only), coal, oil, aluminium and uranium
-on the map, the Zulu Impi for Maui, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its
-limits moved from the database to a script that reads the scenario's game speed.
+on the map, its own calendar from 1778 to 2050 and on. The historical scenario plays as before; its limits moved from the
+database to a script that reads the scenario's game speed.
 
 v1 (2026-10-18): first release. Five chiefdoms, three city-states, generated leader art, Paradise Found policies, native cults, Classical cap.
 ```

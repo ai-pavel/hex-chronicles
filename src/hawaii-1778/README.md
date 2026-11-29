@@ -44,7 +44,7 @@ of Kauai when Cook anchored at Waimea in January 1778. City lists use the ahupua
 | Kauai | **Maa Slinger** (Archer): 30 production, withdraws from melee | **Loi Kalo** (Granary): +3 food, +1 food from Sugar |
 
 The Olohe, Pololu, Maa, Puuhonua, Loko Ia and Loi Kalo are SQL clones of stock rows (`text/uniques.py`, `ui/Hawaii1778_Uniques.sql`); the
-other four are the donors' own uniques renamed. Japan's and Ethiopia's uniques are unhooked; the Zulu Impi stays, beyond the historical cap. Since there is no iron on the map,
+other four are the donors' own uniques renamed. Japan's, Zulu's and Ethiopia's uniques are unhooked. Since there is no iron on the map,
 the Olohe is the only Swordsman anyone can build.
 
 ### Religion
@@ -88,7 +88,7 @@ The second entry plays the same map, chiefdoms, uniques and art with no historic
   iron on Lanai (15 in all, placed like the late resources); the historical map has none.
 
 What stays: the mounted units of the Ancient to Medieval eras and the Stable still need Astronomy; the Lancer and the Cavalry keep
-their own techs. Maui (Zulu) keeps the Impi, which needs Civil Service, beyond the historical cap.
+their own techs. Maui (Zulu) does not get the Impi, in either scenario.
 
 How the two scenarios share one database: each load screen (`ui/Hawaii1778LoadScreen.lua`, `ui/Hawaii1778UnboundLoadScreen.lua`,
 written by `tools/unbound.py`) picks its own map file (`Hawaii1778.Civ5Map`, `Hawaii1778_Unbound.Civ5Map`: the same map, each header
