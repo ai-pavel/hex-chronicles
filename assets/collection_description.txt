@@ -3,21 +3,21 @@ HEX Chronicles
 Scenario mods for Civilization V (Gods & Kings and Brave New World), each on a map built from real geographic data: relief, rivers, climate and the towns of the period, with leaders, unique units and buildings for every side.
 
 [b]Campaigns[/b] - a historical war with dated events and a fixed goal.
-[list]
+[olist]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847345296]China 200[/url] - the Three Kingdoms on the eve of Guandu: seven warlords and the Imperial Court, eighty dated events to 280.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847293653]Paraguay 1864[/url] - the War of the Triple Alliance: Lopez's Paraguay against Brazil, Argentina and the Colorados, ironclads on the rivers.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822536953]Russia 1918[/url] - the Russian Civil War from East Prussia to Irkutsk: the Reds, three White governments and Ukraine.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3831272305]Spain 1936[/url] - the Spanish Civil War from the coup to the Casado rising: six sides, one turn a week.
-[/list]
+[/olist]
 
 [b]Sandboxes[/b] - a free game from a historical start; the four island sandboxes also carry an Unbound scenario that runs to the modern age.
-[list]
+[olist]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847601489]Greenland 1250[/url] - the Thule spread along the ice-free coast through the Little Ice Age.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822487018]Canarias 1400[/url] - seven islands and seven native peoples before the conquest.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847249086]Indonesia 1500[/url] - the archipelago a decade before the first European ships, with the spice islands.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822495124]Hawaii 1778[/url] - five chiefdoms on the eve of contact: canoes, trade winds and no iron.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822534458]Arcanum 1885[/url] - steam against magick on the continent of Arcanum, on the Empires of the Smoky Skies rules.
-[/list]
+[/olist]
 
 Every mod is a separate scenario: start it from the Mods menu with its scenario button. More are on the way.
 
