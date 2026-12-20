@@ -1,6 +1,10 @@
 # 🏛️ HEX Chronicles
 
 <p align="center">
+  <img src="assets/social_preview.png" alt="HEX Chronicles" width="800">
+</p>
+
+<p align="center">
   <a href="#mods">Mods</a> · <a href="#pipeline">Pipeline</a> · <a href="#requirements">Requirements</a> · <a href="#build">Build</a> · <a href="#install">Install</a> · <a href="#publish">Publish</a> · <a href="#debugging">Debugging</a> · <a href="#license">License</a>
 </p>
 
