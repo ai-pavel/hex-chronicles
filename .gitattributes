@@ -2,3 +2,5 @@
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.dds filter=lfs diff=lfs merge=lfs -text
 *.Civ5Map filter=lfs diff=lfs merge=lfs -text
+# Game text (translations, event and civilopedia prose) kept as Python tables: data, not code, so left out of GitHub's language bar
+src/*/text/*.py linguist-detectable=false

@@ -31,12 +31,15 @@ def hexdist(a, b):
 def cities(path):
     """[(x, y), name, owner] for every city on the map."""
     m = read_map(path); W, H = m['width'], m['height']; b = open(path, 'rb').read()
+    plots = b[-W * H * 8:]
+    if all(struct.unpack_from('<H', plots, i * 8)[0] == 0xFFFF for i in range(W * H)):
+        return m['name'], []           # no cities (a terrain-only map, written without the scenario's city records)
     o = b.index(m['plots']) + W * H * 8
     li, lu, ltc, lp, lb, lpr, lud, _, lcd = struct.unpack_from('<64sIIIiBBBB9I', b, o)[9:]
     o += 120 + 8 + li + lu + ltc + lp + lb + lpr + lud
     count = struct.unpack_from('<I', b, o)[0]
     names = [b[o + 4 + i * CITY_REC:o + 4 + i * CITY_REC + 64].split(b'\0')[0].decode('utf-8', 'replace') for i in range(count)]
-    plots = b[-W * H * 8:]; out = []
+    out = []
     for y in range(H):
         for x in range(W):
             cid, _, owner = struct.unpack_from('<HHB', plots, (y * W + x) * 8)

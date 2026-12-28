@@ -79,5 +79,78 @@
       "inset": {"columns": 24}
     }
   ],
-  "soon": []
+  "soon": [
+    {
+      "slug": "siberia-1582",
+      "title": "Siberia 1582",
+      "period": "1582 · Yermak's Cossacks cross the Urals",
+      "teaser": "Yermak's few hundred Cossacks against the Khanate of Sibir: Kuchum's horsemen on the Irtysh, the fur tribute of the Khanty, Mansi and Evenks, and a continent of taiga, rivers and frost all the way to the Pacific and Cape Dezhnev.",
+      "preview": "Siberia1582_preview.png",
+      "map": {"countries": ["RUS"], "box": [58, 56.5, 190.5, 78]}
+    },
+    {
+      "slug": "sahara-1324",
+      "title": "Sahara 1324",
+      "period": "1324 · Mansa Musa's hajj, gold and salt across the desert",
+      "teaser": "Mansa Musa sets out for Mecca with camels laden with gold: Mali on the Niger bend, the Marinids of Fez, the Hafsids of Tunis, Mamluk Egypt and Kanem by Lake Chad, and the caravans of gold and salt across the desert.",
+      "preview": "Sahara1324_preview.png",
+      "map": {"countries": ["MAR", "SAH", "DZA", "TUN", "LBY", "EGY", "MRT", "SEN", "GMB", "MLI", "BFA", "NER", "TCD", "GIN"], "box": [-18, 10, 36, 38]}
+    },
+    {
+      "slug": "mesoamerica-1502",
+      "title": "Mesoamerica 1502",
+      "period": "1502 · Moctezuma II takes the throne, the Triple Alliance at its height",
+      "teaser": "Moctezuma II takes the throne of Tenochtitlan: the Triple Alliance at its height, tribute and flower wars against Tlaxcala, the never-conquered Purepecha, the Mixtec and Zapotec kingdoms and the Maya cities of Yucatan.",
+      "preview": "Mesoamerica1502_preview.png",
+      "map": {"countries": ["MEX", "GTM", "BLZ", "SLV", "HND"], "box": [-110, 13, -86, 26]}
+    },
+    {
+      "slug": "india-1739",
+      "title": "India 1739",
+      "period": "1739 · Nader Shah sacks Delhi, the Marathas rise",
+      "teaser": "Nader Shah crosses the Khyber and sacks Delhi: Afsharid Persia, the fading Mughal empire, the rising Maratha confederacy, the Nizam of Hyderabad, Awadh and Bengal, and the Peacock Throne carried off to Iran.",
+      "preview": "India1739_preview.png",
+      "map": {"countries": ["AFG", "PAK", "IND", "NPL", "BTN", "BGD", "LKA", "MDV"], "box": [63, -1, 97, 37], "islands": true, "apart": true, "points": [[92.84, 13.32]]}
+    },
+    {
+      "slug": "inca-1438",
+      "title": "Inca 1438",
+      "period": "1438 · Pachacuti against the Chanka, the birth of Tawantinsuyu",
+      "teaser": "Pachacuti turns back the Chanka at Cuzco and founds Tawantinsuyu: the Chimu on the desert coast, the Colla and Lupaca by Lake Titicaca, Quito in the north, and roads and terraces across the Andes.",
+      "preview": "Inca1438_preview.png",
+      "map": {"countries": ["PER", "BOL", "ECU", "CHL", "ARG"], "box": [-82, -36, -63, 2]}
+    },
+    {
+      "slug": "oman-1698",
+      "title": "Oman 1698",
+      "period": "1698 · Fort Jesus falls, Oman rules the Swahili coast",
+      "teaser": "The imams of Oman take Fort Jesus at Mombasa: Omani fleets against the Portuguese, the Swahili cities from Mogadishu to Kilwa, Safavid Persia, the Ottomans in Yemen and the ports of the Horn of Africa.",
+      "preview": "Oman1698_preview.png",
+      "map": {"countries": ["OMN", "ARE", "YEM"], "regions": [["SOL", "Somaliland"], ["SOM", "Bari"], ["SOM", "Nugaal"], ["SOM", "Mudug"], ["SOM", "Galguduud"], ["SOM", "Shabeellaha Dhexe"], ["SOM", "Banaadir"], ["SOM", "Shabeellaha Hoose"], ["SOM", "Jubbada Hoose"], ["KEN", "Coast"], ["TZA", "Tanga"], ["TZA", "Pwani"], ["TZA", "Dar-Es-Salaam"], ["TZA", "Lindi"], ["TZA", "Kaskazini-Pemba"], ["TZA", "Kusini-Pemba"], ["TZA", "Kaskazini-Unguja"], ["TZA", "Zanzibar South and Central"], ["TZA", "Zanzibar West"]], "points": [[45.47, 3.65], [42.63, 2.02]]}
+    },
+    {
+      "slug": "caribbean-1716",
+      "title": "Caribbean 1716",
+      "period": "1716 · the Republic of Pirates at Nassau against the empires",
+      "teaser": "Nassau as a republic of pirates: Hornigold, Blackbeard and Vane against the Spanish treasure fleets, the British, French and Dutch islands, maroons in the hills, privateers, prizes and hurricanes.",
+      "preview": "Caribbean1716_preview.png",
+      "map": {"countries": ["CUB", "HTI", "DOM", "JAM", "PRI", "BHS", "TCA", "CYM", "VIR", "VGB", "AIA", "KNA", "ATG", "MSR", "GLP", "DMA", "MTQ", "LCA", "VCT", "BRB", "GRD", "TTO"], "box": [-86, 9.5, -59, 27.5], "islands": true, "apart": true}
+    },
+    {
+      "slug": "rhodesia-1972",
+      "title": "Rhodesia 1972",
+      "period": "1972 · the Bush War: Smith's government against ZANU and ZAPU",
+      "teaser": "The Bush War opens in earnest: the government of Rhodesia against the ZANLA and ZIPRA guerrillas from Mozambique and Zambia, under sanctions, along the Zambezi and on the road that ends in Zimbabwe.",
+      "preview": "Rhodesia1972_preview.png",
+      "map": {"countries": ["ZWE", "ZMB"]}
+    },
+    {
+      "slug": "venice-1378",
+      "title": "Venice 1378",
+      "period": "1378 · the War of Chioggia: Genoa's fleet in the lagoon of Venice",
+      "teaser": "The War of Chioggia: Genoa and its Hungarian and Paduan allies besiege Venice in its own lagoon, until Pisani and Zeno turn the siege around. Maritime republics, galleys and colonies from Corsica to Crete, Chios and Tenedos.",
+      "preview": "Venice1378_preview.png",
+      "map": {"countries": ["ITA", "SMR", "VAT", "SVN", "HRV", "MNE", "ALB", "GRC"], "regions": [["FRA", "Haute-Corse"], ["FRA", "Corse-du-Sud"]], "box": [6, 34.8, 27, 47.2]}
+    }
+  ]
 }

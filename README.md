@@ -15,7 +15,8 @@ Scenario mods for Civilization V (Brave New World), built by one shared Python p
 
 ## Mods
 
-Each mod's README covers its sides, map, events and build details.
+Each mod's README covers its sides, map, events and build details. The coming-soon scenarios have their terrain map so far, made by
+`tools/terrain_map.py`; their sides, events and text are still to come.
 
 | # | Mod | Type | Sides | Start Date | One turn | Status |
 |---|---|---|---|---|---|---|
@@ -28,6 +29,15 @@ Each mod's README covers its sides, map, events and build details.
 | 7 | [Arcanum 1885](src/arcanum-1885/) | Sandbox | 5 | 1 Jan 1885 | 1 year | ✅ Released |
 | 8 | [Russia 1918](src/russia-1918/) | Campaign | 5 | 1 Jun 1918 | 1 week | ✅ Released |
 | 9 | [Spain 1936](src/spain-1936/) | Campaign | 6 | 25 Jul 1936 | 1 week | ✅ Released |
+| 10 | [Sahara 1324](src/sahara-1324/) | Terrain map | – | 1324 AD | – | 🔜 Coming soon |
+| 11 | [Venice 1378](src/venice-1378/) | Terrain map | – | 1378 AD | – | 🔜 Coming soon |
+| 12 | [Inca 1438](src/inca-1438/) | Terrain map | – | 1438 AD | – | 🔜 Coming soon |
+| 13 | [Mesoamerica 1502](src/mesoamerica-1502/) | Terrain map | – | 1502 AD | – | 🔜 Coming soon |
+| 14 | [Siberia 1582](src/siberia-1582/) | Terrain map | – | 1582 AD | – | 🔜 Coming soon |
+| 15 | [Oman 1698](src/oman-1698/) | Terrain map | – | 1698 AD | – | 🔜 Coming soon |
+| 16 | [Caribbean 1716](src/caribbean-1716/) | Terrain map | – | 1716 AD | – | 🔜 Coming soon |
+| 17 | [India 1739](src/india-1739/) | Terrain map | – | 1739 AD | – | 🔜 Coming soon |
+| 18 | [Rhodesia 1972](src/rhodesia-1972/) | Terrain map | – | 1972 AD | – | 🔜 Coming soon |
 
 ## Pipeline
 
@@ -38,7 +48,7 @@ flowchart TD
         GAME[Installed Civ V] -->|tools/extract_game_xml.py| XML[(data/xml/)]
     end
 
-    LIB[tools/hexgrid.py, civ5map.py,<br/>scenario_map.py: historical maps,<br/>island_map.py: island maps]
+    LIB[tools/hexgrid.py, civ5map.py,<br/>scenario_map.py: historical maps,<br/>island_map.py: island maps,<br/>terrain_map.py: terrain-only maps]
 
     subgraph permod["Per mod: src/MOD/"]
         ART[art/src/<br/>Wikimedia or AI-generated] -->|art/build_art.py<br/>tools/leader_portraits.py| ARTOUT[art/out/ DDS atlases]
@@ -72,7 +82,7 @@ rebuild reproduces it byte for byte, as long as NOAA serves the same ETOPO expor
 
 The scripts look for the game in the default macOS Steam location. Otherwise set `CIV5_ASSETS` to the game's `Assets` folder and
 `CIV5_MODS` to its `MODS` folder. `HEX_DATA` and `HEX_XML` move `data/` and `data/xml/`. The hex-sampling caches in `data/cache/` are
-reset with `RU_NOCACHE` or `ES_NOCACHE`.
+reset with `RU_NOCACHE`, `ES_NOCACHE` or, for the terrain-only maps, `TERRAIN_NOCACHE`.
 
 ### Build
 

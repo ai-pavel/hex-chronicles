@@ -215,6 +215,8 @@ MAP_SEA = {
     "the Gulf of California": [(-114.6, 31.2), (-112.5, 28.5), (-110.0, 25.0), (-108.5, 23.0)],
     "the Aegean": [(25.6, 39.6), (25.8, 38.9), (26.4, 37.5)],     # the islets off Asia Minor would join Greece to Turkey
     "Korea Strait": [(126.55, 33.4), (126.4, 34.8)],    # Jeju and the south-west corner bent Korea into the Yellow Sea
+    "the Old Bahama Channel": [(-78.8, 24.4), (-78.4, 24.2)],    # Andros touched the north coast of Cuba
+    "the Palk Strait": [(79.4, 10.2), (79.8, 10.0)],     # the tip of Ramnad (Adam's Bridge) joined Ceylon to India
     # the strip of Greenland's north-west coast along the map's top edge: the projection stretches it into a long tail
     "Greenland's north-west": [(-71.5, 77.95), (-61.7, 77.95)],
     "Greenland's north-west, second row": [(-71.0, 76.72), (-62.6, 76.72)],
@@ -235,6 +237,8 @@ MAP_MOVE = {
 MAP_ADD = {
     # Northland and Auckland: the North Island of New Zealand gets its long tail to the north-west
     "North Island": [(85, 180), (84, 180)],
+    # the west coast of southern Jutland: the strait opened between Zealand and the mainland cut Jutland off from Germany
+    "Jutland": [(23, 92)],
 }
 
 
@@ -391,11 +395,13 @@ def world_map(entries):
         for (lon0, lat0), (lon1, lat1) in zip(points, points[1:] or points):
             for t in np.linspace(0, 1, 40):
                 mass[nearest(lon0 + (lon1 - lon0) * t, lat0 + (lat1 - lat0) * t)] = 0
+    by_hand = []                                         # (from, to) hex pairs of MAP_MOVE, for the regions below
     for name, moves in MAP_MOVE.items():
         for (r0, c0), (r1, c1) in moves:
             a, b = r0 * MAP_W + c0, r1 * MAP_W + c1
             assert mass[a] and not mass[b], f"MAP_MOVE {name}: {(r0, c0)} must be land and {(r1, c1)} sea"
             mass[b], mass[a] = mass[a], 0
+            by_hand.append((a, b))
     for name, cells in MAP_ADD.items():
         for r0, c0 in cells:
             i = r0 * MAP_W + c0
@@ -424,6 +430,8 @@ def world_map(entries):
                [(lon1 - (lon1 - lon0) * i / 100, lat1) for i in range(101)]]
         part = cover(raster(polys) & raster([box]))
         hexes = set(np.flatnonzero(shown & (part >= 0.25) & (part >= 0.5 * land)).tolist())
+        # a hex moved by hand belongs to the regions its land came from (the toe of Italy, Sicily)
+        hexes |= {b for a, b in by_hand if shown[b] and part[a] >= 0.25 and part[a] >= 0.5 * land[a]}
         # islands (or a region too small for any hex) light the hex nearest to their middle
         inside = []
         for poly in polys:
@@ -469,12 +477,23 @@ def world_map(entries):
     order = sorted(zones, key=lambda s: (len(zones[s]), s))
     lit = sorted(set().union(*zones.values()))
     # a hex names only the scenarios of the colour it is drawn in: a coming-soon region inside a released mod's map
-    # shows only the coming-soon scenarios
+    # shows only the coming-soon scenarios; where the two only meet at a border, the released mod keeps the hex. A hex that
+    # two or more coming-soon scenarios share is not lit at all: it stays neutral land, so that their regions never overlap
     groups = {}
+    shared = set()
     for i in lit:
         covering = [s for s in order if i in zones[s]]
         soon = bool(by_slug[covering[0]].get("soon"))
-        groups.setdefault(tuple(s for s in covering if bool(by_slug[s].get("soon")) == soon), []).append(i)
+        if soon and any(not by_slug[s].get("soon") and not zones[covering[0]] <= zones[s] for s in covering):
+            soon = False
+        key = tuple(s for s in covering if bool(by_slug[s].get("soon")) == soon)
+        if soon and len(key) > 1:
+            shared.add(i)
+            continue
+        groups.setdefault(key, []).append(i)
+    if shared:
+        print(f"map: {len(shared)} hexes shared by coming-soon scenarios left unlit")
+    lit = [i for i in lit if i not in shared]
     shown[lit] = False
     # the picture is cut to the hexes drawn, so that the empty ocean at the sides does not shrink the land
     used = np.flatnonzero(shown).tolist() + lit
