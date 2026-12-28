@@ -65,6 +65,8 @@ rebuild reproduces it byte for byte, as long as NOAA serves the same ETOPO expor
 ### Requirements
 
 - Civilization V with Gods & Kings and Brave New World
+- [Git LFS](https://git-lfs.com/) before cloning (`git lfs install`): the PNG, JPEG, DDS and `.Civ5Map` files are stored in LFS, and
+  without it a clone holds small text pointers in their place
 - Python 3.14 with the pinned numpy, Pillow and SciPy of `requirements.txt` (`pip install -r requirements.txt`)
 - ImageMagick 7.1.2 and `sqlite3`
 
