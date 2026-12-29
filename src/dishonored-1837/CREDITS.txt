@@ -1,0 +1,5 @@
+Dishonored 1837 | HEX Chronicles. Unofficial, non-commercial fan scenario.
+World chart supplied as Dishonored_world_map.webp. Dishonored belongs to its respective rights holders.
+Steampunk rules, leader scenes and game interface from Firaxis Games, Empires of the Smoky Skies, adapted for BNW in Arcanum 1885.
+Expedition rules inspired by Conquest of the New World Deluxe. The treasure cart uses the installed DLC.
+Firaxis content and third-party assets are excluded from the project's MIT license.

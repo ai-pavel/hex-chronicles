@@ -1,0 +1,507 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <Defines>
+    <Update>
+      <Where Name="START_YEAR" />
+      <Set Value="1837" />
+    </Update>
+  </Defines>
+  <Colors>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_GRISTOL_ICON</Type>
+      <Red>0.976</Red>
+      <Green>0.863</Green>
+      <Blue>0.616</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_GRISTOL_BG</Type>
+      <Red>0.510</Red>
+      <Green>0.137</Green>
+      <Blue>0.227</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_SERKONOS_ICON</Type>
+      <Red>0.188</Red>
+      <Green>0.133</Green>
+      <Blue>0.078</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_SERKONOS_BG</Type>
+      <Red>0.957</Red>
+      <Green>0.749</Green>
+      <Blue>0.278</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_TYVIA_ICON</Type>
+      <Red>0.882</Red>
+      <Green>0.949</Green>
+      <Blue>0.984</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_TYVIA_BG</Type>
+      <Red>0.188</Red>
+      <Green>0.329</Green>
+      <Blue>0.576</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_MORLEY_ICON</Type>
+      <Red>0.933</Red>
+      <Green>0.898</Green>
+      <Blue>0.671</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+    <Row>
+      <Type>COLOR_PLAYER_DIS_MORLEY_BG</Type>
+      <Red>0.086</Red>
+      <Green>0.400</Green>
+      <Blue>0.290</Blue>
+      <Alpha>1</Alpha>
+    </Row>
+  </Colors>
+  <PlayerColors>
+    <Row>
+      <Type>PLAYERCOLOR_DIS_GRISTOL</Type>
+      <PrimaryColor>COLOR_PLAYER_DIS_GRISTOL_ICON</PrimaryColor>
+      <SecondaryColor>COLOR_PLAYER_DIS_GRISTOL_BG</SecondaryColor>
+      <TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+    </Row>
+    <Row>
+      <Type>PLAYERCOLOR_DIS_SERKONOS</Type>
+      <PrimaryColor>COLOR_PLAYER_DIS_SERKONOS_ICON</PrimaryColor>
+      <SecondaryColor>COLOR_PLAYER_DIS_SERKONOS_BG</SecondaryColor>
+      <TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+    </Row>
+    <Row>
+      <Type>PLAYERCOLOR_DIS_TYVIA</Type>
+      <PrimaryColor>COLOR_PLAYER_DIS_TYVIA_ICON</PrimaryColor>
+      <SecondaryColor>COLOR_PLAYER_DIS_TYVIA_BG</SecondaryColor>
+      <TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+    </Row>
+    <Row>
+      <Type>PLAYERCOLOR_DIS_MORLEY</Type>
+      <PrimaryColor>COLOR_PLAYER_DIS_MORLEY_ICON</PrimaryColor>
+      <SecondaryColor>COLOR_PLAYER_DIS_MORLEY_BG</SecondaryColor>
+      <TextColor>COLOR_PLAYER_WHITE_TEXT</TextColor>
+    </Row>
+  </PlayerColors>
+  <Civilizations>
+    <Update>
+      <Where Type="CIVILIZATION_ENGLAND" />
+      <Set DefaultPlayerColor="PLAYERCOLOR_DIS_GRISTOL" DawnOfManQuote="TXT_KEY_DIS_ENGLAND_DAWN" />
+    </Update>
+    <Update>
+      <Where Type="CIVILIZATION_FRANCE" />
+      <Set DefaultPlayerColor="PLAYERCOLOR_DIS_SERKONOS" DawnOfManQuote="TXT_KEY_DIS_FRANCE_DAWN" />
+    </Update>
+    <Update>
+      <Where Type="CIVILIZATION_RUSSIA" />
+      <Set DefaultPlayerColor="PLAYERCOLOR_DIS_TYVIA" DawnOfManQuote="TXT_KEY_DIS_RUSSIA_DAWN" />
+    </Update>
+    <Update>
+      <Where Type="CIVILIZATION_GERMANY" />
+      <Set DefaultPlayerColor="PLAYERCOLOR_DIS_MORLEY" DawnOfManQuote="TXT_KEY_DIS_GERMANY_DAWN" />
+    </Update>
+  </Civilizations>
+  <MinorCivilizations>
+    <Row>
+      <Type>MINOR_CIV_DIS_TIDE</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_TIDE</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_TIDE</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_TIDE</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_TIDE</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_BLUE</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MARITIME</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_IVORY</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_IVORY</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_IVORY</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_IVORY</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_IVORY</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_GOLDENROD</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MERCANTILE</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_MESA</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_MESA</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_MESA</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_MESA</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_MESA</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_GREEN</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_REED</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_REED</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_REED</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_REED</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_REED</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_WHITE</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MARITIME</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_BASALT</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_BASALT</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_BASALT</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_BASALT</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_BASALT</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_GRAY</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MILITARISTIC</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_AMBER</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_AMBER</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_AMBER</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_AMBER</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_AMBER</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_PEACH</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MERCANTILE</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_EAST</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_EAST</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_EAST</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_EAST</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_EAST</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_MIDDLE_CYAN</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_MARITIME</MinorCivTrait>
+    </Row>
+    <Row>
+      <Type>MINOR_CIV_DIS_GROVE</Type>
+      <Description>TXT_KEY_CITYSTATE_DIS_GROVE</Description>
+      <Civilopedia>TXT_KEY_CITYSTATE_DIS_GROVE</Civilopedia>
+      <ShortDescription>TXT_KEY_CITYSTATE_DIS_GROVE</ShortDescription>
+      <Adjective>TXT_KEY_CITYSTATE_DIS_GROVE</Adjective>
+      <ArtDefineTag>ART_DEF_CIVILIZATION_MINOR</ArtDefineTag>
+      <DefaultPlayerColor>PLAYERCOLOR_MINOR_LIGHT_PURPLE</DefaultPlayerColor>
+      <ArtStyleType>ARTSTYLE_EUROPEAN</ArtStyleType>
+      <ArtStyleSuffix>_EURO</ArtStyleSuffix>
+      <ArtStylePrefix>EUROPEAN </ArtStylePrefix>
+      <MinorCivTrait>MINOR_TRAIT_CULTURED</MinorCivTrait>
+    </Row>
+  </MinorCivilizations>
+  <MinorCivilization_CityNames>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_TIDE</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_IVORY</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_MESA</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_REED</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_BASALT</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_AMBER</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_EAST</CityName>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <CityName>TXT_KEY_CITY_DIS_GROVE</CityName>
+    </Row>
+  </MinorCivilization_CityNames>
+  <MinorCivilization_Flavors>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_TIDE</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_IVORY</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_MESA</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_REED</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_BASALT</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_AMBER</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_EAST</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <FlavorType>FLAVOR_DEFENSE</FlavorType>
+      <Flavor>9</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <FlavorType>FLAVOR_GROWTH</FlavorType>
+      <Flavor>4</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <FlavorType>FLAVOR_GOLD</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+    <Row>
+      <MinorCivType>MINOR_CIV_DIS_GROVE</MinorCivType>
+      <FlavorType>FLAVOR_PRODUCTION</FlavorType>
+      <Flavor>5</Flavor>
+    </Row>
+  </MinorCivilization_Flavors>
+  <GameSpeed_Turns>
+    <Delete GameSpeedType="GAMESPEED_STANDARD" />
+    <Row>
+      <GameSpeedType>GAMESPEED_STANDARD</GameSpeedType>
+      <MonthIncrement>3</MonthIncrement>
+      <TurnsPerIncrement>200</TurnsPerIncrement>
+    </Row>
+  </GameSpeed_Turns>
+  <Civilization_CityNames>
+    <Delete CivilizationType="CIVILIZATION_ENGLAND" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_0" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_1" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_2" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_3" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_4" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_5" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_6" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_7" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_8" />
+    <Row CivilizationType="CIVILIZATION_ENGLAND" CityName="TXT_KEY_DIS_ENGLAND_CITY_9" />
+    <Delete CivilizationType="CIVILIZATION_FRANCE" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_0" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_1" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_2" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_3" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_4" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_5" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_6" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_7" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_8" />
+    <Row CivilizationType="CIVILIZATION_FRANCE" CityName="TXT_KEY_DIS_FRANCE_CITY_9" />
+    <Delete CivilizationType="CIVILIZATION_RUSSIA" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_0" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_1" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_2" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_3" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_4" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_5" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_6" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_7" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_8" />
+    <Row CivilizationType="CIVILIZATION_RUSSIA" CityName="TXT_KEY_DIS_RUSSIA_CITY_9" />
+    <Delete CivilizationType="CIVILIZATION_GERMANY" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_0" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_1" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_2" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_3" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_4" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_5" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_6" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_7" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_8" />
+    <Row CivilizationType="CIVILIZATION_GERMANY" CityName="TXT_KEY_DIS_GERMANY_CITY_9" />
+  </Civilization_CityNames>
+</GameData>

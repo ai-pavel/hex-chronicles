@@ -517,21 +517,6 @@ def world_map(entries):
         else:
             parts.append(f'<g tabindex="0" role="img" {attrs}>{shape}</g>')
         print(f'map: {" + ".join(key)}: {len(groups[key])} hexes')
-    # insets: a mod of a fictional world ("inset" in mods.json) gets its own small hex map, drawn from the land of its .Civ5Map,
-    # in a frame in the empty ocean of the lower left corner (the south Pacific), clickable like a lit region
-    for entry in [e for e in entries if e.get("inset")]:
-        frame, g, box = inset(entry, left + 1, bottom - 1)
-        # land hexes of the world map under the inset are left out (a few islets of the south Pacific)
-        bx0, by0, bx1, by1 = box
-        under = [i for i in np.flatnonzero(shown) if bx0 - 8 <= cx[i] <= bx1 + 8 and by0 - 9 <= cy[i] <= by1 + 9]
-        if under:
-            shown[under] = False
-            parts[0] = f'<path class="land" d="{path(np.flatnonzero(shown))}"/>'
-            print(f'map: {len(under)} land hexes under the {entry["slug"]} inset left out')
-        parts.append(frame)
-        status = "soon" if entry.get("soon") else "released"
-        attrs = f'class="zone inset {status}" data-mods="{entry["slug"]}" aria-label="{html.escape(entry["title"])}"'
-        parts.append(f'<a href="mods/{entry["slug"]}/" {attrs}>{g}</a>' if status == "released" else f'<g tabindex="0" role="img" {attrs}>{g}</g>')
     info = {e["slug"]: {"title": e["title"], "period": e["period"], "soon": bool(e.get("soon"))} for e in entries}
     print(f"map: {MAP_W} x {rows} hexes, {int(shown.sum())} neutral land, {len(lit)} lit")
     return (f'<svg class="hexmap" viewBox="{left} {top} {right - left} {bottom - top}" tabindex="-1" role="group" aria-label="World map of the scenarios">\n'
@@ -539,10 +524,8 @@ def world_map(entries):
             + f'<script type="application/json" id="map-mods">{json.dumps(info, ensure_ascii=False)}</script>')
 
 
-def inset(entry, x, y):
-    """The frame and the land of an inset map: the mod's own .Civ5Map (src/<slug>/mod/*/*.Civ5Map, plot byte 5 is 4 on land)
-    reduced to entry["inset"]["columns"] hexes across, a hex land where most of the tiles under it are, drawn in hexes of the
-    world map's own size inside a frame whose lower left corner is (x, y). Returns (frame markup, land markup, frame box)."""
+def inset(entry):
+    """Reduce a fictional world's .Civ5Map to a clickable hex preview."""
     spec = entry["inset"]
     path = sorted((ROOT / "src" / entry["slug"] / "mod").glob("*/*.Civ5Map"))[-1]
     sys.path.insert(0, str(ROOT / "tools"))
@@ -551,23 +534,42 @@ def inset(entry, x, y):
     w, h = m["width"], m["height"]
     land = np.frombuffer(m["plots"], np.uint8).reshape(h, w, 8)[:, :, 5] == 4          # row 0 is the south
     cols = spec.get("columns", 24); step = w / cols; rows = max(1, round(h / step))
+    # Small archipelagos can disappear at the usual majority threshold.
+    threshold = spec.get("minLand", 0.5)
     hexes = []
     for r in range(rows):                                  # r = 0 at the top (the north)
         for c in range(cols):
             x0 = int((c + 0.5 * (r & 1)) * step); y0 = int(h - (r + 1) * step)
             block = land[max(0, y0):max(0, y0) + int(step) + 1, x0:x0 + int(step) + 1]
-            if block.size and block.mean() >= 0.5:
+            if block.size and block.mean() >= threshold:
                 hexes.append((14 * c + 7 * (r & 1) + 7, 12 * r + 8))
     inner_w, inner_h = 14 * cols + 7, 12 * (rows - 1) + 16
-    scale = 1.0                                            # the same hexes as the world map
     pad = 14
     fw, fh = inner_w + 2 * pad, inner_h + 2 * pad
-    fx, fy = x, y - fh
     d = "".join(f"M{cx} {cy - 8}l7 4v8l-7 4-7-4v-8z" for cx, cy in hexes)
-    frame = f'<rect class="inset-frame" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="8"/>'
-    g = f'<g transform="translate({fx + pad * scale:.1f} {fy + pad * scale:.1f}) scale({scale:.4f})"><path d="{d}"/></g>'
     print(f'map: {entry["slug"]}: inset {cols} x {rows} hexes, {len(hexes)} land')
-    return frame, g, (fx, fy, fx + fw, fy + fh)
+    return (f'<svg class="hexmap" viewBox="0 0 {fw} {fh}" aria-hidden="true">'
+            f'<path transform="translate({pad} {pad})" d="{d}"/></svg>')
+
+
+def map_bookmarks(entries):
+    """One disclosure button per world. Its preview links to the scenario page."""
+    buttons, panels = [], []
+    for entry in entries:
+        if not entry.get("inset"):
+            continue
+        slug = entry["slug"]
+        title = html.escape(entry["title"])
+        status = "soon" if entry.get("soon") else "released"
+        name = title.rsplit(" ", 1)[0]
+        buttons.append(f'<button type="button" class="bookmark {status}" aria-controls="preview-{slug}" '
+                       f'aria-expanded="false">{name}</button>')
+        panels.append(f'<a id="preview-{slug}" class="world-preview {status}" aria-label="{title}" href="mods/{slug}/" hidden>'
+                      f'{inset(entry)}</a>')
+    if not buttons:
+        return ""
+    return ('<div class="map-bookmarks" hidden><div class="bookmark-buttons" role="group" aria-label="Fictional worlds">'
+            + "".join(buttons) + '</div><div class="preview-window">' + "".join(panels) + '</div></div>')
 
 
 # ---------------------------------------------------------------------------------------------------------- the pages
@@ -666,7 +668,10 @@ def map_section(mods, soon, svg):
 <button type="button" class="map-toggle" aria-controls="map-frame" aria-expanded="true" hidden><svg class="map-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5 8 3.5l5 5M3 13 8 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Hide map</button>
 </div>
 <div class="map-frame" id="map-frame">
+<div class="map-stage">
 {svg}
+{map_bookmarks(mods + soon)}
+</div>
 <div class="map-tip" role="tooltip" hidden></div>
 <ul class="map-legend">
   <li><span class="swatch released"></span><b>Released</b> {released}</li>
@@ -942,7 +947,7 @@ def mod_page(site, mod, zip_size, shots, preview=False):
         <li>Put the <code>.civ5mod</code> file into the game's <code>MODS</code> folder:
           <dl>
             <dt>Windows</dt><dd><code>Documents\\My Games\\Sid Meier's Civilization 5\\MODS</code></dd>
-            <dt>macOS</dt><dd><code>~/Documents/Aspyr/Sid Meier's Civilization 5/MODS</code></dd>
+            <dt>macOS</dt><dd><code>~/Library/Application Support/Sid Meier's Civilization 5/MODS</code><br>or <code>~/Documents/Aspyr/Sid Meier's Civilization 5/MODS</code></dd>
           </dl></li>
         <li>Start the game and open <b>Mods</b>: the game unpacks the file itself.</li>
         <li>Enable this mod alone, then <b>Single Player → Scenarios</b>.</li>

@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="b70a920d-92d2-4b28-b087-312d3981c2d0" version="1">
+  <Properties>
+    <Name>Dishonored 1837</Name>
+    <Teaser>Lead one of four island powers across the ocean. Settle Pandyssia and ship treasure home. Highest score after 200 turns wins.</Teaser>
+    <Description>Four island powers race to Pandyssia. Explore, settle and bring treasure home. 200 turns, 1837-1887. Requires Gods and Kings, Brave New World and Conquest of the New World Deluxe.</Description>
+    <Authors>cryptoboy2283</Authors>
+    <SpecialThanks>Firaxis Games, Arkane Studios and the HEX Chronicles contributors</SpecialThanks>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadLeaderSystem>1</ReloadLeaderSystem>
+    <ReloadStrategicViewSystem>1</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>1</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="0E3751A1-F840-4e1b-9706-519BF484E59D" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+    <Dlc id="EA67AED5-5859-4875-BF3A-360FE9E55D1B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="6F15F391B7D8173551AF52EB1BC1F5AE" import="0">ScenarioText.sql</File>
+    <File md5="FEC0A4A4DC2E1F5CEF8C95CE9D6A1509" import="0">NewCivilizations.xml</File>
+    <File md5="A82C0479F96E08957FE09E3B6DBB59D7" import="0">NewMajorCivCities.xml</File>
+    <File md5="D4BB1ADBB447272360625480812B2215" import="0">RemoveModernEras.xml</File>
+    <File md5="76FE9EA61DC9494CF3E1F668FDD90AD4" import="0">PreTech.xml</File>
+    <File md5="E6906304D70D375C5021F5D88D668BC8" import="0">TechTreeUpdate.xml</File>
+    <File md5="6F9231A3B4ED2519BFDE0489A5303C1E" import="0">PrePolicy.xml</File>
+    <File md5="98470181169F4A5463375D78C7E344CE" import="0">PolicyUpdate.xml</File>
+    <File md5="BE4D4855265A28E7B1B3C173211F5216" import="0">PostPolicy.sql</File>
+    <File md5="AB011EE3C69275C076C85E80677D61BE" import="0">Isles.xml</File>
+    <File md5="0772E467E56D02A4B43AA53E24DEBAED" import="0">Colonies.sql</File>
+    <File md5="AAE92D46F12709096CA60019480DD821" import="0">IslesText.xml</File>
+    <File md5="928CE2112AE1324E5118F70733BF9B6F" import="1">Alderdice_Scenario_Scene.xml</File>
+    <File md5="54A193604FFEC27C2265B46D59654E3D" import="1">Curnow_Scenario_Scene.xml</File>
+    <File md5="B813A8F09E63643A456B0ECBA6AA9941" import="1">Cutler_Scenario_Scene.xml</File>
+    <File md5="20DFE684E458983BC83D1749EFB59C6F" import="1">Dishonored1837.Civ5Map</File>
+    <File md5="94690DD250CC8C0B781DAAE021CE35A2" import="1">Griggs_Scenario_Scene.xml</File>
+    <File md5="3785E1FABCFB6645AA8DBABD1A5BA3F9" import="1">Roffenburg_Scenario_Scene.xml</File>
+    <File md5="9E7FC7529488308252E729553C1CAFC6" import="1">SocialPolicyPopup.lua</File>
+    <File md5="E0237374732DEF0EA6E183491623A1A4" import="1">SocialPolicyPopup.xml</File>
+    <File md5="E0DC9591D24500DE1F9F042BEAC604E4" import="0">IslesLoadScreen.lua</File>
+    <File md5="411B88D84703C5F157D4D0333518BD37" import="0">IslesLoadScreen.xml</File>
+    <File md5="9AF254BC1A73829150B6A47DA774480C" import="0">Expeditions.lua</File>
+    <File md5="8C2939B315B502DB3860EF88805ACB74" import="0">Expeditions.xml</File>
+    <File md5="FD50B7ED60FF6716C3B5D499BE71688E" import="0">CREDITS.txt</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>ScenarioText.sql</UpdateDatabase>
+      <UpdateDatabase>NewCivilizations.xml</UpdateDatabase>
+      <UpdateDatabase>NewMajorCivCities.xml</UpdateDatabase>
+      <UpdateDatabase>RemoveModernEras.xml</UpdateDatabase>
+      <UpdateDatabase>PreTech.xml</UpdateDatabase>
+      <UpdateDatabase>TechTreeUpdate.xml</UpdateDatabase>
+      <UpdateDatabase>PrePolicy.xml</UpdateDatabase>
+      <UpdateDatabase>PolicyUpdate.xml</UpdateDatabase>
+      <UpdateDatabase>PostPolicy.sql</UpdateDatabase>
+      <UpdateDatabase>Isles.xml</UpdateDatabase>
+      <UpdateDatabase>Colonies.sql</UpdateDatabase>
+      <UpdateDatabase>IslesText.xml</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="IslesLoadScreen.xml">
+      <Name>Dishonored 1837</Name>
+      <Description>Lead one of four island powers across the ocean. Settle Pandyssia and ship treasure home. Highest score after 200 turns wins.</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="Expeditions.xml">
+      <Name>Dishonored 1837 expeditions</Name>
+      <Description>Lead one of four island powers across the ocean. Settle Pandyssia and ship treasure home. Highest score after 200 turns wins.</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

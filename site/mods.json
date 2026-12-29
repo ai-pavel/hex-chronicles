@@ -77,17 +77,15 @@
       "period": "1885 of Arcanum · one turn = one year",
       "teaser": "Steam against magick: the Empires of the Smoky Skies rules on the continent of Arcanum, five nations, ten free cities and twelve lore wonders.",
       "inset": {"columns": 24}
+    },
+    {
+      "slug": "dishonored-1837",
+      "period": "1837 · one turn = three months",
+      "teaser": "Four island powers race to East Cape. Chart the coast of Pandyssia, found colonies and bring treasure home before the last of 200 turns.",
+      "inset": {"columns": 24, "minLand": 0.18}
     }
   ],
   "soon": [
-    {
-      "slug": "siberia-1582",
-      "title": "Siberia 1582",
-      "period": "1582 · Yermak's Cossacks cross the Urals",
-      "teaser": "Yermak's few hundred Cossacks against the Khanate of Sibir: Kuchum's horsemen on the Irtysh, the fur tribute of the Khanty, Mansi and Evenks, and a continent of taiga, rivers and frost all the way to the Pacific and Cape Dezhnev.",
-      "preview": "Siberia1582_preview.png",
-      "map": {"countries": ["RUS"], "box": [58, 56.5, 190.5, 78]}
-    },
     {
       "slug": "sahara-1324",
       "title": "Sahara 1324",

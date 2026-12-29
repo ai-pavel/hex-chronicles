@@ -89,11 +89,37 @@ if (box) {
   });
 }
 
+// The two worlds share one window over the ocean. Keep closed links out of the tab order.
+const bookmarks = document.querySelector(".map-bookmarks");
+if (bookmarks) {
+  const buttons = [...bookmarks.querySelectorAll("button")];
+  const select = (selected) => {
+    for (const button of buttons) {
+      const open = button === selected;
+      button.setAttribute("aria-expanded", String(open));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !open;
+    }
+  };
+  for (const button of buttons) {
+    button.addEventListener("click", () => select(button.getAttribute("aria-expanded") === "true" ? null : button));
+  }
+  document.addEventListener("click", (e) => {
+    if (!bookmarks.contains(e.target)) select(null);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const active = bookmarks.querySelector('[aria-expanded="true"]');
+    if (active && bookmarks.contains(document.activeElement)) active.focus();
+    select(null);
+  });
+  bookmarks.hidden = false;
+}
+
 // The world map on the index page: hovering (or tapping, or focusing) a lit region shows every scenario that covers it;
 // a click opens its page (a released one, or a coming-soon one with a preview page). On touch the first tap shows the tooltip and a second tap on the same region opens it.
-const map = document.querySelector(".hexmap");
+const map = document.querySelector(".map-stage > .hexmap");
 if (map) {
-  const frame = map.parentElement;
+  const frame = map.closest(".map-frame");
   const tip = frame.querySelector(".map-tip");
   const mods = JSON.parse(document.getElementById("map-mods").textContent);
   const zones = [...map.querySelectorAll(".zone")];

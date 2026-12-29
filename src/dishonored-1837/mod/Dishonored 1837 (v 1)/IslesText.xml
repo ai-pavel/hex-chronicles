@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <Language_en_US>
+    <Replace Tag="TXT_KEY_DIS_TITLE" Text="Dishonored 1837" />
+    <Replace Tag="TXT_KEY_DIS_TREASURE" Text="Treasure" />
+    <Replace Tag="TXT_KEY_DIS_CARGO_HELP" Text="Escort this treasure to your capital for 300 gold, or 600 with Mercantilism." />
+    <Replace Tag="TXT_KEY_DIS_ARRIVAL" Text="Your admiral charted East Cape. +{1_Num} points." />
+    <Replace Tag="TXT_KEY_DIS_DELIVERED" Text="Treasure delivered. +{1_Num} gold." />
+    <Replace Tag="TXT_KEY_DIS_QUARTER" Text="Q{3_Num} {4_Num}   |   {1_Num}/200   |   Score {2_Num}" />
+    <Replace Tag="TXT_KEY_DIS_LEDGER" Text="East Cape: {1_Num} points. Gold: {2_Num} points. Both are included in your score." />
+    <Replace Tag="TXT_KEY_DIS_INTRO" Text="Lead one of four island powers across the ocean. Settle Pandyssia and ship treasure home. Highest score after 200 turns wins." />
+    <Replace Tag="TXT_KEY_DIS_BRIEF" Text="1837–1887. Each turn lasts three months. The highest total score wins. Land is worth 2 points per tile and world wonders 100 each.[NEWLINE][NEWLINE]Sail east. The first three Great Admirals within three hexes of East Cape on the southeastern coast retire for 400, 200 and 100 points.[NEWLINE][NEWLINE]Control land beside the Sunken City or Silver Peak to receive treasure. The first capture of each mainland town also yields treasure. Escort it to your capital for 300 gold, doubled by Mercantilism. Earn 1 point per 12 gross gold, including deliveries.[NEWLINE][NEWLINE]Research Expedition to declare war on another island power." />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_DESC" Text="Gristol" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Gristol" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Gristol" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Imperial Parliament" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="The tide carries empty whalers up the Wrenhaven. Reopen the yards of Dunwall and send the first expedition east." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_0" Text="Dunwall" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_1" Text="Poolwick" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_2" Text="Potterstead" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_3" Text="The Flooded District" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_4" Text="Coldbridge" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_5" Text="Kingsport" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_6" Text="New Dunwall" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_7" Text="Highwater" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_8" Text="Northgate" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_9" Text="Hound Bay" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_DESC" Text="Serkonos" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="Serkonos" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Serkonos" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Ducal Court" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="Silver pays the crews of Karnaca. Secure the southern passage before the northern fleets arrive." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_0" Text="Karnaca" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_1" Text="Cullero" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_2" Text="Bastillian" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_3" Text="Campo Seta" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_4" Text="Silver Quay" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_5" Text="Port Mirra" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_6" Text="Windward" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_7" Text="Alto" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_8" Text="Cape Verde" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_9" Text="New Karnaca" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_DESC" Text="Tyvia" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Tyvia" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Tyvia" />
+    <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Presidium" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="The ice has broken at Dabokva. Put northern timber and iron to work while the sea lanes are open." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_0" Text="Dabokva" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_1" Text="Yaro" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_2" Text="Samara" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_3" Text="Alexin" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_4" Text="Meya" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_5" Text="Tamarak" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_6" Text="Northwatch" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_7" Text="Icehaven" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_8" Text="White Shore" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_9" Text="Novy Port" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_DESC" Text="Morley" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="Morley" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="Morley" />
+    <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Council of Houses" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Every ship sailing east needs a sheltered harbour. Make Wynnedown the last port of call before Pandyssia." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_0" Text="Wynnedown" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_1" Text="Caulkenny" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_2" Text="Alba" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_3" Text="Arran" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_4" Text="Greyhaven" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_5" Text="Westmere" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_6" Text="Eastwatch" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_7" Text="Longford" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_8" Text="Saltmarsh" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_9" Text="New Morley" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_TIDE" Text="Tidewatch" />
+    <Replace Tag="TXT_KEY_CITY_DIS_TIDE" Text="Tidewatch" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_IVORY" Text="Ivory Bay" />
+    <Replace Tag="TXT_KEY_CITY_DIS_IVORY" Text="Ivory Bay" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_MESA" Text="High Mesa" />
+    <Replace Tag="TXT_KEY_CITY_DIS_MESA" Text="High Mesa" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_REED" Text="Reedhaven" />
+    <Replace Tag="TXT_KEY_CITY_DIS_REED" Text="Reedhaven" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_BASALT" Text="Basalt Gate" />
+    <Replace Tag="TXT_KEY_CITY_DIS_BASALT" Text="Basalt Gate" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_AMBER" Text="Amber Banks" />
+    <Replace Tag="TXT_KEY_CITY_DIS_AMBER" Text="Amber Banks" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_EAST" Text="East Cape" />
+    <Replace Tag="TXT_KEY_CITY_DIS_EAST" Text="East Cape" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_GROVE" Text="Stone Grove" />
+    <Replace Tag="TXT_KEY_CITY_DIS_GROVE" Text="Stone Grove" />
+    <Replace Tag="TXT_KEY_FEATURE_EL_DORADO" Text="Sunken City" />
+    <Replace Tag="TXT_KEY_FEATURE_POTOSI" Text="Silver Peak" />
+    <Replace Tag="TXT_KEY_FEATURE_GEYSER" Text="Steam Wells" />
+    <Replace Tag="TXT_KEY_FEATURE_VOLCANO" Text="Ivory Caldera" />
+    <Replace Tag="TXT_KEY_FEATURE_CRATER" Text="Glass Basin" />
+    <Replace Tag="TXT_KEY_FEATURE_MESA" Text="Amber Plateau" />
+    <Replace Tag="TXT_KEY_FEATURE_FOUNTAIN_YOUTH" Text="Deep Springs" />
+    <Replace Tag="TXT_KEY_FEATURE_ULURU" Text="Red Monolith" />
+  </Language_en_US>
+  <Language_RU_RU>
+    <Replace Tag="TXT_KEY_DIS_TITLE" Text="Dishonored 1837" />
+    <Replace Tag="TXT_KEY_DIS_TREASURE" Text="Сокровища" />
+    <Replace Tag="TXT_KEY_DIS_CARGO_HELP" Text="Доставьте сокровища в столицу за 300 золота. С меркантилизмом вы получите 600." />
+    <Replace Tag="TXT_KEY_DIS_ARRIVAL" Text="Ваш адмирал нанёс на карту Восточный мыс. +{1_Num} очков." />
+    <Replace Tag="TXT_KEY_DIS_DELIVERED" Text="Сокровища доставлены. +{1_Num} золота." />
+    <Replace Tag="TXT_KEY_DIS_QUARTER" Text="{3_Num} кв. {4_Num}   |   {1_Num}/200   |   Очки {2_Num}" />
+    <Replace Tag="TXT_KEY_DIS_LEDGER" Text="Восточный мыс — {1_Num} очк. Золото — {2_Num} очк. Оба бонуса включены в общий счёт." />
+    <Replace Tag="TXT_KEY_DIS_INTRO" Text="Возглавьте одну из четырёх островных держав. Основывайте колонии в Пандуссии и везите сокровища домой. Победит лидер по очкам после 200 ходов." />
+    <Replace Tag="TXT_KEY_DIS_BRIEF" Text="1837–1887. Ход длится три месяца. Побеждает держава с наибольшим счётом. Клетка территории даёт 2 очка, чудо света — 100.[NEWLINE][NEWLINE]Идите на восток. Первые три великих адмирала, подошедшие на три гекса к Восточному мысу на юго-востоке, завершают поход и приносят 400, 200 и 100 очков.[NEWLINE][NEWLINE]Владейте землёй у Затонувшего города или Серебряной вершины, чтобы получать сокровища. Первый захват каждого города на материке тоже даёт сокровища. Доставка в столицу приносит 300 золота, с меркантилизмом — 600. Каждые 12 золота валового дохода с учётом доставок дают очко.[NEWLINE][NEWLINE]Для объявления войны другой островной державе изучите технологию «Экспедиция»." />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_DESC" Text="Гристоль" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Гристоль" />
+    <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Гристоль" />
+    <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Имперский парламент" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="Прилив несёт по Ренхевену пустые китобойные суда. Откройте верфи Дануолла и отправьте первую экспедицию на восток." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_0" Text="Дануолл" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_1" Text="Пулвик" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_2" Text="Поттерстед" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_3" Text="Затопленный квартал" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_4" Text="Холодный мост" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_5" Text="Кингспорт" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_6" Text="Новый Дануолл" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_7" Text="Высокая вода" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_8" Text="Северные ворота" />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_9" Text="Гончая бухта" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_DESC" Text="Серконос" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="Серконос" />
+    <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Серконос" />
+    <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Герцогский двор" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="Серебро оплачивает труд моряков Карнаки. Возьмите под контроль южный проход до прибытия северных флотов." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_0" Text="Карнака" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_1" Text="Кульеро" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_2" Text="Бастиллиан" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_3" Text="Кампо-Сета" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_4" Text="Серебряная пристань" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_5" Text="Порт-Мирра" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_6" Text="Наветренный" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_7" Text="Альто" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_8" Text="Зелёный мыс" />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_9" Text="Новая Карнака" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_DESC" Text="Тивия" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Тивия" />
+    <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Тивия" />
+    <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Президиум" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="Лёд у Дабоквы тронулся. Пустите в дело северный лес и железо, пока открыты морские пути." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_0" Text="Дабоква" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_1" Text="Яро" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_2" Text="Самара" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_3" Text="Алексин" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_4" Text="Мея" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_5" Text="Тамарак" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_6" Text="Северный дозор" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_7" Text="Ледяная гавань" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_8" Text="Белый берег" />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_9" Text="Новый порт" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_DESC" Text="Морли" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="Морли" />
+    <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="Морли" />
+    <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Совет домов" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Каждому кораблю на пути к востоку нужна тихая гавань. Пусть Уиндэм станет последним портом перед Пандуссией." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_0" Text="Уиндэм" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_1" Text="Колкенни" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_2" Text="Альба" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_3" Text="Арран" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_4" Text="Серая гавань" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_5" Text="Вестмир" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_6" Text="Восточный дозор" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_7" Text="Лонгфорд" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_8" Text="Солончак" />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_9" Text="Новый Морли" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_TIDE" Text="Дозор прилива" />
+    <Replace Tag="TXT_KEY_CITY_DIS_TIDE" Text="Дозор прилива" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_IVORY" Text="Бухта Слоновой Кости" />
+    <Replace Tag="TXT_KEY_CITY_DIS_IVORY" Text="Бухта Слоновой Кости" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_MESA" Text="Плоскогорье" />
+    <Replace Tag="TXT_KEY_CITY_DIS_MESA" Text="Плоскогорье" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_REED" Text="Камышовый порт" />
+    <Replace Tag="TXT_KEY_CITY_DIS_REED" Text="Камышовый порт" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_BASALT" Text="Базальтовые врата" />
+    <Replace Tag="TXT_KEY_CITY_DIS_BASALT" Text="Базальтовые врата" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_AMBER" Text="Янтарные берега" />
+    <Replace Tag="TXT_KEY_CITY_DIS_AMBER" Text="Янтарные берега" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_EAST" Text="Восточный мыс" />
+    <Replace Tag="TXT_KEY_CITY_DIS_EAST" Text="Восточный мыс" />
+    <Replace Tag="TXT_KEY_CITYSTATE_DIS_GROVE" Text="Каменная роща" />
+    <Replace Tag="TXT_KEY_CITY_DIS_GROVE" Text="Каменная роща" />
+    <Replace Tag="TXT_KEY_FEATURE_EL_DORADO" Text="Затонувший город" />
+    <Replace Tag="TXT_KEY_FEATURE_POTOSI" Text="Серебряная вершина" />
+    <Replace Tag="TXT_KEY_FEATURE_GEYSER" Text="Паровые ключи" />
+    <Replace Tag="TXT_KEY_FEATURE_VOLCANO" Text="Белая кальдера" />
+    <Replace Tag="TXT_KEY_FEATURE_CRATER" Text="Стеклянная котловина" />
+    <Replace Tag="TXT_KEY_FEATURE_MESA" Text="Янтарное плато" />
+    <Replace Tag="TXT_KEY_FEATURE_FOUNTAIN_YOUTH" Text="Глубокие ключи" />
+    <Replace Tag="TXT_KEY_FEATURE_ULURU" Text="Красный монолит" />
+  </Language_RU_RU>
+</GameData>

@@ -69,8 +69,9 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .hexmap .released { fill: var(--accent); cursor: pointer; }
 .hexmap .soon { fill: var(--soon); cursor: help; }
 .hexmap a.soon { cursor: pointer; }
-.hexmap .zone { outline: none; transition: filter .15s ease; }
-.hexmap .zone.hot { filter: brightness(1.25) saturate(1.1); }
+.hexmap .zone { outline: none; }
+.hexmap .zone, .world-preview .hexmap { transition: filter .15s ease; }
+.hexmap .zone.hot, .world-preview:is(:hover, :focus-visible) .hexmap { filter: brightness(1.25) saturate(1.1); }
 .hexmap .zone:focus-visible path { stroke: var(--text); stroke-width: 2.5; }
 .map-tip {
   position: absolute; z-index: 2; max-width: min(300px, 80%); padding: 8px 12px; pointer-events: none;
@@ -354,8 +355,34 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .sort-dir:hover { border-color: var(--accent); }
 .sort-dir:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-/* the inset map of a fictional world (Arcanum) in the ocean corner of the world map */
-.hexmap .inset-frame { fill: none; stroke: var(--line); stroke-width: 2; }
+/* Fictional worlds share the lower left corner of the map. */
+.map-stage { position: relative; }
+.map-bookmarks { position: absolute; left: 0; bottom: 0; z-index: 1; }
+.bookmark-buttons { display: flex; gap: 4px; }
+.map-bookmarks .released { --tint: var(--accent); }
+.map-bookmarks .soon { --tint: var(--soon); }
+.bookmark {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  border: 1px solid var(--line); border-bottom: 2px solid var(--tint); border-radius: 7px 7px 0 0;
+  background: var(--surface-2); color: var(--tint); font: 600 .9rem/1 var(--sans); padding: 0 10px; min-height: 36px;
+}
+.bookmark::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translateY(2px) rotate(-45deg); }
+.bookmark[aria-expanded="true"]::after { transform: translateY(-1px) rotate(135deg); }
+.bookmark:hover, .bookmark[aria-expanded="true"] { border-color: var(--tint); background: var(--bg); }
+.preview-window { position: absolute; bottom: 100%; left: 0; width: 100%; overflow: hidden; }
+.world-preview:not([hidden]) {
+  display: block; background: var(--surface); border: 1px solid var(--tint); border-radius: 9px 9px 0 0;
+  animation: reveal-world .28s ease-out;
+}
+.world-preview .hexmap { max-height: clamp(130px, 16vw, 176px); fill: var(--tint); }
+.world-preview:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.bookmark:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+@keyframes reveal-world { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .world-preview:not([hidden]) { animation: none; } }
+@media (max-width: 900px) {
+  .map-bookmarks { position: relative; width: fit-content; margin-top: 6px; }
+  .bookmark { min-height: 44px; }
+}
 .links-section { padding-bottom: 36px; }
 .links-section .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 18px; }
 

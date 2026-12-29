@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context>
+  <GridButton ID="Journal" Anchor="C,T" Offset="0,32" Size="284,30" Style="SmallButton" Font="TwCenMT18" String="TXT_KEY_DIS_TITLE"/>
+</Context>

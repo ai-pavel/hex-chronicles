@@ -265,21 +265,33 @@ def build(gen_file, *, title, base, year, box, description, ice_lat=None, force_
     print(f'  {dug} walled pockets opened')
 
     # ---------------------------------------------------------------------------------------------- map
-    empty = np.full((H, W), NONE, np.uint8)
-    write_map(out_map, width=W, height=H, players=0, city_states=0, name=title, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_STANDARD',
-              year=year, description=description.replace('{km}', str(int(round(HW)))),
-              terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
-              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
-              improvements=[], units=[], techs=[], policies=[], buildings=[], promotions=[], unit_data=b'', city_data=b'',
-              victories=['VICTORY_DOMINATION'], options=[], scenario=plot_records(W, H, {}, {}, empty, empty, empty))
-    m = read_map(out_map); assert (m['width'], m['height'], m['players']) == (W, H, 0) and len(m['scenario']) == W * H * 8
+    save_terrain_map(out_map, title, year, description.replace('{km}', str(int(round(HW)))),
+                     terrain, feature, elev, river, is_land, resource, wonder, resamt)
     n = int(is_land.sum())
     print(f'wrote {out_map}: {W}x{H}, {HW:.1f} km per hex; land {n} ({n / (W * H):.0%}), lake {int(is_lake.sum())}, '
           f'mountains {int((elev == 2).sum())}, hills {int((elev == 1).sum())}, forest {int((feature == FOREST).sum())}, '
           f'jungle {int((feature == JUNGLE).sum())}, marsh {int((feature == MARSH).sum())}, desert {int((terrain == DESERT).sum())}, '
           f'tundra {int(((terrain == TUNDRA) & is_land).sum())}, snow {int(((terrain == SNOW) & is_land).sum())}')
 
-    # ---------------------------------------------------------------------------------------------- preview
+    save_preview(out_png, terrain, feature, elev, river)
+
+
+def save_terrain_map(out_map, title, year, description, terrain, feature, elev, river, is_land, resource, wonder, resamt):
+    """Write and verify a terrain-only scenario with no players, cities or units."""
+    H, W = terrain.shape
+    empty = np.full((H, W), NONE, np.uint8)
+    write_map(out_map, width=W, height=H, players=0, city_states=0, name=title, world_size='WORLDSIZE_HUGE', speed='GAMESPEED_STANDARD',
+              year=year, description=description,
+              terrains=TERRAINS, features=FEATURES, wonders=WONDERS, resources=RESOURCES,
+              tiles=tile_bytes(W, H, terrain, resource, feature, river, elev, is_land, wonder, resamt),
+              improvements=[], units=[], techs=[], policies=[], buildings=[], promotions=[], unit_data=b'', city_data=b'',
+              victories=['VICTORY_DOMINATION'], options=[], scenario=plot_records(W, H, {}, {}, empty, empty, empty))
+    m = read_map(out_map); assert (m['width'], m['height'], m['players']) == (W, H, 0) and len(m['scenario']) == W * H * 8
+
+
+def save_preview(out_png, terrain, feature, elev, river):
+    """Render terrain arrays in south-to-north row order, including rivers along hex edges."""
+    H, W = terrain.shape
     S = max(6, min(14, round(1400 / W)))
     preview = HexPreview(W, H, S, (10, 30, 70)); img, d = preview.img, preview.draw
     TCOL = {GRASS: (96, 168, 64), PLAINS: (196, 178, 96), DESERT: (236, 214, 150), TUNDRA: (170, 170, 150), SNOW: (240, 240, 240),
