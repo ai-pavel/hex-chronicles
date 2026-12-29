@@ -16,6 +16,23 @@ if (box) {
   const next = box.querySelector(".next");
   const counter = box.querySelector(".counter");
 
+  const modes = document.createElement("div");
+  modes.className = "dawn-modes";
+  modes.hidden = true;
+  let mode = matchMedia("(max-width: 680px)").matches ? "en" : "image";
+  if (shots.some(a => a.dataset.en)) {
+    box.append(modes);
+    for (const [value, label] of [["image", "Image"], ["en", "English"], ["ru", "Русский"]]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.dataset.mode = value;
+      button.addEventListener("click", () => {
+        mode = value;
+        showSpeeches();
+      });
+      modes.append(button);
+    }
+  }
   for (const a of shots) {
     const slide = document.createElement("div");
     slide.className = "slide";
@@ -23,10 +40,33 @@ if (box) {
     img.alt = a.querySelector("img").alt;
     img.dataset.src = a.href;
     slide.append(img);
+    if (a.dataset.en) {
+      slide.classList.add("dawn");
+      const reading = document.createElement("article");
+      reading.className = "reading";
+      const heading = document.createElement("strong");
+      heading.textContent = img.alt;
+      reading.append(heading, document.createElement("p"));
+      slide.append(reading);
+    }
     track.append(slide);
   }
   const slides = [...track.children];
 
+  function showSpeeches() {
+    for (const button of modes.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    }
+    slides.forEach((slide, i) => {
+      const text = slide.querySelector(".reading p");
+      if (!text) return;
+      slide.classList.toggle("read", mode !== "image");
+      text.lang = mode;
+      text.textContent = shots[i].dataset[mode] || "";
+      slide.scrollTop = 0;
+    });
+  }
+  showSpeeches();
   const current = () => Math.round(track.scrollLeft / track.clientWidth);
   const load = (i) => {
     // the full images are big: load the visible one and its neighbours only
@@ -37,6 +77,7 @@ if (box) {
   };
   const update = () => {
     const i = current();
+    modes.hidden = !shots[i]?.dataset.en;
     counter.textContent = `${i + 1} / ${slides.length}`;
     prev.disabled = i === 0;
     next.disabled = i === slides.length - 1;
@@ -63,6 +104,7 @@ if (box) {
   track.addEventListener("scrollend", () => { target = null; });
   // a vertical wheel moves the strip sideways too
   track.addEventListener("wheel", (e) => {
+    if (e.target.closest(".read")) return;
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       if (!track.dataset.wheelLock) {

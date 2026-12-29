@@ -4,10 +4,10 @@ include("UniqueBonuses")
 ksModID = "b70a920d-92d2-4b28-b087-312d3981c2d0"
 ksMapFile = "Dishonored1837.Civ5Map"
 ktScenario = {
-    [0] = { Civ="CIVILIZATION_ENGLAND", Name=Locale.ConvertTextKey("TXT_KEY_CIV_ENGLAND_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_ELIZABETH"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_ENGLAND_DAWN") },
-    [1] = { Civ="CIVILIZATION_FRANCE", Name=Locale.ConvertTextKey("TXT_KEY_CIV_FRANCE_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_NAPOLEON"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_FRANCE_DAWN") },
-    [2] = { Civ="CIVILIZATION_RUSSIA", Name=Locale.ConvertTextKey("TXT_KEY_CIV_RUSSIA_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_CATHERINE"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_RUSSIA_DAWN") },
-    [3] = { Civ="CIVILIZATION_GERMANY", Name=Locale.ConvertTextKey("TXT_KEY_CIV_GERMANY_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_BISMARCK"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_GERMANY_DAWN") },
+    [0] = { Civ="CIVILIZATION_ENGLAND", Name=Locale.ConvertTextKey("TXT_KEY_CIV_ENGLAND_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_ELIZABETH"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_ENGLAND_BRIEF") },
+    [1] = { Civ="CIVILIZATION_FRANCE", Name=Locale.ConvertTextKey("TXT_KEY_CIV_FRANCE_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_NAPOLEON"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_FRANCE_BRIEF") },
+    [2] = { Civ="CIVILIZATION_RUSSIA", Name=Locale.ConvertTextKey("TXT_KEY_CIV_RUSSIA_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_CATHERINE"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_RUSSIA_BRIEF") },
+    [3] = { Civ="CIVILIZATION_GERMANY", Name=Locale.ConvertTextKey("TXT_KEY_CIV_GERMANY_SHORT_DESC"), Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_BISMARCK"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_GERMANY_BRIEF") },
 }
 
 g_CurrentPlayerIndex = nil; -- nil = random

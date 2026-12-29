@@ -14,7 +14,8 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Gristol" />
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Gristol" />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Imperial Parliament" />
-    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="The tide carries empty whalers up the Wrenhaven. Reopen the yards of Dunwall and send the first expedition east." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_BRIEF" Text="The tide carries empty whalers up the Wrenhaven. Reopen the yards of Dunwall and send the first expedition east." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="Honourable members of Parliament, tonight the lamps along the Wrenhaven will go dark one by one. Three whalers came home to Dunwall on the morning tide. Between them they brought back a single barrel of oil.[NEWLINE][NEWLINE]In the gallery above you sits a captain with a chart of Pandyssia sewn into the lining of his coat. He asks for a frigate, a crew and the right to name the first harbour he finds.[NEWLINE][NEWLINE]When the last lamp goes out, will the great shipyards of Gristol still be waiting for your vote?" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_0" Text="Dunwall" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_1" Text="Poolwick" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_2" Text="Potterstead" />
@@ -29,7 +30,8 @@
     <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="Serkonos" />
     <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Serkonos" />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Ducal Court" />
-    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="Silver pays the crews of Karnaca. Secure the southern passage before the northern fleets arrive." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_BRIEF" Text="Silver pays the crews of Karnaca. Secure the southern passage before the northern fleets arrive." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="My lords of the Ducal Court, a fine grey dust has settled on the breakfast silver again. High above Karnaca, the miners have begun another shift. Far below, their children are signing on for the voyage east.[NEWLINE][NEWLINE]A sailor who reaches East Cape first will earn a place in every chart house in the Isles. Yet the families on the quay have a question for you that no admiral has thought to ask.[NEWLINE][NEWLINE]When the ships of Serkonos come home laden with silver, whose children will still have to go down into the mines?" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_0" Text="Karnaca" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_1" Text="Cullero" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_2" Text="Bastillian" />
@@ -44,7 +46,8 @@
     <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Tyvia" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Tyvia" />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Presidium" />
-    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="The ice has broken at Dabokva. Put northern timber and iron to work while the sea lanes are open." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_BRIEF" Text="The ice has broken at Dabokva. Put northern timber and iron to work while the sea lanes are open." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="Members of the Presidium, a sound like cannon fire woke Dabokva before dawn. The ice has broken in the harbour. By noon every bell in the city will be ringing.[NEWLINE][NEWLINE]All winter our shipwrights have worked by lamplight. They have lined the hulls with northern timber and bound the bows in iron. The captains of the southern Isles have had a season’s start on us. Let them see what a Tyvian winter can build.[NEWLINE][NEWLINE]Before the ice closes again, will a ship come out of the east flying your colours?" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_0" Text="Dabokva" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_1" Text="Yaro" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_2" Text="Samara" />
@@ -59,7 +62,8 @@
     <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="Morley" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="Morley" />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Council of Houses" />
-    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Every ship sailing east needs a sheltered harbour. Make Wynnedown the last port of call before Pandyssia." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_BRIEF" Text="Every ship sailing east needs a sheltered harbour. Make Wynnedown the last port of call before Pandyssia." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Lords of Morley, on the wall of your council chamber hangs the treaty that ended the rebellion. The ink has faded. The seals of Dunwall are still a splendid red.[NEWLINE][NEWLINE]This morning a pilot brought a different piece of paper into Wynnedown. It bears the soundings of a deep harbour on the coast of Pandyssia. There is room enough for a whole fleet, and the space where its name should be is blank.[NEWLINE][NEWLINE]For once, the pen is in your hands. What name will you give the first free port of Morley across the sea?" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_0" Text="Wynnedown" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_1" Text="Caulkenny" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_2" Text="Alba" />
@@ -109,7 +113,8 @@
     <Replace Tag="TXT_KEY_CIV_ENGLAND_SHORT_DESC" Text="Гристоль" />
     <Replace Tag="TXT_KEY_CIV_ENGLAND_ADJECTIVE" Text="Гристоль" />
     <Replace Tag="TXT_KEY_LEADER_ELIZABETH" Text="Имперский парламент" />
-    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="Прилив несёт по Ренхевену пустые китобойные суда. Откройте верфи Дануолла и отправьте первую экспедицию на восток." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_BRIEF" Text="Прилив несёт по Ренхевену пустые китобойные суда. Откройте верфи Дануолла и отправьте первую экспедицию на восток." />
+    <Replace Tag="TXT_KEY_DIS_ENGLAND_DAWN" Text="Господа члены парламента, сегодня ночью один за другим погаснут фонари на набережных Ренхевена. С утренним приливом в Дануолл вернулись три китобойных судна. На всех они привезли одну бочку ворвани.[NEWLINE][NEWLINE]Над вами, на галерее для публики, сидит капитан. Под подкладкой его сюртука зашита карта Пандуссии. Он просит фрегат, команду и право дать имя первой гавани, которую найдёт.[NEWLINE][NEWLINE]Неужели, когда погаснет последний фонарь, великие верфи Гристоля всё ещё будут ждать вашего решения?" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_0" Text="Дануолл" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_1" Text="Пулвик" />
     <Replace Tag="TXT_KEY_DIS_ENGLAND_CITY_2" Text="Поттерстед" />
@@ -124,7 +129,8 @@
     <Replace Tag="TXT_KEY_CIV_FRANCE_SHORT_DESC" Text="Серконос" />
     <Replace Tag="TXT_KEY_CIV_FRANCE_ADJECTIVE" Text="Серконос" />
     <Replace Tag="TXT_KEY_LEADER_NAPOLEON" Text="Герцогский двор" />
-    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="Серебро оплачивает труд моряков Карнаки. Возьмите под контроль южный проход до прибытия северных флотов." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_BRIEF" Text="Серебро оплачивает труд моряков Карнаки. Возьмите под контроль южный проход до прибытия северных флотов." />
+    <Replace Tag="TXT_KEY_DIS_FRANCE_DAWN" Text="Господа придворные, к завтраку столовое серебро вновь покрылось тонким слоем серой пыли. Высоко над Карнакой шахтёры заступили на смену. Далеко внизу их дети нанимаются на корабли, уходящие на восток.[NEWLINE][NEWLINE]Имя того, кто первым достигнет Восточного мыса, будут знать все штурманы Островов. Но у семей, собравшихся на пристани, есть к вам вопрос, который не пришёл в голову ни одному адмиралу.[NEWLINE][NEWLINE]Когда корабли Серконоса вернутся с трюмами, полными серебра, чьим детям по-прежнему придётся спускаться в шахты?" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_0" Text="Карнака" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_1" Text="Кульеро" />
     <Replace Tag="TXT_KEY_DIS_FRANCE_CITY_2" Text="Бастиллиан" />
@@ -139,7 +145,8 @@
     <Replace Tag="TXT_KEY_CIV_RUSSIA_SHORT_DESC" Text="Тивия" />
     <Replace Tag="TXT_KEY_CIV_RUSSIA_ADJECTIVE" Text="Тивия" />
     <Replace Tag="TXT_KEY_LEADER_CATHERINE" Text="Президиум" />
-    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="Лёд у Дабоквы тронулся. Пустите в дело северный лес и железо, пока открыты морские пути." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_BRIEF" Text="Лёд у Дабоквы тронулся. Пустите в дело северный лес и железо, пока открыты морские пути." />
+    <Replace Tag="TXT_KEY_DIS_RUSSIA_DAWN" Text="Члены Президиума, перед рассветом Дабокву разбудил грохот, похожий на пушечный залп. В гавани тронулся лёд. К полудню зазвонят все колокола города.[NEWLINE][NEWLINE]Всю зиму при свете ламп работали наши корабелы. Они обшили корпуса северным лесом и оковали носы железом. Капитаны южных островов вышли в море на несколько месяцев раньше нас. Пусть теперь увидят, что можно построить за одну тивийскую зиму.[NEWLINE][NEWLINE]Прежде чем лёд вновь скуёт гавань, покажется ли на востоке корабль под вашим флагом?" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_0" Text="Дабоква" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_1" Text="Яро" />
     <Replace Tag="TXT_KEY_DIS_RUSSIA_CITY_2" Text="Самара" />
@@ -154,7 +161,8 @@
     <Replace Tag="TXT_KEY_CIV_GERMANY_SHORT_DESC" Text="Морли" />
     <Replace Tag="TXT_KEY_CIV_GERMANY_ADJECTIVE" Text="Морли" />
     <Replace Tag="TXT_KEY_LEADER_BISMARCK" Text="Совет домов" />
-    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Каждому кораблю на пути к востоку нужна тихая гавань. Пусть Уиндэм станет последним портом перед Пандуссией." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_BRIEF" Text="Каждому кораблю на пути к востоку нужна тихая гавань. Пусть Уиндэм станет последним портом перед Пандуссией." />
+    <Replace Tag="TXT_KEY_DIS_GERMANY_DAWN" Text="Лорды Морли, на стене зала Совета висит договор, положивший конец восстанию. Чернила выцвели. Печати Дануолла всё так же ослепительно алы.[NEWLINE][NEWLINE]Сегодня утром лоцман доставил в Уиндэм другой лист бумаги. На нём отмечены глубины в одной из бухт у берегов Пандуссии. Там укроется целый флот, а место, где полагается стоять названию, оставлено пустым.[NEWLINE][NEWLINE]На этот раз перо в ваших руках. Как вы назовёте первый вольный порт Морли за океаном?" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_0" Text="Уиндэм" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_1" Text="Колкенни" />
     <Replace Tag="TXT_KEY_DIS_GERMANY_CITY_2" Text="Альба" />

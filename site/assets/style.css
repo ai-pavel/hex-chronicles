@@ -413,3 +413,27 @@ table.stats thead th.num { text-align: right; }
   .site-nav a { padding-left: 10px; padding-right: 10px; }
   .sort-by label { white-space: nowrap; }
 }
+
+.lightbox .dawn { padding-bottom: 76px; }
+.dawn-modes:not([hidden]) {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; background: #201c17; border: 1px solid #796245; border-radius: 8px;
+}
+.dawn-modes button {
+  position: static; width: auto; height: 40px; border-radius: 7px;
+  padding: 0 12px; font: 500 .9rem var(--sans); background: transparent;
+}
+.dawn-modes button[aria-pressed=true] { background: #e5b965; color: #191613; }
+.dawn .reading, .lightbox .read img { display: none; }
+.lightbox .read { display: block; overflow-y: auto; height: calc(100% - 138px); margin-top: 62px; padding-block: 0; }
+.read .reading {
+  display: block; max-width: 36em; margin: 0 auto; color: #f5e8ce;
+  font: clamp(18px, 2vw, 25px)/1.48 Georgia, serif; background: #191613; padding: 1.4em;
+}
+.reading strong { color: #e5b965; }
+.reading p { white-space: pre-line; margin: .75em 0 0; }
+@media (max-width: 680px) {
+  .lightbox .read img { display: block; width: 100%; margin: 0 auto; }
+  .read .reading { padding: 1em; }
+  .dawn-modes button { padding: 0 7px; font-size: .82rem; }
+}

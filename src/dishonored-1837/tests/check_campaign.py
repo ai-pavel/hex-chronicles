@@ -7,6 +7,7 @@ import sys, sqlite3, os, struct, subprocess
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools")]
+from dawn import SPEECHES
 from campaign import OUT, BASE, CAPITALS, TURNS, MONTHS, YEAR, PLAYERS
 from civ5map import read_map, md5
 from hexgrid import HexGrid, hexdist
@@ -97,6 +98,15 @@ def check_files():
             ET.parse(f)
     texts = ET.parse(OUT / "IslesText.xml").getroot()
     assert {v.get("Tag") for v in texts[0]} == {v.get("Tag") for v in texts[1]}
+    picker = (OUT / "IslesLoadScreen.lua").read_text()
+    rules = ET.parse(OUT / "Isles.xml")
+    for player in PLAYERS:
+        civ = player["civ"]
+        assert "TXT_KEY_DIS_" + civ.removeprefix("CIVILIZATION_") + "_BRIEF" in picker
+        tag = rules.find(f"./Civilizations/Update/Where[@Type='{civ}']/../Set").get("DawnOfManQuote")
+        for lang, table in enumerate(texts):
+            speech = table.find(f"Replace[@Tag='{tag}']").get("Text")
+            assert speech.replace("[NEWLINE]", "\n") == SPEECHES[player["key"]][lang]
     speed = ET.parse(OUT / "Isles.xml").find("GameSpeed_Turns/Row")
     assert int(speed.findtext("MonthIncrement")) == MONTHS and int(speed.findtext("TurnsPerIncrement")) == TURNS
     assert YEAR + TURNS * MONTHS / 12 == 1887

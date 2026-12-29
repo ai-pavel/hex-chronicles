@@ -914,10 +914,19 @@ def mod_page(site, mod, zip_size, shots, preview=False):
     for heading, paras in mod["sections"]:
         if preview and heading == "Changelog": continue
         sections.append(f"<h2>{html.escape(heading)}</h2>\n" + "\n".join(f"<p>{p}</p>" for p in paras))
-    gallery = "\n".join(
-        f'  <a href="screens/{name}" data-lightbox><img src="screens/thumb-{name}" width="{w}" height="{h}" '
-        f'alt="{html.escape(mod["title"])}, page image {n}" loading="lazy"></a>'
-        for n, (name, (w, h)) in enumerate(shots, 1))
+    manifest = ROOT / "src" / slug / "publish" / "dawn.json"
+    speeches = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    links = []
+    for n, (name, (w, h)) in enumerate(shots, 1):
+        attrs = ""
+        alt = f'{mod["title"]}, page image {n}'
+        if name in speeches:
+            speech = speeches[name]
+            alt = speech["title"]
+            attrs = "".join(f' data-{lang}="{html.escape(speech[lang])}"' for lang in ("en", "ru"))
+        links.append(f'  <a href="screens/{name}" data-lightbox{attrs}><img src="screens/thumb-{name}" '
+                     f'width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy"></a>')
+    gallery = "\n".join(links)
     def day(iso): return datetime.datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %b %Y") if iso else ""
     first, current = mod.get("first_release_date") or mod.get("released"), mod.get("released")
     released = f' · released {day(first)}' if first else ""

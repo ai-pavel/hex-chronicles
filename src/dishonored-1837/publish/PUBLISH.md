@@ -1,6 +1,6 @@
-# Dishonored 1837 v2
+# Dishonored 1837 v3
 
-Build and test with the commands in the [scenario README](../README.md). The site wraps `dist/Dishonored 1837 (v 2).civ5mod` in a ZIP. Use `cover.jpg` and the three cards in `screens/` for the listing. The cards use the generated map and campaign data.
+Build and test with the commands in the [scenario README](../README.md). The site wraps `dist/Dishonored 1837 (v 3).civ5mod` in a ZIP. Use `cover.jpg` and the seven cards in `screens/` for the listing. The cards use the generated map and campaign data. The four island paintings were created with OpenAI ImageGen for the gallery only.
 
 Before publishing, confirm the release date below and the attribution and redistribution terms for the supplied world chart and adapted Firaxis files (see [credits](../CREDITS.txt)). Add a Workshop link to `site/mods.json` only once the item exists.
 
@@ -29,6 +29,7 @@ Civilization V with Gods & Kings, Brave New World and Conquest of the New World 
 Unofficial, non-commercial fan scenario based on the world of Dishonored. The hex map follows the supplied Dishonored world chart. The steampunk rules and leader scenes come from Firaxis Games’ Empires of the Smoky Skies. Conquest of the New World Deluxe supplies the treasure cart and inspired the expedition rules.
 
 [b]Changelog[/b]
+v3 (2026-12-29) New English and Russian Dawn of Man introductions for every playable side.
 v2 (2026-12-29) Reveal the Isles before the first move and block extra settlement sites on Gristol with mountains. Start a new game for the terrain changes.
 v1 (2026-12-29) First release with four playable powers and a 200-turn campaign.
 ```

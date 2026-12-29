@@ -8,6 +8,8 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[2] / "tools")]
 from campaign import BASE, COLORS, FACTIONS, OUT, TURNS
 from city_spacing import cities
+from dawn import SPEECHES
+import dawn_cards
 from hexgrid import HexPreview
 
 BG, GOLD, INK = "#1a1613", "#e2b96a", "#f2e4c7"
@@ -82,8 +84,15 @@ def isles():
     img.save(screens / "02_isles.jpg", quality=92)
 
 
+def factions():
+    for faction in FACTIONS.values():
+        key = faction[0]
+        yield (key, key.title(), faction[3], faction[5].split("|")[0], COLORS[key][1],
+               HERE / "art" / f"{key.lower()}.jpg", None, None)
+
+
 def scoring():
-    img = card("The race for Pandyssia", 3)
+    img = card("The race for Pandyssia", 7)
     rows = [
         ("400  /  200  /  100", "East Cape", "Bring a Great Admiral within three hexes of the port.",
          "The first three admirals retire and earn points in order of arrival."),
@@ -101,11 +110,12 @@ def scoring():
             label(img, 700, y-56+offset*58, text, 41 if not offset else 33,
                   style="" if offset else " Bold", anchor="lm")
     label(img, 960, 996, f"1837 – 1887     •     Highest total score after {TURNS} turns wins", 40, GOLD, " Italic")
-    img.save(screens / "03_score.jpg", quality=92)
+    img.save(screens / "07_score.jpg", quality=92)
 
 
 if __name__ == "__main__":
     cover()
     world()
     isles()
+    dawn_cards.render(HERE, "Dishonored 1837", 3, SPEECHES, factions())
     scoring()

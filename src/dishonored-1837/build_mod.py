@@ -5,6 +5,7 @@ import shutil
 import sys
 from xml.etree import ElementTree as ET
 
+from dawn import SPEECHES
 from campaign import (
     BASE,
     HERE,
@@ -123,7 +124,8 @@ def rules():
             for suffix in ("DESC", "SHORT_DESC", "ADJECTIVE"):
                 put("CIV_" + donor + "_" + suffix, name)
             put("LEADER_" + LEADERS[donor], f[3 + lang])
-            put("DIS_" + donor + "_DAWN", f[7 + lang])
+            put("DIS_" + donor + "_BRIEF", f[7 + lang])
+            put(f"DIS_{donor}_DAWN", SPEECHES[f[0]][lang].replace("\n", "[NEWLINE]"))
             for i, city in enumerate(f[5 + lang].split("|")):
                 put(f"DIS_{donor}_CITY_{i}", city)
         for key, en, ru, *_ in TOWNS:
@@ -141,7 +143,7 @@ def load_screen():
     for i, donor in enumerate(FACTIONS):
         roster.append(
             f'    [{i}] = {{ Civ="CIVILIZATION_{donor}", Name=Locale.ConvertTextKey("TXT_KEY_CIV_{donor}_SHORT_DESC"), '
-            f'Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_{LEADERS[donor]}"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_{donor}_DAWN") }},'
+            f'Leader=Locale.ConvertTextKey("TXT_KEY_LEADER_{LEADERS[donor]}"), Blurb=Locale.ConvertTextKey("TXT_KEY_DIS_{donor}_BRIEF") }},'
         )
     s = (
         f'-- {TITLE} scenario selection\ninclude("IconSupport")\ninclude("UniqueBonuses")\n'
@@ -179,7 +181,7 @@ def build():
     rules()
     load_screen()
 
-    root = ET.Element("Mod", id=MOD_ID, version="2")
+    root = ET.Element("Mod", id=MOD_ID, version="3")
     props = base.find("Properties")
     root.append(props)
     for field, value in dict(

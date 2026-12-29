@@ -1,6 +1,8 @@
 # Dishonored 1837
 
-A single-player Civilization V campaign for Gods & Kings, Brave New World and Conquest of the New World Deluxe. Version 2 includes English and Russian text. Enable only Dishonored 1837 and start it from **Mods → Single Player → Scenarios**. The button at the top of the map opens the briefing and score breakdown.
+A single-player Civilization V campaign for Gods & Kings, Brave New World and Conquest of the New World Deluxe. Version 3 includes English and Russian text. Enable only Dishonored 1837 and start it from **Mods → Single Player → Scenarios**. The button at the top of the map opens the briefing and score breakdown.
+
+Each playable side has its own English and Russian Dawn of Man narrative on the leader loading screen. The selection menu keeps a short briefing.
 
 ![The Isles and Pandyssia](Dishonored1837_preview.png)
 
