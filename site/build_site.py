@@ -661,7 +661,7 @@ def map_section(mods, soon, svg):
     released = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' for m in sorted(mods, key=by_name) if m.get("map") or m.get("inset"))
     coming = ", ".join(f'<a href="mods/{m["slug"]}/">{html.escape(m["title"])}</a>' if m.get("preview") else html.escape(m["title"])
                        for m in sorted(soon, key=by_name))
-    coming_line = f'  <li><span class="swatch soon"></span><b>Coming soon</b> {coming}</li>' if soon else ""
+    coming_line = f'  <tr><th scope="row"><span class="swatch soon"></span>Coming Soon</th><td>{coming}</td></tr>' if soon else ""
     return f"""<section class="worldmap" id="map" aria-labelledby="map-title">
 <div class="section-head">
 <h2 id="map-title">Map</h2>
@@ -673,10 +673,10 @@ def map_section(mods, soon, svg):
 {map_bookmarks(mods + soon)}
 </div>
 <div class="map-tip" role="tooltip" hidden></div>
-<ul class="map-legend">
-  <li><span class="swatch released"></span><b>Released</b> {released}</li>
+<table class="map-legend" aria-label="Map legend">
+  <tr><th scope="row"><span class="swatch released"></span>Released</th><td>{released}</td></tr>
 {coming_line}
-</ul>
+</table>
 </div>
 </section>
 """

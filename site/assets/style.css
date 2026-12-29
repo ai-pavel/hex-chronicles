@@ -95,8 +95,11 @@ h2 { font-size: 1.6rem; margin: 1.4em 0 .4em; }
 .map-toggle:hover { color: var(--text); }
 .map-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .map-frame[hidden] { display: none; }
-.map-legend { list-style: none; margin: 12px 0 2px; padding: 0 4px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .95rem; }
-.map-legend b { color: var(--text); font-weight: 600; margin-right: .4em; }
+.map-legend { width: 100%; margin: 6px 0 0; padding: 0 4px; border-spacing: 0 6px; color: var(--muted); font-size: .95rem; }
+.map-legend th, .map-legend td { vertical-align: top; padding: 0; }
+.map-legend th { width: 1%; padding-right: 1em; text-align: right; white-space: nowrap; color: var(--text); font-weight: 600; }
+.map-legend td { text-align: left; }
+.map-legend a { white-space: nowrap; }
 .swatch {
   display: inline-block; width: 13px; height: 15px; margin-right: 8px; vertical-align: -2px;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -403,6 +406,9 @@ table.stats thead th.num { text-align: right; }
 
 /* phones: the menu wraps instead of widening the page, the map legend sits above its button, Sort by stays on one line */
 @media (max-width: 600px) {
+  .map-legend { font-size: .875rem; padding: 0; }
+  .map-legend th { padding-right: .7em; }
+  .map-legend .swatch { margin-right: 5px; }
   .site-nav { flex-wrap: wrap; gap: 2px 0; margin-left: -10px; }
   .site-nav a { padding-left: 10px; padding-right: 10px; }
   .sort-by label { white-space: nowrap; }
