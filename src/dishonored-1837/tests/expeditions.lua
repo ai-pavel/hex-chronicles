@@ -44,7 +44,7 @@ end
 Players={[0]=player(0),[1]=player(1)}
 Teams={[0]={GetTeamTechs=function()return {HasTech=function()return tech end}end}}
 local plot={GetOwner=function()return 0 end,GetX=function()return 86 end,GetY=function()return 53 end,
-    IsRevealed=function()return revealed end,SetRevealed=function()end,IsWater=function()return false end,
+    IsRevealed=function()return revealed end,SetRevealed=function()error("Starting visibility belongs in the map")end,IsWater=function()return false end,
     IsMountain=function()return false end}
 Map={GetPlot=function(x,y) if x==139 then return {IsWater=function()return true end} end;return plot end,
      PlotDistance=function()return 1 end,PlotDirection=function()return plot end}

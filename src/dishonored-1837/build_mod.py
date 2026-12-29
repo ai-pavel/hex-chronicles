@@ -179,7 +179,7 @@ def build():
     rules()
     load_screen()
 
-    root = ET.Element("Mod", id=MOD_ID, version="1")
+    root = ET.Element("Mod", id=MOD_ID, version="2")
     props = base.find("Properties")
     root.append(props)
     for field, value in dict(

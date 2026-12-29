@@ -23,9 +23,6 @@ local function setup()
                 local branch = GameInfoTypes["POLICY_BRANCH_" .. name]
                 if not p:IsPolicyBranchUnlocked(branch) then p:SetPolicyBranchUnlocked(branch,true) end
             end
-            for x=14,27 do
-                for y=81,100 do Map.GetPlot(x,y):SetRevealed(p:GetTeam(),true) end
-            end
         end
     end
     put("ready",1)

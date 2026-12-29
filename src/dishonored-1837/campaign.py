@@ -3,7 +3,7 @@
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "mod" / "Dishonored 1837 (v 1)"
+OUT = HERE / "mod" / "Dishonored 1837 (v 2)"
 BASE = "Dishonored1837"
 MOD_ID = "b70a920d-92d2-4b28-b087-312d3981c2d0"
 TURNS = 200

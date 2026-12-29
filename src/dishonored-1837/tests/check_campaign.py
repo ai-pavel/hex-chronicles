@@ -33,6 +33,33 @@ def check_map():
             water.add(t)
             if hexdist(t, (139, 23)) <= 3 and owner == 255:
                 goals.add(t)
+    # Decode the actual map, independently of the generator. No Lua callbacks or moves.
+    teams = m["teams"]
+    offset = 5 * ((teams * (teams - 1) // 2 + 7) // 8) + 256 * m["players"]
+    fog = m["scenario"][offset:offset + w * h * teams // 8]
+    islands = {(x, y) for x in range(60) for y in range(h) if (x, y) not in water}
+    assert len(islands) == 41
+    chart = {(x, y) for x in range(60) for y in range(h)
+             if any(hexdist((x, y), t) <= 2 for t in islands)}
+    for team in range(teams):
+        base = team * w * h
+        seen = {(i % w, i // w) for i in range(w * h)
+                if fog[(base+i)//8] & (1 << ((base+i)%8))}
+        assert seen == (chart if team < 4 else set()), team
+    print("Turn zero, all four powers:", len(islands), "land and", len(chart-islands), "coastal tiles. No mainland.")
+    for cap in CAPITALS:
+        island = {cap}
+        frontier = [cap]
+        for t in frontier:
+            for n in grid.neighbors(*t):
+                if n not in water and n not in island:
+                    island.add(n)
+                    frontier.append(n)
+        for t in island:
+            if hexdist(cap, t) >= 4 and min(hexdist(t, c) for c in CAPITALS) >= 3:
+                k = 8 * (t[1] * w + t[0])
+                assert m["plots"][k + 4] == 2 and m["plots"][k + 1] == 255
+                assert plots[k+2:k+4] == b"\xff\xff"
     assert goals and city_pos[10] == (139, 23)
     assert [city_pos[i] for i in range(4)] == CAPITALS
     for pos, kind in [((86, 53), "EL_DORADO"), ((104, 28), "POTOSI")]:

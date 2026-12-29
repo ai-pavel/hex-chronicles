@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="b70a920d-92d2-4b28-b087-312d3981c2d0" version="1">
+<Mod id="b70a920d-92d2-4b28-b087-312d3981c2d0" version="2">
   <Properties>
     <Name>Dishonored 1837</Name>
     <Teaser>Lead one of four island powers across the ocean. Settle Pandyssia and ship treasure home. Highest score after 200 turns wins.</Teaser>
@@ -41,14 +41,14 @@
     <File md5="928CE2112AE1324E5118F70733BF9B6F" import="1">Alderdice_Scenario_Scene.xml</File>
     <File md5="54A193604FFEC27C2265B46D59654E3D" import="1">Curnow_Scenario_Scene.xml</File>
     <File md5="B813A8F09E63643A456B0ECBA6AA9941" import="1">Cutler_Scenario_Scene.xml</File>
-    <File md5="20DFE684E458983BC83D1749EFB59C6F" import="1">Dishonored1837.Civ5Map</File>
+    <File md5="DC03CD17814BC9E40A19A1CC1FF36ED5" import="1">Dishonored1837.Civ5Map</File>
     <File md5="94690DD250CC8C0B781DAAE021CE35A2" import="1">Griggs_Scenario_Scene.xml</File>
     <File md5="3785E1FABCFB6645AA8DBABD1A5BA3F9" import="1">Roffenburg_Scenario_Scene.xml</File>
     <File md5="9E7FC7529488308252E729553C1CAFC6" import="1">SocialPolicyPopup.lua</File>
     <File md5="E0237374732DEF0EA6E183491623A1A4" import="1">SocialPolicyPopup.xml</File>
     <File md5="E0DC9591D24500DE1F9F042BEAC604E4" import="0">IslesLoadScreen.lua</File>
     <File md5="411B88D84703C5F157D4D0333518BD37" import="0">IslesLoadScreen.xml</File>
-    <File md5="9AF254BC1A73829150B6A47DA774480C" import="0">Expeditions.lua</File>
+    <File md5="F2A8857D42E97BB9C7B799EFC2C236D0" import="0">Expeditions.lua</File>
     <File md5="8C2939B315B502DB3860EF88805ACB74" import="0">Expeditions.xml</File>
     <File md5="FD50B7ED60FF6716C3B5D499BE71688E" import="0">CREDITS.txt</File>
   </Files>

@@ -1,12 +1,12 @@
 # Dishonored 1837
 
-A single-player Civilization V campaign for Gods & Kings, Brave New World and Conquest of the New World Deluxe. Version 1 includes English and Russian text. Enable only Dishonored 1837 and start it from **Mods → Single Player → Scenarios**. The button at the top of the map opens the briefing and score breakdown.
+A single-player Civilization V campaign for Gods & Kings, Brave New World and Conquest of the New World Deluxe. Version 2 includes English and Russian text. Enable only Dishonored 1837 and start it from **Mods → Single Player → Scenarios**. The button at the top of the map opens the briefing and score breakdown.
 
 ![The Isles and Pandyssia](Dishonored1837_preview.png)
 
 ## The campaign
 
-Play Gristol (Dunwall), Serkonos (Karnaca), Tyvia (Dabokva) or Morley (Wynnedown). Each has a population-10 capital, 500 gold, a garrison, a worker, a settler, a caravel, a frigate and a Great Admiral. The four capitals know each other. Only home waters are revealed. Send the caravel east, follow it with settlers and escort returning cargoes.
+Play Gristol (Dunwall), Serkonos (Karnaca), Tyvia (Dabokva) or Morley (Wynnedown). Each has a population-10 capital, 500 gold, a garrison, a worker, a settler, a caravel, a frigate and a Great Admiral. The four capitals know each other. The Isles and home waters are charted before the first move. A mountain ridge on Gristol blocks a second settlement. Send the caravel east, follow it with settlers and escort returning cargoes.
 
 The highest total score after 200 quarters wins. The campaign begins in 1837 and ends in 1887. Ordinary score includes 2 points per land tile and 100 per world wonder. Two bonuses contribute to the same score.
 

@@ -39,6 +39,12 @@ def populate(grid, regions, terrain, feature, elev, river):
     owners, wonders, resources, improvements = (blank.copy() for _ in range(4))
     amounts = np.zeros_like(terrain)
     cells = [(x, y) for y in range(h) for x in range(w)]
+    # BNW allows distance three across a strait, four on the same island.
+    home = {regions[y, x]: (x, y) for x, y in CAPITALS}
+    for x, y in cells:
+        capital = home.get(regions[y, x])
+        if capital and hexdist((x, y), capital) >= 4 and all(hexdist((x, y), c) >= 3 for c in CAPITALS):
+            elev[y, x], feature[y, x] = 2, NONE
     mainland = [(x, y) for x, y in cells if regions[y, x] == 5 and elev[y, x] < 2]
     coastal = {t for t in cells if land[t[1], t[0]] and any(not land[y, x] for x, y in grid.neighbors(*t))}
     towns = list(CAPITALS)
@@ -137,7 +143,7 @@ def populate(grid, regions, terrain, feature, elev, river):
             valid = [
                 t
                 for t in cells
-                if t not in occupied
+                if t not in occupied and elev[t[1], t[0]] != 2
                 and owners[t[1], t[0]] in (i, NONE)
                 and (regions[t[1], t[0]] == regions[cap[1], cap[0]] if kind == "SETTLER" else not land[t[1], t[0]])
             ]
@@ -189,8 +195,15 @@ def populate(grid, regions, terrain, feature, elev, river):
     ]
     assert "TECH_ASTRONOMY" in techs
     relations = relbits(combinations(range(P), 2), teams) + relbits([], teams) * 4
-    # Home waters are revealed by the Lua addin after the human has selected a slot.
-    fog = bytes((w * h * teams + 7) // 8)
+    # WorldBuilder stores one row-major bit plane per team, least significant bit first.
+    # Give all four playable slots the same starting chart before the UI is created.
+    archipelago = {(x, y) for x, y in cells if regions[y, x] in home}
+    for _ in range(2):
+        archipelago |= {n for t in archipelago for n in grid.neighbors(*t)}
+    revealed = np.zeros((teams, h, w), dtype=np.uint8)
+    for x, y in archipelago:
+        revealed[:P, y, x] = 1
+    fog = np.packbits(revealed, bitorder="little").tobytes()
     plots = plot_records(w, h, city_at, stacks, owners, improvements, blank)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / (BASE + ".Civ5Map")
